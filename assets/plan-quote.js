@@ -174,8 +174,10 @@
   function syncPlan(){
     var prem = plan() === 'prem';
     $$('.prem-only').forEach(function(el){ el.hidden = !prem; });
-    var sitesY = $('#q-sites-y');
-    if(sitesY) prem ? sitesY.setAttribute('required','') : sitesY.removeAttribute('required');
+    ['#q-labor', '#q-sites-y'].forEach(function(sel){
+      var el = $(sel); if(!el) return;
+      prem ? el.setAttribute('required','') : el.removeAttribute('required');
+    });
     render();
   }
 
@@ -453,7 +455,12 @@ function glue(t){
       return el;
     }
     need('#q-sales', '연 매출액을 입력해 주세요.');
-    if(plan() === 'prem') need('#q-sites-y', '연 현장 수를 입력해 주세요.');
+    /* 폼에 선 차례대로 묻는다 — 처음 걸린 칸으로 초점이 가므로 차례가
+       뒤바뀌면 화면이 위아래로 튄다 */
+    if(plan() === 'prem'){
+      need('#q-labor', '연 노무비를 입력해 주세요.');
+      need('#q-sites-y', '연 현장 수를 입력해 주세요.');
+    }
 
     var biz = need('#q-biz', '사업자등록번호를 입력해 주세요.');
     if(biz && !validBizNo(biz.value)){ bad++; fieldErr(biz, '사업자등록번호를 다시 확인해 주세요.'); }
