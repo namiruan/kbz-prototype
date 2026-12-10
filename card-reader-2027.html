@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>퇴직공제 전자카드 단말기, 2027년 1월 8일 과태료 시행 | 김반장</title>
 <meta name="theme-color" content="#07357A">
-<meta name="description" content="2027년 1월 8일부터 전자카드 단말기를 설치·운영하지 않으면 과태료가 부과됩니다. 착공일 전날까지 설치해야 합니다. 현장에 맞는 단말기를 김반장이 골라 드려요.">
+<meta name="description" content="2027년 1월 8일부터 전자카드 단말기 과태료가 시행됩니다. 착공 전 단말기 설치부터 준공까지 매달 퇴직공제 신고를 김반장이 맡아 드려요. 단말기를 설치하면 퇴직공제 업무대행 3개월 무료.">
 <!-- 글꼴은 Pretendard 하나다(kbz-brand · DESIGN.md 3). 저장소의 다른
      화면들이 쓰는 것과 같은 CDN 이다 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -13,25 +13,30 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=15">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=17">
 </head>
 <body>
 
-<!-- ===== 수상 띠 (승인 08 머리) ===== -->
+<!-- 기획 입력은 .agents/product-marketing.md 에 있다. 이 장의 목표는
+     단말기 견적이 아니라 그 뒤의 퇴직공제 업무대행 계약이다. 그래서
+     「무엇이 바뀌나」보다 「무엇을 맡길 수 있나」를 앞에 세운다 -->
+
+<!-- ===== 수상 띠 — 이 주제와 바로 닿는 권위를 앞에 ===== -->
 <div class="award">
-  <p class="wrap">고용노동부 30주년 장관상 표창 · 2년 연속 퇴직공제 업무대행 최우수기관</p>
+  <p class="wrap"><b>2년 연속 퇴직공제 업무대행 최우수기관</b> · 고용노동부 30주년 장관상 표창</p>
 </div>
 
-<!-- ===== 히어로 ===== -->
+<!-- ===== 히어로 — 무엇을 해 주는지 + 지금 움직일 이유 ===== -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">건설근로자 퇴직공제 전자카드제</p>
-      <h1 class="h1">2027년 1월 8일부터,<br><b>단말기 없으면 과태료</b></h1>
-      <p class="lead">착공일 전날까지 설치하고 준공일까지 운영해야 합니다. 어기면 과태료가 거듭 올라갑니다.</p>
+      <p class="eyebrow">2027년 1월 8일, 전자카드 단말기 과태료 시행</p>
+      <h1 class="h1">단말기 설치부터<br><b>매달 신고까지</b>,<br>김반장이 끝내 드려요</h1>
+      <p class="lead">착공 전날까지 현장에 맞는 단말기를 세우고, 준공까지 근로내역 확정신고를 대신 내 드려요.</p>
+      <p class="offer-chip"><b>단말기 설치하면 퇴직공제 업무대행 3개월 무료!</b><span>조건은 <a href="#offer">아래에서</a> 확인하세요</span></p>
       <div class="cta-row">
         <a class="btn btn-fill" href="quote.html">견적받기</a>
-        <a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a>
+        <a class="btn btn-line" href="#check">우리 현장도 해당되나요?</a>
       </div>
     </div>
     <figure class="hero-dev">
@@ -41,7 +46,7 @@
 </section>
 
 <!-- 히어로의 연장 — 「우리 얘긴가」에 먼저 답한다 -->
-<div class="gate-band">
+<div class="gate-band" id="check">
   <div class="wrap">
     <div class="gate">
       <div class="gate-n">
@@ -60,54 +65,113 @@
   </div>
 </div>
 
-<!-- ===== 과태료 — 어떤 경우에, 얼마나 ===== -->
-<section class="sec on-navy">
+<!-- ===== 진짜 부담 — 설치는 한 번, 일은 매달 ===== -->
+<section class="sec">
   <div class="wrap">
-    <p class="eyebrow">설치·운영하지 않으면</p>
-    <h2 class="h2">한 번 내고 <b>끝나지 않아요</b></h2>
-    <p class="lead">아래 가운데 하나라도 해당하면 과태료가 나옵니다.</p>
-
-    <ul class="viol">
-      <li>착공일 전날까지 <b>설치</b>하지 않음</li>
-      <li>준공일까지 <b>운영</b>하지 않음</li>
-      <li>예외 현장이 <b>앱</b>도 쓰지 않음</li>
+    <p class="eyebrow">설치는 한 번, 일은 준공까지</p>
+    <h2 class="h2">단말기를 세운 다음 날부터<br><b>매달 돌아오는 일</b></h2>
+    <p class="lead">단말기는 찍는 기계예요. 찍은 기록을 신고로 바꾸는 일은 현장마다, 달마다 남습니다.</p>
+    <ul class="chores">
+      <li><span class="when">매달</span><b>출역 대조</b><p>단말기 기록을 현장 출역과 맞춰 봐요.</p></li>
+      <li><span class="when">매월 15일까지</span><b>근로내역 확정신고</b><p>빠진 사람 없이 기한 안에 내야 해요.</p></li>
+      <li><span class="when">고지서가 올 때마다</span><b>고지서 검증</b><p>공제부금 고지 금액이 신고한 내용과 맞는지 봐요.</p></li>
+      <li><span class="when">현장을 옮길 때마다</span><b>단말기 등록</b><p>새 현장에 단말기를 다시 등록해야 해요.</p></li>
     </ul>
-
-    <div class="nums">
-      <div class="num">
-        <p class="n"><b data-to="100">100</b><i>만 원</i></p>
-        <p class="t">1차 위반</p>
-      </div>
-      <div class="num">
-        <p class="n"><b data-to="200">200</b><i>만 원</i></p>
-        <p class="t">2차 위반</p>
-      </div>
-      <div class="num">
-        <p class="n"><b data-to="300">300</b><i>만 원</i></p>
-        <p class="t">3차 이상</p>
-      </div>
-    </div>
-    <p class="nums-note">금액은 입법예고안 기준이라 확정 전까지 바뀔 수 있어요.</p>
-
-    <div class="fix">
-      <p>착공일 전날까지 설치하면 끝나는 일이에요.</p>
-      <div class="cta-row"><a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a></div>
-    </div>
-
-    <details class="law">
-      <summary>법령 근거와 확정 여부</summary>
-      <p>과태료 금액과 「공사기간 60일 이내」 예외는 2026년 11월 4일 입법예고된 시행령 개정안(고용노동부공고 제2026-488호)의 내용이라 확정 전까지 바뀔 수 있습니다. 의견제출은 2026년 12월 14일까지입니다. 「공사예정금액 3억 원 미만」 예외는 현행 시행령에도 있습니다. 과태료 부과 근거와 2027년 1월 8일 시행일은 이미 공포된 법률에 있습니다.</p>
-      <p>건설근로자의 고용개선 등에 관한 법률 시행령 제12조의2제3항·제4항 개정안, 별표 2 제3호 타목(신설), 법 제26조제2항제8의2호.</p>
-    </details>
   </div>
 </section>
 
-<!-- ===== 세 종류 ===== -->
+<!-- ===== VS — 회색(단말기만) vs 파랑(김반장). 면 색이 곧 뜻 ===== -->
 <section class="sec sec-ice">
   <div class="wrap">
+    <p class="eyebrow">단말기는 같은 인증 제품이에요</p>
+    <h2 class="h2">같은 단말기, <b>다른 한 달</b></h2>
+    <div class="vs" role="table" aria-label="단말기만 받을 때와 김반장에 맡길 때 비교">
+      <div class="vs-row vs-head" role="row">
+        <span role="columnheader"><span class="sr">할 일</span></span>
+        <span class="vs-gray" role="columnheader">단말기만 받으면</span>
+        <span class="vs-blue" role="columnheader">김반장에 맡기면</span>
+      </div>
+      <div class="vs-row" role="row">
+        <span class="vs-k" role="rowheader">단말기</span>
+        <span class="vs-gray" role="cell">공제회 지정 인증 제품</span>
+        <span class="vs-blue" role="cell">공제회 지정 인증 제품</span>
+      </div>
+      <div class="vs-row" role="row">
+        <span class="vs-k" role="rowheader">출역 대조</span>
+        <span class="vs-gray" role="cell">담당자가 직접</span>
+        <span class="vs-blue" role="cell"><b>김반장이 맞춰 봐요</b></span>
+      </div>
+      <div class="vs-row" role="row">
+        <span class="vs-k" role="rowheader">근로내역 확정신고</span>
+        <span class="vs-gray" role="cell">매월 15일, 담당자가 직접</span>
+        <span class="vs-blue" role="cell"><b>대신 신고해 드려요</b></span>
+      </div>
+      <div class="vs-row" role="row">
+        <span class="vs-k" role="rowheader">고지서 검증</span>
+        <span class="vs-gray" role="cell">담당자가 직접</span>
+        <span class="vs-blue" role="cell"><b>검증한 금액만 안내해요</b></span>
+      </div>
+      <div class="vs-row" role="row">
+        <span class="vs-k" role="rowheader">기한 챙기기</span>
+        <span class="vs-gray" role="cell">담당자 달력에</span>
+        <span class="vs-blue" role="cell"><b>전담팀이 챙겨요</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 김반장은 여기까지 + 이 주제의 권위 ===== -->
+<section class="sec on-navy">
+  <div class="wrap">
+    <p class="eyebrow">퇴직공제 업무대행 2년 연속 최우수기관</p>
+    <h2 class="h2">근로자는 찍기만,<br><b>신고는 김반장이!</b></h2>
+    <div class="flow">
+      <span class="flow-line" aria-hidden="true"></span>
+      <div class="step"><span class="n">1</span><p class="t">전자카드 태그</p><p class="d">근로자가 단말기에 찍습니다.</p></div>
+      <div class="step"><span class="n">2</span><p class="t">출역 집계</p><p class="d">현장 출역과 맞춰 근로내역을 뽑습니다.</p></div>
+      <div class="step"><span class="n">3</span><p class="t">신고 대행</p><p class="d">퇴직공제 신고서를 대신 내 드려요.</p></div>
+      <div class="step"><span class="n">4</span><p class="t">고지서 검증</p><p class="d">4대보험·퇴직공제 고지서를 검증해 드려요.</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>+10,000개</b><span>김반장 프리미엄을 선택한 건설사</span></div>
+      <div class="stat"><b>11년 연속 1위</b><span>건설업 4대보험 BPO 점유율</span></div>
+      <div class="stat"><b>10년 이상</b><span>사회보험관리사 전담팀 평균 경력</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 오퍼 — 지금 맡길 이유 ===== -->
+<section class="sec sec-ice" id="offer">
+  <div class="wrap">
+    <p class="eyebrow">단말기와 신고를 함께 맡기시면</p>
+    <h2 class="h2">퇴직공제 업무대행<br><b>3개월 무료!</b></h2>
+    <div class="offer">
+      <div class="offer-cond">
+        <p class="offer-k">아래에 모두 해당하면 받으실 수 있어요</p>
+        <ol class="cond">
+          <li><span class="n">1</span>공사예정금액 <b>300억 원 미만</b></li>
+          <li><span class="n">2</span>퇴직공제 <b>근로내역신고 예정</b></li>
+          <li><span class="n">3</span>전자카드 단말기 <b>설치 예정 또는 완료</b></li>
+        </ol>
+      </div>
+      <ul class="perks">
+        <li><b>벽부형 설치비 지원!</b><span>최초 1회. 설치 지역에 따라 추가금이 있을 수 있어요.</span></li>
+        <li><b>길게 쓸수록 할인</b><span>임대 기간이 길수록 할인 폭이 커져요.</span></li>
+        <li><b>김반장 3.0 무료 제공!</b><span>김반장 프리미엄을 이용하시면 노무관리 프로그램을 무료로 쓰실 수 있어요.</span></li>
+      </ul>
+    </div>
+    <div class="cta-row"><a class="btn btn-fill" href="quote.html">견적받기</a></div>
+    <p class="offer-note">착공일을 알려 주시면 그 날짜에 맞춰 설치하도록 준비합니다. 설치 일정은 현장과 지역에 따라 달라요.</p>
+  </div>
+</section>
+
+<!-- ===== 세 종류 + 자가진단 — 고르는 일은 한곳에서 ===== -->
+<section class="sec" id="diagnose">
+  <div class="wrap">
     <p class="eyebrow">현장 생김새에 맞춰</p>
-    <h2 class="h2">같은 의무, <b>다른 단말기</b></h2>
-    <p class="body">공제회가 지정한 단말기는 세 종류입니다. 출입구가 있으면 벽부형, 없거나 인원이 흩어졌으면 휴대형이에요.</p>
+    <h2 class="h2">공제회 지정 단말기 <b>세 종류</b></h2>
+    <p class="body">출입구가 있으면 벽부형, 없거나 인원이 흩어졌으면 휴대형, 현장을 자주 옮기면 이동형이에요.</p>
 
     <div class="cmp-scroll" tabindex="0" role="region" aria-label="단말기 세 종류 비교표">
       <table class="cmp">
@@ -163,14 +227,8 @@
       </table>
     </div>
     <p class="cmp-hint">표를 옆으로 밀어 보세요.</p>
-  </div>
-</section>
 
-<!-- ===== 자가진단 ===== -->
-<section class="sec" id="diagnose">
-  <div class="wrap">
-    <p class="eyebrow">세 가지만 고르면</p>
-    <h2 class="h2">우리 현장엔 <b>어떤 단말기</b>가 맞을까요?</h2>
+    <h3 class="h3">세 가지만 고르면, 맞는 단말기로 견적까지</h3>
     <div class="diag">
       <form class="qs" id="diag">
         <div class="q">
@@ -211,29 +269,49 @@
   </div>
 </section>
 
-<!-- ===== 김반장은 여기까지 ===== -->
+<!-- ===== 과태료 — 겁주기는 여기 한 번, 해결책을 바로 붙인다 ===== -->
 <section class="sec on-navy">
   <div class="wrap">
-    <p class="eyebrow">단말기만 놓고 끝이 아닙니다</p>
-    <h2 class="h2">신고까지 <b>김반장이 처리해 드려요</b></h2>
-    <p class="lead">찍은 기록은 신고까지 가야 끝납니다. 그 사이를 저희가 맡습니다.</p>
-    <div class="flow">
-      <span class="flow-line" aria-hidden="true"></span>
-      <div class="step"><span class="n">1</span><p class="t">전자카드 태그</p><p class="d">근로자가 단말기에 찍습니다.</p></div>
-      <div class="step"><span class="n">2</span><p class="t">출역 집계</p><p class="d">현장 출역과 맞춰 근로내역을 뽑습니다.</p></div>
-      <div class="step"><span class="n">3</span><p class="t">신고 대행</p><p class="d">퇴직공제 신고서를 대신 내 드려요.</p></div>
-      <div class="step"><span class="n">4</span><p class="t">고지서 검증</p><p class="d">4대보험·퇴직공제 고지서를 검증해 드려요.</p></div>
+    <p class="eyebrow">설치·운영하지 않으면</p>
+    <h2 class="h2">과태료, 한 번 내면 <b>끝일까요?</b></h2>
+    <p class="lead">아니요. 아래 가운데 하나라도 해당하면 위반할 때마다 금액이 올라가요.</p>
+
+    <ul class="viol">
+      <li>착공일 전날까지 <b>설치</b>하지 않음</li>
+      <li>준공일까지 <b>운영</b>하지 않음</li>
+      <li>예외 현장이 <b>앱</b>도 쓰지 않음</li>
+    </ul>
+
+    <div class="nums">
+      <div class="num">
+        <p class="n"><b data-to="100">100</b><i>만 원</i></p>
+        <p class="t">1차 위반</p>
+      </div>
+      <div class="num">
+        <p class="n"><b data-to="200">200</b><i>만 원</i></p>
+        <p class="t">2차 위반</p>
+      </div>
+      <div class="num">
+        <p class="n"><b data-to="300">300</b><i>만 원</i></p>
+        <p class="t">3차 이상</p>
+      </div>
+    </div>
+    <p class="nums-note">금액은 입법예고안 기준이라 확정 전까지 바뀔 수 있어요.</p>
+
+    <div class="fix">
+      <p>착공 전에 설치하고, 운영과 신고는 김반장에 맡기시면 됩니다.</p>
+      <div class="cta-row"><a class="btn btn-fill btn-on-navy" href="quote.html">견적받기</a></div>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>+10,000개</b><span>김반장 프리미엄을 선택한 건설사</span></div>
-      <div class="stat"><b>11년 연속 1위</b><span>건설업 4대보험 BPO 점유율</span></div>
-      <div class="stat"><b>29년</b><span>4대보험 사무대행 경력</span></div>
-    </div>
+    <details class="law">
+      <summary>법령 근거와 확정 여부</summary>
+      <p>과태료 금액과 「공사기간 60일 이내」 예외는 2026년 11월 4일 입법예고된 시행령 개정안(고용노동부공고 제2026-488호)의 내용이라 확정 전까지 바뀔 수 있습니다. 의견제출은 2026년 12월 14일까지입니다. 「공사예정금액 3억 원 미만」 예외는 현행 시행령에도 있습니다. 과태료 부과 근거와 2027년 1월 8일 시행일은 이미 공포된 법률에 있습니다.</p>
+      <p>건설근로자의 고용개선 등에 관한 법률 시행령 제12조의2제3항·제4항 개정안, 별표 2 제3호 타목(신설), 법 제26조제2항제8의2호.</p>
+    </details>
   </div>
 </section>
 
-<!-- ===== 자주 묻는 것 ===== -->
+<!-- ===== 자주 묻는 것 — 남은 걱정(비용·차이·구매·중도 해지) ===== -->
 <section class="sec">
   <div class="wrap">
     <p class="eyebrow">자주 묻는 것</p>
@@ -242,6 +320,10 @@
       <details class="qa-i">
         <summary>다른 업체 단말기와 무엇이 다른가요?</summary>
         <p>김반장 단말기도 건설근로자공제회 지정 인증을 받은 제품입니다. 다른 것은 단말기가 아니라 그다음입니다. 전자카드 등록과 단말기 기록을 현장 출역과 맞춰 보고, 거기서 산출한 근로내역으로 퇴직공제 신고서까지 만듭니다. 담당자가 출역을 따로 맞춰 보거나 신고 기한을 챙기실 일이 없습니다.</p>
+      </details>
+      <details class="qa-i">
+        <summary>비용은 얼마인가요?</summary>
+        <p>임대료는 단말기 종류와 대수, 임대 기간으로 정해지고 기간이 길수록 할인 폭이 커져요. 견적 화면에서 조건을 넣으시면 예상 금액을 바로 보실 수 있습니다. 최종 금액은 컨설턴트와 상담한 뒤 정해집니다.</p>
       </details>
       <details class="qa-i">
         <summary>구매할 수도 있나요?</summary>
@@ -258,11 +340,11 @@
 <!-- ===== 엔딩 ===== -->
 <section class="sec sec-ice end">
   <div class="wrap">
-    <h2 class="h2">우리 현장에 맞는 단말기,<br><b>지금 확인하세요</b></h2>
-    <p class="body">현장 조건만 알려 주시면 벽부형·휴대형·이동형 가운데 맞는 것으로 견적을 내 드립니다.</p>
+    <h2 class="h2">착공 전엔 단말기, 준공까지는 신고<br><b>김반장에 한 번에 맡기세요</b></h2>
+    <p class="body">현장 조건만 알려 주시면 맞는 단말기로 견적을 내 드리고, 업무대행 3개월 무료 대상인지도 함께 확인해 드려요.</p>
     <div class="cta-row">
       <a class="btn btn-fill" href="quote.html">견적받기</a>
-      <a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a>
+      <a class="btn btn-line" href="tel:1588-9868">1588-9868 전화 상담</a>
     </div>
     <p class="end-note">전자카드 단말기 소개서는 준비 중입니다. 먼저 보시려면 <a href="tel:1588-9868">1588-9868</a> 로 알려 주세요.</p>
   </div>
