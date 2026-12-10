@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=17">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=19">
 </head>
 <body>
 
@@ -24,11 +24,9 @@
 
 <!-- ===== 히어로 ===== -->
 <section class="hero">
-  <!-- 배경 전체가 현장 지도다. 날짜가 흐르며 현장들이 착공하고, 단말기 없는
-       현장마다 과태료가 붙어 누적 금액이 오른다. 현장을 누르면 단말기가
-       달린다. 현장과 날짜는 지어낸 예시이고 금액만 입법예고안의 1~3차다.
-       그림은 꾸밈이라 읽는 기기에는 감추고, 같은 뜻을 글로 따로 둔다 -->
-  <canvas class="hx-cv" aria-hidden="true"></canvas>
+  <!-- 배경은 3D 두 현장이다(card-reader-2027-hero3d.js). 왼쪽 단말기 없는
+       현장엔 1~3차 과태료 블록이 쌓이고, 오른쪽 단말기 단 현장은 0원이다.
+       그림은 꾸밈이라 읽는 기기에는 감추고, 같은 뜻을 아래 글로 둔다 -->
   <div class="wrap hero-in">
     <p class="eyebrow">건설근로자 퇴직공제 전자카드제</p>
     <h1 class="h1">2027년 1월 8일부터,<br><b>단말기 없으면 과태료</b></h1>
@@ -38,12 +36,7 @@
       <a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a>
     </div>
   </div>
-  <div class="hx-hud" aria-hidden="true">
-    <p class="hx-date"><span>오늘</span><b>2027. 1. 8.</b></p>
-    <p class="hx-sum"><span>이 지도 속 과태료</span><b>0</b><i>만 원</i></p>
-    <p class="hx-tip">현장을 눌러 단말기를 달아 보세요</p>
-  </div>
-  <p class="sr">예시: 같은 시기에 착공한 여러 현장 가운데 단말기를 달지 않은 현장마다 과태료가 붙고, 다시 걸리면 100만 원에서 200만 원, 300만 원으로 오릅니다.</p>
+  <p class="sr">단말기 없는 현장에는 과태료가 1차 100만 원, 2차 200만 원, 3차 300만 원으로 쌓이고, 단말기를 단 현장은 0원입니다.</p>
 </section>
 
 <!-- 히어로의 연장 — 「우리 얘긴가」에 먼저 답한다 -->
@@ -289,6 +282,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/card-reader-2027.js?v=8" defer></script>
-<script src="assets/card-reader-2027-hero.js?v=1" defer></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/card-reader-2027-hero3d.js?v=3"></script>
 </body>
 </html>
