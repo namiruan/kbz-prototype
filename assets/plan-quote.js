@@ -174,8 +174,10 @@
   function syncPlan(){
     var prem = plan() === 'prem';
     $$('.prem-only').forEach(function(el){ el.hidden = !prem; });
-    var sitesY = $('#q-sites-y');
-    if(sitesY) prem ? sitesY.setAttribute('required','') : sitesY.removeAttribute('required');
+    ['#q-labor', '#q-sites-y'].forEach(function(sel){
+      var el = $(sel); if(!el) return;
+      prem ? el.setAttribute('required','') : el.removeAttribute('required');
+    });
     render();
   }
 
@@ -286,8 +288,7 @@ function glue(t){
     return s + ' 원';
   }
   /* 단말기 두 견적과 같은 세 칸이다 — 무엇(nm) · 어떻게 나온 금액인지(qty) ·
-     얼마(amt). 면제된 줄은 지우지 않고 '무료'로 남긴다. 원래 얼마짜리인지
-     옆에 서 있어야 아낀 것이 보인다 — 안면인식 견적의 설치비가 쓰는 방식이다 */
+     얼마(amt). 면제된 줄은 지우지 않고 '무료'로 남긴다 */
   function line(nm, how, amt, free){
     return '<div class="q-sum-line"><span class="nm">' + nm + '</span>'
          + '<span class="qty">' + (how || '') + '</span>'
@@ -357,18 +358,28 @@ function glue(t){
     /* ③ 펼친 내역 — 금액이 어떻게 나왔는지 */
     var body = '';
     if(t && t !== 'over'){
-      /* 줄은 주기와 무관하게 월정액으로 적는다 — 단말기 견적도 소계는 월 단위로
-         적고 총액만 계약 기간치다. 깎는 몫도 여기 적지 않는다. 바로 위 할인
-         블록이 '연납 할인 5% · 할인 전'으로 이미 말하고 있어, 같은 뺄셈을 두 번
-         적게 된다 */
-      var mo = money(t.month);
+      /* 줄에는 실제로 내는 금액을 적는다. 연납은 월정액을 열두 번 내는 것이
+         아니라 한 번에 내는 것이라, 거기에 월납액을 적을 자리가 없다.
+         ⚠ 전에는 주기와 무관하게 월정액으로 적었는데(단말기 견적이 소계를 월
+         단위로 적는 것을 따랐다), 그쪽은 계약 기간이 따로 있는 단말기 이야기다.
+         여기 연납은 그 자체가 한 번의 납부다.
+         깎는 몫은 여기 적지 않는다 — 바로 위 할인 블록이 '연납 할인 5% ·
+         할인 전'으로 이미 말하고 있어, 같은 뺄셈을 두 번 적게 된다 */
+      /* 가운데 칸(qty)은 비워 둔다 — 주기는 바로 위 세그먼트가 켜져 있고
+         총액도 '월 …' · '연 …' 으로 말한다. 여기서 또 적으면 같은 말을 세 번
+         하는 셈이다. 칸 자체는 남긴다: 단말기 두 견적과 같은 세 칸 꼴이다 */
+      var mo = year ? money(yearly(t.month)) : money(t.month);
       if(prem){
-        body += line('프리미엄 이용료', '월정액', mo);
-        /* 프리미엄을 골라도 3.0 줄을 지우지 않는다. 따로 계약했다면 얼마였는지가
-           옆에 서 있어야 '포함'이 말이 아니라 돈으로 읽힌다 */
-        body += line('김반장 3.0 이용료', '월 ' + mo, '', true);
+        body += line('프리미엄 이용료', '', mo);
+        /* 프리미엄을 골라도 3.0 줄을 지우지 않는다 — '포함'이 줄 하나로 보여야
+           한다. 다만 얼마짜리인지는 적지 않는다.
+           ⚠ 여기에 '월 ' + mo 를 적어 두었는데, mo 는 프리미엄 월정액이다.
+           3.0 을 따로 계약하면 얼마인지가 아니라 프리미엄 값을 3.0 가격인
+           것처럼 적고 있었다. 3.0 의 실제 금액을 세울 수 없는 한 고정 금액은
+           적지 않는다 — 틀린 숫자보다 빈 칸이 낫다 */
+        body += line('김반장 3.0 이용료', '', '', true);
       }else{
-        body += line('김반장 3.0 이용료', '월정액', mo);
+        body += line('김반장 3.0 이용료', '', mo);
       }
     }
 
@@ -453,7 +464,12 @@ function glue(t){
       return el;
     }
     need('#q-sales', '연 매출액을 입력해 주세요.');
-    if(plan() === 'prem') need('#q-sites-y', '연 현장 수를 입력해 주세요.');
+    /* 폼에 선 차례대로 묻는다 — 처음 걸린 칸으로 초점이 가므로 차례가
+       뒤바뀌면 화면이 위아래로 튄다 */
+    if(plan() === 'prem'){
+      need('#q-labor', '연 노무비를 입력해 주세요.');
+      need('#q-sites-y', '연 현장 수를 입력해 주세요.');
+    }
 
     var biz = need('#q-biz', '사업자등록번호를 입력해 주세요.');
     if(biz && !validBizNo(biz.value)){ bad++; fieldErr(biz, '사업자등록번호를 다시 확인해 주세요.'); }
