@@ -11,6 +11,7 @@ Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동�
 | 디자인 | frontend-design | anthropics/claude-plugins-official | Apache-2.0 |
 | 검토 | web-design-guidelines | vercel-labs/agent-skills | MIT |
 | 모션 | gsap-framer-scroll-animation | github/awesome-copilot | MIT |
+| 3D | threejs-fundamentals · animation · geometry · materials · lighting · textures · shaders · interaction · loaders · postprocessing · performance · asset-pipeline | cloudai-x/threejs-skills | MIT |
 | 카피 | landing-page-copy · copy-edit · copy-diagnose · copy-proof-check · brand-voice | grayskripko/marketing-skills (copywriting-kit) | MIT |
 | 카피 | korean-humanizer | NomaDamas/k-skill | MIT |
 
@@ -20,4 +21,5 @@ Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동�
 원본에서 다시 복사해 덮어쓴다.
 
 - korean-humanizer 는 쓸 때 `npx @nomadamas/k-skill` 로 최신 지침을 받아온다(네트워크 필요).
+- Spline 플러그인(splinetool/spline-skills)은 Spline 계정 연결이 필요해 여기 넣지 않았다. 로컬에서 claude-setup 으로 설치해 쓴다.
 - ui-ux-pro-max · design 계열 스크립트는 Python 3 가 필요하다.
