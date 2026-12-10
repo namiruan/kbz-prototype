@@ -15,46 +15,6 @@
   var hasGsap = !!(window.gsap && window.ScrollTrigger);
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
-  /* ── 남은 날 ──────────────────────────────────────────
-     남은 날도 오늘 날짜도 보는 사람의 달력으로 센다. 마크업에 박아 두면
-     하루 만에 거짓말이 되므로 채우는 것도 보이는 것도 여기서 한다 */
-  var FROM  = new Date(2026, 6, 7);          /* 2026-07-07 공포 · 달은 0부터 */
-  var START = new Date(2027, 0, 8);          /* 2027-01-08 시행 */
-  var runway = document.getElementById('runway');
-  var nEl = document.getElementById('ddayN');
-  var days = 0;
-
-  if (runway && nEl) {
-    var today = new Date(); today.setHours(0, 0, 0, 0);
-    days = Math.max(0, Math.round((START - today) / 86400000));
-    nEl.textContent = days;
-
-    /* 막대는 공포일에서 시행일까지의 길이다. 늘 가득 찬 막대는 아무것도
-       말하지 않으므로, 지나온 만큼만 채운다 — 양 끝의 두 날짜가 그 길이다 */
-    var fill = document.getElementById('runFill');
-    if (fill) {
-      var gone = (today - FROM) / (START - FROM);
-      gone = Math.max(0, Math.min(1, gone));
-      fill.style.transform = 'scaleX(' + gone.toFixed(4) + ')';
-    }
-
-    /* 날짜 꼴은 손으로 짜지 않고 Intl 에 맡긴다 — 옆의 「2027. 1. 8.」과
-       같은 꼴이 나온다. Intl 이 없는 기기에서는 같은 꼴로 직접 짠다 */
-    var td = document.getElementById('runToday');
-    if (td) {
-      td.setAttribute('datetime', iso(today));
-      var f = (window.Intl && Intl.DateTimeFormat)
-        ? new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'numeric', day: 'numeric' })
-        : null;
-      td.textContent = f ? f.format(today)
-        : today.getFullYear() + '. ' + (today.getMonth() + 1) + '. ' + today.getDate() + '.';
-    }
-    runway.setAttribute('data-ready', '');
-  }
-
-  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
   /* 숫자가 굴러 올라간다. 끝 값은 이미 들어가 있으니 실패해도 손해가 없다 */
   function roll(el, to, dur) {
     var o = { v: 0 };
@@ -65,17 +25,12 @@
     });
   }
 
-  /* ── 강한 연출 ① 남은 날 띠 ─────────────────────────── */
-  if (hasGsap && !reduce && runway) {
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('#runFill', { scaleX: 0, duration: 1.05 }, 0)
-      .from('.runway-d', { opacity: 0, y: 12, duration: .6 }, 0)
-      .from('.runway-ends', { opacity: 0, y: 8, duration: .5 }, .25)
-      .from('.hero-dev', { opacity: 0, y: 18, duration: .8 }, 0);
-    roll(nEl, days, 1.05);
+  /* ── 히어로의 단말기가 떠오른다 ─────────────────────── */
+  if (hasGsap && !reduce && document.querySelector('.hero-dev')) {
+    gsap.from('.hero-dev', { opacity: 0, y: 18, duration: .8, ease: 'power3.out' });
   }
 
-  /* ── 강한 연출 ② 과태료 숫자 띠 ─────────────────────── */
+  /* ── 강한 연출 · 과태료 숫자 띠 ─────────────────────── */
   if (hasGsap && !reduce && document.querySelector('.nums')) {
     ScrollTrigger.create({
       trigger: '.nums', start: 'top 82%', once: true,

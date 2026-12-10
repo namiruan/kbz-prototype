@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=5">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=6">
 </head>
 <body>
 
@@ -38,54 +38,42 @@
       <img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 퇴직공제 전자카드 단말기" width="700" height="700" fetchpriority="high">
     </figure>
   </div>
-
-  <!-- 남은 날은 스크립트가 보는 사람의 달력으로 센다 -->
-  <div class="runway" id="runway">
-    <div class="wrap runway-in">
-      <p class="runway-d"><b id="ddayN">0</b><i>일</i><span>남았어요</span><em>오늘 <time id="runToday">&nbsp;</time> 기준</em></p>
-      <div class="runway-bar" aria-hidden="true"><span id="runFill"></span></div>
-      <p class="runway-ends">
-        <span><b>2026. 7. 7.</b> 공포</span>
-        <span><b>2027. 1. 8.</b> 시행</span>
-      </p>
-    </div>
-  </div>
 </section>
 
-<!-- ===== 무엇이 바뀌나 ===== -->
+<!-- ===== 어떤 때 과태료가 나오나 ===== -->
 <section class="sec">
   <div class="wrap">
-    <p class="eyebrow">2026년 7월 7일 공포</p>
-    <h2 class="h2">무엇이 <b>어떻게 바뀌나요?</b></h2>
+    <p class="eyebrow">2027년 1월 8일부터</p>
+    <h2 class="h2">어떤 때 <b>과태료가 나오나요?</b></h2>
     <div class="cards">
       <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>법전 · 블루 모노톤</em></span>
-        <p class="k">근거 법령</p>
-        <p class="v">시행령에서 법률로</p>
-        <p class="d">사업주의 설치·운영 의무가 법률로 올라가고 위반하면 과태료를 매길 근거가 생겼어요. <b>2026년 7월 7일 공포 · 2027년 1월 8일 시행</b></p>
+        <span class="slot" aria-hidden="true">3D 아이콘<em>단말기와 달력 · 블루 모노톤</em></span>
+        <p class="k">설치</p>
+        <p class="v">착공일 전날까지 설치하지 않았을 때</p>
+        <p class="d">근로자가 첫날부터 전자카드를 찍을 수 있어야 합니다. <b>현장마다 날짜가 달라요. 착공일부터 거꾸로 세어 보세요</b></p>
       </div>
       <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>달력 · 블루 모노톤</em></span>
-        <p class="k">설치 기한</p>
-        <p class="v">착공일 전날까지</p>
-        <p class="d">근로자가 전자카드를 쓸 수 있도록 착공일 전날까지 단말기를 설치하고, 준공일까지 운영해야 합니다. <b>현장마다 날짜가 달라요. 착공일부터 거꾸로 세어 보세요</b></p>
+        <span class="slot" aria-hidden="true">3D 아이콘<em>전원이 꺼진 단말기 · 블루 모노톤</em></span>
+        <p class="k">운영</p>
+        <p class="v">준공일까지 운영하지 않았을 때</p>
+        <p class="d">설치만 해 두는 것으로는 끝나지 않아요. 공사가 끝나는 날까지 단말기를 운영해야 합니다.</p>
       </div>
       <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>체크된 클립보드 · 블루 모노톤</em></span>
-        <p class="k">단말기 기준</p>
-        <p class="v">공제회가 지정·관리</p>
-        <p class="d">고용노동부장관이 고시하는 기준을 충족하는 단말기를 건설근로자공제회가 지정하고 관리합니다. 아무 기기나 되는 것이 아니에요.</p>
+        <span class="slot" aria-hidden="true">3D 아이콘<em>손 위의 스마트폰 · 블루 모노톤</em></span>
+        <p class="k">예외 현장</p>
+        <p class="v">앱으로도 기록하지 않았을 때</p>
+        <p class="d">단말기 설치 예외에 드는 공사는 건설근로자공제회 애플리케이션으로 기록해야 합니다.</p>
       </div>
     </div>
+    <p class="cite">※ 단말기는 고용노동부장관이 고시하는 기준을 충족해야 하고, 건설근로자공제회가 지정하고 관리합니다. 아무 기기나 되는 것이 아니에요.</p>
   </div>
 </section>
 
 <!-- ===== 과태료 숫자 띠 ===== -->
 <section class="sec on-navy">
   <div class="wrap">
-    <p class="eyebrow">설치·운영하지 않으면</p>
+    <p class="eyebrow">앞의 세 가지 가운데 하나라도</p>
     <h2 class="h2">위반할 때마다 <b>100만 원씩</b> 올라가요</h2>
-    <p class="lead">단말기를 설치·운영하지 않거나, 예외에 드는 공사가 공제회 애플리케이션을 쓰지 않은 경우입니다.</p>
 
     <div class="nums">
       <div class="num">
@@ -287,6 +275,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=5" defer></script>
+<script src="assets/card-reader-2027.js?v=6" defer></script>
 </body>
 </html>
