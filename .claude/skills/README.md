@@ -1,12 +1,23 @@
 # .claude/skills
 
 Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동으로 읽는 스킬.
+브랜드 홈페이지 디자인 작업에 쓰는 것만 모았다.
 
-| 스킬 | 출처 | 라이선스 |
-|---|---|---|
-| ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | MIT (LICENSE 동봉) |
-| web-design-guidelines | vercel-labs/agent-skills | MIT |
-| gsap-framer-scroll-animation | github/awesome-copilot | MIT |
+| 분류 | 스킬 | 출처 | 라이선스 |
+|---|---|---|---|
+| 디자인 | ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | MIT |
+| 디자인 | design · brand · design-system · banner-design | 〃 | MIT |
+| 디자인 | ui-styling | 〃 | Apache-2.0 (폰트 OFL) |
+| 디자인 | frontend-design | anthropics/claude-plugins-official | Apache-2.0 |
+| 검토 | web-design-guidelines | vercel-labs/agent-skills | MIT |
+| 모션 | gsap-framer-scroll-animation | github/awesome-copilot | MIT |
+| 카피 | landing-page-copy · copy-edit · copy-diagnose · copy-proof-check · brand-voice | grayskripko/marketing-skills (copywriting-kit) | MIT |
+| 카피 | korean-humanizer | NomaDamas/k-skill | MIT |
+
+각 폴더에 원본 LICENSE 를 함께 넣었다.
 
 원본에서 복사한 사본이라 자동으로 갱신되지 않는다. 새 버전을 받으려면
 원본에서 다시 복사해 덮어쓴다.
+
+- korean-humanizer 는 쓸 때 `npx @nomadamas/k-skill` 로 최신 지침을 받아온다(네트워크 필요).
+- ui-ux-pro-max · design 계열 스크립트는 Python 3 가 필요하다.
