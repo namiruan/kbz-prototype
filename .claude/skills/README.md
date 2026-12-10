@@ -1,7 +1,8 @@
 # .claude/skills
 
 Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동으로 읽는 스킬.
-브랜드 홈페이지 디자인 작업에 쓰는 것만 모았다.
+브랜드 홈페이지 디자인 작업에 쓰는 것만 모았다. 지금은 정적 HTML 프로토타입이지만
+실제 사이트를 React·Next.js 로 옮길 때 쓸 스킬도 함께 둔다.
 
 | 분류 | 스킬 | 출처 | 라이선스 |
 |---|---|---|---|
@@ -10,8 +11,9 @@ Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동�
 | 디자인 | ui-styling | 〃 | Apache-2.0 (폰트 OFL) |
 | 디자인 | frontend-design | anthropics/claude-plugins-official | Apache-2.0 |
 | 검토 | web-design-guidelines | vercel-labs/agent-skills | MIT |
+| React | vercel-react-best-practices · vercel-composition-patterns · vercel-react-view-transitions | vercel-labs/agent-skills | MIT |
 | 모션 | gsap-framer-scroll-animation | github/awesome-copilot | MIT |
-| 3D | threejs-fundamentals · animation · geometry · materials · lighting · textures · shaders · interaction · loaders · postprocessing · performance · asset-pipeline | cloudai-x/threejs-skills | MIT |
+| 3D | threejs-fundamentals · animation · geometry · materials · lighting · textures · shaders · interaction · loaders · postprocessing · performance · asset-pipeline · react-three-fiber | cloudai-x/threejs-skills | MIT |
 | 카피 | landing-page-copy · copy-edit · copy-diagnose · copy-proof-check · brand-voice | grayskripko/marketing-skills (copywriting-kit) | MIT |
 | 카피 | korean-humanizer | NomaDamas/k-skill | MIT |
 
