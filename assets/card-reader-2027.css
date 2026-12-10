@@ -17,9 +17,6 @@
    굵기 대비라, 제목마다 핵심어를 800~900 으로 올리고 나머지를 300 으로
    내렸다(.h1 .h2 안의 b).
 
-   3D 아이콘은 파일이 없다. 선 아이콘으로 대신하지 않고 회색 틀에 무엇이
-   들어갈지 적어 비워 두었다(.slot).
-
    움직임은 차분한 것만 쓴다 — 떠오르며 나타나기, 숫자 카운트업, 단계
    흐름이 순서대로 채워지기. 끝 모습이 CSS 기본값이라 스크립트가 안
    실려도 화면이 그대로 서고, 움직임 줄이기에서는 전부 꺼진다. */
@@ -80,10 +77,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .on-navy .eyebrow{color:var(--sky-200)}
 .lead{font-size:clamp(17px,1.6vw,19px);font-weight:400;line-height:1.7;color:var(--gray);margin:0;max-width:30em}
 .body{font-size:17px;line-height:1.72;color:var(--gray);margin:0;max-width:34em}
-.cite{font-size:13px;line-height:1.65;color:var(--gray);margin:0;max-width:40em}
 .h2 + .lead,.h2 + .body{margin-top:16px}
 .on-navy .lead,.on-navy .body{color:rgba(255,255,255,.82)}
-.on-navy .cite{color:rgba(255,255,255,.62)}
 
 /* ── 구역 ─────────────────────────────────────────────── */
 .sec{padding:clamp(58px,7vw,104px) 0;scroll-margin-top:20px}
@@ -125,37 +120,60 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    거짓말이 되므로, 채워지기 전에는 자리째 감춰 둔다 */
 
 /* ── 바뀌는 것 — 3D 아이콘 카드 셋 ───────────────────── */
-/* 적용 대상은 「어떤 현장에서 + 어떤 문제가 생기면」의 앞 절반이다.
-   근거를 아직 못 받아 비워 둔 자리이므로 3D 아이콘 자리와 같은 점선
-   틀로 둔다 — 채워진 글과 섞이지 않게 */
-.scope{margin-top:clamp(26px,3.2vw,36px);padding:clamp(18px,2.2vw,24px);
-  border-radius:var(--radius);background:var(--ice-50);border:1px solid var(--ice-200)}
-.scope .k{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--royal)}
-.scope-hit{margin:0 0 14px;font-size:clamp(17px,1.8vw,20px);font-weight:600;line-height:1.5;
-  letter-spacing:-.025em;color:var(--ink)}
-.scope-hit b{font-weight:800;color:var(--cobalt)}
-.scope .d{margin:0;font-size:15.5px;line-height:1.68;color:var(--gray)}
-.scope-list{margin:10px 0 14px;padding:0;list-style:none;display:grid;gap:7px}
-.scope-list li{position:relative;padding-left:17px;font-size:15.5px;line-height:1.6;color:var(--gray)}
-.scope-list li::before{content:"";position:absolute;left:3px;top:.66em;width:5px;height:5px;
-  border-radius:50%;background:var(--sky)}
-.scope-list b{font-weight:700;color:var(--ink)}
-.scope-list em{font-style:normal;margin-left:5px;padding:2px 8px;border-radius:999px;
-  background:var(--ice-200);font-size:12.5px;font-weight:600;color:var(--royal);white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(30px,4vw,44px)}
-.card{background:var(--ice);border-radius:var(--radius);padding:28px 24px 30px;box-shadow:var(--shadow)}
-/* 3D 아이콘 파일이 없다. 선 아이콘으로 대신하지 않고 무엇이 들어갈지
-   적어 비워 둔다 (DESIGN.md 「이미지가 필요하지만 파일이 없을 때」) */
-.slot{
-  display:grid;place-content:center;gap:3px;height:104px;margin-bottom:20px;
-  border:1px dashed #AFC0CE;border-radius:12px;background:#fff;
-  font-size:12px;font-weight:700;color:#8793A1;text-align:center;letter-spacing:-.01em}
-.slot em{font-style:normal;font-weight:500;font-size:11.5px}
-.card .k{margin:0 0 6px;font-size:14.5px;font-weight:700;color:var(--royal)}
-.card .v{margin:0 0 12px;font-size:clamp(21px,2.3vw,27px);font-weight:800;line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
-.card .d{margin:0;font-size:15.5px;line-height:1.68;color:var(--gray)}
-.card .d b{font-weight:700;color:var(--ink)}
+/* ── 1초 판정 ────────────────────────────────────────
+   읽는 사람이 제일 먼저 묻는 것은 「우리 얘긴가」다. 두 숫자를 줄글에서
+   꺼내 가로로 세우고 판정을 오른쪽 끝에 붙인다 — 한눈에 읽히도록 */
+.gate{margin-top:clamp(30px,4vw,44px);display:grid;align-items:stretch;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.05fr);
+  gap:clamp(10px,1.4vw,18px)}
+.gate-n{background:#fff;border-radius:var(--radius);padding:clamp(20px,2.4vw,28px);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
+.gate-k{display:block;margin-bottom:8px;font-size:14.5px;font-weight:700;color:var(--royal)}
+.gate-v{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.gate-v b{font-size:clamp(30px,3.9vw,46px);font-weight:900;line-height:1;letter-spacing:-.05em;
+  color:var(--cobalt);font-variant-numeric:tabular-nums}
+.gate-v i{font-style:normal;font-size:clamp(16px,1.7vw,20px);font-weight:800;
+  letter-spacing:-.03em;color:var(--ink)}
+.gate-op{align-self:center;font-size:clamp(20px,2.4vw,28px);font-weight:800;color:var(--sky)}
+.gate-arrow{color:var(--cobalt)}
+.gate-out{margin:0;background:var(--cobalt);color:#fff;border-radius:var(--radius);
+  padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;justify-content:center;
+  box-shadow:var(--shadow)}
+.gate-out span{display:block;margin-bottom:8px;font-size:14.5px;font-weight:600;color:var(--sky-200)}
+.gate-out b{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.1;letter-spacing:-.045em}
+.gate-else{margin:clamp(16px,2vw,22px) 0 0;font-size:clamp(15.5px,1.6vw,17px);
+  line-height:1.6;color:var(--gray)}
+.gate-else b{font-weight:700;color:var(--cobalt)}
+@media (max-width:860px){
+  .gate{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .gate-op{display:none}
+  .gate-out{grid-column:1 / -1;flex-direction:row;align-items:baseline;gap:12px}
+  .gate-out span{margin:0}
+}
 
+/* 금액에는 확정 전임을 늘 붙인다 — 접는 칸에 넣지 않는다 */
+.nums-note{margin:14px 0 0;font-size:13.5px;color:rgba(255,255,255,.62)}
+
+/* ── 위반 세 가지 — 한 줄씩 ────────────────────────── */
+.viol{margin:clamp(24px,3vw,34px) 0 0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+.viol li{position:relative;padding:15px 18px 15px 20px;border-radius:0 12px 12px 0;
+  background:rgba(255,255,255,.07);font-size:clamp(15px,1.6vw,16.5px);line-height:1.5;
+  color:rgba(255,255,255,.86)}
+.viol li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  border-radius:3px 0 0 3px;background:var(--sky-200)}
+.viol b{font-weight:800;color:#fff}
+@media (max-width:720px){.viol{grid-template-columns:1fr}}
+
+/* ── 법령 근거는 접어 둔다 — 필요한 사람만 편다 ───── */
+.law{margin-top:clamp(22px,2.6vw,30px);border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.law summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sky-200);
+  list-style:none;display:inline-flex;align-items:center;gap:6px}
+.law summary::-webkit-details-marker{display:none}
+.law summary::after{content:"+";font-size:15px;font-weight:800}
+.law[open] summary::after{content:"–"}
+.law summary:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.law p{margin:12px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);max-width:46em}
 /* ── 과태료 숫자 띠 ───────────────────────────────────── */
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:clamp(32px,4vw,46px)}
 .num{background:rgba(255,255,255,.07);border-radius:var(--radius);padding:26px 22px 24px}
@@ -169,7 +187,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   background:rgba(255,255,255,.07);border-radius:var(--radius);padding:24px clamp(22px,2.6vw,30px)}
 .fix p{margin:0;font-size:clamp(17px,1.9vw,21px);font-weight:700;letter-spacing:-.03em}
 .fix .cta-row{margin-top:0}
-.fine-cite{margin-top:22px}
 
 /* ── 비교표 ───────────────────────────────────────────── */
 .cmp-scroll{margin-top:clamp(28px,3.6vw,42px);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
@@ -236,8 +253,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .step .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
   background:var(--sky-200);color:var(--navy);font-size:15px;font-weight:800;margin-bottom:16px;
   font-variant-numeric:tabular-nums}
-.step .t{margin:0 0 9px;font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.035em}
-.step .d{margin:0;font-size:15px;line-height:1.66;color:rgba(255,255,255,.82)}
+.step .t{margin:0;font-size:clamp(18px,2vw,22px);font-weight:800;letter-spacing:-.035em}
 
 /* ── 숫자와 후기 ──────────────────────────────────────── */
 .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:start}
@@ -261,8 +277,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 좁은 폭 ──────────────────────────────────────────── */
 @media (max-width:980px){
-  .cards{grid-template-columns:1fr}
-  .slot{height:88px}
   .fix,.diag,.proof,.foot-grid{grid-template-columns:1fr}
   .res{position:static}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
@@ -273,7 +287,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   body{font-size:16px}
   .hero-grid{grid-template-columns:1fr}
   .hero-dev{width:124px;margin:6px auto 0}
-  .nums{grid-template-columns:1fr}
+  .nums{gap:8px}
+  .num{padding:17px 11px 15px}
+  .num .n{gap:3px}
+  .num .n b{font-size:clamp(22px,6.2vw,34px)}
+  .num .n i{font-size:11.5px;white-space:nowrap}
+  .num .t{font-size:12.5px}
   .num{padding:20px 20px 18px}
   .num .n b{font-size:38px}
   .flow{grid-template-columns:1fr;row-gap:24px}

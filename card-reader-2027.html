@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=9">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=11">
 </head>
 <body>
 
@@ -40,52 +40,35 @@
   </div>
 </section>
 
-<!-- ===== 어떤 때 과태료가 나오나 ===== -->
-<section class="sec">
+<!-- ===== 1초 판정 — 가장 먼저 궁금한 것부터 ===== -->
+<section class="sec sec-ice">
   <div class="wrap">
-    <p class="eyebrow">2027년 1월 8일부터</p>
-    <h2 class="h2">어떤 때 <b>과태료가 나오나요?</b></h2>
+    <p class="eyebrow">1초 판정</p>
+    <h2 class="h2">우리 현장, <b>단말기 놓아야 하나요?</b></h2>
 
-    <div class="scope">
-      <p class="k">먼저, 우리 현장은 단말기인가 앱인가</p>
-      <p class="scope-hit">공사예정금액 <b>3억 원 이상</b>이고 공사기간이 <b>60일을 넘으면</b> 착공일 전날까지 단말기를 놓아야 합니다.</p>
-      <p class="d">아래 셋 가운데 하나에 들면 단말기 대신 건설근로자공제회 애플리케이션을 써도 됩니다.</p>
-      <ul class="scope-list">
-        <li>공사예정금액이 <b>3억 원 미만</b>인 건설공사</li>
-        <li>공사기간이 <b>60일 이내</b>인 건설공사 <em>이번 개정안에서 새로 들어왔어요</em></li>
-        <li>그 밖에 설치가 곤란해 <b>고용노동부장관이 고시</b>하는 건설공사</li>
-      </ul>
-      <p class="d">어느 쪽이든 지키지 않으면 아래 세 경우로 과태료가 나옵니다.</p>
+    <div class="gate">
+      <div class="gate-n">
+        <span class="gate-k">공사예정금액</span>
+        <p class="gate-v"><b>3억 원</b><i>이상</i></p>
+      </div>
+      <span class="gate-op" aria-hidden="true">+</span>
+      <div class="gate-n">
+        <span class="gate-k">공사기간</span>
+        <p class="gate-v"><b>60일</b><i>초과</i></p>
+      </div>
+      <span class="gate-op gate-arrow" aria-hidden="true">→</span>
+      <p class="gate-out"><span>둘 다 맞으면</span><b>단말기 필수</b></p>
     </div>
 
-    <div class="cards">
-      <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>단말기와 달력 · 블루 모노톤</em></span>
-        <p class="k">설치</p>
-        <p class="v">착공일 전날까지 설치하지 않았을 때</p>
-        <p class="d">근로자가 첫날부터 전자카드를 찍을 수 있어야 합니다. <b>현장마다 날짜가 달라요. 착공일부터 거꾸로 세어 보세요</b></p>
-      </div>
-      <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>전원이 꺼진 단말기 · 블루 모노톤</em></span>
-        <p class="k">운영</p>
-        <p class="v">준공일까지 운영하지 않았을 때</p>
-        <p class="d">설치만 해 두는 것으로는 끝나지 않아요. 공사가 끝나는 날까지 단말기를 운영해야 합니다.</p>
-      </div>
-      <div class="card">
-        <span class="slot" aria-hidden="true">3D 아이콘<em>손 위의 스마트폰 · 블루 모노톤</em></span>
-        <p class="k">예외 현장</p>
-        <p class="v">앱으로도 기록하지 않았을 때</p>
-        <p class="d">위 셋에 드는 공사는 단말기 대신 앱으로 출퇴근을 기록해야 합니다. 위치정보를 바탕으로 단말기 없이 전자카드를 쓰는 공제회 앱이에요.</p>
-      </div>
-    </div>
+    <p class="gate-else">하나라도 아니면 단말기 대신 <b>공제회 앱</b>으로 갈음할 수 있어요.</p>
   </div>
 </section>
 
-<!-- ===== 과태료 숫자 띠 ===== -->
+<!-- ===== 과태료 ===== -->
 <section class="sec on-navy">
   <div class="wrap">
-    <p class="eyebrow">앞의 세 가지 가운데 하나라도</p>
-    <h2 class="h2">위반할 때마다 <b>100만 원씩</b> 올라가요</h2>
+    <p class="eyebrow">안 놓으면</p>
+    <h2 class="h2">한 번 내고 <b>끝나지 않아요</b></h2>
 
     <div class="nums">
       <div class="num">
@@ -102,12 +85,24 @@
       </div>
     </div>
 
+    <p class="nums-note">금액은 입법예고안 기준이라 확정 전까지 바뀔 수 있어요.</p>
+
+    <ul class="viol">
+      <li>착공일 전날까지 <b>설치</b>하지 않음</li>
+      <li>준공일까지 <b>운영</b>하지 않음</li>
+      <li>예외 현장이 <b>앱</b>도 쓰지 않음</li>
+    </ul>
+
     <div class="fix">
       <p>착공일 전날까지 설치하면 끝나는 일이에요.</p>
       <div class="cta-row"><a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a></div>
     </div>
 
-    <p class="cite fine-cite">※ 과태료 금액과 「공사기간 60일 이내」 예외는 2026년 11월 4일 입법예고된 시행령 개정안(고용노동부공고 제2026-488호)의 내용입니다. 의견제출 기간이 2026년 12월 14일까지라 확정 전까지 바뀔 수 있습니다. 「공사예정금액 3억 원 미만」 예외는 현행 시행령에도 있습니다. 과태료 부과 근거와 2027년 1월 8일 시행일은 이미 공포된 법률에 있습니다. 근거는 건설근로자의 고용개선 등에 관한 법률 시행령 제12조의2제3항·제4항 개정안과 별표 2 제3호 타목(신설), 법 제26조제2항제8의2호입니다.</p>
+    <details class="law">
+      <summary>법령 근거와 확정 여부</summary>
+      <p>과태료 금액과 「공사기간 60일 이내」 예외는 2026년 11월 4일 입법예고된 시행령 개정안(고용노동부공고 제2026-488호)의 내용이라 확정 전까지 바뀔 수 있습니다. 의견제출은 2026년 12월 14일까지입니다. 「공사예정금액 3억 원 미만」 예외는 현행 시행령에도 있습니다. 과태료 부과 근거와 2027년 1월 8일 시행일은 이미 공포된 법률에 있습니다.</p>
+      <p>건설근로자의 고용개선 등에 관한 법률 시행령 제12조의2제3항·제4항 개정안, 별표 2 제3호 타목(신설), 법 제26조제2항제8의2호. 설치가 곤란해 앱으로 갈음하는 공사는 고용노동부장관이 따로 고시합니다.</p>
+    </details>
   </div>
 </section>
 
@@ -116,7 +111,7 @@
   <div class="wrap">
     <p class="eyebrow">현장 생김새에 맞춰</p>
     <h2 class="h2">같은 의무, <b>다른 단말기</b></h2>
-    <p class="body">드나드는 길을 통제하는 현장이면 벽부형, 통제하지 않거나 인원이 흩어진 현장이면 휴대형이에요.</p>
+    <p class="body">출입구가 있으면 벽부형, 없거나 인원이 흩어졌으면 휴대형이에요.</p>
 
     <div class="cmp-scroll" tabindex="0" role="region" aria-label="단말기 세 종류 비교표">
       <table class="cmp">
@@ -128,26 +123,26 @@
             <th scope="col">
               <span class="pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
               <span class="nm">벽부형</span>
-              <span class="ds">출입구에 고정합니다.</span>
+              <span class="ds">출입구에 고정.</span>
             </th>
             <th scope="col" class="is-main">
               <span class="flag">출입구 없는 현장용</span>
               <span class="pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700" loading="lazy"></span>
               <span class="nm">휴대형</span>
-              <span class="ds">들고 다니며 그 자리에서 찍습니다.</span>
+              <span class="ds">들고 다니며 그 자리에서.</span>
             </th>
             <th scope="col">
               <span class="pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
               <span class="nm">이동형</span>
-              <span class="ds">케이스에 담아 옮깁니다.</span>
+              <span class="ds">케이스에 담아 이동.</span>
             </th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">맞는 현장</th>
-            <td>드나드는 길이 하나로 모이는 현장</td>
-            <td class="is-main">출입구를 통제하지 않거나 작업 구역이 나뉜 현장</td>
+            <td>출입구가 하나로 모이는 현장</td>
+            <td class="is-main">출입구가 없거나 작업 구역이 나뉜 현장</td>
             <td>현장을 자주 바꾸는 공사</td>
           </tr>
           <tr>
@@ -213,7 +208,7 @@
         </div>
         <p class="k">결과</p>
         <p class="v">세 가지를 모두 골라 주세요</p>
-        <p class="d">현장 조건에 따라 벽부형·휴대형·이동형 가운데 맞는 것을 짚어 드려요.</p>
+        <p class="d">세 종류 가운데 맞는 것을 짚어 드려요.</p>
         <a class="btn btn-fill" href="quote.html">견적받기</a>
       </div>
     </div>
@@ -225,28 +220,13 @@
   <div class="wrap">
     <p class="eyebrow">찍은 기록, 그다음은</p>
     <h2 class="h2">신고까지 <b>김반장이 처리해 드려요</b></h2>
+    <p class="lead">단말기만 놓으시면 그다음은 저희가 합니다.</p>
     <div class="flow">
       <span class="flow-line" aria-hidden="true"></span>
-      <div class="step">
-        <span class="n">1</span>
-        <p class="t">전자카드 태그</p>
-        <p class="d">근로자가 단말기에 전자카드를 찍어요. 기록은 전자카드 근무관리 시스템으로 올라갑니다.</p>
-      </div>
-      <div class="step">
-        <span class="n">2</span>
-        <p class="t">출역 집계</p>
-        <p class="d">전자카드 등록과 단말기 기록을 현장 출역과 맞춰 보고 근로내역을 산출합니다.</p>
-      </div>
-      <div class="step">
-        <span class="n">3</span>
-        <p class="t">신고 대행</p>
-        <p class="d">산출한 근로내역으로 퇴직공제 신고서를 만들어 대신 내 드려요.</p>
-      </div>
-      <div class="step">
-        <span class="n">4</span>
-        <p class="t">고지서 검증</p>
-        <p class="d">4대보험·퇴직공제 고지서를 검증해 드립니다. 담당자가 기한을 챙기실 일이 없어요.</p>
-      </div>
+      <div class="step"><span class="n">1</span><p class="t">전자카드 태그</p></div>
+      <div class="step"><span class="n">2</span><p class="t">출역 집계</p></div>
+      <div class="step"><span class="n">3</span><p class="t">신고 대행</p></div>
+      <div class="step"><span class="n">4</span><p class="t">고지서 검증</p></div>
     </div>
   </div>
 </section>
@@ -256,7 +236,7 @@
   <div class="wrap proof">
     <div>
       <h2 class="h2"><b>+10,000개</b><br>이용사 숫자가 증명합니다.</h2>
-      <p class="body">번거롭고 어려운 일용근로자 신고업무는 29년 경력의 김반장 프리미엄에게 맡겨보세요.</p>
+      <p class="body">29년 경력의 김반장 프리미엄.</p>
     </div>
     <div class="reviews">
       <div class="review">
