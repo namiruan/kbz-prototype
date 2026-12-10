@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=15">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=16">
 </head>
 <body>
 
@@ -28,14 +28,40 @@
     <div>
       <p class="eyebrow">건설근로자 퇴직공제 전자카드제</p>
       <h1 class="h1">2027년 1월 8일부터,<br><b>단말기 없으면 과태료</b></h1>
-      <p class="lead">착공일 전날까지 설치하고 준공일까지 운영해야 합니다. 어기면 과태료가 거듭 올라갑니다.</p>
+      <p class="lead"><b>착공 다음 날 달면 이미 위반이에요.</b> 우리 현장이 대상인지, 어떤 단말기가 맞는지 아래에서 바로 확인해 보세요.</p>
       <div class="cta-row">
         <a class="btn btn-fill" href="quote.html">견적받기</a>
         <a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a>
       </div>
     </div>
-    <figure class="hero-dev">
-      <img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 퇴직공제 전자카드 단말기" width="700" height="700" fetchpriority="high">
+    <!-- 단말기 사진 대신, 같은 시기에 착공한 현장들이 어떻게 갈리는지를
+         보여 준다. 현장 이름과 날짜는 지어낸 예시이고, 금액만 입법예고안의
+         1·2차 금액이다. 끝 모습이 마크업 그대로라 스크립트가 없어도 선다 -->
+    <figure class="board" aria-label="현장별 과태료 예시">
+      <figcaption class="bd-head"><b>현장별 과태료</b><span>예시</span></figcaption>
+      <ol class="bd-list">
+        <li class="bd-row is-ok">
+          <span class="bd-site"><b>A 현장</b><i>1월 12일 착공</i></span>
+          <span class="bd-st">착공 전날 설치</span>
+          <span class="bd-tag">과태료 없음</span>
+        </li>
+        <li class="bd-row is-fine">
+          <span class="bd-site"><b>B 현장</b><i>1월 20일 착공</i></span>
+          <span class="bd-st">설치 안 함</span>
+          <span class="bd-tag"><i>1차</i><b data-from="0" data-to="100">100</b>만 원</span>
+        </li>
+        <li class="bd-row is-fine">
+          <span class="bd-site"><b>C 현장</b><i>2월 3일 착공</i></span>
+          <span class="bd-st">설치 후 운영 멈춤</span>
+          <span class="bd-tag"><i>1차</i><b data-from="0" data-to="100">100</b>만 원</span>
+        </li>
+        <li class="bd-row is-fine is-again">
+          <span class="bd-site"><b>B 현장</b><i>3월, 또 적발</i></span>
+          <span class="bd-st">아직 설치 안 함</span>
+          <span class="bd-tag"><i>2차</i><b data-from="100" data-to="200">200</b>만 원</span>
+        </li>
+      </ol>
+      <p class="bd-foot"><span>착공 전날까지 설치하면</span><b>과태료 0원</b></p>
     </figure>
   </div>
 </section>
@@ -282,6 +308,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=6" defer></script>
+<script src="assets/card-reader-2027.js?v=7" defer></script>
 </body>
 </html>
