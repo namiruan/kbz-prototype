@@ -9,6 +9,7 @@ Claude Code(로컬·클라우드 세션 모두)가 이 레포를 열면 자동�
 | 디자인 | ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | MIT |
 | 디자인 | design · brand · design-system · banner-design | 〃 | MIT |
 | 디자인 | ui-styling | 〃 | Apache-2.0 (폰트 OFL) |
+| 기획 | product-marketing · cro · marketing-psychology · customer-research · offers | coreyhaines31/marketingskills | MIT |
 | 검토 | web-design-guidelines | vercel-labs/agent-skills | MIT |
 | 영상 | hyperframes · hyperframes-cli · hyperframes-registry · remotion-to-hyperframes · slideshow | heygen-com/hyperframes | Apache-2.0 |
 | React | vercel-react-best-practices · vercel-composition-patterns · vercel-react-view-transitions | vercel-labs/agent-skills | MIT |
