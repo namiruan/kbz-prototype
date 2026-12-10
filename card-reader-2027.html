@@ -4,83 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>퇴직공제 전자카드 단말기 — 2027년 1월 8일 과태료 시행 | 김반장</title>
-<meta name="description" content="2027년 1월 8일부터 전자카드 단말기를 설치·운영하지 않으면 과태료가 부과됩니다. 착공일 전일까지 설치해야 합니다. 현장 조건에 맞는 단말기를 골라 보세요.">
-<!-- 시안 B — 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다.
-     기존 card-reader.html 은 그대로 두고 비교용으로 따로 만든 장이다. -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=2">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="2027년 1월 8일부터 전자카드 단말기를 설치·운영하지 않으면 과태료가 부과됩니다. 착공일 전날까지 설치해야 합니다. 현장 조건에 맞는 단말기를 골라 보세요.">
+<!-- 라이브(kbz.co.kr) 글꼴을 그대로 쓴다 — 제목 SUITE, 본문·버튼 Wanted Sans.
+     kbz.co.kr 의 woff2 응답에는 Access-Control-Allow-Origin 이 없어 교차 출처
+     @font-face 가 막힌다. 그래서 같은 글꼴을 jsdelivr 에서 부른다 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITEVariable.css">
+<!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. 색과 글꼴만 라이브
+     것을 가져오고 구성은 이 장이 따로 가진다. card-reader.html 은 그대로
+     두고 비교용으로 따로 만든 장이다 -->
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=3">
 </head>
 <body>
 
-<!-- ===== 히어로 — 남은 날과 단말기 세 대 ===== -->
+<!-- ===== 히어로 — 말 한 마디와 날짜 축 하나 ===== -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="dday">
-        <span class="dday-t">전자카드 단말기 과태료 시행 2027년 1월 8일</span>
-        <span class="dday-n" id="ddayN"></span><span class="dday-u">일 남았습니다</span>
-      </p>
+  <div class="wrap hero-top">
+    <div class="hero-say">
       <h1 class="display">단말기 없이 착공하면<br>과태료가 나옵니다</h1>
-      <p class="lead">설치·운영 의무가 대통령령에서 법률로 올라갔습니다. 사업주는 착공일 전날까지 전자카드 단말기를 두고 준공일까지 운영해야 합니다.</p>
+      <p class="lead">설치·운영 의무가 대통령령에서 법률로 올라갔습니다. 사업주는 착공일 전날까지 전자카드 단말기를 두고, 준공일까지 운영해야 합니다.</p>
       <div class="cta-row">
         <a class="btn btn-fill" href="quote.html">견적받기</a>
         <a class="btn btn-line" href="#diagnose">우리 현장엔 어떤 단말기?</a>
       </div>
     </div>
+    <figure class="hero-dev">
+      <img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 퇴직공제 전자카드 단말기" width="700" height="700" fetchpriority="high">
+    </figure>
+  </div>
 
-    <div class="rig">
-      <figure class="rig-wall"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 퇴직공제 전자카드 단말기" width="700" height="700"></figure>
-      <figure class="rig-case"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 퇴직공제 전자카드 단말기" width="700" height="700"></figure>
-      <figure class="rig-hand"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 퇴직공제 전자카드 단말기" width="700" height="700"></figure>
-      <span class="rig-tag">휴대형</span>
+  <!-- 눈금은 남은 날수만큼 스크립트가 찍는다. 이레마다 한 칸씩 길다 -->
+  <div class="rail">
+    <div class="rail-in" id="rail">
+      <div class="rail-marks">
+        <p><b>오늘</b><time id="railToday">&nbsp;</time></p>
+        <p><b>전자카드 단말기 과태료 시행</b><time datetime="2027-01-08">2027. 1. 8.</time></p>
+      </div>
+      <div class="rail-ticks" id="railTicks" aria-hidden="true"></div>
+      <div class="rail-track"><span class="rail-fill"></span></div>
+      <p class="rail-d"><span class="n" id="ddayN">0</span><span class="u">일 남았습니다</span></p>
     </div>
   </div>
 </section>
 
-<!-- ===== 무엇이 바뀌나 ===== -->
-<section class="field">
+<!-- ===== 무엇이 바뀌나 — 조문 기록부 ===== -->
+<section class="sec">
   <div class="wrap">
     <h2 class="h2">무엇이 어떻게 바뀌나</h2>
-    <div class="facts">
-      <div class="fact">
-        <p class="k">의무의 자리</p>
-        <p class="v">법률로 상향</p>
-        <p class="body">사업주의 설치·운영 의무가 법률로 올라가고 위반 시 과태료 처분 근거가 생겼습니다. 2026년 7월 7일 공포, 2027년 1월 8일 시행입니다.</p>
+    <div class="rec">
+      <div class="rec-row">
+        <p class="rec-k">의무의 자리</p>
+        <p class="rec-v">법률로 상향</p>
+        <p class="rec-d">사업주의 설치·운영 의무가 법률로 올라가고, 위반하면 과태료를 매길 근거가 생겼습니다.<em>2026년 7월 7일 공포 · 2027년 1월 8일 시행</em></p>
       </div>
-      <div class="fact">
-        <p class="k">설치 기한</p>
-        <p class="v">착공일 전일까지</p>
-        <p class="body">근로자가 전자카드를 쓸 수 있도록 착공일 전날까지 단말기를 설치하고, 준공일까지 운영해야 합니다.</p>
+      <div class="rec-row">
+        <p class="rec-k">설치 기한</p>
+        <p class="rec-v">착공일 전날까지</p>
+        <p class="rec-d">근로자가 전자카드를 쓸 수 있도록 착공일 전날까지 단말기를 설치하고, 준공일까지 운영해야 합니다.<em>현장마다 날짜가 다릅니다. 착공일부터 거꾸로 세어 보세요</em></p>
       </div>
-      <div class="fact">
-        <p class="k">단말기 기준</p>
-        <p class="v">공제회가 지정·관리</p>
-        <p class="body">고용노동부장관이 고시하는 기준을 충족하는 단말기를 건설근로자공제회가 지정하고 관리합니다. 아무 기기나 되는 것이 아닙니다.</p>
+      <div class="rec-row">
+        <p class="rec-k">단말기 기준</p>
+        <p class="rec-v">공제회가 지정·관리</p>
+        <p class="rec-d">고용노동부장관이 고시하는 기준을 충족하는 단말기를 건설근로자공제회가 지정하고 관리합니다. 아무 기기나 되는 것이 아닙니다.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 과태료 ===== -->
-<section class="dark">
+<!-- ===== 과태료 — 위반 횟수를 따라 올라간다 ===== -->
+<section class="sec on-navy">
   <div class="wrap fine">
     <div>
-      <h2 class="h2">과태료는 위반 횟수를 따라 올라갑니다</h2>
+      <h2 class="h2">과태료는 위반 횟수를<br>따라 올라갑니다</h2>
       <p class="lead">단말기를 설치·운영하지 않거나, 예외에 드는 공사가 공제회 애플리케이션을 쓰지 않은 경우입니다.</p>
       <p class="cite">※ 금액 기준은 2026년 11월 4일 입법예고된 시행령 개정안(고용노동부공고 제2026-488호)의 내용입니다. 의견제출 기간이 2026년 12월 14일까지라 확정 전까지 바뀔 수 있습니다. 과태료 부과 근거와 2027년 1월 8일 시행일은 이미 공포된 법률에 있습니다.</p>
     </div>
-    <div>
-      <ul class="bars">
-        <li><span class="lab">1차 위반</span><span class="track"><span class="bar"><span class="val"><b>100</b><span>만원</span></span></span></span></li>
-        <li><span class="lab">2차 위반</span><span class="track"><span class="bar"><span class="val"><b>200</b><span>만원</span></span></span></span></li>
-        <li><span class="lab">3차 이상</span><span class="track"><span class="bar"><span class="val"><b>300</b><span>만원</span></span></span></span></li>
-      </ul>
-      <p class="bars-cap">건설근로자의 고용개선 등에 관한 법률 시행령 별표 2 제3호 타목(신설)</p>
+    <div class="stair">
+      <div class="stair-stage">
+        <div class="st" style="--h:33.3"><span class="amt"><b>100</b><i>만원</i></span><span class="blk"></span></div>
+        <div class="st" style="--h:66.7"><span class="amt"><b>200</b><i>만원</i></span><span class="blk"></span></div>
+        <div class="st" style="--h:100"><span class="amt"><b>300</b><i>만원</i></span><span class="blk"></span></div>
+      </div>
+      <div class="stair-labs"><span>1차 위반</span><span>2차 위반</span><span>3차 이상</span></div>
+      <p class="stair-cap">건설근로자의 고용개선 등에 관한 법률 시행령 별표 2 제3호 타목(신설)</p>
     </div>
+  </div>
+</section>
+
+<!-- ===== 세 종류 비교 ===== -->
+<section class="sec sec-field">
+  <div class="wrap">
+    <h2 class="h2">세 종류, 현장 생김새에 맞춰 고릅니다</h2>
+    <p class="body cmp-say">드나드는 길을 통제하는 현장이면 벽부형, 그렇지 않거나 인원이 흩어진 현장이면 휴대형입니다.</p>
+
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="단말기 세 종류 비교표">
+      <table class="cmp">
+        <caption class="sr">벽부형·휴대형·이동형 단말기를 맞는 현장, 설치 공사, 공급 방식, 함께 드리는 것으로 비교한 표</caption>
+        <colgroup><col style="width:15%"><col style="width:28.3%"><col style="width:28.4%"><col style="width:28.3%"></colgroup>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">
+              <span class="pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
+              <span class="nm">벽부형</span>
+              <span class="ds">출입구에 고정합니다.</span>
+            </th>
+            <th scope="col" class="is-main">
+              <span class="flag">출입구 없는 현장용</span>
+              <span class="pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700" loading="lazy"></span>
+              <span class="nm">휴대형</span>
+              <span class="ds">들고 다니며 그 자리에서 찍습니다.</span>
+            </th>
+            <th scope="col">
+              <span class="pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
+              <span class="nm">이동형</span>
+              <span class="ds">케이스에 담아 옮깁니다.</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">맞는 현장</th>
+            <td>드나드는 길이 하나로 모이는 현장</td>
+            <td class="is-main">출입구를 통제하지 않거나 작업 구역이 나뉜 현장</td>
+            <td>현장을 자주 바꾸는 공사</td>
+          </tr>
+          <tr>
+            <th scope="row">설치 공사</th>
+            <td>필요합니다</td>
+            <td class="is-main">없습니다. 받는 날 바로 씁니다</td>
+            <td>없습니다</td>
+          </tr>
+          <tr>
+            <th scope="row">공급 방식</th>
+            <td>임대로만 드립니다</td>
+            <td class="is-main">임대와 구매, 둘 다 됩니다</td>
+            <td>임대로만 드립니다</td>
+          </tr>
+          <tr>
+            <th scope="row">함께 드리는 것</th>
+            <td>따로 없습니다</td>
+            <td class="is-main">따로 없습니다</td>
+            <td>통신 요금제</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-hint">표가 화면보다 넓으면 옆으로 밀어 보세요.</p>
   </div>
 </section>
 
 <!-- ===== 자가진단 ===== -->
-<section id="diagnose">
+<section class="sec" id="diagnose">
   <div class="wrap">
     <h2 class="h2">우리 현장엔 어떤 단말기?</h2>
     <p class="body">세 가지만 고르시면 맞는 형태를 짚어 드립니다.</p>
@@ -110,117 +188,40 @@
       </form>
 
       <div class="res" id="diagRes" data-state="wait" aria-live="polite">
+        <div class="res-pic" aria-hidden="true">
+          <img class="dev-wall" src="images/card-reader/wall.png" alt="" width="700" height="700" loading="lazy">
+          <img class="dev-case" src="images/card-reader/portable.png" alt="" width="700" height="700" loading="lazy">
+          <img class="dev-hand" src="images/card-reader/mobile.png" alt="" width="700" height="700" loading="lazy">
+        </div>
         <p class="k">결과</p>
         <p class="v">세 가지를 모두 골라 주세요</p>
-        <p class="d">현장 조건에 따라 벽부형·이동형·휴대형 가운데 맞는 것을 짚어 드립니다.</p>
+        <p class="d">현장 조건에 따라 벽부형·휴대형·이동형 가운데 맞는 것을 짚어 드립니다.</p>
         <a class="btn btn-fill" href="quote.html">견적받기</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 세 종류 비교 ===== -->
-<section class="field">
-  <div class="wrap">
-    <h2 class="h2">세 종류, 현장 생김새에 맞춰 고릅니다</h2>
-    <div class="cmp">
-      <div class="cmp-card">
-        <span class="pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
-        <p class="nm">벽부형</p>
-        <p class="ds">출입구에 고정합니다.</p>
-        <ul>
-          <li>드나드는 길이 하나인 현장</li>
-          <li>설치 공사가 필요합니다</li>
-          <li>임대로만 드립니다</li>
-        </ul>
-      </div>
-
-      <div class="cmp-card cmp-main">
-        <span class="cmp-flag">출입구 없는 현장용</span>
-        <span class="pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700"></span>
-        <p class="nm">휴대형</p>
-        <p class="ds">들고 다니며 그 자리에서 찍습니다.</p>
-        <ul>
-          <li>출입구를 통제하지 않는 현장</li>
-          <li>설치 공사가 없습니다</li>
-          <li>셋 중 유일하게 구매도 됩니다</li>
-        </ul>
-      </div>
-
-      <div class="cmp-card">
-        <span class="pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
-        <p class="nm">이동형</p>
-        <p class="ds">케이스에 담아 옮깁니다.</p>
-        <ul>
-          <li>현장을 자주 바꾸는 공사</li>
-          <li>통신 요금제를 함께 드립니다</li>
-          <li>임대로만 드립니다</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 휴대형 상세 — 사진 하나에 주석 넷 ===== -->
-<section>
-  <div class="wrap">
-    <h2 class="h2">출입구가 없으면<br>들고 가면 됩니다</h2>
-    <div class="ann">
-      <div class="ann-col">
-        <div class="ann-i">
-          <p class="t">설치 공사가 없습니다</p>
-          <p class="d">받는 날 바로 씁니다. 착공일 전날까지라는 기한을 맞추기에 가장 수월한 형태입니다.</p>
-        </div>
-        <div class="ann-i">
-          <p class="t">공제회 지정 단말기</p>
-          <p class="d">고시 기준을 충족해 지정된 기기라 그대로 의무를 채웁니다.</p>
-        </div>
-      </div>
-
-      <figure class="ann-pic">
-        <img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 퇴직공제 전자카드 단말기" width="700" height="700">
-      </figure>
-
-      <div class="ann-col">
-        <div class="ann-i">
-          <p class="t">인원이 흩어져 있어도 찍습니다</p>
-          <p class="d">출입구를 통제하지 않는 현장, 작업 구역이 나뉜 현장에 맞습니다.</p>
-        </div>
-        <div class="ann-i">
-          <p class="t">셋 중 휴대형만 구매도 됩니다</p>
-          <p class="d">벽부형과 이동형은 임대로만 드립니다. 현장이 길게 이어진다면 사 두셔도 됩니다.</p>
-        </div>
-      </div>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-fill" href="quote.html?dev=T900">견적받기</a>
-    </div>
-  </div>
-</section>
-
 <!-- ===== 찍은 다음 · 마무리 ===== -->
-<section class="dark">
-  <div class="flow-stage">
-    <div class="wrap">
-      <h2 class="h2">찍은 기록은 신고까지 가야 끝납니다</h2>
-      <p class="lead">단말기는 의무를 채우는 데까지입니다. 그다음은 김반장 프리미엄이 맡습니다.</p>
-      <div class="flow-rail"><span class="flow-fill"></span></div>
-      <div class="flow">
-        <div class="step">
-          <span class="n">1</span>
-          <p class="t">찍기</p>
-          <p class="d">근로자가 전자카드를 단말기에 태그합니다. 기록은 전자카드 근무관리 시스템으로 올라갑니다.</p>
-        </div>
-        <div class="step">
-          <span class="n">2</span>
-          <p class="t">집계</p>
-          <p class="d">전자카드 등록과 단말기 기록을 현장 출역과 맞춰 보고 근로내역을 산출합니다.</p>
-        </div>
-        <div class="step">
-          <span class="n">3</span>
-          <p class="t">신고</p>
-          <p class="d">산출한 근로내역으로 퇴직공제 신고서를 만듭니다. 담당자가 기한을 챙기실 일이 없습니다.</p>
-        </div>
+<section class="sec on-navy">
+  <div class="wrap">
+    <h2 class="h2">찍은 기록은 신고까지 가야 끝납니다</h2>
+    <p class="lead">단말기는 의무를 채우는 데까지입니다. 그다음은 김반장 프리미엄이 맡습니다.</p>
+    <div class="flow">
+      <div class="step">
+        <span class="n">1</span>
+        <p class="t">찍기</p>
+        <p class="d">근로자가 전자카드를 단말기에 태그합니다. 기록은 전자카드 근무관리 시스템으로 올라갑니다.</p>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <p class="t">집계</p>
+        <p class="d">전자카드 등록과 단말기 기록을 현장 출역과 맞춰 보고 근로내역을 산출합니다.</p>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <p class="t">신고</p>
+        <p class="d">산출한 근로내역으로 퇴직공제 신고서를 만듭니다. 담당자가 기한을 챙기실 일이 없습니다.</p>
       </div>
     </div>
   </div>
@@ -229,7 +230,7 @@
     <div>
       <h2 class="h2">착공일 전에 준비하세요</h2>
       <p class="lead">현장 조건을 알려 주시면 어떤 형태가 맞는지, 몇 대가 필요한지 함께 봐 드립니다.</p>
-      <p class="tel">단말기 상담 <a href="tel:1588-9868">1588-9868</a></p>
+      <p class="tel">단말기 상담<a href="tel:1588-9868">1588-9868</a></p>
     </div>
     <div class="cta-row">
       <a class="btn btn-fill" href="quote.html">견적받기</a>
@@ -239,6 +240,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=2" defer></script>
+<script src="assets/card-reader-2027.js?v=3" defer></script>
 </body>
 </html>
