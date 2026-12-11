@@ -120,10 +120,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-3d{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
 /* 3D 가 뜨기 전·못 뜰 때의 정지 이미지. 3D 와 같은 자리, 같은 크기다 */
 .hx-still{position:absolute;z-index:-2;pointer-events:none;
-  width:min(47vw,600px);height:auto;right:max(0px,calc(50% - 640px));top:50%;transform:translateY(-50%)}
+  width:min(47vw,600px);height:auto;right:max(0px,calc(50% - 640px));top:50%;transform:translateY(-50%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
 .is-3d .hx-still{display:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(241,250,253,.97) 0%,rgba(241,250,253,.9) 34%,rgba(241,250,253,0) 58%)}
+/* 장면 칸 — 3D 가 뜰 때만 보인다. 지금 장면의 칸에 .on 이 붙는다 */
+.hx-cap{display:none;position:absolute;z-index:1;right:max(24px,calc(50% - 616px));bottom:28px;
+  width:min(48vw,620px);text-align:center}
+.is-3d .hx-cap{display:block}
+.hx-steps{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:5px;white-space:nowrap}
+.hx-steps li{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;
+  background:rgba(255,255,255,.72);color:var(--gray);font-size:12.5px;font-weight:600;letter-spacing:-.02em;
+  transition:background .3s,color .3s,box-shadow .3s}
+.hx-steps li b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:var(--ice-200);color:var(--cobalt);font-size:11px;font-weight:800}
+.hx-steps li.on{background:var(--cobalt);color:#fff;box-shadow:0 8px 20px rgba(7,53,122,.18)}
+.hx-steps li.on b{background:#fff}
+.hx-note{margin:8px 0 0;font-size:11px;color:var(--gray)}
 .hero-in{position:relative;pointer-events:none}
 .hero-in > *{pointer-events:auto;max-width:620px}
 
@@ -295,10 +309,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   :root{--pad:20px}
   body{font-size:16px}
   /* 폰에서는 글이 위, 모형이 아래다. 모형 몫으로 아래를 비워 둔다 */
-  .hero{display:block;min-height:0;padding:40px 0 400px;
+  .hero{display:block;min-height:0;padding:40px 0 430px;
     --hx-glow:radial-gradient(ellipse 70% 26% at 50% 80%,#D3E8F8 0%,rgba(211,232,248,0) 72%)}
-  .hx-still{width:min(108vw,460px);right:50%;top:auto;bottom:-30px;transform:translateX(50%)}
+  .hx-still{width:min(108vw,460px);right:50%;top:auto;bottom:-30px;transform:translateX(50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
   .hero::before{background:linear-gradient(180deg,rgba(241,250,253,.97) 0%,rgba(241,250,253,.92) 48%,rgba(241,250,253,0) 57%)}
+  /* 폰에서는 지금 장면 칸 하나만 */
+  .hx-cap{left:var(--pad);right:var(--pad);width:auto;bottom:16px}
+  .hx-steps li{display:none}
+  .hx-steps li.on{display:flex}
   .nums{gap:8px}
   .num{padding:17px 11px 15px}
   .num .n{gap:3px}

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=20">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=21">
 </head>
 <body>
 
@@ -24,8 +24,8 @@
 
 <!-- ===== 히어로 ===== -->
 <section class="hero">
-  <!-- 오른쪽(폰에서는 아래)의 3D 단말기는 card-reader-2027-hero3d.js 가
-       그린다. 그 전에, 또는 WebGL 이 없으면 같은 장면의 정지 이미지가 선다 -->
+  <!-- 오른쪽(폰에서는 아래)의 3D 현장 애니메이션은 card-reader-2027-hero3d.js 가
+       그린다. 네 장면이 .hx-steps 의 네 칸과 맞물린다. 아래 그림은 3D 가 못 뜰 때의 정지 이미지다. -->
   <img class="hx-still" src="images/card-reader/hero-3d.webp" alt="" width="1200" height="1200" fetchpriority="high">
   <div class="wrap hero-in">
     <p class="eyebrow">건설근로자 퇴직공제 전자카드제</p>
@@ -36,7 +36,11 @@
       <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
     </div>
   </div>
-  <p class="sr">휴대형 전자카드 단말기 위로 전자카드가 떠 있고, 옆에 확인 표시가 있는 그림입니다.</p>
+  <div class="hx-cap" aria-hidden="true">
+    <ol class="hx-steps"><li><b>1</b>단말기 없이 착공</li><li><b>2</b>적발될 때마다 과태료</li><li><b>3</b>착공 전날 단말기 설치</li><li><b>4</b>과태료 0원</li></ol>
+    <p class="hx-note">과태료 금액은 입법예고안 기준이라 바뀔 수 있어요.</p>
+  </div>
+  <p class="sr">현장 출입구 그림입니다. 단말기 없이 작업자가 드나들면 과태료가 1차 100만 원, 2차 200만 원, 3차 300만 원으로 올라갑니다. 착공 전날 단말기를 설치하면 작업자가 카드를 대고 들어가고 과태료는 0원입니다.</p>
 </section>
 
 <!-- 히어로의 연장 — 「우리 얘긴가」에 먼저 답한다 -->
@@ -285,8 +289,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=10" defer></script>
+<script src="assets/card-reader-2027.js?v=11" defer></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="assets/card-reader-2027-hero3d.js?v=4"></script>
+<script type="module" src="assets/card-reader-2027-hero3d.js?v=5"></script>
 </body>
 </html>
