@@ -173,14 +173,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-loupe{position:absolute;z-index:60;border-radius:50%;
   left:calc((var(--lx,500) - var(--lr,64)) * .1cqw);top:calc((var(--ly,400) - var(--lr,64)) * .1cqw);
   width:calc(var(--lr,64) * .2cqw);height:calc(var(--lr,64) * .2cqw);
-  border:.45cqw solid #fff;box-sizing:border-box;
-  box-shadow:0 .7cqw 1.8cqw rgba(7,53,122,.26),0 0 0 .1cqw rgba(32,100,185,.22),inset 0 0 0 .1cqw rgba(32,100,185,.18)}
+  border:.75cqw solid #fff;box-sizing:border-box;
+  /* 바깥 파란 테 · 짙은 그림자 · 둘레를 살짝 눌러 확대 창이 또렷하게 떠 보이게 */
+  box-shadow:0 0 0 .3cqw #2064B9,0 1cqw 2.4cqw rgba(7,53,122,.38),0 0 0 120cqw rgba(24,56,104,.07),inset 0 0 0 .12cqw rgba(32,100,185,.25)}
 /* 오른쪽 아래의 확대 표시(＋ 돋보기) */
 /* 적발 — 확대 창 테가 빨개지고(떨림은 스크립트) 표시도 빨갛게 바뀐다 */
 .hx-loupe{transition:border-color .15s}
-.hx-stage.is-alert .hx-loupe{border-color:var(--alert);box-shadow:0 .7cqw 1.8cqw rgba(201,58,85,.3),0 0 0 .1cqw rgba(201,58,85,.3)}
+.hx-stage.is-alert .hx-loupe{box-shadow:0 0 0 .3cqw var(--alert),0 1cqw 2.4cqw rgba(201,58,85,.4),0 0 0 120cqw rgba(24,56,104,.07),inset 0 0 0 .12cqw rgba(201,58,85,.3)}
 .hx-stage.is-alert .hx-loupe::after{background-color:var(--alert)}
-.hx-loupe::after{content:"";position:absolute;right:-.9cqw;bottom:-.9cqw;width:2.8cqw;height:2.8cqw;border-radius:50%;
+.hx-loupe::after{content:"";position:absolute;right:-1.1cqw;bottom:-1.1cqw;width:3.6cqw;height:3.6cqw;border-radius:50%;
   background:#2064B9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l4.5 4.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/62% no-repeat;
   border:.3cqw solid #fff;box-shadow:0 .3cqw .8cqw rgba(7,53,122,.25)}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */

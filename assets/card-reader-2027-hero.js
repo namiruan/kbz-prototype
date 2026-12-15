@@ -16,7 +16,7 @@
 
   var DIR = 'images/card-reader/hero/';
   var MOVE = .95, SCAN = .45, JUDGE = 1.5, SEG = MOVE + SCAN + JUDGE;
-  var LOUPE = 60, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
+  var LOUPE = 70, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
   var GRID = 203, E1 = [.866, .5], E2 = [.866, -.5], KS = .71;   // KS: 작업자 · 단말기 배율
   function iso(u, v) { return [(u * E1[0] + v * E2[0]) * GRID, (u * E1[1] + v * E2[1]) * GRID]; }
@@ -64,6 +64,7 @@
   var TREE = { 7: .45, 19: .4, 21: .7, 22: .6, 23: .35, 24: .55, 25: .8, 28: .3 };   // 나무 · 크레인처럼 바닥이 좁은 부품
   // 블록 채우기 — 칸마다 배치 하나: 큰 건물 하나 · 건물 넷 · 건물 둘 + 나무 · 공원. 앞쪽 가장자리엔 가로수
   // 레퍼런스처럼 단순한 상자형 건물 · 둥근 나무만 쓴다(집 · 창고 · 자재 같은 잔부품은 지도에 두지 않는다)
+  var TREES = [[7, 28], [23, 22], [24, 40], [22, 38], [6, 40], [7, 24]];   // 광장 나무 — 모양 · 크기를 섞는다
   var BIG = [2, 11, 14, 1, 16, 17, 18], LOWB = [1, 4, 17, 18], TREE1 = [7], TREEG = [24, 6];
   var TALL = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 28];           // 현장 바로 옆에는 세우지 않는다
   var LOW = [5, 6, 7, 10, 19, 20, 21, 22, 23, 24, 25, 29, 30];
@@ -179,12 +180,23 @@
   // 달리는 차 — 큰길마다 두 차로. 그림이 모두 앞쪽(화면 아래)을 보고 있어 아래로 내려오는 방향으로만 달린다:
   // u 쪽 큰길은 v 가 줄어드는 쪽(왼쪽 아래), v 쪽 큰길은 u 가 느는 쪽(오른쪽 아래, 그림을 뒤집는다).
   // 한 고리(LOOP)에 길 하나를 꼭 한 번 지나므로 이음매 없이 돈다
-  var CARIMG = [[180, 145, 50], [180, 146, 50], [188, 167, 74], [170, 177, 70]];
+  // 차 — 앞모습(car-1~4, 왼쪽 아래로 온다) · 뒷모습(car-5~8, 오른쪽 위로 간다). 둘 다 뒤집지 않아 빛이 그대로다.
+  // 그래서 u 쪽 길(화면 오른쪽 위 ↔ 왼쪽 아래)에서만 달린다. 우측통행: 내려오는 차는 길 왼쪽 위 차로, 올라가는 차는 오른쪽 아래 차로.
+  // 차로마다 여러 대가 같은 속도 · 같은 간격으로 — 한 고리(LOOP)에 길 하나를 꼭 한 번 지나 이음매 없이 돈다
+  var CARIMG = [[180, 145, 50], [180, 146, 50], [188, 167, 74], [170, 177, 70], [182, 133, 50], [185, 135, 50], [207, 157, 74], [182, 144, 70]];
   var ROUTES = (function () {
-    var out = [], n = 0;
+    var out = [];
     for (var k = -5; k <= 10; k++) {
-      if (ROADU[md(k, PERIOD)] === 'main') [[-.04, 0], [.04, .5], [-.04, .33], [.04, .8]].forEach(function (o, li) {
-        out.push({ fix: k + .5 + o[0], a: 10, b: -7, alongV: true, img: (n * 3 + li) % 4, ph: md(hash(k, li, 50) * .2 + o[1], 1) }); n++;
+      var kind = ROADU[md(k, PERIOD)];
+      if (!kind) continue;
+      var off = kind === 'main' ? .05 : .028, cnt = kind === 'main' ? 5 : 2;
+      [0, 1].forEach(function (dir) {                 // 0: 내려옴(−v), 1: 올라감(+v)
+        for (var c = 0; c < cnt; c++) {
+          var h = hash(k, dir, c), pool = h < .55 ? [0, 1] : h < .8 ? [3] : [2];
+          var im = pool[Math.floor(hash(c, k, dir) * pool.length)] + dir * 4;
+          out.push({ fix: k + .5 + (dir ? off : -off), a: dir ? -7 : 10, b: dir ? 10 : -7, alongV: true, img: im,
+                     ph: md(c / cnt + (hash(k, dir, 70) - .5) * .06 + dir * .13 + k * .07, 1) });
+        }
       });
     }
     return out;
@@ -212,7 +224,8 @@
       function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
       if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1.15);
       else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
-        [-.24, 0, .24].forEach(function (t) { put(u + t, v + .3, 7, 28); });
+        [-.24, 0, .24].forEach(function (t) { var T = TREES[Math.floor(hash(u + t, v, 31) * TREES.length)];
+          put(u + t, v + .3, T[0], T[1] * (.85 + hash(t, u, v) * .3)); });
       } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .2, v - .2, .95); bld(BIG, hash(u, v, 4), u + .2, v + .2, .95); }
       // k === 1: 빈 블록
     }
