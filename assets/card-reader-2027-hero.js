@@ -330,9 +330,9 @@
       });
       for (var i = 0; i < 3; i++) {
         var w = div('hx-man');
-        w.appendChild(img('man-walk-a.webp', 244, 452, 'f0'));
-        w.appendChild(img('man-walk-b.webp', 242, 452, 'f1'));
-        w.appendChild(img('man-back.webp', 238, 447, 'f2'));
+        w.appendChild(img('man-walk-a.webp', 115, 260, 'f0'));
+        w.appendChild(img('man-walk-b.webp', 114, 260, 'f1'));
+        w.appendChild(img('man-back.webp', 118, 261, 'f2'));
         box.appendChild(w); parts.walkers.push(w);
       }
       if (S.ok) {
@@ -343,8 +343,8 @@
         place(term, S.term[0] - tw / 2, S.term[1] - tw * .79, tw);
         term.style.zIndex = '9000';
         var man = div('hx-man is-tap');
-        man.appendChild(img('man-card.webp', 274, 457, 'f3'));
-        place(man, S.term[0] - 17, S.term[1] - 5, 13);
+        man.appendChild(img('man-card.webp', 140, 258, 'f3'));
+        place(man, S.term[0] + 1, S.term[1] - 6, 12);
         man.style.zIndex = '9001';
         box.appendChild(term); box.appendChild(man);
         parts.term = term; parts.tapper = man;
@@ -419,7 +419,7 @@
           var up = (W[1][0] - W[0][0]) - (W[1][1] - W[0][1]) < 0;       // B 가 화면 위쪽이면 B 로 갈 때 뒷모습
           w.className = 'hx-man ' + ((up ? fwd : !fwd) ? 'is-back' : (step ? 'is-b' : 'is-a'));
           var hop = Math.abs(Math.sin(t * Math.PI * 4.5 + wi)) * 2.2;
-          place(w, p[0] - 19 * KS, p[1] - (70 + hop) * KS, 38 * KS);
+          place(w, p[0] - 16 * KS, p[1] - (70 + hop) * KS, 32 * KS);
           w.style.zIndex = String(Math.round(p[1] + 3000));
         });
         if (parts.term) {
