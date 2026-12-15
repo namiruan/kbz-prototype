@@ -53,6 +53,9 @@
     21: [204, 144, 96], 22: [262, 219, 100], 23: [105, 216, 42], 24: [176, 201, 82], 25: [217, 173, 96],
     26: [188, 167, 76], 27: [170, 177, 74], 28: [160, 224, 84], 29: [177, 150, 78], 30: [145, 178, 62]
   };
+  // 빛은 모든 부품이 왼쪽에서 받는다. 반대로 칠해진 그림은 늘 뒤집어 쓰고, 나머지는 뒤집지 않는다
+  var LITR = { 4: 1, 20: 1, 21: 1, 24: 1, 25: 1 };
+  var TREE = { 7: .45, 19: .4, 21: .7, 22: .6, 23: .35, 24: .55, 25: .8, 28: .3 };   // 나무 · 크레인처럼 바닥이 좁은 부품
   var TALL = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 28];           // 현장 바로 옆에는 세우지 않는다
   var LOW = [5, 6, 7, 10, 19, 20, 21, 22, 23, 24, 25, 29, 30];
 
@@ -67,16 +70,28 @@
     return e;
   }
   function div(cls) { var e = document.createElement('div'); e.className = cls; return e; }
-  // 그림자 — 빛은 왼쪽 앞 위에서. 그림을 바닥에 눕혀(납작하게 + 비스듬히) 오른쪽 뒤로 드리운다.
-  // 밑면 가운데쯤을 축으로 눕히므로 그림자가 부품 발치에서 시작한다
-  var SHT = 'skewX(-58deg) scaleY(.36)';
-  function shadow(src, w, h, sp, flip) {
-    var e = img(src, w, h, 'shd');
-    place(e, sp.x, sp.y, sp.w);
-    e.style.transformOrigin = '50% ' + cq(sp.h - sp.w * .28);
-    e.style.transform = SHT + (flip ? ' scaleX(-1)' : '');
-    return e;
+  // 그림자 — 빛은 왼쪽 앞 위에서. 부품을 바닥 마름모 × 높이의 상자로 보고, 그 상자가 바닥에 드리우는
+  // 그림자(마름모와 오른쪽 뒤로 밀린 마름모를 잇는 모양)를 지도 위에 그린다. 가장자리는 살짝 흐리게
+  var SHDIR = [E2[0], E2[1]], SHLEN = .75;
+  function hull(pts) {
+    pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    var lo = [], up = [], i;
+    for (i = 0; i < pts.length; i++) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop(); lo.push(pts[i]); }
+    for (i = pts.length - 1; i >= 0; i--) { while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], pts[i]) <= 0) up.pop(); up.push(pts[i]); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
   }
+  function boxShadow(sp, foot) {
+    var c = foot * sp.w / (2 * E1[0] * GRID), dh = GRID * c;            // 바닥 마름모 크기(칸) · 화면 높이
+    var cx = sp.x + sp.w / 2, cy = sp.y + sp.h - sp.w * .06 - dh / 2;
+    var H = Math.max(0, sp.h - dh - sp.w * .06), L = H * SHLEN, dx = SHDIR[0] * L, dy = SHDIR[1] * L;
+    var hw = E1[0] * GRID * c, hh = dh / 2, pts = [];
+    [[0, -hh], [hw, 0], [0, hh], [-hw, 0]].forEach(function (q) {
+      pts.push([cx + q[0], cy + q[1]]); pts.push([cx + q[0] + dx, cy + q[1] + dy]);
+    });
+    return '<polygon points="' + hull(pts).map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>';
+  }
+  var SHDEF = '<filter id="hxShd" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>';
   function place(e, x, y, w) { e.style.left = cq(x); e.style.top = cq(y); if (w) e.style.width = cq(w); }
   function hash(a, b, c) { var x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); }
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -156,11 +171,8 @@
   var ROUTES = (function () {
     var out = [], n = 0;
     for (var k = -5; k <= 10; k++) {
-      if (ROADU[md(k, PERIOD)] === 'main') [-.04, .04].forEach(function (o, li) {
-        out.push({ fix: k + .5 + o, a: 10, b: -7, alongV: true, img: (n * 3 + li) % 4, ph: hash(k, li, 50) }); n++;
-      });
-      if (ROADV[md(k, PERIOD)] === 'main') [-.04, .04].forEach(function (o, li) {
-        out.push({ fix: k + .5 + o, a: -8, b: 13, alongV: false, img: (n * 3 + li + 1) % 4, ph: hash(k, li, 60) }); n++;
+      if (ROADU[md(k, PERIOD)] === 'main') [[-.04, 0], [.04, .5], [-.04, .33], [.04, .8]].forEach(function (o, li) {
+        out.push({ fix: k + .5 + o[0], a: 10, b: -7, alongV: true, img: (n * 3 + li) % 4, ph: md(hash(k, li, 50) * .2 + o[1], 1) }); n++;
       });
     }
     return out;
@@ -180,7 +192,7 @@
       for (var i = 0; i < n; i++) {
         var pool = near || i === 2 ? LOW : (hash(u, v, 7 + i) < .55 ? TALL : LOW);
         var id = pool[Math.floor(hash(u, v, 10 + i) * pool.length)], jit = (hash(u, v, 20 + i) - .5) * .08;
-        list.push([u + OFF[i][0] + jit, v + OFF[i][1] - jit, id, n > 1 ? .8 : 1, hash(u, v, 30 + i) < .5]);
+        list.push([u + OFF[i][0] + jit, v + OFF[i][1] - jit, id, n > 1 ? .8 : 1, !!LITR[id]]);
       }
     }
     return list;
@@ -213,15 +225,16 @@
   stage.textContent = '';
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
-  var MAP = mapSVG(), PROPS = cityProps(), worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
+  var MAP = mapSVG(), PROPS = cityProps(),
+    SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) {
+      var C = CITY[pr[2]]; return boxShadow(spot(pr[2], pr[0], pr[1], C[2] * pr[3]), TREE[pr[2]] || .78);
+    }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
-    world.appendChild(svgEl('g-map', MAP));
+    world.appendChild(svgEl('g-map', MAP + SHMAP));
     PROPS.forEach(function (pr) {
       var C = CITY[pr[2]], s = spot(pr[2], pr[0], pr[1], C[2] * pr[3]);
       var e = img('city-' + pr[2] + '.webp', C[0], C[1], 'prop' + (pr[4] ? ' is-flip' : ''));
-      var sh = shadow('city-' + pr[2] + '.webp', C[0], C[1], s, pr[4]);
-      sh.style.zIndex = '1000'; world.appendChild(sh);
       place(e, s.x, s.y, s.w);
       e.style.zIndex = String(Math.round(s.base + 3000));
       world.appendChild(e);
@@ -229,22 +242,20 @@
     var cl = ROUTES.map(function (R) {
       var C = CARIMG[R.img], e = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'car' + (R.alongV ? '' : ' is-flip'));
       e.style.width = cq(C[2]);
-      var hgt = C[2] * C[1] / C[0], sh = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'shd');
-      sh.style.width = cq(C[2]); sh.style.zIndex = '1000';
-      sh.style.transformOrigin = '50% ' + cq(hgt * .9);
-      sh.style.transform = SHT + (R.alongV ? '' : ' scaleX(-1)');
+      var sh = div('car-shd');
+      sh.style.width = cq(C[2] * 1.05); sh.style.height = cq(C[2] * .5); sh.style.zIndex = '1000';
       world.appendChild(sh); world.appendChild(e);
       return [e, sh];
     });
     carEls.push(cl);
     SITES.forEach(function (S, si) {
       var box = div('hx-site'), parts = { box: box, walkers: [] };
-      box.appendChild(svgEl('plate', plateSVG(S)));
+      box.appendChild(svgEl('plate', plateSVG(S) + '<g class="g-shd" filter="url(#hxShd)">' + S.items.map(function (it) {
+        return boxShadow(spot(it[0], it[1], it[2], it[3]), it[0] === 'site-9' ? .3 : it[0] === 'site-6' ? .5 : .82);
+      }).join('') + '</g>'));
       box.style.zIndex = String(Math.round(iso(S.cells[0][0], S.cells[0][1])[1] + 3000));
       S.items.forEach(function (it) {
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
-        var sh = shadow(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], sp, false);
-        sh.style.zIndex = '1'; box.appendChild(sh);
         place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
         box.appendChild(e);
       });
@@ -313,7 +324,7 @@
       carEls.forEach(function (L) {
         var e = L[ri][0], sh = L[ri][1], x = cq(p[0] - C[2] / 2), y = cq(p[1] - hgt * .78);
         e.style.left = x; e.style.top = y; e.style.zIndex = z; e.style.opacity = op;
-        sh.style.left = x; sh.style.top = y; sh.style.opacity = (op * .2).toFixed(3);
+        sh.style.left = cq(p[0] - C[2] * .42); sh.style.top = cq(p[1] - C[2] * .3); sh.style.opacity = op;
       });
     });
     for (var i = 0; i < N; i++) {

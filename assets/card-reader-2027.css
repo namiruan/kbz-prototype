@@ -156,8 +156,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-world .g-side{fill:url(#hxSide)}
 .hx-world .car{position:absolute;height:auto;filter:drop-shadow(.2cqw .2cqw .15cqw rgba(50,85,135,.3))}
 .hx-world .car.is-flip{transform:scaleX(-1)}
-/* 바닥에 눕힌 그림자 — 부품 그림을 검게 눌러 반투명하게 */
-.hx-stage .shd{position:absolute;height:auto;filter:brightness(0);opacity:.2;pointer-events:none}
+/* 그림자 — 상자 모양으로 바닥에 드리운다(스크립트가 그린다). 차는 바닥에 붙은 둥근 그늘 */
+.hx-stage .g-shd{fill:#3F6491;opacity:.22}
+.hx-world .car-shd{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(50,85,135,.32),rgba(50,85,135,0))}
 /* 조명 — 빛은 왼쪽 위에서. 면의 밝고 어두움은 그림과 바닥 판이 맡고, 부품 발치에는 짧고 부드러운 접지 그늘 */
 .hx-world .prop{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(60,92,135,.24)) drop-shadow(.6cqw .5cqw .7cqw rgba(60,92,135,.12))}
 .hx-world .prop.is-flip{transform:scaleX(-1)}
