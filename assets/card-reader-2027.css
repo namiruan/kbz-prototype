@@ -178,12 +178,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   left:calc((var(--lx,500) - var(--lr,64)) * .1cqw);top:calc((var(--ly,400) - var(--lr,64)) * .1cqw);
   width:calc(var(--lr,64) * .2cqw);height:calc(var(--lr,64) * .2cqw);
   border:.75cqw solid #fff;box-sizing:border-box;
-  /* 바깥 파란 테 · 짙은 그림자 · 둘레를 살짝 눌러 확대 창이 또렷하게 떠 보이게 */
-  box-shadow:0 0 0 .3cqw #2064B9,0 1cqw 2.4cqw rgba(7,53,122,.38),0 0 0 120cqw rgba(24,56,104,.07),inset 0 0 0 .12cqw rgba(32,100,185,.25)}
-/* 오른쪽 아래의 확대 표시(＋ 돋보기) */
+  /* 바깥 파란 테 · 짙은 그림자로 확대 창이 또렷하게 떠 보이게.
+     (둘레를 누르던 큰 번짐 그림자는 뺐다 — 원 가장자리가 글 쪽에 회색 원으로 드러났다) */
+  box-shadow:0 0 0 .3cqw #2064B9,0 1cqw 2.4cqw rgba(7,53,122,.38),inset 0 0 0 .12cqw rgba(32,100,185,.25)}
 /* 적발 — 확대 창 테가 빨개지고(떨림은 스크립트) 표시도 빨갛게 바뀐다 */
 .hx-loupe{transition:border-color .15s}
-.hx-stage.is-alert .hx-loupe{box-shadow:0 0 0 .3cqw var(--alert),0 1cqw 2.4cqw rgba(201,58,85,.4),0 0 0 120cqw rgba(24,56,104,.07),inset 0 0 0 .12cqw rgba(201,58,85,.3)}
+.hx-stage.is-alert .hx-loupe{box-shadow:0 0 0 .3cqw var(--alert),0 1cqw 2.4cqw rgba(201,58,85,.4),inset 0 0 0 .12cqw rgba(201,58,85,.3)}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}
