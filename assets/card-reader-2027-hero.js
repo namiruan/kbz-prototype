@@ -15,7 +15,7 @@
   if (!stage) return;
 
   var DIR = 'images/card-reader/hero/';
-  var MOVE = 2.1, SCAN = .45, JUDGE = 2.1, SEG = MOVE + SCAN + JUDGE;
+  var MOVE = 1.3, SCAN = .45, JUDGE = 2.1, SEG = MOVE + SCAN + JUDGE;
   var LOUPE = 205, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
@@ -59,6 +59,9 @@
   var WALL = [.6, .6];
   // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
   var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .585], 'portable': [.538, .33], 'hand': [.25, .28] };
+  // 단말기 화면의 네 모서리 중 셋(왼쪽 위 · 오른쪽 위 · 왼쪽 아래, 그림 비율) — 켜지는 화면을 그 면 그대로 비스듬히 얹는다
+  var TERMQ = { 'site-1t': [[.619, .5287], [.6572, .5132], [.6076, .6357]], 'site-3t': [[.6213, .524], [.6596, .507], [.6113, .6295]],
+    'gate-t': [[.6667, .5742], [.6885, .5837], [.6667, .6292]], 'portable': [[.5047, .2983], [.5836, .3149], [.4132, .3757]] };
   var TWF = { 'gate-t': .035, 'portable': .196, 'hand': .16 };       // 화면 폭(그림 폭 대비)
   // 작업자 그림(걷기 8장 · 카드 대기 2장 · 휴대형 들기 2장)은 모두 같은 캔버스 155×269, 발끝이 맨 아래
   var MW = 41.5 * KS, MH = MW * 269 / 155;
@@ -464,9 +467,12 @@
       }
       if (S.ok) {
         // 단말기는 그림에 그려져 있다(컨테이너 벽 · 출입구 기둥 · 이동형 가방 · 관리자 손). 카드를 대면 그 화면만 켜진다
-        var term = div('hx-term');
-        place(term, S.term[0] - S.tw / 2, S.term[1] - S.tw * .7, S.tw);
-        term.style.height = cq(S.tw * 1.4);
+        var term = div('hx-term'), Q = TERMQ[wc[0]];
+        if (Q) {                                // 화면 면을 따라: 왼쪽 위 모서리에 10u 정사각형을 놓고 두 변 벡터로 비튼다
+          var P = Q.map(function (q) { return [wsp.x + wsp.w * q[0], wsp.y + wsp.h * q[1]]; });
+          place(term, P[0][0], P[0][1], 10); term.style.height = cq(10);
+          term.style.transform = 'matrix(' + [(P[1][0] - P[0][0]) / 10, (P[1][1] - P[0][1]) / 10, (P[2][0] - P[0][0]) / 10, (P[2][1] - P[0][1]) / 10, 0, 0].map(function (v) { return v.toFixed(4); }).join(',') + ')';
+        } else term.style.display = 'none';     // 관리자 손 단말기는 화면이 이쪽을 보지 않는다 — 배지만
         term.style.zIndex = String(wz + 1);
         var tap;
         if (S.kind === 'cont') {                // 컨테이너 벽(오른쪽 앞을 본다) — 왼쪽 위를 보고 카드를 드는 그림
@@ -503,18 +509,13 @@
     var traw = t;
     t = mod(t, LOOP);
     var k = Math.floor(t / SEG), ti = t - k * SEG, prev = mod(k - 1, N);
-    // 찾는 움직임 — 지도가 한 번 옮겨 가다 엉뚱한 자리에서 멈춰 살피고(확대 창도 따로 기웃), 다시 옮겨 와 현장에 선다
+    // 찾는 움직임 — 멈추지 않고 곧장 다음 현장으로 가되, 지도는 길 옆으로 휘어 돌아가고 확대 창도 반대쪽으로 기웃했다 돌아온다
     var A = SITES[prev].term, B = SITES[k].term, dx = B[0] - A[0], dy = B[1] - A[1], dl = Math.hypot(dx, dy) || 1;
-    var sd = k % 2 ? 1 : -1, px = -dy / dl * 70 * sd, py = dx / dl * 40 * sd;       // 헛걸음 자리: 길 옆으로 비킨 곳
-    var H1 = MOVE * .34, H2 = MOVE * .56;                                            // 첫 걸음 끝 · 멈춤 끝
-    var m, side, lo = 0, zin;
-    if (ti < H1) { var e1 = inout(ti / H1); m = .5 * e1; side = e1; lo = e1; zin = 1 - Math.sin(e1 * Math.PI) * .9; }
-    else if (ti < H2) { m = .5; side = 1; lo = 1; zin = .55 + .45 * Math.sin((ti - H1) / (H2 - H1) * Math.PI); }   // 멈춰 살핀다(확대 반쯤)
-    else if (ti < MOVE) { var e2 = inout((ti - H2) / (MOVE - H2)); m = .5 + .5 * e2; side = 1 - e2; lo = 1 - e2; zin = 1 - Math.sin(e2 * Math.PI) * .9; }
-    else { m = 1; side = 0; zin = 1; }
-    var cx = A[0] + dx * m + px * side, cy = A[1] + dy * m + py * side;
-    var lx = LX - px * .9 * lo, ly = LY - py * .6 * lo;                            // 확대 창은 반대쪽으로 기웃 — 지도와 따로 움직인다
-    if (ti >= H1 && ti < H2) { var w = (ti - H1) / (H2 - H1) * Math.PI * 2; lx += Math.sin(w) * 14; ly += Math.sin(w * 2) * 6; }
+    var sd = k % 2 ? 1 : -1, px = -dy / dl * 60 * sd, py = dx / dl * 34 * sd;
+    var m = inout(ti / MOVE), arc = ti < MOVE ? Math.sin(m * Math.PI) : 0;
+    var zin = ti < MOVE ? 1 - arc * .9 : 1;                                          // 옮기는 동안 확대를 풀었다가 도착하면 다시 당긴다
+    var cx = A[0] + dx * m + px * arc, cy = A[1] + dy * m + py * arc;
+    var lx = LX - px * .8 * arc, ly = LY - py * .5 * arc;
     if (ti > MOVE && ti < MOVE + SCAN) {
       var a = (ti - MOVE) / SCAN * Math.PI * 2, e = Math.sin((ti - MOVE) / SCAN * Math.PI);
       lx += Math.cos(a) * 3 * e; ly += Math.sin(a) * 2 * e;
@@ -547,7 +548,7 @@
         var since = sj - (S.ok ? 0 : SHAKE);
         if (since >= 0) { pB = backOut(since / .45); pQ = S.ok ? clamp((since - .35) / .5) : backOut((since - .15) / .55); mo = 1; }   // 적발: 배지 뒤 빨간 빛이 잦아든다
         judging = true;
-      } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .22)); }
+      } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .35)); }
       var ph = i * 1.7;
       sitesEls[i].forEach(function (parts) {
         parts.box.classList.toggle('is-caught', mo > 0 && !S.ok);

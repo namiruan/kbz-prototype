@@ -136,8 +136,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-man{filter:drop-shadow(.15cqw .1cqw .1cqw rgba(30,60,110,.35))}
 .hx-man,.hx-term{position:absolute}
 /* 단말기는 컨테이너 그림에 벽째로 그려져 있다. 카드를 대면 그 화면만 켜진다 */
-.hx-term{border-radius:.12cqw;opacity:0;transition:opacity .15s;
-  background:#9FD0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 7.2l1.7 1.7 3.2-3.6'/%3E%3C/svg%3E") center/100% no-repeat;
+.hx-term{border-radius:.12cqw;opacity:0;transition:opacity .15s;transform-origin:0 0;
+  background:#9FD0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 7.2l1.7 1.7 3.2-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
   box-shadow:0 0 .5cqw .1cqw rgba(146,193,225,.9)}
 .hx-term.is-on{opacity:1}
 .hx-man img{display:none;width:100%;height:auto}
