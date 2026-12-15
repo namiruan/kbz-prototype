@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-world .g-zebra{fill:#FFFFFF}
 .hx-world .g-dash{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 16}
 .hx-world .g-block{fill:#FBFCFE}
-.hx-world .car{position:absolute;height:auto;filter:drop-shadow(.2cqw .2cqw .15cqw rgba(60,92,135,.2))}
+.hx-world .car{position:absolute;height:auto}
 .hx-world .car.is-flip{transform:scaleX(-1)}
 /* 그림자 — 상자 모양으로 바닥에 드리운다(스크립트가 그린다). 차는 바닥에 붙은 둥근 그늘 */
 .hx-stage .g-shd{fill:#3F6491;opacity:.22}
