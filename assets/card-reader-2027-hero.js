@@ -207,15 +207,14 @@
       if (inSite(u, v, 0) || !seen(u, v)) continue;
       // 현장 앞쪽(화면 아래) 칸에는 높은 건물을 세우지 않는다 — 현장을 가린다
       var front = inSite(u - 1, v, 0) || inSite(u, v + 1, 0) || inSite(u - 1, v + 1, 0);
-      var r = hash(u, v, 1), k = front ? (r < .55 ? 2 : 3) : (r < .4 ? 0 : r < .62 ? 1 : r < .84 ? 2 : 3);
+      // 칸마다: 건물 하나 · 빈 블록 · 나무 몇 그루 광장 · 건물 둘. 여백을 넉넉히 남긴다
+      var r = hash(u, v, 1), k = front ? (r < .5 ? 1 : 2) : (r < .38 ? 0 : r < .6 ? 1 : r < .85 ? 2 : 3);
       function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
-      if (k === 0) bld(BIG, hash(u, v, 2), u - .03, v + .03, 1.35);                       // 건물 하나
-      else if (k === 1) { bld(BIG, hash(u, v, 3), u - .18, v - .18, 1.05); bld(BIG, hash(u, v, 4), u + .18, v + .2, 1.05); }   // 건물 둘
-      else if (k === 2) {                                                                   // 빈 광장 + 나무 줄
-        for (var t = -.27; t <= .28; t += .18) { put(u - .3, v + t, 7, 30); put(u + t, v + .3, 7, 30); }
-      } else bld(LOWB, hash(u, v, 5), u, v, 1.15);                                          // 낮은 건물 하나
-      // 가로수 — 건물 블록의 앞쪽 가장자리 한 줄
-      if (k < 2) for (var q = -.27; q <= .28; q += .18) put(u + .4, v + q, 7, 26);
+      if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1.15);
+      else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
+        [-.24, 0, .24].forEach(function (t) { put(u + t, v + .3, 7, 28); });
+      } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .2, v - .2, .95); bld(BIG, hash(u, v, 4), u + .2, v + .2, .95); }
+      // k === 1: 빈 블록
     }
     return list;
   }
