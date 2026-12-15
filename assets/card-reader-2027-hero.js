@@ -443,15 +443,12 @@
     var m = div('hx-mark ' + (S.ok ? 'is-ok' : 'is-no'));
     if (S.ok) m.appendChild(img('badge-ok.webp', 231, 247, 'bdg'));
     else {
-      // 적발 — 말풍선 안에서 돈다발의 지폐가 빠져나가고 「-₩」 가 뜬다(과태료). 글자는 그림이 아니라 글로 얹어 또렷하게
+      // 적발 — 말풍선 안에 「-₩」 하나. 말풍선이 튀어나오면 글자가 위에서 툭 떨어지며 한 번 출렁인다(--q).
+      // 글자는 그림이 아니라 글로 얹어 또렷하게
       var b = div('bdg');
       b.appendChild(img('badge-won.webp', 409, 370, ''));
-      var face = div('face');
-      face.appendChild(img('cash.webp', 454, 355, 'cash'));
-      face.appendChild(img('note-1.webp', 406, 357, 'note n1'));
-      face.appendChild(img('note-2.webp', 408, 371, 'note n2'));
       var t = document.createElement('b'); t.className = 'won'; t.textContent = '-₩';
-      face.appendChild(t); b.appendChild(face); m.appendChild(b);
+      b.appendChild(t); m.appendChild(b);
     }
     marks.appendChild(m);
     return m;
@@ -498,7 +495,7 @@
       var pB = 0, pQ = 0, mo = 0, judging = false;
       if (i === k && sj >= 0) {
         var since = sj - (S.ok ? 0 : SHAKE);
-        if (since >= 0) { pB = backOut(since / .45); pQ = clamp((since - .35) / 1.1); mo = 1; }
+        if (since >= 0) { pB = backOut(since / .45); pQ = S.ok ? clamp((since - .35) / .5) : backOut((since - .15) / .55); mo = 1; }   // 적발: 「-₩」 가 떨어져 한 번 넘쳤다 선다
         judging = true;
       } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .6)); }
       var ph = i * 1.7;

@@ -197,17 +197,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-mark.is-ok .bdg{top:-6.2cqw}
 .hx-mark.is-no .bdg{position:absolute;left:-5.4cqw;top:-10.6cqw;width:10.6cqw}
 .hx-mark.is-no .bdg > img{position:static;width:100%}
-/* 말풍선 얼굴(꼬리 위 둥근 네모) — 안에서만 보이게 자른다. 왼쪽에 「-₩」, 오른쪽 돈다발에서 지폐가 위로 빠져나간다.
-   --p 말풍선이 튀어나옴, --q 지폐가 빠져나가 사라짐 (0~1) */
-.hx-mark .face{position:absolute;left:8%;top:7%;width:84%;height:66%;border-radius:22%/30%;overflow:hidden}
-.hx-mark .won{position:absolute;left:7%;top:50%;transform:translateY(-50%);
-  font-weight:800;font-size:2.8cqw;line-height:1;letter-spacing:-.04em;color:#fff;
-  text-shadow:0 .12cqw .25cqw rgba(110,20,40,.45)}
-.hx-mark .face img{position:absolute;height:auto}
-.hx-mark .cash{right:3%;bottom:10%;width:40%}
-.hx-mark .note{width:30%;opacity:calc((1 - var(--q,1)) * 2.5)}
-.hx-mark .n1{right:9%;bottom:30%;transform:translate(calc(var(--q,1) * 1.2cqw),calc(var(--q,1) * -4.6cqw)) rotate(calc(var(--q,1) * 35deg))}
-.hx-mark .n2{right:2%;bottom:26%;transform:translate(calc(var(--q,1) * 2cqw),calc(var(--q,1) * -3.6cqw)) rotate(calc(var(--q,1) * -25deg))}
+/* 「-₩」 — 말풍선 얼굴 가운데(꼬리 위). --q 가 0→1(조금 넘쳤다 돌아옴) 동안 위에서 떨어져 출렁이고 선다 */
+.hx-mark .won{position:absolute;left:0;right:0;top:37%;text-align:center;
+  font-weight:800;font-size:4.4cqw;line-height:1;letter-spacing:-.05em;color:#fff;
+  text-shadow:0 .14cqw .3cqw rgba(110,20,40,.45);
+  transform:translateY(calc(-50% - (1 - var(--q,1)) * 3cqw));opacity:calc(var(--q,1) * 4)}
 .hero-in{position:relative;pointer-events:none}
 .hero-in > *{pointer-events:auto;max-width:620px}
 
