@@ -1,110 +1,228 @@
-/* 히어로 돋보기 점검 장면 — 끝없이 도는 현장 타일
+/* 히어로 돋보기 점검 장면
    ─────────────────────────────────────────────────────────
-   현장 타일 여섯 개(없음A · 있음 · 없음B 를 두 벌)가 대각선 길 위의 자리 --s 를
-   따라 앞(0)에서 뒤(2)로 흐른다. 한 칸 움직이고(MOVE) 돋보기 밑(자리 1)에서
-   멈춰(STEP-MOVE) 판정한다. 단말기 없는 현장은 「!」 배지와 고지서, 있는 현장은
-   체크 배지. 판정은 타일이 뒤로 빠져 사라질 때까지 붙어 있고, 다시 앞에서
-   들어올 때 떼어진다 — 그래서 이음매 없이 돈다(세 칸 = 한 바퀴).
+   현장 세 곳(P0 앞 왼쪽 · P1 뒤 가운데 · P2 앞 오른쪽)이 제자리에서 저마다
+   움직인다 — 작업자가 오가고, 단말기 있는 현장은 작업자가 카드를 대 화면에
+   체크가 켜졌다 꺼진다. 돋보기가 현장을 하나씩 옮겨 다니며 살펴보고(MOVE · SCAN)
+   판정한다(JUDGE): 단말기 없는 현장은 「!」 배지와 고지서, 있는 현장은 체크 배지.
+   세 곳을 다 보면 배지가 걷히고 현장이 새 현장으로 바뀐다(SWAP). 세 바퀴가
+   한 고리이고, 마지막 바퀴 뒤에 첫 바퀴 현장으로 바뀌므로 이음매 없이 돈다.
    모든 모습은 시각 t 하나로 정해진다(frame(t)). ?t=초 를 붙이면 그 순간에 멈춘다.
-   움직임 줄이기면 HTML 에 적어 둔 한 장면이 그대로 선다. */
+   움직임 줄이기면 판정 한 순간에 멈춘다. 스크립트가 없으면 HTML 의 정지 그림이 선다.
+   자리 단위는 u — 무대 폭의 1/1000 (= .1cqw). 타일 그림 안 좌표는 그림 px 이고
+   타일은 K 배로 줄여 놓는다. */
 (function () {
   'use strict';
   var hero = document.querySelector('.hero');
   var stage = hero && hero.querySelector('.hx-stage');
   if (!stage) return;
 
-  var STEP = 3.0, MOVE = 1.1, N = 6;
-  var T0 = MOVE + 1.0;                     // 첫 화면: 없음B 가 막 적발된 뒤
   var DIR = 'images/card-reader/hero/';
-  var KINDS = [
-    { img: 'site-none-a.webp', h: 372, ok: false },
-    { img: 'site-ok.webp',     h: 365, ok: true  },
-    { img: 'site-none-b.webp', h: 370, ok: false }
+  var MOVE = .9, SCAN = .6, JUDGE = 1.1, INSPECT = MOVE + SCAN + JUDGE, SWAP = 1.2;
+  var ROUND = INSPECT * 3 + SWAP, LOOP = ROUND * 3;
+  var K = .9;                    // 타일 그림 px → u
+  var Z = 1.6;         // 렌즈 확대 배율 · 렌즈 구멍 반지름(u)
+  var LENS = { w: 398, h: 389, cx: 154.5, cy: 149, s: 1.1 };   // 렌즈 그림의 구멍 중심
+  var POS = [[-10, 372], [270, 128], [540, 372]];
+
+  // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
+  var TILES = {
+    1: { w: 426, h: 343, term: [212, 155, 1], path: [[178, 292], [318, 214]] },
+    2: { w: 425, h: 343, term: [214, 196, 1], path: [[196, 322], [300, 262]] },
+    3: { w: 426, h: 341, term: [118, 157, 0], path: [[192, 300], [330, 222]] },
+    4: { w: 427, h: 282, term: [192, 98, 1],  path: [[172, 228], [300, 158]] },
+    5: { w: 427, h: 272, term: [226, 110, 1], path: [[166, 236], [250, 190]] },
+    6: { w: 428, h: 279, term: [222, 95, 1],  path: [[168, 222], [256, 176]] }
+  };
+  // 바퀴마다 세 자리의 현장과 단말기 유무
+  var ROUNDS = [
+    { tiles: [1, 2, 3], ok: [false, true, false] },
+    { tiles: [4, 5, 6], ok: [true, false, false] },
+    { tiles: [3, 1, 2], ok: [false, false, true] }
   ];
+
   var steps = hero.querySelectorAll('.hx-steps li');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = /[?&]t=([\d.]+)/.exec(location.search);
-  if (reduce && !q) return;
 
-  function el(tag, cls, src, w, h) {
-    var e = document.createElement(tag);
+  function cq(u) { return (u * .1).toFixed(3) + 'cqw'; }
+  function img(src, w, h, cls) {
+    var e = document.createElement('img');
+    e.src = DIR + src; e.alt = ''; e.width = w; e.height = h; e.decoding = 'async';
     if (cls) e.className = cls;
-    if (src) { e.src = DIR + src; e.alt = ''; e.width = w; e.height = h; e.decoding = 'async'; }
     return e;
   }
-  // 무대를 비우고 타일 여섯 벌(바닥 · 확대 · 배지)을 새로 놓는다
-  var belts = stage.querySelectorAll('.hx-belt');
-  var marks = stage.querySelector('.hx-marks');
-  var items = [];
-  [belts[0], belts[1], marks].forEach(function (b) { b.textContent = ''; });
-  for (var i = 0; i < N; i++) {
-    var k = KINDS[i % 3], it = { kind: k, nodes: [] };
-    for (var b = 0; b < 2; b++) {
-      var site = el('div', 'hx-site');
-      site.appendChild(el('img', '', k.img, 426, k.h));
-      belts[b].appendChild(site);
-      it.nodes.push(site);
-    }
-    var mark = el('div', 'hx-mark ' + (k.ok ? 'is-ok' : 'is-no'));
-    mark.appendChild(k.ok ? el('img', 'bdg', 'badge-ok.webp', 220, 221) : el('img', 'bdg', 'badge-warn.webp', 217, 246));
-    if (!k.ok) mark.appendChild(el('img', 'ntc', 'notice.webp', 291, 270));
-    marks.appendChild(mark);
-    it.mark = mark;
-    items.push(it);
-  }
+  function div(cls) { var e = document.createElement('div'); e.className = cls; return e; }
+  function place(e, x, y, w) { e.style.left = cq(x); e.style.top = cq(y); if (w) e.style.width = cq(w); }
 
+  // ── 무대 짓기 ─────────────────────────────────────────
+  stage.textContent = '';
+  var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks');
+  var lens = img('lens.webp', LENS.w, LENS.h, 'hx-lens');
+  lens.style.width = cq(LENS.w * LENS.s);
+  zoom.appendChild(zscene);
+  stage.appendChild(scene); stage.appendChild(zoom); stage.appendChild(lens); stage.appendChild(marks);
+
+  // 현장 무리 하나 = 타일 + (단말기) + 작업자들. 바닥용 · 확대용 두 벌을 같이 움직인다
+  function buildSite(r, p) {
+    var R = ROUNDS[r], T = TILES[R.tiles[p]], ok = R.ok[p];
+    var g = { r: r, p: p, ok: ok, T: T, els: [], walkers: [], term: null, tapper: null };
+    [scene, zscene].forEach(function (layer, li) {
+      var box = div('hx-site');
+      place(box, POS[p][0], POS[p][1], T.w * K);
+      box.appendChild(img('tile-' + R.tiles[p] + '.webp', T.w, T.h, 'tile'));
+      var parts = { box: box, walkers: [] };
+      var nw = ok ? 1 : 2;
+      for (var i = 0; i < nw; i++) {
+        var w = div('hx-man');
+        w.appendChild(img('man-walk-a.webp', 115, 260, 'f0'));
+        w.appendChild(img('man-walk-b.webp', 114, 260, 'f1'));
+        w.appendChild(img('man-back.webp', 118, 261, 'f2'));
+        box.appendChild(w); parts.walkers.push(w);
+      }
+      if (ok) {
+        var tx = T.term[0], ty = T.term[1], flip = T.term[2];
+        var term = div('hx-term' + (flip ? ' is-flip' : ''));
+        term.appendChild(img('term.webp', 186, 245, 'off'));
+        term.appendChild(img('term-ok.webp', 185, 245, 'on'));
+        place(term, (tx - 26) * K, (ty - 34) * K, 52 * K);
+        term.style.zIndex = String(ty);
+        // 카드 대는 작업자: 벽 앞(오른쪽 아래 벽이면 오른쪽 아래, 왼쪽 아래 벽이면 왼쪽 아래)에 선다
+        var man = div('hx-man is-tap' + (flip ? '' : ' is-flip'));
+        man.appendChild(img('man-card.webp', 140, 258, 'f3'));
+        place(man, (flip ? tx + 18 : tx - 58) * K, (ty + 4) * K, 40 * K);
+        man.style.zIndex = String(ty + 60);
+        box.appendChild(term); box.appendChild(man);
+        parts.term = term; parts.tapper = man;
+      }
+      layer.appendChild(box);
+      g.els.push(parts);
+    });
+    var m = div('hx-mark ' + (ok ? 'is-ok' : 'is-no'));
+    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + 22);
+    m.appendChild(ok ? img('badge-ok.webp', 220, 221, 'bdg') : img('badge-warn.webp', 217, 246, 'bdg'));
+    if (!ok) m.appendChild(img('notice.webp', 291, 270, 'ntc'));
+    marks.appendChild(m);
+    g.mark = m;
+    return g;
+  }
+  var sites = [];
+  for (var r = 0; r < 3; r++) for (var p = 0; p < 3; p++) sites.push(buildSite(r, p));
+
+  // ── 시간 함수 ─────────────────────────────────────────
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function inout(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function inout(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function backOut(x) { var c = 1.7; x = clamp(x); return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
   function mod(a, n) { return ((a % n) + n) % n; }
+  function lensAt(p, r) {     // 렌즈가 멈출 곳 = 그 현장 벽 가운데
+    var T = TILES[ROUNDS[r].tiles[p]];
+    return [POS[p][0] + T.term[0] * K, POS[p][1] + T.term[1] * K + 6];
+  }
 
   var lastOn = -1;
   function frame(t) {
-    var c = Math.floor(t / STEP), f = t - c * STEP;
-    var m = f < MOVE ? inout(f / MOVE) : 1;
-    var held = f >= MOVE ? f - MOVE : -1;     // 멈춘 뒤 지난 시간 (움직이는 중이면 -1)
-    var judged = null;
-    for (var i = 0; i < N; i++) {
-      var it = items[i];
-      var s = mod(i + c + m, N) - 2;          // -2 ~ 4, 보이는 곳은 -0.8 ~ 2.8
-      var o = clamp((s + .8) / .5) * clamp((2.8 - s) / .5);
-      var z = String(Math.round(100 - s * 10));
-      it.nodes.forEach(function (n) {
-        n.style.setProperty('--s', s.toFixed(4));
-        n.style.setProperty('--o', o.toFixed(3));
-        n.style.zIndex = z;
-      });
-      var ms = it.mark.style;
-      ms.setProperty('--s', s.toFixed(4));
-      ms.setProperty('--o', o.toFixed(3));
-      ms.zIndex = z;
-      // 판정: 자리 1 에 닿은 뒤로 붙어 있다. 막 닿았으면 튀어나오는 중
-      var p = 0, qn = 0;
-      if (s >= .9999) {
-        var since = (s < 1.0001 && held >= 0) ? held : 9;
-        p = backOut((since - .15) / .45);
-        qn = clamp((since - .5) / .5);
-        if (s < 2) judged = it;
+    t = mod(t, LOOP);
+    var r = Math.floor(t / ROUND), tr = t - r * ROUND;
+    var k = Math.min(2, Math.floor(tr / INSPECT)), ti = tr - k * INSPECT;
+    var inSwap = tr >= INSPECT * 3, ts = tr - INSPECT * 3;   // 바꾸는 중 · 바꾼 뒤 지난 시간
+
+    // 돋보기: 앞 현장에서 이 현장으로 옮겨 와(MOVE) 동그랗게 살피고(SCAN) 머문다
+    var from, to, lx, ly, lift = 0;
+    if (inSwap) {
+      to = lensAt(2, r); lx = to[0]; ly = to[1]; lift = Math.sin(clamp(ts / SWAP) * Math.PI) * 26;
+    } else {
+      to = lensAt(k, r);
+      from = k === 0 ? lensAt(2, mod(r - 1, 3)) : lensAt(k - 1, r);
+      var m = inout(ti / MOVE);
+      lx = from[0] + (to[0] - from[0]) * m;
+      ly = from[1] + (to[1] - from[1]) * m - Math.sin(m * Math.PI) * 40;   // 살짝 떠서 건너간다
+      if (ti > MOVE && ti < MOVE + SCAN) {
+        var a = (ti - MOVE) / SCAN * Math.PI * 2, e = Math.sin((ti - MOVE) / SCAN * Math.PI);
+        lx += Math.cos(a) * 9 * e; ly += Math.sin(a) * 6 * e;
       }
-      ms.setProperty('--p', p.toFixed(3));
-      ms.setProperty('--q', qn.toFixed(3));
     }
-    // 돋보기는 6초 주기로 둥실 뜬다
-    stage.style.setProperty('--by', (Math.sin(t * Math.PI / 3) * 6).toFixed(2));
-    stage.style.setProperty('--br', (Math.sin(t * Math.PI / 3 + 1) * 1.2).toFixed(2));
-    var on = judged ? (judged.kind.ok ? 1 : 0) : lastOn;
+    ly -= lift;
+    var bob = Math.sin(t * 2.1) * 3;
+    ly += bob;
+    stage.style.setProperty('--lx', lx.toFixed(1));
+    stage.style.setProperty('--ly', ly.toFixed(1));
+    lens.style.left = cq(lx - LENS.cx * LENS.s);
+    lens.style.top = cq(ly - LENS.cy * LENS.s);
+    lens.style.transform = 'rotate(' + (Math.sin(t * 1.3) * 1.5).toFixed(2) + 'deg)';
+
+    var judged = null;
+    for (var i = 0; i < sites.length; i++) {
+      var g = sites[i];
+      // 이 바퀴 현장은 서 있고, 바꾸는 중에는 내려앉아 사라진다. 다음 바퀴 현장은 위에서 내려온다
+      var vis = 0, dy = 0;
+      if (g.r === r) {
+        vis = 1;
+        if (inSwap) { var d = clamp((ts - .3 - g.p * .08) / .4); vis = 1 - d; dy = d * 22; }
+      } else if (g.r === mod(r + 1, 3) && inSwap) {
+        var u = clamp((ts - .55 - g.p * .08) / .5);
+        vis = clamp(u * 2.5); dy = (1 - backOut(u)) * -46;
+      }
+      var show = vis > .001;
+      // 판정 배지 — 이 바퀴에서 돋보기가 지나간 현장에만 붙는다
+      var pBadge = 0, pNote = 0, mo = 0;
+      g.judging = false;
+      if (g.r === r) {
+        var since = -1;
+        if (!inSwap && g.p === k && ti >= MOVE + SCAN) since = ti - MOVE - SCAN;
+        else if (inSwap || g.p < k) since = 9;
+        if (since >= 0) {
+          pBadge = backOut(since / .45); pNote = clamp((since - .35) / .5); mo = 1;
+          if (!inSwap && g.p === k) { judged = g; g.judging = true; }
+        }
+        if (inSwap) mo = 1 - clamp(ts / .3);
+      }
+      // 현장 안의 움직임 (시각에 따라 저마다)
+      var ph = g.p * 1.7 + g.r * .9;
+      g.els.forEach(function (parts) {
+        parts.box.style.display = show ? '' : 'none';
+        if (!show) return;
+        parts.box.style.opacity = vis.toFixed(3);
+        parts.box.style.transform = 'translateY(' + cq(dy) + ')';
+        parts.walkers.forEach(function (w, wi) {
+          var P = g.T.path, per = 5.2 + wi * 1.3, x = mod(t / per + ph * .23 + wi * .47, 1);
+          var fwd = x < .5, f = fwd ? x * 2 : (1 - x) * 2;    // fwd: 뒤(B)로 · 아니면 앞(A)으로
+          f = inout(f) * .7 + f * .3;
+          var px = P[0][0] + (P[1][0] - P[0][0]) * f, py = P[0][1] + (P[1][1] - P[0][1]) * f;
+          if (wi === 1) { px += 34; py += 22; }
+          var step = Math.floor(t * 4.5 + wi) % 2;
+          w.className = 'hx-man ' + (fwd ? 'is-back' : (step ? 'is-b' : 'is-a'));
+          var hop = Math.abs(Math.sin(t * Math.PI * 4.5 + wi)) * 2.2;
+          place(w, px * K - 16, py * K - 70 - hop, 32);
+          w.style.zIndex = String(Math.round(py));
+        });
+        if (parts.term) {
+          // 카드를 댈 때마다 화면에 체크. 판정 중에는 계속 켠다
+          var c = mod(t + ph, 2.4), on = c > 1.2 && c < 1.9;
+          parts.term.classList.toggle('is-on', on || g.judging);
+          parts.tapper.style.transform = 'translateY(' + cq(c > 1 && c < 1.3 ? -2 : 0) + ')';
+        }
+      });
+      var ms = g.mark.style;
+      ms.display = mo > .001 ? '' : 'none';
+      ms.opacity = mo.toFixed(3);
+      ms.setProperty('--p', pBadge.toFixed(3));
+      ms.setProperty('--q', pNote.toFixed(3));
+    }
+    var on = judged ? (judged.ok ? 1 : 0) : lastOn;
     if (on !== lastOn && on >= 0) {
-      for (var k = 0; k < steps.length; k++) steps[k].classList.toggle('on', k === on);
+      for (var s = 0; s < steps.length; s++) steps[s].classList.toggle('on', s === on);
       lastOn = on;
     }
   }
 
+  stage.classList.add('is-live');
+  var T0 = MOVE + SCAN + .9;                       // 첫 현장이 막 적발된 순간
   if (q) { frame(T0 + parseFloat(q[1])); return; }
+  if (reduce) { frame(T0 + .6); return; }
 
   var visible = true, running = false, t = T0, last = 0;
   function tick(now) {
     if (!running) return;
-    if (last) t += Math.min(.1, (now - last) / 1000);   // 탭이 쉬다 와도 건너뛰지 않는다
+    if (last) t += Math.min(.1, (now - last) / 1000);
     last = now;
     frame(t);
     requestAnimationFrame(tick);

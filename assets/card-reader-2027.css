@@ -116,35 +116,37 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hero .lead b{font-weight:700;color:var(--ink)}
 
 /* ── 히어로 배경 · 돋보기 점검 장면 ────────────────────
-   글 오른쪽(좁은 폭에서는 글 아래)에 선다. 무대 폭을 1000 으로 보고
-   모든 자리를 cqw(무대 폭의 1%)로 잡는다 — 1u = .1cqw.
-   타일은 대각선 길 위의 자리 --s 에 놓인다: 0 앞(왼쪽 아래) · 1 돋보기 밑 · 2 뒤.
-   한 자리 = (233u, -121u). 스크립트가 --s 를 소수로 바꿔 가며 흘린다 */
+   글 오른쪽(좁은 폭에서는 글 아래)에 선다. 무대 폭을 1000u 로 보고 자리를
+   cqw(무대 폭의 1%)로 잡는다 — 1u = .1cqw. 현장 · 작업자 · 단말기 · 돋보기는
+   card-reader-2027-hero.js 가 지어 움직인다. 스크립트가 없으면 정지 그림이 선다.
+   돋보기 구멍 중심은 --lx · --ly (u) */
 .hx-stage{position:absolute;z-index:-1;pointer-events:none;container-type:inline-size;
-  width:min(40vw,640px);aspect-ratio:5/4;right:max(16px,calc(50% - 700px));top:50%;transform:translateY(-52%)}
-.hx-belt{position:absolute;inset:0;z-index:10;isolation:isolate}
-.hx-site,.hx-mark{position:absolute;left:0;top:0;width:42.6cqw;opacity:var(--o,1);
-  transform:translate(calc((54 + var(--s) * 233) * .1cqw),calc((400 - var(--s) * 121) * .1cqw))}
-.hx-site img{display:block;width:100%;height:auto}
-.s0{--s:0;z-index:30}
-.s1{--s:1;z-index:20}
-.s2{--s:2;z-index:10}
-/* 돋보기 — 렌즈 구멍 중심이 1번 자리 컨테이너 벽(522u, 439u)에 온다. --by 는 둥실 뜨는 높이 */
-.hx-lens{position:absolute;left:30cqw;top:22.4cqw;width:57.3cqw;height:auto;z-index:60;
-  transform:translateY(calc(var(--by,0) * .1cqw)) rotate(calc(var(--br,0) * 1deg));transform-origin:27% 27%}
-.hx-zoom{position:absolute;inset:0;z-index:50;
-  clip-path:circle(14.6cqw at 52.2cqw calc(43.9cqw + var(--by,0) * .1cqw));
-  background:radial-gradient(circle at 52.2cqw 43.9cqw,#fff 0,var(--ice-50) 15cqw)}
-.hx-zoom .hx-belt{transform:scale(1.45);transform-origin:52.2cqw calc(43.9cqw + var(--by,0) * .1cqw)}
+  width:min(40vw,640px);aspect-ratio:1000/720;right:max(16px,calc(50% - 700px));top:50%;transform:translateY(-52%)}
+.hx-stage img{max-width:none}
+.hx-still{position:absolute;left:0;top:0;width:100%;height:auto}
+.hx-scene{position:absolute;inset:0;isolation:isolate}
+.hx-site{position:absolute}
+.hx-site .tile{position:absolute;left:0;top:0;width:100%;height:auto;z-index:0}
+.hx-man,.hx-term{position:absolute}
+.hx-man img{display:none;width:100%;height:auto}
+.hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
+.hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
+.hx-term img{display:block;width:100%;height:auto}
+.hx-term .on{position:absolute;left:0;top:0;opacity:0}
+.hx-term.is-on .on{opacity:1}
+.hx-zoom{position:absolute;inset:0;z-index:50;background:var(--ice-50);
+  clip-path:circle(11.2cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
+.hx-zoom > .hx-scene{transform:scale(1.6);transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
+.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 38%}
 /* 판정 배지와 고지서 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 고지서 들어옴 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
-.hx-mark{height:0}
+.hx-mark{position:absolute;width:0;height:0}
 .hx-mark img{position:absolute;display:block;height:auto}
-.hx-mark .bdg{left:14.5cqw;top:-7cqw;width:11cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
+.hx-mark .bdg{left:-4cqw;top:-9cqw;width:8cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
   opacity:calc(var(--p,1) * 3)}
-.hx-mark.is-ok .bdg{top:-4cqw}
-.hx-mark .ntc{left:25.5cqw;top:-1cqw;width:9.5cqw;opacity:var(--q,1);
-  transform:translate(calc((1 - var(--q,1)) * 4cqw),calc((1 - var(--q,1)) * -6cqw)) rotate(14deg)}
+.hx-mark.is-ok .bdg{top:-8cqw}
+.hx-mark .ntc{left:2.6cqw;top:-5.2cqw;width:7cqw;opacity:var(--q,1);
+  transform:translate(calc((1 - var(--q,1)) * 3cqw),calc((1 - var(--q,1)) * -5cqw)) rotate(14deg)}
 /* 판정 칸 — 지금 돋보기 밑 현장의 칸에 .on 이 붙는다 */
 .hx-cap{position:absolute;z-index:1;right:max(24px,calc(50% - 616px));bottom:28px;
   width:min(48vw,620px);text-align:center}
@@ -327,9 +329,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 }
 @media (max-width:860px){
   /* 글이 위, 점검 장면이 아래다. 장면(5:4)과 판정 칸 몫으로 아래를 비워 둔다 */
-  .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .8 + 70px);
+  .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .72 + 96px);
     --hx-glow:radial-gradient(ellipse 70% 26% at 50% 80%,#D3E8F8 0%,rgba(211,232,248,0) 72%)}
-  .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:54px;transform:translateX(-50%)}
+  .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:74px;transform:translateX(-50%)}
   /* 지금 판정 칸 하나만 */
   .hx-cap{left:var(--pad);right:var(--pad);width:auto;bottom:16px}
   .hx-steps li{display:none}
