@@ -64,3 +64,5 @@
 - 방식 변경: 장면 전체를 한 장(A)으로 생성 → 배경판(B)·부품(C)은 A를 편집해 만듦 → 벡터 변환 → Figma에서 부품 분리.
 - 색: 일러스트 한정 보조색 Illust Peach 허용 (kbz-brand DESIGN.md).
 - `GEMINI_API_KEY` 가 없으면 Flow 로 A·B·C 를 만들어 `docs/motion/preinstall-zero-fine/source/` 에 넣는다.
+- 손은 맨손 대신 **코발트 작업 장갑**으로 바꾼다 (원본 프롬프트: `preinstall-zero-fine-prompts.md`). 부품 이름 `hand` 는 그대로 쓴다.
+- 1차 Figma 생성물(`scene/final`, `part/*`)은 쓰지 않는다.
