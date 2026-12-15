@@ -23,19 +23,25 @@
 
   // 길: 블록 사이(반 칸 자리)마다 있지는 않다 — 6칸 주기로 큰길 · 골목을 섞어 블록이 1×1 · 1×2 · 2×2 칸이 된다
   var PERIOD = 6, ROADU = { 0: 'main', 1: 'lane', 3: 'main', 4: 'lane' }, ROADV = { 0: 'lane', 2: 'main', 3: 'lane', 5: 'main' };
-  var HALF = { main: .085, lane: .05 };          // 길 반 폭(칸)
+  var HALF = { main: .11, lane: .065 };          // 길 반 폭(칸)
   function md(n, m) { return ((n % m) + m) % m; }
 
   // 현장: 칸 목록(블록 안에 맞춘다) · 단말기 유무 · 올려 둔 부품 [그림, 칸 u, 칸 v, 폭 u] ·
   // 단말기를 댈 컨테이너(부품 번호) · 작업자 길(칸). 도는 차례대로 적는다 — 이어지는 현장끼리
   // 지도가 움직이는 방향이 위 · 오른쪽 · 아래 · 왼쪽으로 바뀌게
   var SITES = [
-    { cells: [[1, 3]], ok: false, items: [['site-5', 1, 3, 150]], wall: 0, walk: [[1.25, 2.8], [.85, 3.25]] },
-    { cells: [[4, 4], [4, 5]], ok: true, items: [['site-3', 4, 4.3, 150], ['site-7', 4.1, 5.15, 78]], wall: 0, walk: [[4.3, 4.9], [4.05, 5.35]] },
-    { cells: [[8, 3], [9, 3]], ok: false, items: [['site-4', 8.3, 3, 132], ['site-10', 9.15, 2.95, 92], ['site-6', 8.9, 3.35, 96]], wall: 0, walk: [[8.75, 2.75], [9.35, 3.25]] },
-    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, items: [['site-9', 5.3, -1.55, 120], ['site-2', 5.9, -1.75, 160], ['site-5', 6.2, -1.15, 140], ['site-8', 5.35, -.95, 90]], wall: 1, walk: [[5.55, -2.15], [6.4, -1.95]] },
-    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, items: [['site-1', 2.85, 1.05, 150], ['site-7', 2.05, 2.1, 74], ['site-8', 2.2, 1.55, 80]], wall: 0, walk: [[2.4, .8], [3.25, .75]] },
-    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, items: [['site-2', -3.2, 1.6, 158], ['site-6', -3.9, .95, 96], ['site-10', -2.85, .95, 90]], wall: 0, walk: [[-3.75, 1.35], [-3.3, .75]] }
+    { cells: [[1, 3]], ok: false, wall: 0, walk: [[1.25, 2.8], [.85, 3.25]],
+      items: [['site-5', 1, 3, 150], ['site-8', .74, 3.26, 70], ['site-10', 1.27, 3.27, 70], ['site-7', .72, 2.78, 58]] },
+    { cells: [[4, 4], [4, 5]], ok: true, wall: 0, walk: [[4.3, 4.9], [4.05, 5.35]],
+      items: [['site-3', 4, 4.3, 150], ['site-7', 4.1, 5.15, 78], ['site-9', 3.75, 5.3, 110], ['site-10', 4.27, 5.32, 78], ['site-8', 3.74, 4.02, 70]] },
+    { cells: [[8, 3], [9, 3]], ok: false, wall: 0, walk: [[8.75, 2.75], [9.35, 3.25]],
+      items: [['site-4', 8.3, 3, 132], ['site-10', 9.15, 2.95, 92], ['site-6', 8.9, 3.35, 96], ['site-9', 9.27, 3.3, 100], ['site-7', 7.76, 2.76, 62], ['site-8', 7.78, 3.25, 72]] },
+    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, wall: 1, walk: [[5.55, -2.15], [6.4, -1.95]],
+      items: [['site-9', 5.3, -1.55, 120], ['site-2', 5.9, -1.75, 160], ['site-5', 6.2, -1.15, 140], ['site-8', 5.35, -.95, 90], ['site-7', 6.3, -2.25, 70], ['site-10', 4.78, -1.7, 80], ['site-1', 4.8, -2.3, 118]] },
+    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, wall: 0, walk: [[2.4, .8], [3.25, .75]],
+      items: [['site-1', 2.85, 1.05, 150], ['site-7', 2.05, 2.1, 74], ['site-8', 2.2, 1.55, 80], ['site-9', 1.78, 2.3, 105], ['site-10', 2.3, .74, 80], ['site-4', 1.8, 1.02, 110]] },
+    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, wall: 0, walk: [[-3.75, 1.35], [-3.3, .75]],
+      items: [['site-2', -3.2, 1.6, 158], ['site-6', -3.9, .95, 96], ['site-10', -2.85, .95, 90], ['site-9', -3.25, 2.32, 105], ['site-7', -4.22, 1.26, 64], ['site-8', -2.76, 2.1, 78]] }
   ];
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
@@ -56,6 +62,9 @@
   // 빛은 모든 부품이 왼쪽에서 받는다. 반대로 칠해진 그림은 늘 뒤집어 쓰고, 나머지는 뒤집지 않는다
   var LITR = { 4: 1, 20: 1, 21: 1, 24: 1, 25: 1 };
   var TREE = { 7: .45, 19: .4, 21: .7, 22: .6, 23: .35, 24: .55, 25: .8, 28: .3 };   // 나무 · 크레인처럼 바닥이 좁은 부품
+  // 블록 채우기 — 칸마다 배치 하나: 큰 건물 하나 · 건물 넷 · 건물 둘 + 나무 · 공원. 앞쪽 가장자리엔 가로수
+  // 레퍼런스처럼 단순한 상자형 건물 · 둥근 나무만 쓴다(집 · 창고 · 자재 같은 잔부품은 지도에 두지 않는다)
+  var BIG = [2, 11, 14, 1, 16, 17, 18], LOWB = [1, 4, 17, 18], TREE1 = [7], TREEG = [24, 6];
   var TALL = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 28];           // 현장 바로 옆에는 세우지 않는다
   var LOW = [5, 6, 7, 10, 19, 20, 21, 22, 23, 24, 25, 29, 30];
 
@@ -72,7 +81,7 @@
   function div(cls) { var e = document.createElement('div'); e.className = cls; return e; }
   // 그림자 — 빛은 왼쪽 앞 위에서. 부품을 바닥 마름모 × 높이의 상자로 보고, 그 상자가 바닥에 드리우는
   // 그림자(마름모와 오른쪽 뒤로 밀린 마름모를 잇는 모양)를 지도 위에 그린다. 가장자리는 살짝 흐리게
-  var SHDIR = [E2[0], E2[1]], SHLEN = .75;
+  var SHDIR = [E2[0], E2[1]], SHLEN = .85;
   function hull(pts) {
     pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
     function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
@@ -144,25 +153,28 @@
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + lit + '"/><stop offset=".47" stop-color="' + lit + '"/><stop offset=".53" stop-color="' + shade + '"/><stop offset="1" stop-color="' + shade + '"/></linearGradient>';
   }
   function mapSVG() {
-    // 빛은 왼쪽 위에서 — 옆면은 왼쪽 앞면이 밝고 오른쪽 앞면이 그늘진다(앞 모서리에서 갈린다).
-    // 윗면은 빛 쪽(왼쪽 위)이 조금 더 밝다. 블록 발치에는 부드러운 접지 그늘
-    var h = '<defs>' + FACE('hxSide', '#E9F0F7', '#CCDBEA') + FACE('hxPSide', '#B4CFE8', '#86ABD3') +
-      '<linearGradient id="hxTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F7FB"/></linearGradient>' +
-      '<linearGradient id="hxPTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#DCEBF8"/><stop offset="1" stop-color="#C3DAEF"/></linearGradient>' +
-      '<filter id="hxSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#4F729B" flood-opacity=".16"/></filter></defs>';
-    h += '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
-    var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', side = '', top = '';
+    var h = '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
+    var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', top = '', zebra = '';
     for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
       var u0 = eu[i][0] + HALF[eu[i][1]], u1 = eu[i + 1][0] - HALF[eu[i + 1][1]];
       var v0 = ev[j][0] + HALF[ev[j][1]], v1 = ev[j + 1][0] - HALF[ev[j + 1][1]];
-      walk += rr('g-walk', u0, v0, u1, v1, .16);
-      side += rr('g-side', u0 + .05, v0 + .05, u1 - .05, v1 - .05, .12);
-      top += rr('g-block', u0 + .05, v0 + .05, u1 - .05, v1 - .05, .12);
+      walk += rr('', u0, v0, u1, v1, .1);
+      top += rr('', u0 + .06, v0 + .06, u1 - .06, v1 - .06, .08);
     }
-    h += '<g transform="' + ISO + '">' + walk + '</g>';
+    // 횡단보도 — 큰길끼리 만나는 곳마다 네 갈래
+    eu.forEach(function (a) { ev.forEach(function (b) {
+      if (a[1] !== 'main' || b[1] !== 'main') return;
+      var U = a[0], V = b[0], hu = HALF.main, n, q;
+      for (n = 0; n < 5; n++) {
+        q = -hu + .012 + n * (2 * hu - .02) / 5;
+        zebra += rr('', U + q, V + hu + .03, U + q + .018, V + hu + .1, 0) + rr('', U + q, V - hu - .1, U + q + .018, V - hu - .03, 0);
+        zebra += rr('', U + hu + .03, V + q, U + hu + .1, V + q + .018, 0) + rr('', U - hu - .1, V + q, U - hu - .03, V + q + .018, 0);
+      }
+    }); });
+    h += '<g class="g-walk" transform="' + ISO + '">' + walk + '</g><g class="g-block" transform="' + ISO + '">' + top + '</g><g class="g-zebra" transform="' + ISO + '">' + zebra + '</g>';
     edges(ROADU, B0, B1).forEach(function (e) { if (e[1] === 'main') h += '<polyline class="g-dash" points="' + P(e[0], B0) + ' ' + P(e[0], B1) + '"/>'; });
     edges(ROADV, B0, B1).forEach(function (e) { if (e[1] === 'main') h += '<polyline class="g-dash" points="' + P(B0, e[0]) + ' ' + P(B1, e[0]) + '"/>'; });
-    return h + '<g filter="url(#hxSoft)"><g transform="translate(0 5) ' + ISO + '">' + side + '</g><g transform="' + ISO + '">' + top + '</g></g>';
+    return h;
   }
   // 달리는 차 — 큰길마다 두 차로. 그림이 모두 앞쪽(화면 아래)을 보고 있어 아래로 내려오는 방향으로만 달린다:
   // u 쪽 큰길은 v 가 줄어드는 쪽(왼쪽 아래), v 쪽 큰길은 u 가 느는 쪽(오른쪽 아래, 그림을 뒤집는다).
@@ -180,37 +192,46 @@
   // 카메라가 지나는 곳 둘레만 부품을 세운다(보이지 않는 곳까지 세우면 그림이 수천 장이 된다)
   var VIEW = (function () {
     var xs = SITES.map(function (S) { return S.term[0]; }), ys = SITES.map(function (S) { return S.term[1]; });
-    return [Math.min.apply(0, xs) - 1000, Math.max.apply(0, xs) + 700, Math.min.apply(0, ys) - 950, Math.max.apply(0, ys) + 900];
+    return [Math.min.apply(0, xs) - 720, Math.max.apply(0, xs) + 580, Math.min.apply(0, ys) - 1060, Math.max.apply(0, ys) + 640];
   })();
   function seen(u, v) { var p = iso(u, v); return p[0] > VIEW[0] && p[0] < VIEW[1] && p[1] > VIEW[2] && p[1] < VIEW[3]; }
+  function nearTerm(sp) {
+    for (var i = 0; i < N; i++) if (Math.abs(sp.x + sp.w / 2 - SITES[i].term[0]) < 260 && Math.abs(sp.base - SITES[i].term[1]) < 300) return true;
+    return false;
+  }
+  function pick(a, h) { return a[Math.floor(h * a.length) % a.length]; }
   function cityProps() {
     var list = [];
+    function put(u, v, id, w) { list.push([u, v, id, w / CITY[id][2], !!LITR[id]]); }
     for (var u = B0; u <= B1; u++) for (var v = B0; v <= B1; v++) {
       if (inSite(u, v, 0) || !seen(u, v)) continue;
-      var near = inSite(u, v, 1), r = hash(u, v, 1);
-      var n = r < .1 ? 0 : r < .5 ? 1 : r < .82 ? 2 : 3, OFF = n === 1 ? [[0, 0]] : [[-.2, .2], [.2, -.18], [.18, .2]];
-      for (var i = 0; i < n; i++) {
-        var pool = near || i === 2 ? LOW : (hash(u, v, 7 + i) < .55 ? TALL : LOW);
-        var id = pool[Math.floor(hash(u, v, 10 + i) * pool.length)], jit = (hash(u, v, 20 + i) - .5) * .08;
-        list.push([u + OFF[i][0] + jit, v + OFF[i][1] - jit, id, n > 1 ? .8 : 1, !!LITR[id]]);
-      }
+      // 현장 앞쪽(화면 아래) 칸에는 높은 건물을 세우지 않는다 — 현장을 가린다
+      var front = inSite(u - 1, v, 0) || inSite(u, v + 1, 0) || inSite(u - 1, v + 1, 0);
+      var r = hash(u, v, 1), k = front ? (r < .55 ? 2 : 3) : (r < .4 ? 0 : r < .62 ? 1 : r < .84 ? 2 : 3);
+      function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
+      if (k === 0) bld(BIG, hash(u, v, 2), u - .03, v + .03, 1.35);                       // 건물 하나
+      else if (k === 1) { bld(BIG, hash(u, v, 3), u - .18, v - .18, 1.05); bld(BIG, hash(u, v, 4), u + .18, v + .2, 1.05); }   // 건물 둘
+      else if (k === 2) {                                                                   // 빈 광장 + 나무 줄
+        for (var t = -.27; t <= .28; t += .18) { put(u - .3, v + t, 7, 30); put(u + t, v + .3, 7, 30); }
+      } else bld(LOWB, hash(u, v, 5), u, v, 1.15);                                          // 낮은 건물 하나
+      // 가로수 — 건물 블록의 앞쪽 가장자리 한 줄
+      if (k < 2) for (var q = -.27; q <= .28; q += .18) put(u + .4, v + q, 7, 26);
     }
     return list;
   }
-  // 현장 판: 칸 모양대로(ㄱ자 · 긴 네모 · 네모) 도톰한 하늘색 판. 이웃한 칸 사이는 이어 붙인다
+  // 현장 바닥: 칸 모양대로(ㄱ자 · 긴 네모 · 네모) 색만 바꾼다
   function plateSVG(S) {
-    // 칸마다 둥근 네모를 깔되, 이웃한 칸 쪽으로는 넉넉히 겹쳐 이음매 없이 한 판(ㄱ자 · 긴 네모)이 되게 한다
-    var set = {}, m = .38, r = .1, ov = .25, rects = '';
+    // 현장은 바닥 색만 바꾼다(입체 판 없음): 테두리 띠 위에 옅은 하늘색. 이웃 칸 쪽은 겹쳐 이음매가 없다
+    var set = {}, m = .42, r = .08, ov = .25, ring = '', fill = '';
     S.cells.forEach(function (c) { set[c[0] + ',' + c[1]] = 1; });
     S.cells.forEach(function (c) {
       var u = c[0], v = c[1];
       var u0 = u - (set[(u - 1) + ',' + v] ? .5 + ov : m), u1 = u + (set[(u + 1) + ',' + v] ? .5 + ov : m);
       var v0 = v - (set[u + ',' + (v - 1)] ? .5 + ov : m), v1 = v + (set[u + ',' + (v + 1)] ? .5 + ov : m);
-      rects += '<rect x="' + u0.toFixed(3) + '" y="' + v0.toFixed(3) + '" width="' + (u1 - u0).toFixed(3) + '" height="' + (v1 - v0).toFixed(3) + '" rx="' + r + '"/>';
+      ring += rr('', u0, v0, u1, v1, r);
+      fill += rr('', u0 + .03, v0 + .03, u1 - .03, v1 - .03, r * .7);
     });
-    var side = '', k;
-    for (k = 11; k >= 1; k -= 2) side += '<g transform="translate(0 ' + k + ') ' + ISO + '">' + rects + '</g>';
-    return '<g class="p-side" fill="url(#hxPSide)">' + side + '</g><g class="p-top" fill="#D2E5F5" transform="' + ISO + '">' + rects + '</g>';
+    return '<g class="p-ring" transform="' + ISO + '">' + ring + '</g><g class="p-top" transform="' + ISO + '">' + fill + '</g>';
   }
   function svgEl(cls, html) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -234,6 +255,7 @@
     world.appendChild(svgEl('g-map', MAP + SHMAP));
     PROPS.forEach(function (pr) {
       var C = CITY[pr[2]], s = spot(pr[2], pr[0], pr[1], C[2] * pr[3]);
+      if (layer === zscene && !nearTerm(s)) return;   // 확대 창에는 현장 둘레만 보인다
       var e = img('city-' + pr[2] + '.webp', C[0], C[1], 'prop' + (pr[4] ? ' is-flip' : ''));
       place(e, s.x, s.y, s.w);
       e.style.zIndex = String(Math.round(s.base + 3000));
