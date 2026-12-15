@@ -5,4 +5,5 @@
 
 | 페이지 | 상태 |
 |---|---|
-| `preinstall-zero-fine` | 3단계(정리)까지. 사용자 손보기 대기 |
+| `preinstall-zero-fine` | v2 — 3단계(정리)까지. 사용자 손보기 대기 |
+| `preinstall-zero-fine (v1 평면 — 폐기)` | 폐기. 참고용으로 남김 |
