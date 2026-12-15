@@ -30,7 +30,10 @@
   // 지도: 바퀴가 바뀔 때 지도 전체가 오른쪽에서 왼쪽으로 흘러가 다음 동네로 넘어간다(PAN 칸씩).
   // 세 바퀴면 (6,6) 칸 — 지도 무늬는 그 주기로 되풀이되므로 고리의 이음매가 보이지 않는다
   var PAN = 2, PERIOD = 6, PANX = (E1[0] + E2[0]) * GRID * PAN;   // 한 바퀴에 지도가 흐르는 거리(u)
-  var GX = 1000, GY = 600, GW = 5000, GH = 2000;   // 지도 그림: 무대 (0,0) = 그림 (GX,GY)
+  var GX = 1000, GY = 600, GW = 5000, GH = 2000;
+  // 지도 부품(city-N): 그림 크기(px) · 지도에서의 폭(u) 그림 크기(px) · 지도에서의 폭(u)
+  var PROPS = { 1: [214, 228, 118], 2: [144, 290, 80], 3: [221, 280, 122], 4: [234, 218, 130], 5: [206, 198, 98],
+                6: [222, 227, 104], 7: [113, 165, 50], 8: [180, 146, 52], 9: [180, 146, 52], 10: [209, 219, 96] };   // 지도 그림: 무대 (0,0) = 그림 (GX,GY)
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
   var TILES = {
@@ -43,14 +46,20 @@
   };
   // 바퀴마다 세 자리의 현장과 단말기 유무
   var ROUNDS = [
-    { tiles: [1, 2, 3], ok: [false, true, false] },
-    { tiles: [4, 5, 6], ok: [true, false, false] },
-    { tiles: [3, 1, 2], ok: [false, false, true] }
+    { tiles: [1, 2, 3], ok: [false, true, false], sc: [1.12, .84, 1] },
+    { tiles: [4, 5, 6], ok: [true, false, false], sc: [.88, 1.14, .96] },
+    { tiles: [3, 1, 2], ok: [false, false, true], sc: [.94, 1.06, .82] }
   ];
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = /[?&]t=([\d.]+)/.exec(location.search);
 
+  // 현장마다 크기가 다르다(sc). 받침 가운데를 중심으로 키우고 줄인다 — 현장 안 점(상자 기준 lx,ly)의 무대 자리
+  function sitePt(p, r, lx, ly) {
+    var T = TILES[ROUNDS[r].tiles[p]], s = ROUNDS[r].sc[p];
+    var cx = POS[p][0] + PLATE[0] * K, cy = POS[p][1] + oy(T) + PLATE[1] * K;
+    return [cx + (lx - PLATE[0] * K) * s, cy + (ly - PLATE[1] * K) * s];
+  }
   function oy(T) { return (PLATE[1] - T.cy) * K; }   // 받침 높이가 다른 타일도 같은 블록에 앉힌다
   function cq(u) { return (u * .1).toFixed(3) + 'cqw'; }
   function img(src, w, h, cls) {
@@ -75,7 +84,7 @@
   var MAP = null;
   function hash(a, b, c) { var x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); }
   function mapSVG() {
-    if (MAP) return MAP;
+    if (MAP) return MAP;  // { svg, props }
     function S(a, b) { var q = iso(a, b); return (q[0] + GX).toFixed(1) + ',' + (q[1] + GY).toFixed(1); }
     function quad(u0, v0, u1, v1) { return S(u0, v0) + ' ' + S(u1, v0) + ' ' + S(u1, v1) + ' ' + S(u0, v1); }
     function lift(pts, z) { return pts.split(' ').map(function (q) { var xy = q.split(','); return xy[0] + ',' + (xy[1] - z).toFixed(1); }).join(' '); }
@@ -89,7 +98,7 @@
       if (tu) roads += '<polyline class="g-' + tu + '" points="' + S(k + .5, U0) + ' ' + S(k + .5, U1) + '"/>';
       if (tv) roads += '<polyline class="g-' + tv + '" points="' + S(U0, k + .5) + ' ' + S(U1, k + .5) + '"/>';
     }
-    h += '<g class="g-casing">' + roads + '</g><g class="g-fill">' + roads + '</g>';
+    h += '<g class="g-fill">' + roads + '</g><g class="g-dash">' + roads + '</g>';
     // 현장 자리(세 바퀴 · 주기마다)와 그 둘레에는 건물을 세우지 않는다
     function nearSite(u, v, rad) {
       for (var r = 0; r < 3; r++) for (var p = 0; p < 3; p++) {
@@ -99,44 +108,45 @@
       }
       return false;
     }
-    var lots = '', blds = [];
+    // 블록마다 현장과 같은 클레이 부품(건물 · 나무 · 컨테이너)을 세우고, 길 위에는 가끔 차를 둔다
+    var props = [];
     for (var u = U0; u <= U1; u++) for (var v = U0; v <= U1; v++) {
       var q = iso(u, v);
-      if (q[0] < -GX - 200 || q[0] > GW - GX + 200 || q[1] < -GY - 200 || q[1] > GH - GY + 250) continue;
+      if (q[0] < -GX - 200 || q[0] > GW - GX + 200 || q[1] < -GY - 200 || q[1] > GH - GY + 300) continue;
       var key1 = u - v, key2 = md(u + v, 2 * PERIOD);       // (6,6) 만큼 옮겨도 같은 값 → 무늬가 되풀이된다
-      var r1 = hash(key1, key2, 1), r2 = hash(key1, key2, 2), r3 = hash(key1, key2, 3);
-      // 필지 선
-      lots += '<polygon class="g-lot" points="' + quad(u - .42, v - .42, u + .42, v + .42) + '"/>';
-      if (r1 > .5) lots += '<polyline class="g-lot" points="' + S(u, v - .42) + ' ' + S(u, v + .42) + '"/>';
-      if (nearSite(u, v, 0)) continue;
-      var tall = !nearSite(u, v, 1);                         // 현장 바로 옆은 낮은 건물만
-      var nb = r2 < .12 ? 0 : r2 < .55 ? 1 : r2 < .85 ? 2 : 3;
-      for (var i = 0; i < nb; i++) {
-        var rr = hash(key1, key2, 10 + i), rs = hash(key1, key2, 20 + i), rh = hash(key1, key2, 30 + i);
-        var su = .16 + rr * .22, sv = .15 + rs * .2;
-        var OFF = [[-.18, .18], [.2, -.16], [.18, .2]], cu = u + OFF[i][0] * (r3 > .5 ? 1 : -1), cv = v + OFF[i][1];
-        var z = (tall ? 12 + Math.pow(rh, 2) * 70 : 8 + rh * 14) * KS;
-        blds.push([cu - su / 2, cv - sv / 2, cu + su / 2, cv + sv / 2, z]);
+      var r2 = hash(key1, key2, 2), r3 = hash(key1, key2, 3);
+      if (!nearSite(u, v, 0)) {
+        var low = nearSite(u, v, 1);                         // 현장 바로 옆은 낮은 것만
+        var pool = low ? [5, 6, 7, 10, 7, 6] : [1, 2, 3, 4, 5, 6, 7, 10, 1, 3, 6, 2];
+        var nb = r2 < .12 ? 0 : r2 < .55 ? 1 : r2 < .85 ? 2 : 3;
+        var OFF = [[0, 0], [-.22, .2], [.22, -.2]];
+        if (nb === 1) OFF = [[0, 0]];
+        for (var i = 0; i < nb; i++) {
+          var id = pool[Math.floor(hash(key1, key2, 10 + i) * pool.length)];
+          var o = OFF[i % OFF.length], jit = (hash(key1, key2, 20 + i) - .5) * .1;
+          props.push([u + o[0] + jit, v + o[1] - jit, id, nb > 1 ? .82 : 1]);
+        }
       }
+      // 차 — 큰길 위 블록 모서리 쪽
+      if (r3 > .78 && ROADU[md(u, PERIOD)] === 'main') props.push([u + .5, v + (r3 - .9) * 2, r3 > .89 ? 9 : 8, 1]);
     }
-    h += '<g>' + lots + '</g>';
-    blds.sort(function (a, b) { return (a[2] - a[1]) - (b[2] - b[1]); });   // 뒤(위)에서 앞(아래)으로
-    blds.forEach(function (b) {
-      var u0 = b[0], v0 = b[1], u1 = b[2], v1 = b[3], z = b[4];
-      h += '<polygon class="g-shadow" points="' + S(u0, v0) + ' ' + S(u1, v0) + ' ' + S(u1 + z / GRID * .9, v0 + z / GRID * .2) + ' ' + S(u0 + z / GRID * .9, v0 + z / GRID * .2) + '"/>';
-      h += '<polygon class="g-wl" points="' + S(u0, v0) + ' ' + S(u1, v0) + ' ' + lift(S(u1, v0), z) + ' ' + lift(S(u0, v0), z) + '"/>';
-      h += '<polygon class="g-wr" points="' + S(u1, v0) + ' ' + S(u1, v1) + ' ' + lift(S(u1, v1), z) + ' ' + lift(S(u1, v0), z) + '"/>';
-      h += '<polygon class="g-roof" points="' + lift(quad(u0, v0, u1, v1), z) + '"/>';
-    });
-    MAP = h;
-    return h;
+    props.sort(function (a, b) { return (a[0] - a[1]) - (b[0] - b[1]); });   // 뒤(위)에서 앞(아래)으로
+    MAP = { svg: h, props: props };
+    return MAP;
   }
   function ground() {
-    var g = div('hx-ground'), gin = div('hx-gin');
+    var g = div('hx-ground'), gin = div('hx-gin'), M = mapSVG();
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 ' + GW + ' ' + GH);
-    svg.innerHTML = mapSVG();
-    gin.appendChild(svg); g.appendChild(gin);
+    svg.innerHTML = M.svg;
+    gin.appendChild(svg);
+    M.props.forEach(function (pr) {
+      var P = PROPS[pr[2]], w = P[2] * pr[3], hh = w * P[1] / P[0], q = iso(pr[0], pr[1]);
+      var e = img('city-' + pr[2] + '.webp', P[0], P[1], 'prop');
+      place(e, q[0] + GX - w / 2, q[1] + GY - hh + w * .22, w);    // 밑면 앞쪽이 그 자리에 오게
+      gin.appendChild(e);
+    });
+    g.appendChild(gin);
     g.gin = gin;
     return g;
   }
@@ -147,6 +157,7 @@
     var g = { r: r, p: p, ok: ok, T: T, els: [], walkers: [], term: null, tapper: null };
     [scene, zscene].forEach(function (layer, li) {
       var box = div('hx-site');
+      box.style.transformOrigin = cq(PLATE[0] * K) + ' ' + cq(PLATE[1] * K);
       place(box, POS[p][0], POS[p][1] + oy(T), T.w * K);
       box.style.zIndex = String(Math.round(POS[p][1] + PLATE[1] * K));
       box.appendChild(img('tile-' + R.tiles[p] + '.webp', T.w, T.h, 'tile'));
@@ -178,7 +189,8 @@
       g.els.push(parts);
     });
     var m = div('hx-mark ' + (ok ? 'is-ok' : 'is-no'));
-    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + oy(T) + 22 * KS);
+    var mp = sitePt(p, r, T.w * K / 2, 22 * KS);
+    place(m, mp[0], mp[1]);
     m.appendChild(ok ? img('badge-ok.webp', 231, 247, 'bdg') : img('badge-warn.webp', 248, 265, 'bdg'));
     marks.appendChild(m);
     g.mark = m;
@@ -194,7 +206,7 @@
   function mod(a, n) { return ((a % n) + n) % n; }
   function lensAt(p, r) {     // 렌즈가 멈출 곳 = 그 현장 벽 가운데
     var T = TILES[ROUNDS[r].tiles[p]];
-    return [POS[p][0] + T.term[0] * K, POS[p][1] + oy(T) + T.term[1] * K + 6];
+    return sitePt(p, r, T.term[0] * K, T.term[1] * K + 6);
   }
 
   function frame(t) {
@@ -239,7 +251,7 @@
       var g = sites[i];
       // 현장은 지도와 함께 흐른다 — 이 바퀴 현장 기준으로 몇 바퀴 떨어졌는지(dd)만큼 옆에 있다
       var dd = g.r - cam; dd -= 3 * Math.round(dd / 3);
-      var sx = dd * PANX, cx = POS[g.p][0] + g.T.w * K / 2 + sx;
+      var sx = dd * PANX, cx = sitePt(g.p, g.r, g.T.w * K / 2, 0)[0] + sx;
       // 다른 바퀴 현장은 지도가 흐를 때만 보이고, 글 쪽(왼쪽)으로 나가면 지도처럼 녹아 사라진다
       var vis = Math.abs(dd) < .999 ? clamp((cx - 40) / 260) : 0;
       var show = vis > .001;
@@ -261,7 +273,7 @@
       g.els.forEach(function (parts) {
         parts.box.style.display = show ? '' : 'none';
         if (!show) return;
-        parts.box.style.transform = 'translateX(' + cq(sx) + ')';
+        parts.box.style.transform = 'translateX(' + cq(sx) + ') scale(' + ROUNDS[g.r].sc[g.p] + ')';
         parts.box.style.opacity = vis.toFixed(3);
         // 판정이 난 현장은 받침이 빨갛게(적발) · 파랗게(통과) 빛난다
         parts.box.classList.toggle('is-caught', mo > 0 && !g.ok);
