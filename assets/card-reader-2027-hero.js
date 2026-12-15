@@ -114,8 +114,17 @@
   function rr(cls, u0, v0, u1, v1, r) {
     return '<rect class="' + cls + '" x="' + u0.toFixed(3) + '" y="' + v0.toFixed(3) + '" width="' + (u1 - u0).toFixed(3) + '" height="' + (v1 - v0).toFixed(3) + '" rx="' + r + '"/>';
   }
+  function FACE(id, lit, shade) {
+    // 칸 좌표 상자 기준: v0 쪽 모서리(왼쪽 앞) t∈[0,.5], u1 쪽 모서리(오른쪽 앞) t∈[.5,1]
+    return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + lit + '"/><stop offset=".47" stop-color="' + lit + '"/><stop offset=".53" stop-color="' + shade + '"/><stop offset="1" stop-color="' + shade + '"/></linearGradient>';
+  }
   function mapSVG() {
-    var h = '<defs><filter id="hxSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#6F8FB3" flood-opacity=".12"/></filter></defs>';
+    // 빛은 왼쪽 위에서 — 옆면은 왼쪽 앞면이 밝고 오른쪽 앞면이 그늘진다(앞 모서리에서 갈린다).
+    // 윗면은 빛 쪽(왼쪽 위)이 조금 더 밝다. 블록 발치에는 부드러운 접지 그늘
+    var h = '<defs>' + FACE('hxSide', '#E9F0F7', '#CCDBEA') + FACE('hxPSide', '#B4CFE8', '#86ABD3') +
+      '<linearGradient id="hxTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F7FB"/></linearGradient>' +
+      '<linearGradient id="hxPTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#DCEBF8"/><stop offset="1" stop-color="#C3DAEF"/></linearGradient>' +
+      '<filter id="hxSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#4F729B" flood-opacity=".16"/></filter></defs>';
     h += '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
     var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', side = '', top = '';
     for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
@@ -177,7 +186,9 @@
       var v0 = v - (set[u + ',' + (v - 1)] ? .5 + ov : m), v1 = v + (set[u + ',' + (v + 1)] ? .5 + ov : m);
       rects += '<rect x="' + u0.toFixed(3) + '" y="' + v0.toFixed(3) + '" width="' + (u1 - u0).toFixed(3) + '" height="' + (v1 - v0).toFixed(3) + '" rx="' + r + '"/>';
     });
-    return '<g class="p-side" transform="translate(0 11) ' + ISO + '">' + rects + '</g><g class="p-top" transform="' + ISO + '">' + rects + '</g>';
+    var side = '', k;
+    for (k = 11; k >= 1; k -= 2) side += '<g transform="translate(0 ' + k + ') ' + ISO + '">' + rects + '</g>';
+    return '<g class="p-side" fill="url(#hxPSide)">' + side + '</g><g class="p-top" fill="#D2E5F5" transform="' + ISO + '">' + rects + '</g>';
   }
   function svgEl(cls, html) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

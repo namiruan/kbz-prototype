@@ -128,19 +128,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-site{position:absolute;left:0;top:0}
 /* 현장 판 — 칸 모양대로(네모 · 긴 네모 · ㄱ자) 놓인 도톰한 하늘색 판. 그 위에 현장 부품 */
 .hx-site .plate{position:absolute;overflow:visible;transition:filter .25s}
-.hx-site .p-top{fill:#CFE3F4}
-.hx-site .p-side{fill:#98BCDF}
-.hx-site .it{position:absolute;height:auto;filter:drop-shadow(1.1cqw .65cqw .35cqw rgba(52,92,145,.28))}
-.hx-site .plate{filter:drop-shadow(.8cqw .9cqw .6cqw rgba(70,105,155,.22))}
-.hx-man{filter:drop-shadow(.35cqw .25cqw .12cqw rgba(40,70,120,.3))}
+.hx-site .it{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(40,75,125,.3)) drop-shadow(.6cqw .5cqw .7cqw rgba(40,75,125,.14))}
+.hx-site .plate{filter:drop-shadow(.5cqw .7cqw .7cqw rgba(60,95,145,.22))}
+.hx-man{filter:drop-shadow(.15cqw .1cqw .1cqw rgba(30,60,110,.35))}
 .hx-man,.hx-term{position:absolute}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
 .hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
 .hx-term img{display:block;width:100%;height:auto}
 /* 판정 — 적발된 현장은 판이 빨갛게, 통과한 현장은 파랗게 빛난다 */
-.hx-site.is-caught .plate{filter:drop-shadow(0 0 .7cqw rgba(201,58,85,.9)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.5)) drop-shadow(.8cqw .9cqw .6cqw rgba(70,105,155,.22))}
-.hx-site.is-pass .plate{filter:drop-shadow(0 0 1.1cqw rgba(32,100,185,.6)) drop-shadow(.8cqw .9cqw .6cqw rgba(70,105,155,.22))}
+.hx-site.is-caught .plate{filter:drop-shadow(0 0 .7cqw rgba(201,58,85,.9)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.5)) drop-shadow(.5cqw .7cqw .7cqw rgba(60,95,145,.22))}
+.hx-site.is-pass .plate{filter:drop-shadow(0 0 1.1cqw rgba(32,100,185,.6)) drop-shadow(.5cqw .7cqw .7cqw rgba(60,95,145,.22))}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
 /* 지도 — 길 색 바닥 위에 블록마다 살짝 도톰한 흰 클레이 판, 판 위에 아주 연한 파랑 · 흰 부품.
@@ -154,12 +152,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-world .g-road{fill:#E9EFF5}
 .hx-world .g-walk{fill:#F2F6FA}
 .hx-world .g-dash{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 16}
-.hx-world .g-block{fill:#FCFDFF}
-.hx-world .g-side{fill:#E1EAF3}
-.hx-world .car{position:absolute;height:auto;filter:drop-shadow(.6cqw .45cqw .25cqw rgba(60,95,145,.26))}
+.hx-world .g-block{fill:url(#hxTop)}
+.hx-world .g-side{fill:url(#hxSide)}
+.hx-world .car{position:absolute;height:auto;filter:drop-shadow(.2cqw .2cqw .15cqw rgba(50,85,135,.3))}
 .hx-world .car.is-flip{transform:scaleX(-1)}
-/* 그림자 — 빛은 왼쪽 위에서. 모든 부품이 오른쪽 아래 바닥으로 그림자를 드리운다 */
-.hx-world .prop{position:absolute;height:auto;filter:drop-shadow(1.1cqw .65cqw .35cqw rgba(84,116,158,.27))}
+/* 조명 — 빛은 왼쪽 위에서. 면의 밝고 어두움은 그림과 바닥 판이 맡고, 부품 발치에는 짧고 부드러운 접지 그늘 */
+.hx-world .prop{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(60,92,135,.24)) drop-shadow(.6cqw .5cqw .7cqw rgba(60,92,135,.12))}
 .hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
