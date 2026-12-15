@@ -144,9 +144,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
 .hx-zoom{position:absolute;inset:0;z-index:50;background:var(--ice-50);
-  clip-path:circle(9.5cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
-.hx-zoom > .hx-scene{transform:scale(1.6);transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
-.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 36%}
+  clip-path:circle(5.9cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
+.hx-zoom > .hx-scene{transform:scale(1.45);transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
+.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 36%;
+  filter:saturate(.45) brightness(1.22) drop-shadow(0 .5cqw 1cqw rgba(7,53,122,.14));opacity:.88}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}

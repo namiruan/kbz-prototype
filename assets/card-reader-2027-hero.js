@@ -17,11 +17,11 @@
   if (!stage) return;
 
   var DIR = 'images/card-reader/hero/';
-  var MOVE = .9, SCAN = .6, JUDGE = 1.1, INSPECT = MOVE + SCAN + JUDGE, SWAP = 1.2;
+  var MOVE = 1.1, SCAN = .6, JUDGE = 1.1, INSPECT = MOVE + SCAN + JUDGE, SWAP = 1.2;
   var ROUND = INSPECT * 3 + SWAP, LOOP = ROUND * 3;
   var K = .9;                    // 타일 그림 px → u
   var Z = 1.6;         // 렌즈 확대 배율 · 렌즈 구멍 반지름(u)
-  var LENS = { w: 259, h: 294, cx: 102, cy: 107, s: 1.58 };   // 렌즈 그림의 구멍 중심
+  var LENS = { w: 259, h: 294, cx: 102, cy: 107, s: .98 };   // 렌즈 그림의 구멍 중심
   var POS = [[-10, 372], [270, 128], [540, 372]];
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
@@ -134,26 +134,26 @@
     // 돋보기: 앞 현장에서 이 현장으로 옮겨 와(MOVE) 동그랗게 살피고(SCAN) 머문다
     var from, to, lx, ly, lift = 0;
     if (inSwap) {
-      to = lensAt(2, r); lx = to[0]; ly = to[1]; lift = Math.sin(clamp(ts / SWAP) * Math.PI) * 26;
+      to = lensAt(2, r); lx = to[0]; ly = to[1]; lift = Math.sin(clamp(ts / SWAP) * Math.PI) * 10;
     } else {
       to = lensAt(k, r);
       from = k === 0 ? lensAt(2, mod(r - 1, 3)) : lensAt(k - 1, r);
       var m = inout(ti / MOVE);
       lx = from[0] + (to[0] - from[0]) * m;
-      ly = from[1] + (to[1] - from[1]) * m - Math.sin(m * Math.PI) * 40;   // 살짝 떠서 건너간다
+      ly = from[1] + (to[1] - from[1]) * m - Math.sin(m * Math.PI) * 14;   // 살짝 떠서 건너간다
       if (ti > MOVE && ti < MOVE + SCAN) {
         var a = (ti - MOVE) / SCAN * Math.PI * 2, e = Math.sin((ti - MOVE) / SCAN * Math.PI);
-        lx += Math.cos(a) * 9 * e; ly += Math.sin(a) * 6 * e;
+        lx += Math.cos(a) * 4 * e; ly += Math.sin(a) * 3 * e;
       }
     }
     ly -= lift;
-    var bob = Math.sin(t * 2.1) * 3;
+    var bob = Math.sin(t * 1.4) * 1.5;
     ly += bob;
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
     lens.style.left = cq(lx - LENS.cx * LENS.s);
     lens.style.top = cq(ly - LENS.cy * LENS.s);
-    lens.style.transform = 'rotate(' + (Math.sin(t * 1.3) * 1.5).toFixed(2) + 'deg)';
+    lens.style.transform = 'rotate(' + (Math.sin(t * 1.3) * .6).toFixed(2) + 'deg)';
 
     for (var i = 0; i < sites.length; i++) {
       var g = sites[i];
