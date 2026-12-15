@@ -15,7 +15,7 @@
   if (!stage) return;
 
   var DIR = 'images/card-reader/hero/';
-  var MOVE = .95, SCAN = .45, JUDGE = 2.1, SEG = MOVE + SCAN + JUDGE;
+  var MOVE = 2.1, SCAN = .45, JUDGE = 2.1, SEG = MOVE + SCAN + JUDGE;
   var LOUPE = 205, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
@@ -44,13 +44,13 @@
     { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, kind: 'cont', items: [['site-2', 5.95, -1.7, 64]] },
     { cells: [[1, -2], [1, -1]], ok: true, kind: 'hand', items: [['hand', 1.1, -1.4, 13.7]] },
     { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, kind: 'gate', items: [['gate', -3.5, .72, 90]] },
-    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, kind: 'port', items: [['portable', 2.55, .95, 20]] }
+    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, kind: 'port', items: [['portable', 2.55, .95, 20.45]] }
   ];
   SITES.forEach(function (S, si) { S.wall = 0; });
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
   var SPR = {
-    'site-1t': [706, 645], 'site-3t': [705, 645], 'gate-t': [459, 418], 'gate': [459, 417], 'portable': [310, 451], 'hand': [155, 269],
+    'site-1t': [706, 645], 'site-3t': [705, 645], 'gate-t': [459, 418], 'gate': [459, 417], 'portable': [317, 543], 'hand': [155, 269],
     'cx-1': [475, 398], 'cx-2': [453, 403], 'cx-3': [473, 409], 'cx-4': [486, 382], 'cx-5': [467, 488], 'cx-6': [268, 431],
     'cx-7': [324, 363], 'cx-8': [444, 315], 'cx-9': [456, 353], 'cx-10': [446, 360], 'cx-11': [457, 339], 'cx-12': [452, 357],
     'site-1': [458, 415], 'site-2': [459, 423], 'site-3': [463, 416], 'site-4': [461, 469], 'site-5': [459, 419],
@@ -58,8 +58,8 @@
   };
   var WALL = [.6, .6];
   // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
-  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .585], 'portable': [.54, .2], 'hand': [.25, .28] };
-  var TWF = { 'gate-t': .035, 'portable': .2, 'hand': .16 };       // 화면 폭(그림 폭 대비)
+  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .585], 'portable': [.538, .33], 'hand': [.25, .28] };
+  var TWF = { 'gate-t': .035, 'portable': .196, 'hand': .16 };       // 화면 폭(그림 폭 대비)
   // 작업자 그림(걷기 8장 · 카드 대기 2장 · 휴대형 들기 2장)은 모두 같은 캔버스 155×269, 발끝이 맨 아래
   var MW = 41.5 * KS, MH = MW * 269 / 155;
   var WALKV = .14;                                                 // 걷는 속도(칸/초)
@@ -67,7 +67,7 @@
   var CITY = {
     1: [449, 383, 124], 2: [243, 446, 98], 3: [221, 280, 122], 4: [234, 217, 128], 5: [424, 386, 96],
     6: [397, 448, 100], 7: [276, 397, 48], 8: [180, 145, 52], 9: [180, 146, 52], 10: [209, 218, 94],
-    11: [361, 473, 119], 12: [246, 213, 140], 13: [228, 229, 110], 14: [229, 486, 108], 15: [229, 246, 124],
+    11: [361, 473, 119], 12: [246, 213, 140], 13: [228, 229, 110], 14: [235, 541, 111], 15: [229, 246, 124],
     16: [466, 352, 223], 17: [431, 400, 154], 18: [479, 320, 250], 19: [84, 170, 46], 20: [245, 171, 112],
     21: [204, 144, 96], 22: [386, 460, 100], 23: [135, 458, 42], 24: [176, 201, 82], 25: [217, 173, 96],
     26: [188, 167, 76], 27: [170, 177, 74], 28: [160, 224, 84], 29: [177, 150, 78], 30: [145, 178, 62],
@@ -474,8 +474,11 @@
           place(tap, S.term[0] + 1, S.term[1] - 6, 12); tap.style.zIndex = String(wz + 2);
         } else {                                // 왼쪽 앞을 보는 단말기 — 오른쪽 위를 보고 카드를 드는 그림을 그 앞에
           tap = man('is-tap1', ['tap1', 'tap2']);
-          var tx = S.term[0] - .871 * MW, ty = S.term[1] - .138 * MH;
-          place(tap, tx, ty, MW); tap.style.zIndex = String(Math.round(ty + MH + 3000));
+          var tx = S.term[0] - .871 * MW, ty = S.term[1] - .138 * MH, tz;
+          if (S.kind === 'port') {                // 이동형 가방은 화면이 가운데 — 몸이 가방을 가리지 않게 왼쪽 옆에 서서 뚜껑 너머로 손을 뻗는다
+            tx -= wsp.w * .2; ty -= 1.5; tz = wz - 1;
+          } else tz = Math.round(ty + MH + 3000);
+          place(tap, tx, ty, MW); tap.style.zIndex = String(tz);
         }
         box.appendChild(term); box.appendChild(tap);
         parts.term = term; parts.tapper = tap;
@@ -488,8 +491,8 @@
   });
   var markEls = SITES.map(function (S) {
     var m = div('hx-mark ' + (S.ok ? 'is-ok' : 'is-no'));
-    // 통과 · 적발 배지는 한 장에서 함께 만든 짝 — 같은 동전 모양 · 각도 · 재질. 적발은 「-₩」(가로줄 하나)가 새겨져 있다
-    m.appendChild(img(S.ok ? 'badge-ok.webp' : 'badge-won.webp', S.ok ? 409 : 411, S.ok ? 422 : 424, 'bdg'));
+    // 통과 · 적발 배지는 한 장에서 함께 만든 짝 — 같은 말풍선 모양 · 각도 · 재질, 기호도 같은 크기 · 굵기. 적발은 「-₩」(가로줄 하나)
+    m.appendChild(img(S.ok ? 'badge-ok.webp' : 'badge-won.webp', S.ok ? 408 : 412, S.ok ? 415 : 416, 'bdg'));
     marks.appendChild(m);
     return m;
   });
@@ -500,11 +503,18 @@
     var traw = t;
     t = mod(t, LOOP);
     var k = Math.floor(t / SEG), ti = t - k * SEG, prev = mod(k - 1, N);
-    // 지도: 앞 현장에서 이 현장으로 빠르게 옮겨 와 확대 창 아래에 멈춘다
-    var m = inout(ti / MOVE), A = SITES[prev].term, B = SITES[k].term;
-    var cx = A[0] + (B[0] - A[0]) * m, cy = A[1] + (B[1] - A[1]) * m;
-    var zin = ti < MOVE ? 1 - Math.sin(m * Math.PI) : 1;      // 옮기는 동안 확대를 풀었다가 도착하면 다시 당긴다
-    var lx = LX, ly = LY;
+    // 찾는 움직임 — 지도가 한 번 옮겨 가다 엉뚱한 자리에서 멈춰 살피고(확대 창도 따로 기웃), 다시 옮겨 와 현장에 선다
+    var A = SITES[prev].term, B = SITES[k].term, dx = B[0] - A[0], dy = B[1] - A[1], dl = Math.hypot(dx, dy) || 1;
+    var sd = k % 2 ? 1 : -1, px = -dy / dl * 70 * sd, py = dx / dl * 40 * sd;       // 헛걸음 자리: 길 옆으로 비킨 곳
+    var H1 = MOVE * .34, H2 = MOVE * .56;                                            // 첫 걸음 끝 · 멈춤 끝
+    var m, side, lo = 0, zin;
+    if (ti < H1) { var e1 = inout(ti / H1); m = .5 * e1; side = e1; lo = e1; zin = 1 - Math.sin(e1 * Math.PI) * .9; }
+    else if (ti < H2) { m = .5; side = 1; lo = 1; zin = .55 + .45 * Math.sin((ti - H1) / (H2 - H1) * Math.PI); }   // 멈춰 살핀다(확대 반쯤)
+    else if (ti < MOVE) { var e2 = inout((ti - H2) / (MOVE - H2)); m = .5 + .5 * e2; side = 1 - e2; lo = 1 - e2; zin = 1 - Math.sin(e2 * Math.PI) * .9; }
+    else { m = 1; side = 0; zin = 1; }
+    var cx = A[0] + dx * m + px * side, cy = A[1] + dy * m + py * side;
+    var lx = LX - px * .9 * lo, ly = LY - py * .6 * lo;                            // 확대 창은 반대쪽으로 기웃 — 지도와 따로 움직인다
+    if (ti >= H1 && ti < H2) { var w = (ti - H1) / (H2 - H1) * Math.PI * 2; lx += Math.sin(w) * 14; ly += Math.sin(w * 2) * 6; }
     if (ti > MOVE && ti < MOVE + SCAN) {
       var a = (ti - MOVE) / SCAN * Math.PI * 2, e = Math.sin((ti - MOVE) / SCAN * Math.PI);
       lx += Math.cos(a) * 3 * e; ly += Math.sin(a) * 2 * e;
@@ -537,7 +547,7 @@
         var since = sj - (S.ok ? 0 : SHAKE);
         if (since >= 0) { pB = backOut(since / .45); pQ = S.ok ? clamp((since - .35) / .5) : backOut((since - .15) / .55); mo = 1; }   // 적발: 배지 뒤 빨간 빛이 잦아든다
         judging = true;
-      } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .6)); }
+      } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .22)); }
       var ph = i * 1.7;
       sitesEls[i].forEach(function (parts) {
         parts.box.classList.toggle('is-caught', mo > 0 && !S.ok);
