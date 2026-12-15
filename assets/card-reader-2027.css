@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-stage .g-shd{fill:#3F6491;opacity:.22}
 .hx-world .car-shd{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(50,85,135,.32),rgba(50,85,135,0))}
 /* 조명 — 빛은 왼쪽 위에서. 면의 밝고 어두움은 그림과 바닥 판이 맡고, 부품 발치에는 짧고 부드러운 접지 그늘 */
-.hx-world .prop{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(60,92,135,.24)) drop-shadow(.6cqw .5cqw .7cqw rgba(60,92,135,.12))}
+.hx-world .prop{position:absolute;height:auto}
 .hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */

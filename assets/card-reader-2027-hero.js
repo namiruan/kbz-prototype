@@ -385,7 +385,7 @@
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
     stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
-    stage.style.setProperty('--lz', (1.15 + .8 * zin).toFixed(3));
+    stage.style.setProperty('--lz', (1.3 + 1.3 * zin).toFixed(3));
 
     ROUTES.forEach(function (R, ri) {
       var f = mod(traw * CARSPD / Math.abs(R.b - R.a) + R.ph, 1), along = R.a + (R.b - R.a) * f;
