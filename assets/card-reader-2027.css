@@ -198,8 +198,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-mark.is-no .bdg{position:absolute;left:-5.4cqw;top:-10.6cqw;width:10.6cqw}
 .hx-mark.is-no .bdg > img{position:static;width:100%}
 /* 「-₩」 — 말풍선 얼굴 가운데(꼬리 위). --q 가 0→1(조금 넘쳤다 돌아옴) 동안 위에서 떨어져 출렁이고 선다 */
-.hx-mark .won{position:absolute;left:18%;width:64%;top:37%;
-  filter:drop-shadow(0 .14cqw .25cqw rgba(110,20,40,.45));
+.hx-mark .won{position:absolute;left:15%;width:70%;top:38%;
   transform:translateY(calc(-50% - (1 - var(--q,1)) * 3cqw));opacity:calc(var(--q,1) * 4)}
 .hx-mark .won svg{display:block;width:100%;height:auto}
 .hero-in{position:relative;pointer-events:none}

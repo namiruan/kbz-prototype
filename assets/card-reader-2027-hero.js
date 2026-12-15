@@ -447,10 +447,18 @@
       // 기호는 그림이 아니라 선(SVG)으로 얹어 또렷하게
       var b = div('bdg');
       b.appendChild(img('badge-won.webp', 409, 370, ''));
-      // 글꼴의 ₩ 는 가로줄이 둘이다 — 가로줄 하나인 「-₩」 를 선으로 그린다
+      // 글꼴의 ₩ 는 가로줄이 둘이다 — 가로줄 하나인 「-₩」 를 선으로 그린다. 체크 배지처럼 도톰한 입체로:
+      // 그림자 · 옆면(아래로 밀린 같은 선) · 윗면(위가 밝은 그러데이션) · 왼쪽 위 하이라이트를 겹친다
+      var G = '<path d="M5 33H16"/><path d="M40 13L53 51L67 23L81 51L94 13"/><path d="M36 33H98"/>';
       var t = document.createElement('span'); t.className = 'won';
-      t.innerHTML = '<svg viewBox="0 0 96 56" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M6 29H18"/><path d="M40 9L51 47L62 17L73 47L84 9"/><path d="M36 28H88"/></svg>';
+      t.innerHTML = '<svg viewBox="0 0 104 66" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<defs><linearGradient id="hxWon" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="58"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#FCEFF2"/><stop offset="1" stop-color="#EDCCD5"/></linearGradient>' +
+        '<linearGradient id="hxWonH" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="58"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+        '<filter id="hxWonS" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' +
+        '<g stroke="rgba(90,8,30,.45)" stroke-width="14" filter="url(#hxWonS)" transform="translate(1.5 5)">' + G + '</g>' +
+        '<g stroke="#D7A9B7" stroke-width="14" transform="translate(.5 3)">' + G + '</g>' +
+        '<g stroke="url(#hxWon)" stroke-width="14">' + G + '</g>' +
+        '<g stroke="url(#hxWonH)" stroke-width="6" transform="translate(-.6 -1.4)">' + G + '</g></svg>';
       b.appendChild(t); m.appendChild(b);
     }
     marks.appendChild(m);
