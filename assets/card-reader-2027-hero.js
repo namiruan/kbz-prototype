@@ -26,7 +26,9 @@
   var PLATE = [212, 218];                        // 타일 그림에서 받침 가운데(그림 px)
   function iso(u, v) { return [O[0] + (u * E1[0] + v * E2[0]) * GRID, O[1] + (u * E1[1] + v * E2[1]) * GRID]; }
   var POS = CELLS.map(function (c) { var q = iso(c[0], c[1]); return [q[0] - PLATE[0] * K, q[1] - PLATE[1] * K]; });
-  var LOUPE = 78;      // 확대 창 반지름(u)
+  var LOUPE = 78;
+  // 빈 블록 타일: 그림 크기와 받침 가운데 높이(그림 px). 받침 폭은 현장 타일과 같은 416px
+  var LOTS = { 1: [417, 335, 194], 2: [417, 323, 181], 3: [417, 283, 140], 4: [417, 303, 161], 5: [417, 341, 200], 6: [417, 299, 157] };      // 확대 창 반지름(u)
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
   var TILES = {
@@ -66,36 +68,27 @@
   scene.appendChild(ground()); zscene.appendChild(ground());
   stage.appendChild(scene); stage.appendChild(zoom); stage.appendChild(lens); stage.appendChild(marks);
 
-  // 지도 바닥 — 흰 길 사이로 블록이 놓이고, 빈 블록에는 낮은 건물이 흐리게 선다
+  // 지도 바닥 — 현장 둘레의 블록마다 같은 클레이 타일(나무 · 사무동 · 주차장 · 창고 · 자재 · 빈터)을 깐다.
+  // 가운데서 멀수록 흐리고 옅게 해서(틸트시프트) 현장 셋이 앞에 서게 한다
   function ground() {
-    var NS = 'http://www.w3.org/2000/svg', h = '', u, v;
-    function pt(a, b) { var q = iso(a, b); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }
-    function quad(u0, v0, u1, v1) { return pt(u0, v0) + ' ' + pt(u1, v0) + ' ' + pt(u1, v1) + ' ' + pt(u0, v1); }
-    var R0 = -3, R1 = 4, half = 118 / GRID;
-    h += '<polygon class="g-road" points="' + quad(R0 - .5, R0 - .5, R1 + .5, R1 + .5) + '"/>';
-    for (u = R0; u <= R1; u++) {
-      h += '<line class="g-lane" x1="' + pt(u + .5, R0 - .5).split(',')[0] + '" y1="' + pt(u + .5, R0 - .5).split(',')[1] +
-           '" x2="' + pt(u + .5, R1 + .5).split(',')[0] + '" y2="' + pt(u + .5, R1 + .5).split(',')[1] + '"/>';
-      h += '<line class="g-lane" x1="' + pt(R0 - .5, u + .5).split(',')[0] + '" y1="' + pt(R0 - .5, u + .5).split(',')[1] +
-           '" x2="' + pt(R1 + .5, u + .5).split(',')[0] + '" y2="' + pt(R1 + .5, u + .5).split(',')[1] + '"/>';
+    var g = div('hx-ground'), u, v, list = [];
+    for (u = -3; u <= 4; u++) for (v = -3; v <= 4; v++) {
+      if (CELLS.some(function (c) { return c[0] === u && c[1] === v; })) continue;
+      var q = iso(u, v), d = Math.hypot(q[0] - 480, (q[1] - 470) * 1.5);
+      if (d > 640 || q[0] < 90) continue;          // 왼쪽 글 쪽으로는 깔지 않는다
+      list.push([q, d, ((u * 7 + v * 13) % 6 + 6) % 6 + 1]);
     }
-    var BLD = { '1,0': [.55, .5, 26], '-1,1': [.6, .45, 40], '-1,0': [.5, .6, 22], '1,2': [.5, .5, 34], '0,2': [.6, .4, 28],
-                '2,1': [.45, .6, 30], '2,2': [.55, .5, 24], '-1,2': [.5, .5, 30], '2,0': [.5, .5, 20], '1,-1': [.5, .55, 26], '0,-1': [.55, .5, 32] };
-    for (u = R0; u <= R1; u++) for (v = R0; v <= R1; v++) {
-      h += '<polygon class="g-block" points="' + quad(u - half, v - half, u + half, v + half) + '"/>';
-      var b = BLD[u + ',' + v];
-      if (b) {   // 낮은 상자 건물: 윗면 · 왼쪽 면 · 오른쪽 면
-        var a0 = u - b[0] / 2, a1 = u + b[0] / 2, c0 = v - b[1] / 2, c1 = v + b[1] / 2, z = b[2];
-        function up(s) { return s.split(' ').map(function (q) { var xy = q.split(','); return xy[0] + ',' + (xy[1] - z).toFixed(1); }).join(' '); }
-        h += '<polygon class="g-side-l" points="' + pt(a0, c0) + ' ' + pt(a1, c0) + ' ' + up(pt(a1, c0)) + ' ' + up(pt(a0, c0)) + '"/>';
-        h += '<polygon class="g-side-r" points="' + pt(a1, c0) + ' ' + pt(a1, c1) + ' ' + up(pt(a1, c1)) + ' ' + up(pt(a1, c0)) + '"/>';
-        h += '<polygon class="g-top" points="' + up(quad(a0, c0, a1, c1)) + '"/>';
-      }
-    }
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'hx-ground'); svg.setAttribute('viewBox', '0 0 1000 720'); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = h;
-    return svg;
+    list.forEach(function (it) {
+      var q = it[0], d = it[1], L = LOTS[it[2]];
+      var e = img('lot-' + it[2] + '.webp', L[0], L[1], 'lot');
+      place(e, q[0] - 208 * K, q[1] - L[2] * K, L[0] * K);
+      e.style.zIndex = String(Math.round(q[1]));
+      var f = Math.max(.3, Math.min(1, (d - 200) / 380));   // 가까운 블록도 현장보다 한 톤 옅게
+      e.style.opacity = (1 - f * .85).toFixed(2);
+      if (f > .15) e.style.filter = 'blur(' + (f * .45).toFixed(2) + 'cqw)';
+      g.appendChild(e);
+    });
+    return g;
   }
 
   // 현장 무리 하나 = 타일 + (단말기) + 작업자들. 바닥용 · 확대용 두 벌을 같이 움직인다
@@ -105,6 +98,7 @@
     [scene, zscene].forEach(function (layer, li) {
       var box = div('hx-site');
       place(box, POS[p][0], POS[p][1] + oy(T), T.w * K);
+      box.style.zIndex = String(Math.round(POS[p][1] + PLATE[1] * K));
       box.appendChild(img('tile-' + R.tiles[p] + '.webp', T.w, T.h, 'tile'));
       var parts = { box: box, walkers: [] };
       var nw = ok ? 1 : 2;
