@@ -382,6 +382,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .num .n b{font-size:38px}
   .flow{grid-template-columns:1fr;row-gap:24px}
   .btn,.cta-row .btn{width:100%}
+  /* 히어로 버튼은 좁은 폭에서도 한 줄에 나란히 — 견적받기는 글자만큼, 단말기 찾기가 남은 폭을 채운다 */
+  .hero .cta-row{flex-wrap:nowrap;gap:8px}
+  .hero .cta-row .btn{width:auto;padding:0 16px;font-size:16px;white-space:nowrap}
+  .hero .cta-row .btn-fill{flex:0 0 auto}
+  .hero .cta-row .btn-line{flex:1 1 auto;min-width:0}
 }
 
 /* ── 움직임을 줄인 기기 ───────────────────────────────── */
