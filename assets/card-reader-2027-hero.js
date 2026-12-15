@@ -444,10 +444,13 @@
     if (S.ok) m.appendChild(img('badge-ok.webp', 231, 247, 'bdg'));
     else {
       // 적발 — 말풍선 안에 「-₩」 하나. 말풍선이 튀어나오면 글자가 위에서 툭 떨어지며 한 번 출렁인다(--q).
-      // 글자는 그림이 아니라 글로 얹어 또렷하게
+      // 기호는 그림이 아니라 선(SVG)으로 얹어 또렷하게
       var b = div('bdg');
       b.appendChild(img('badge-won.webp', 409, 370, ''));
-      var t = document.createElement('b'); t.className = 'won'; t.textContent = '-₩';
+      // 글꼴의 ₩ 는 가로줄이 둘이다 — 가로줄 하나인 「-₩」 를 선으로 그린다
+      var t = document.createElement('span'); t.className = 'won';
+      t.innerHTML = '<svg viewBox="0 0 96 56" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M6 29H18"/><path d="M40 9L51 47L62 17L73 47L84 9"/><path d="M36 28H88"/></svg>';
       b.appendChild(t); m.appendChild(b);
     }
     marks.appendChild(m);
