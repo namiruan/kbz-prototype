@@ -180,10 +180,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 적발 — 확대 창 테가 빨개지고(떨림은 스크립트) 표시도 빨갛게 바뀐다 */
 .hx-loupe{transition:border-color .15s}
 .hx-stage.is-alert .hx-loupe{box-shadow:0 0 0 .3cqw var(--alert),0 1cqw 2.4cqw rgba(201,58,85,.4),0 0 0 120cqw rgba(24,56,104,.07),inset 0 0 0 .12cqw rgba(201,58,85,.3)}
-.hx-stage.is-alert .hx-loupe::after{background-color:var(--alert)}
-.hx-loupe::after{content:"";position:absolute;right:-.9cqw;bottom:-.9cqw;width:6.2cqw;height:6.2cqw;border-radius:50%;
-  background:#2064B9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l4.5 4.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/64% no-repeat;
-  border:.5cqw solid #fff;box-shadow:0 .4cqw 1.2cqw rgba(7,53,122,.3)}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}
