@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=22">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=23">
 </head>
 <body>
 
@@ -24,13 +24,29 @@
 
 <!-- ===== 히어로 ===== -->
 <section class="hero">
-  <!-- 오른쪽(폰에서는 아래)의 현장 영상은 Blender 로 미리 그린 11.6초 한 바퀴다.
-       card-reader-2027-hero.js 가 재생하고, 네 장면을 .hx-steps 의 네 칸과 맞춘다.
-       포스터는 ④ 장면이라 스크립트가 없거나 움직임 줄이기면 그대로 선다. -->
-  <video class="hx-video" muted playsinline loop preload="auto" width="1120" height="840" poster="images/card-reader/hero-site.webp" aria-hidden="true">
-    <source src="images/card-reader/hero-site.webm" type="video/webm">
-    <source src="images/card-reader/hero-site.mp4" type="video/mp4">
-  </video>
+  <!-- 오른쪽(좁은 폭에서는 아래)의 돋보기 점검 장면. 현장 타일이 대각선 길을 따라
+       흘러가고, 돋보기 아래에서 멈출 때마다 판정 배지가 붙는다.
+       card-reader-2027-hero.js 가 타일을 여섯 개로 늘려 끝없이 돌린다.
+       아래 세 타일과 배지는 스크립트가 없거나 움직임 줄이기일 때 그대로 서는 한 장면이다. -->
+  <div class="hx-stage" aria-hidden="true">
+    <div class="hx-belt">
+      <div class="hx-site s0"><img src="images/card-reader/hero/site-ok.webp" alt="" width="426" height="365"></div>
+      <div class="hx-site s1"><img src="images/card-reader/hero/site-none-b.webp" alt="" width="426" height="370"></div>
+      <div class="hx-site s2"><img src="images/card-reader/hero/site-none-a.webp" alt="" width="426" height="372"></div>
+    </div>
+    <div class="hx-zoom">
+      <div class="hx-belt">
+        <div class="hx-site s0"><img src="images/card-reader/hero/site-ok.webp" alt="" width="426" height="365"></div>
+        <div class="hx-site s1"><img src="images/card-reader/hero/site-none-b.webp" alt="" width="426" height="370"></div>
+        <div class="hx-site s2"><img src="images/card-reader/hero/site-none-a.webp" alt="" width="426" height="372"></div>
+      </div>
+    </div>
+    <img class="hx-lens" src="images/card-reader/hero/lens.webp" alt="" width="398" height="389">
+    <div class="hx-marks">
+      <div class="hx-mark s1 is-no"><img class="bdg" src="images/card-reader/hero/badge-warn.webp" alt="" width="217" height="246"><img class="ntc" src="images/card-reader/hero/notice.webp" alt="" width="291" height="270"></div>
+      <div class="hx-mark s2 is-no"><img class="bdg" src="images/card-reader/hero/badge-warn.webp" alt="" width="217" height="246"><img class="ntc" src="images/card-reader/hero/notice.webp" alt="" width="291" height="270"></div>
+    </div>
+  </div>
   <div class="wrap hero-in">
     <p class="eyebrow">건설근로자 퇴직공제 전자카드제</p>
     <h1 class="h1">2027년 1월 8일부터,<br><b>단말기 없으면 과태료</b></h1>
@@ -41,10 +57,9 @@
     </div>
   </div>
   <div class="hx-cap" aria-hidden="true">
-    <ol class="hx-steps"><li><b>1</b>단말기 없이 착공</li><li><b>2</b>적발될 때마다 과태료</li><li><b>3</b>착공 전날 단말기 설치</li><li><b>4</b>과태료 0원</li></ol>
-    <p class="hx-note">과태료 금액은 입법예고안 기준이라 바뀔 수 있어요.</p>
+    <ol class="hx-steps"><li class="no on"><b>!</b>단말기 없는 현장은 적발될 때마다 과태료</li><li class="ok"><b>&check;</b>단말기 있는 현장은 과태료 0원</li></ol>
   </div>
-  <p class="sr">현장 사무실 컨테이너 앞을 작업자들이 지나가는 영상입니다. 단말기 없이 작업자가 드나들면 과태료가 1차 100만 원, 2차 200만 원, 3차 300만 원으로 올라갑니다. 착공 전날 컨테이너 벽에 단말기를 설치하면 작업자가 카드를 대고 출근하고 과태료는 0원입니다.</p>
+  <p class="sr">현장 세 곳이 돋보기 아래를 차례로 지나가는 애니메이션입니다. 단말기가 없는 현장에는 경고 표시와 과태료 고지서가 붙고, 단말기가 있는 현장에는 확인 표시가 붙습니다.</p>
 </section>
 
 <!-- 히어로의 연장 — 「우리 얘긴가」에 먼저 답한다 -->
@@ -294,6 +309,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/card-reader-2027.js?v=12" defer></script>
-<script src="assets/card-reader-2027-hero.js?v=7" defer></script>
+<script src="assets/card-reader-2027-hero.js?v=8" defer></script>
 </body>
 </html>
