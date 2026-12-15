@@ -15,7 +15,7 @@
   if (!stage) return;
 
   var DIR = 'images/card-reader/hero/';
-  var MOVE = .95, SCAN = .45, JUDGE = 1.5, SEG = MOVE + SCAN + JUDGE;
+  var MOVE = .95, SCAN = .45, JUDGE = 2.1, SEG = MOVE + SCAN + JUDGE;
   var LOUPE = 145, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
@@ -39,24 +39,26 @@
   var SITES = [
     { cells: [[1, 3]], ok: false, kind: 'cont', items: [['site-5', 1.05, 2.95, 62]] },
     { cells: [[4, 4], [4, 5]], ok: true, kind: 'cont', items: [['site-3t', 4.05, 4.3, 62]] },
-    { cells: [[8, 3], [9, 3]], ok: false, kind: 'gate', items: [['gate', 8.5, 2.6, 90]] },
-    { cells: [[8, 0], [9, 0]], ok: true, kind: 'gate', items: [['gate-t', 8.5, -.4, 90]] },
+    { cells: [[8, 3], [9, 3]], ok: false, kind: 'gate', items: [['gate', 8.5, 2.72, 90]] },
+    { cells: [[8, 0], [9, 0]], ok: true, kind: 'gate', items: [['gate-t', 8.5, -.28, 90]] },
     { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, kind: 'cont', items: [['site-2', 5.95, -1.7, 64]] },
     { cells: [[1, -2], [1, -1]], ok: true, kind: 'hand', items: [['hand', 1.1, -1.4, 13.7]] },
-    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, kind: 'gate', items: [['gate', -3.5, .6, 90]] },
+    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, kind: 'gate', items: [['gate', -3.5, .72, 90]] },
     { cells: [[2, 1], [3, 1], [2, 2]], ok: true, kind: 'port', items: [['portable', 2.55, .95, 20]] }
   ];
   SITES.forEach(function (S, si) { S.wall = 0; });
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
   var SPR = {
-    'site-1t': [706, 645], 'site-3t': [705, 645], 'gate-t': [459, 329], 'gate': [459, 328], 'portable': [310, 451], 'hand': [155, 269],
+    'site-1t': [706, 645], 'site-3t': [705, 645], 'gate-t': [459, 418], 'gate': [459, 417], 'portable': [310, 451], 'hand': [155, 269],
+    'cx-1': [475, 398], 'cx-2': [453, 403], 'cx-3': [473, 409], 'cx-4': [486, 382], 'cx-5': [467, 488], 'cx-6': [268, 431],
+    'cx-7': [324, 363], 'cx-8': [444, 315], 'cx-9': [456, 353], 'cx-10': [446, 360], 'cx-11': [457, 339], 'cx-12': [452, 357],
     'site-1': [458, 415], 'site-2': [459, 423], 'site-3': [463, 416], 'site-4': [461, 469], 'site-5': [459, 419],
     'site-6': [463, 410], 'site-7': [418, 341], 'site-8': [469, 403], 'site-9': [420, 491], 'site-10': [482, 412]
   };
   var WALL = [.6, .6];
   // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
-  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .56], 'portable': [.54, .2], 'hand': [.25, .28] };
+  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .585], 'portable': [.54, .2], 'hand': [.25, .28] };
   var TWF = { 'gate-t': .035, 'portable': .2, 'hand': .16 };       // 화면 폭(그림 폭 대비)
   // 작업자 그림(걷기 8장 · 카드 대기 2장 · 휴대형 들기 2장)은 모두 같은 캔버스 155×269, 발끝이 맨 아래
   var MW = 41.5 * KS, MH = MW * 269 / 155;
@@ -134,8 +136,14 @@
   }
   // 현장마다: 단말기 자리(컨테이너 긴 벽 가운데) · 배지 자리(그 컨테이너 위)
   // 현장 부품 바닥 크기(그림 폭 대비) — 그림자 길이가 배경 부품과 같은 비례가 되도록
-  var SFOOT = { 'site-9': .3, 'site-6': .45, 'site-7': .6, 'site-8': .6, 'site-10': .6, 'gate': .5, 'gate-t': .5, 'portable': .45 };
+  var SFOOT = { 'site-9': .3, 'site-6': .45, 'site-7': .6, 'site-8': .6, 'site-10': .6, 'gate': .5, 'gate-t': .5, 'portable': .45,
+    'cx-5': .9, 'cx-1': .7, 'cx-2': .7, 'cx-3': .7, 'cx-4': .7, 'cx-6': .7, 'cx-7': .8, 'cx-8': .8, 'cx-9': .8, 'cx-10': .8, 'cx-11': .8, 'cx-12': .6 };
   var CONT = ['site-1', 'site-2', 'site-3', 'site-5', 'site-4'], MATS = [['site-7', 26], ['site-8', 32], ['site-10', 36], ['site-6', 44]];
+  // 공사 현장 부품(cx-N) [그림, 지도 폭]. 한 현장 안에서는 같은 것을 두 번 쓰지 않는다
+  var CXBLD = ['cx-5', 112];                                                  // 짓고 있는 건물 — 칸 하나를 다 쓴다
+  var CXVEH = [['cx-1', 66], ['cx-2', 62], ['cx-3', 62], ['cx-4', 52]];       // 굴착기 · 덤프트럭 · 레미콘 · 로더
+  var CXMID = [['cx-6', 32], ['cx-7', 26], ['cx-8', 30]];                     // 비계 · 간이 화장실 · 발전기와 물탱크
+  var CXMAT = [['cx-9', 44], ['cx-10', 34], ['cx-11', 44], ['cx-12', 24], ['site-7', 26], ['site-8', 32]];   // 철근 · 모래 · H빔 · 라바콘 · 자재
   function hh(a, b, c) { var x = Math.sin(a * 91.3 + b * 47.7 + c * 13.1) * 24634.6345; return x - Math.floor(x); }
   SITES.forEach(function (S, si) {
     var W = S.items[0], spots = [];
@@ -160,13 +168,26 @@
       });
     }) : -1;
     if (ci >= 0) { var cq0 = spots.splice(ci, 1)[0]; S.items.push(['site-9', cq0[0] - .05, cq0[1] + .05, 120]); }
-    spots.forEach(function (q, i) {
-      var r = hh(si, i, 1);
-      if (i <= 1 || r < .35) { var cn = CONT[Math.floor(hh(si, i, 2) * CONT.length)]; S.items.push([cn, q[0], q[1], cn === 'site-4' ? 70 : 62]); }
-      else for (var j = 0; j < 2; j++) {
-        var M = MATS[Math.floor(hh(si, i, 3 + j) * MATS.length)];
-        S.items.push([M[0], q[0] + (j ? .08 : -.08), q[1] + (j ? -.06 : .06), M[1]]);
+    // 칸이 둘 이상이면 단말기 자리에서 먼 칸 하나에 짓고 있는 건물을 세운다(그 칸의 자리는 비운다)
+    function shuf(arr, salt) { return arr.map(function (x, i) { return [hh(si, i, salt), x]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }); }
+    if (S.cells.length > 2) {
+      var bc = S.cells.filter(function (c) { return Math.hypot(c[0] - W[1], c[1] - W[2]) > .8; })
+        .sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); })[0];      // 가장 뒤쪽 칸
+      if (bc) {
+        S.items.push([CXBLD[0], bc[0] + .05, bc[1] - .05, CXBLD[1]]);
+        spots = spots.filter(function (q) { return Math.abs(q[0] - bc[0]) > .4 || Math.abs(q[1] - bc[1]) > .4; });
       }
+    }
+    // 남은 자리에 차례로: 장비 하나(칸이 넓으면 둘) · 컨테이너 하나 · 비계/화장실/발전기 · 자재(작은 것은 둘씩)
+    var veh = shuf(CXVEH, 21), mid = shuf(CXMID, 22), mat = shuf(CXMAT, 23), cont = shuf(CONT, 24);
+    var deck = [veh[0], [cont[0], cont[0] === 'site-4' ? 70 : 62], mid[0], mat[0], S.cells.length > 2 ? veh[1] : mat[1], mid[1], mat[2], mat[3], mid[2], mat[4]];
+    spots.forEach(function (q, i) {
+      var D = deck[i % deck.length];
+      if (D[1] < 30 && i < deck.length) {                       // 작은 자재는 둘을 나란히
+        var D2 = mat[(i + 5) % mat.length];
+        S.items.push([D[0], q[0] - .07, q[1] + .06, D[1]]);
+        if (D2[0] !== D[0]) S.items.push([D2[0], q[0] + .08, q[1] - .07, D2[1]]);
+      } else S.items.push([D[0], q[0], q[1], D[1]]);
     });
     // 작업자 길 — 현장 칸 안의 두 점 사이를 오간다. 부품(컨테이너 · 자재 · 크레인)을 뚫고 지나가지 않게 고른다
     S.walks = [];
@@ -420,7 +441,18 @@
   });
   var markEls = SITES.map(function (S) {
     var m = div('hx-mark ' + (S.ok ? 'is-ok' : 'is-no'));
-    m.appendChild(S.ok ? img('badge-ok.webp', 231, 247, 'bdg') : img('badge-warn.webp', 248, 265, 'bdg'));
+    if (S.ok) m.appendChild(img('badge-ok.webp', 231, 247, 'bdg'));
+    else {
+      // 적발 — 말풍선 안에서 돈다발의 지폐가 빠져나가고 「-₩」 가 뜬다(과태료). 글자는 그림이 아니라 글로 얹어 또렷하게
+      var b = div('bdg');
+      b.appendChild(img('badge-won.webp', 409, 370, ''));
+      var face = div('face');
+      face.appendChild(img('cash.webp', 454, 355, 'cash'));
+      face.appendChild(img('note-1.webp', 406, 357, 'note n1'));
+      face.appendChild(img('note-2.webp', 408, 371, 'note n2'));
+      var t = document.createElement('b'); t.className = 'won'; t.textContent = '-₩';
+      face.appendChild(t); b.appendChild(face); m.appendChild(b);
+    }
     marks.appendChild(m);
     return m;
   });
@@ -466,7 +498,7 @@
       var pB = 0, pQ = 0, mo = 0, judging = false;
       if (i === k && sj >= 0) {
         var since = sj - (S.ok ? 0 : SHAKE);
-        if (since >= 0) { pB = backOut(since / .45); pQ = clamp((since - .35) / .5); mo = 1; }
+        if (since >= 0) { pB = backOut(since / .45); pQ = clamp((since - .35) / 1.1); mo = 1; }
         judging = true;
       } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .6)); }
       var ph = i * 1.7;
