@@ -67,6 +67,16 @@
     return e;
   }
   function div(cls) { var e = document.createElement('div'); e.className = cls; return e; }
+  // 그림자 — 빛은 왼쪽 앞 위에서. 그림을 바닥에 눕혀(납작하게 + 비스듬히) 오른쪽 뒤로 드리운다.
+  // 밑면 가운데쯤을 축으로 눕히므로 그림자가 부품 발치에서 시작한다
+  var SHT = 'skewX(-58deg) scaleY(.36)';
+  function shadow(src, w, h, sp, flip) {
+    var e = img(src, w, h, 'shd');
+    place(e, sp.x, sp.y, sp.w);
+    e.style.transformOrigin = '50% ' + cq(sp.h - sp.w * .28);
+    e.style.transform = SHT + (flip ? ' scaleX(-1)' : '');
+    return e;
+  }
   function place(e, x, y, w) { e.style.left = cq(x); e.style.top = cq(y); if (w) e.style.width = cq(w); }
   function hash(a, b, c) { var x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); }
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -210,6 +220,8 @@
     PROPS.forEach(function (pr) {
       var C = CITY[pr[2]], s = spot(pr[2], pr[0], pr[1], C[2] * pr[3]);
       var e = img('city-' + pr[2] + '.webp', C[0], C[1], 'prop' + (pr[4] ? ' is-flip' : ''));
+      var sh = shadow('city-' + pr[2] + '.webp', C[0], C[1], s, pr[4]);
+      sh.style.zIndex = '1000'; world.appendChild(sh);
       place(e, s.x, s.y, s.w);
       e.style.zIndex = String(Math.round(s.base + 3000));
       world.appendChild(e);
@@ -217,8 +229,12 @@
     var cl = ROUTES.map(function (R) {
       var C = CARIMG[R.img], e = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'car' + (R.alongV ? '' : ' is-flip'));
       e.style.width = cq(C[2]);
-      world.appendChild(e);
-      return e;
+      var hgt = C[2] * C[1] / C[0], sh = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'shd');
+      sh.style.width = cq(C[2]); sh.style.zIndex = '1000';
+      sh.style.transformOrigin = '50% ' + cq(hgt * .9);
+      sh.style.transform = SHT + (R.alongV ? '' : ' scaleX(-1)');
+      world.appendChild(sh); world.appendChild(e);
+      return [e, sh];
     });
     carEls.push(cl);
     SITES.forEach(function (S, si) {
@@ -227,6 +243,8 @@
       box.style.zIndex = String(Math.round(iso(S.cells[0][0], S.cells[0][1])[1] + 3000));
       S.items.forEach(function (it) {
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
+        var sh = shadow(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], sp, false);
+        sh.style.zIndex = '1'; box.appendChild(sh);
         place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
         box.appendChild(e);
       });
@@ -293,9 +311,9 @@
       var p = R.alongV ? iso(R.fix, along) : iso(along, R.fix), C = CARIMG[R.img], hgt = C[2] * C[1] / C[0];
       var op = Math.min(1, f / .06, (1 - f) / .06).toFixed(3), z = String(Math.round(p[1] + 3000));
       carEls.forEach(function (L) {
-        var e = L[ri];
-        e.style.left = cq(p[0] - C[2] / 2); e.style.top = cq(p[1] - hgt * .78);
-        e.style.zIndex = z; e.style.opacity = op;
+        var e = L[ri][0], sh = L[ri][1], x = cq(p[0] - C[2] / 2), y = cq(p[1] - hgt * .78);
+        e.style.left = x; e.style.top = y; e.style.zIndex = z; e.style.opacity = op;
+        sh.style.left = x; sh.style.top = y; sh.style.opacity = (op * .2).toFixed(3);
       });
     });
     for (var i = 0; i < N; i++) {
