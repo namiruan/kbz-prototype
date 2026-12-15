@@ -125,38 +125,37 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-stage img{max-width:none}
 .hx-still{position:absolute;left:0;top:0;width:100%;height:auto}
 .hx-scene{position:absolute;inset:0;isolation:isolate}
-.hx-site{position:absolute}
-.hx-site .tile{position:absolute;left:0;top:0;width:100%;height:auto;z-index:0}
-/* 현장 타일은 빈 블록 타일보다 진하고 대비가 세서 한 톤 눌러 같은 결로 맞춘다 */
-.hx-site > .tile{--tone:saturate(.82) brightness(1.05) contrast(.94)}
-.hx-site > .tile{filter:var(--tone)}
+.hx-site{position:absolute;left:0;top:0}
+/* 현장 판 — 칸 모양대로(네모 · 긴 네모 · ㄱ자) 놓인 도톰한 하늘색 판. 그 위에 현장 부품 */
+.hx-site .plate{position:absolute;overflow:visible;transition:filter .25s}
+.hx-site .p-top{fill:#CFE3F4;stroke:#CFE3F4;stroke-width:1.5;stroke-linejoin:round}
+.hx-site .p-l{fill:#A9C8E4}
+.hx-site .p-r{fill:#8DB4DA}
+.hx-site .it{position:absolute;height:auto}
 .hx-man,.hx-term{position:absolute}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
 .hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
 .hx-term img{display:block;width:100%;height:auto}
-/* 판정 — 적발된 현장은 받침이 빨갛게, 통과한 현장은 파랗게 빛난다 */
-.hx-site .tile{transition:filter .25s}
-.hx-site.is-caught .tile{filter:var(--tone) drop-shadow(0 0 .8cqw rgba(201,58,85,.85)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.45))}
-.hx-site.is-pass .tile{filter:var(--tone) drop-shadow(0 0 1.1cqw rgba(32,100,185,.55))}
+/* 판정 — 적발된 현장은 판이 빨갛게, 통과한 현장은 파랗게 빛난다 */
+.hx-site.is-caught .plate{filter:drop-shadow(0 0 .7cqw rgba(201,58,85,.9)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.5))}
+.hx-site.is-pass .plate{filter:drop-shadow(0 0 1.1cqw rgba(32,100,185,.6))}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
-/* 지도 바닥 — 이어진 도시 지도 한 장(흰 땅 · 옅은 길 위에 클레이 부품 건물 · 나무 · 차).
+/* 지도 — 길 색 바닥 위에 블록마다 살짝 도톰한 흰 클레이 판, 판 위에 아주 연한 파랑 · 흰 부품.
    무대보다 넓게 깔아 히어로 끝까지 열고, 글 쪽(왼쪽)으로만 녹아든다. 무대 (0,0) = 바닥 (100cqw,60cqw).
-   바퀴가 바뀔 때 안쪽(.hx-gin)이 옆으로 흘러간다(스크립트) */
+   현장을 찾아 옮겨 갈 때 지도 전체(.hx-world)가 위아래 · 좌우로 움직인다(스크립트) */
 .hx-ground{position:absolute;left:-100cqw;top:-60cqw;width:300cqw;height:200cqw;z-index:0;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%);
           mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%)}
-.hx-gin{position:absolute;left:0;top:0;width:500cqw;height:200cqw}
-.hx-gin svg{display:block;width:100%;height:100%}
-.hx-gin .g-land{fill:#F8FBFE}
-.hx-gin polyline{fill:none;stroke-linecap:butt}
-.hx-gin .g-fill .g-main{stroke:#E6EDF4;stroke-width:30}
-.hx-gin .g-fill .g-lane{stroke:#EDF2F7;stroke-width:16}
-.hx-gin .g-dash .g-main{stroke:#fff;stroke-width:2;stroke-dasharray:12 14}
-.hx-gin .g-dash .g-lane{display:none}
-/* 지도 부품 — 현장과 같은 클레이 렌더. 바닥에 옅은 그림자 */
-.hx-gin .prop{position:absolute;height:auto;filter:drop-shadow(.25cqw .35cqw .3cqw rgba(70,105,155,.16))}
+.hx-world{position:absolute;left:0;top:0;width:0;height:0}
+.hx-world .g-map{position:absolute}
+.hx-world .g-road{fill:#E9F0F6}
+.hx-world .g-dash{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:12 14}
+.hx-world .g-block{fill:#FBFDFF}
+.hx-world .g-side{fill:#DDE8F2}
+.hx-world .prop{position:absolute;height:auto;filter:drop-shadow(.2cqw .3cqw .25cqw rgba(70,105,155,.14))}
+.hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
 .hx-zoom{position:absolute;inset:0;z-index:50;background:#F7FBFE;
