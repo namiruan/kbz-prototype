@@ -141,11 +141,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-site.is-pass .tile{filter:var(--tone) drop-shadow(0 0 1.1cqw rgba(32,100,185,.55))}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
-/* 지도 바닥 — 빈 블록 타일. 가장자리는 배경으로 녹아든다 */
-.hx-ground{position:absolute;inset:0;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 50%,#000 52%,transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 50% at 52% 50%,#000 52%,transparent 100%)}
-.hx-ground .lot{position:absolute;height:auto}
+/* 지도 바닥 — 무대보다 넓게 깔아 히어로 끝까지 열린 지도로 보이게 한다(무대 (0,0) = 바닥 (100cqw,60cqw)).
+   길 위에 납작한 블록 타일. 글 쪽(왼쪽)으로만 배경에 녹아든다. 바닥 전체가 현장 아래 한 층이다 */
+.hx-ground{position:absolute;left:-100cqw;top:-60cqw;width:300cqw;height:200cqw;z-index:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%);
+          mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%)}
+.hx-ground .g-roads{position:absolute;inset:0;width:100%;height:100%}
+.hx-ground .g-road{fill:#E4EEF6}
+.hx-ground .g-lane{stroke:#fff;stroke-width:2.2;stroke-dasharray:10 12;opacity:.9}
+.hx-ground .lot{position:absolute;height:auto;opacity:.72}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
 .hx-zoom{position:absolute;inset:0;z-index:50;background:#F7FBFE;
@@ -348,6 +352,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .72 + 40px);
     --hx-glow:radial-gradient(ellipse 70% 26% at 50% 80%,#D3E8F8 0%,rgba(211,232,248,0) 72%)}
   .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:24px;transform:translateX(-50%)}
+  .hx-ground{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 26%,#000 33%);
+                     mask-image:linear-gradient(180deg,transparent 0,transparent 26%,#000 33%)}
 }
 @media (max-width:620px){
   :root{--pad:20px}

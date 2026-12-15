@@ -28,7 +28,8 @@
   var POS = CELLS.map(function (c) { var q = iso(c[0], c[1]); return [q[0] - PLATE[0] * K, q[1] - PLATE[1] * K]; });
   var LOUPE = 60, SHAKE = .55;     // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   // 빈 블록 타일: 그림 크기와 받침 가운데 높이(그림 px). 받침 폭은 현장 타일과 같은 416px
-  var LOTS = { 1: [417, 335, 194], 2: [417, 323, 181], 3: [417, 283, 140], 4: [417, 303, 161], 5: [417, 341, 200], 6: [417, 299, 157] };      // 확대 창 반지름(u)
+  var LOTS = { 1: [417, 335, 186], 2: [417, 323, 173], 3: [417, 283, 132], 4: [417, 303, 153], 5: [417, 341, 192], 6: [417, 299, 149] };
+  var GX = 1000, GY = 600;          // 지도 바닥은 무대보다 넓다 — 무대 (0,0) 이 바닥 그림의 (GX,GY)      // 확대 창 반지름(u)
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
   var TILES = {
@@ -65,28 +66,39 @@
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks');
   var lens = div('hx-loupe');
   zoom.appendChild(zscene);
-  scene.appendChild(ground()); zscene.appendChild(ground());
+  scene.appendChild(ground(false)); zscene.appendChild(ground(true));
   stage.appendChild(scene); stage.appendChild(zoom); stage.appendChild(lens); stage.appendChild(marks);
 
   // 지도 바닥 — 현장 둘레의 블록마다 같은 클레이 타일(나무 · 사무동 · 주차장 · 창고 · 자재 · 빈터)을 깐다.
   // 가운데서 멀수록 흐리고 옅게 해서(틸트시프트) 현장 셋이 앞에 서게 한다
-  function ground() {
-    var g = div('hx-ground'), u, v, pick = {};
-    // 블록마다 타일을 고른다 — 빈터(6)를 자주 섞고, 이웃(앞 · 옆)과 같은 타일이 이어지지 않게
-    var BAG = [6, 1, 3, 6, 2, 4, 6, 5, 1, 6, 3, 2];
-    for (u = -4; u <= 5; u++) for (v = -4; v <= 5; v++) {
+  function ground(near) {        // near: 확대용 — 무대 안 블록만
+    var g = div('hx-ground'), u, v, pick = {}, NS = 'http://www.w3.org/2000/svg';
+    // 길: 바닥 전체를 길 색으로 깔고, 블록 사이 한가운데로 점선 차선을 긋는다
+    function P(a, b) { var q = iso(a, b); return [(q[0] + GX).toFixed(1), (q[1] + GY).toFixed(1)]; }
+    var h = '<rect class="g-road" width="3000" height="2000"/>';
+    for (u = -12; u <= 12; u++) {
+      var a0 = P(u + .5, -12), a1 = P(u + .5, 12), b0 = P(-12, u + .5), b1 = P(12, u + .5);
+      h += '<line class="g-lane" x1="' + a0[0] + '" y1="' + a0[1] + '" x2="' + a1[0] + '" y2="' + a1[1] + '"/>';
+      h += '<line class="g-lane" x1="' + b0[0] + '" y1="' + b0[1] + '" x2="' + b1[0] + '" y2="' + b1[1] + '"/>';
+    }
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'g-roads'); svg.setAttribute('viewBox', '0 0 3000 2000');
+    svg.innerHTML = h;
+    g.appendChild(svg);
+    // 블록마다 납작한 타일 — 빈터(6)를 자주 섞고, 이웃(앞 · 옆)과 같은 타일이 이어지지 않게
+    var BAG = [6, 1, 6, 3, 6, 2, 6, 4, 6, 5, 1, 6, 3, 6, 2];
+    for (u = -10; u <= 10; u++) for (v = -10; v <= 10; v++) {
       if (CELLS.some(function (c) { return c[0] === u && c[1] === v; })) continue;
       var q = iso(u, v);
-      if (q[0] < -120 || q[0] > 1120 || q[1] < 20 || q[1] > 860) continue;
-      var h = Math.abs((u * 73856093) ^ (v * 19349663)) % BAG.length, n = 0, id;
-      do { id = BAG[(h + n++) % BAG.length]; }
+      if (q[0] < -GX - 150 || q[0] > 3000 - GX + 150 || q[1] < -GY - 100 || q[1] > 2000 - GY + 150) continue;
+      var hsh = Math.abs((u * 73856093) ^ (v * 19349663)) % BAG.length, n = 0, id;
+      do { id = BAG[(hsh + n++) % BAG.length]; }
       while (n < BAG.length && (id === pick[(u - 1) + ',' + v] || id === pick[u + ',' + (v - 1)] || (id !== 6 && id === pick[(u - 1) + ',' + (v + 1)])));
       pick[u + ',' + v] = id;
+      if (near && (q[0] < -150 || q[0] > 1150 || q[1] < -100 || q[1] > 850)) continue;
       var L = LOTS[id], e = img('lot-' + id + '.webp', L[0], L[1], 'lot');
-      place(e, q[0] - 208 * K, q[1] - L[2] * K, L[0] * K);
-      e.style.zIndex = String(Math.round(q[1]));
-      var d = Math.hypot(q[0] - 520, (q[1] - 430) * 1.4);
-      if (d > 380) e.style.filter = 'blur(' + Math.min(.4, (d - 380) / 900).toFixed(2) + 'cqw)';   // 가장자리는 살짝 흐리게
+      place(e, q[0] + GX - 208 * K, q[1] + GY - L[2] * K, L[0] * K);
+      e.style.zIndex = String(Math.round(q[1] + GY));
       g.appendChild(e);
     }
     return g;
