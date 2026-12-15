@@ -133,6 +133,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-site .it{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(40,75,125,.3)) drop-shadow(.6cqw .5cqw .7cqw rgba(40,75,125,.14))}
 .hx-man{filter:drop-shadow(.15cqw .1cqw .1cqw rgba(30,60,110,.35))}
 .hx-man,.hx-term{position:absolute}
+/* 단말기는 컨테이너 긴 벽(앞 오른쪽)에 붙는다 — 벽면 기울기만큼 비스듬히 */
+.hx-term{transform:skewY(-23deg);transform-origin:50% 50%}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
 .hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
