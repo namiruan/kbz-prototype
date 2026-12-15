@@ -23,3 +23,19 @@ No yellow, no orange, no red, no lens flare, no text.
 ```
 
 한글 설명: 애니메이션 영화풍 3D 스틸. 이른 아침 현장, 컨테이너 벽의 파란 광택 단말기에 작업자가 카드를 대는 순간. 화면에는 큰 체크 하나만, 글자 없음. 배경은 하늘빛으로 흐린 골조와 크레인. 인물과 단말기는 가운데 60% 안에.
+
+## 영상 (Veo 이미지→영상 · 16:9 · 6초 · 소리 없음)
+첫 프레임: `assets/visual/src/hero-key-b.png`
+
+```
+Gentle, calm cinematic shot continuing from this frame. The worker holds the white card flat
+over the dark card pad below the screen (not the slot), the terminal answers with a soft blue glow
+around the check mark on its screen, he gives a small satisfied nod, lowers the card back to his
+chest and turns slightly toward the construction site, still smiling. The camera performs one
+very slow, smooth dolly-in; no cuts, no shake. Morning light stays soft; background stays blurred
+pale sky blue. Keep the character's face, hard hat, cobalt vest and the blue terminal exactly
+consistent. No text appears anywhere.
+```
+negative: `text, letters, numbers, logo, yellow, orange, red, camera shake, fast motion, cuts, extra people, deformed hands`
+
+한글 설명: 카드를 패드 위에 평평하게 대면 체크 주위가 파랗게 빛나고, 작업자가 살짝 끄덕인 뒤 카드를 내리고 현장 쪽으로 몸을 돌린다. 카메라는 아주 느리게 다가가기 하나만.
