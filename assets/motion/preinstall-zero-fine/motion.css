@@ -1,0 +1,19 @@
+/* preinstall-zero-fine — 착공 전날 단말기 설치 → 과태료 0원 */
+.pzf{
+  margin:0;
+  max-width:560px;
+  font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+.pzf svg{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:14px;
+  overflow:hidden;
+}
+.pzf-note{
+  margin:10px 2px 0;
+  font-size:12px;
+  line-height:1.5;
+  color:#5B6170;
+}
