@@ -39,3 +39,20 @@ consistent. No text appears anywhere.
 negative: `text, letters, numbers, logo, yellow, orange, red, camera shake, fast motion, cuts, extra people, deformed hands`
 
 한글 설명: 카드를 패드 위에 평평하게 대면 체크 주위가 파랗게 빛나고, 작업자가 살짝 끄덕인 뒤 카드를 내리고 현장 쪽으로 몸을 돌린다. 카메라는 아주 느리게 다가가기 하나만.
+
+## 영상 v2 — 디오라마 스타일 (Veo 이미지→영상 · 6~8초 · 소리 없음)
+첫 프레임: 디오라마 스타일 키 이미지 (`images/ref/style/diorama-site.jpg` 또는 그 스타일로 새로 만든 것)
+
+```
+Isometric miniature diorama of a construction site, tilt-shift look, keep the exact style, camera angle,
+colours and composition of this frame. Very calm, subtle motion only:
+the worker at the blue terminal on the container wall taps his card and the terminal screen glows soft blue
+with a check mark; the two workers next to him walk slowly toward the site;
+the tower crane trolley moves a little and the hanging load sways gently;
+the worker with the hand cart pushes it a short way along the curved path; the forklift creeps forward slightly;
+a few papers drift slowly in the air. The camera stays almost still with an extremely slow push-in.
+No cuts, no shake, no new objects or people, no text.
+```
+negative: `text, letters, numbers, logo, yellow, orange, red, camera shake, fast motion, cuts, new people, morphing, deformed figures`
+
+한글 설명: 레퍼런스 구도 그대로, 컨테이너 단말기 앞 작업자가 카드를 대면 화면이 파랗게 빛나며 체크. 나머지(크레인, 대차, 지게차, 종이)는 아주 조금씩만 움직이고 카메라는 거의 멈춘 채 아주 느리게 다가간다.
