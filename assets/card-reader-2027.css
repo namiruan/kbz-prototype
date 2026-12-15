@@ -141,7 +141,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   box-shadow:0 0 .5cqw .1cqw rgba(146,193,225,.9)}
 .hx-term.is-on{opacity:1}
 .hx-man img{display:none;width:100%;height:auto}
-.hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
+.hx-man.is-wf1 .wf1,.hx-man.is-wf2 .wf2,.hx-man.is-wf3 .wf3,.hx-man.is-wf4 .wf4,.hx-man.is-wb1 .wb1,.hx-man.is-wb2 .wb2,.hx-man.is-wb3 .wb3,.hx-man.is-wb4 .wb4,.hx-man.is-tap1 .tap1,.hx-man.is-tap2 .tap2,.hx-man.is-hold1 .hold1,.hx-man.is-hold2 .hold2,.hx-man.is-card .card{display:block}
 .hx-man.is-flip img{transform:scaleX(-1)}
 /* 판정 — 적발된 현장은 판이 빨갛게, 통과한 현장은 파랗게 빛난다 */
 .hx-site.is-caught .p-ring{fill:#C93A55}

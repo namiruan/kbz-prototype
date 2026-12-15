@@ -33,25 +33,34 @@
   // 비율 — 블록 한 변을 약 25m(1m ≈ 8u)로 본다. 사람은 보이도록 1.5배만 키우고(키 약 24u),
   // 컨테이너(6m) 약 62u · 승용차 약 44u · 버스 약 88u · 건물은 블록을 채우고 크레인은 건물보다 높다.
   // 현장마다 단말기를 댈(또는 비어 있는) 컨테이너 하나만 적고, 나머지(크레인 · 컨테이너 · 자재 · 작업자)는 채워 넣는다
+  // 단말기는 세 종류다: 벽부형(컨테이너 벽 또는 현장 출입구 기둥에 고정) · 이동형(가방째 거치대에) · 휴대형(관리자가 들고 다닌다).
+  // kind — cont: 컨테이너 벽 · gate: 출입구 기둥 · port: 이동형 · hand: 휴대형. ok:false 는 그 자리에 단말기가 없는 현장
+  // items[0] 이 확대 창이 들여다볼 자리다(출입구는 현장 앞 가장자리 v − .42 에 선다. hand 는 단말기를 든 관리자 자리)
   var SITES = [
-    { cells: [[1, 3]], ok: false, items: [['site-5', 1.05, 2.95, 62]] },
-    { cells: [[4, 4], [4, 5]], ok: true, items: [['site-3t', 4.05, 4.3, 62]] },
-    { cells: [[8, 3], [9, 3]], ok: false, items: [['site-4', 8.4, 3, 70]] },
-    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, items: [['site-2', 5.95, -1.7, 64]] },
-    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, items: [['site-1t', 2.9, 1.05, 62]] },
-    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, items: [['site-2', -3.15, 1.6, 64]] }
+    { cells: [[1, 3]], ok: false, kind: 'cont', items: [['site-5', 1.05, 2.95, 62]] },
+    { cells: [[4, 4], [4, 5]], ok: true, kind: 'cont', items: [['site-3t', 4.05, 4.3, 62]] },
+    { cells: [[8, 3], [9, 3]], ok: false, kind: 'gate', items: [['gate', 8.5, 2.6, 90]] },
+    { cells: [[8, 0], [9, 0]], ok: true, kind: 'gate', items: [['gate-t', 8.5, -.4, 90]] },
+    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, kind: 'cont', items: [['site-2', 5.95, -1.7, 64]] },
+    { cells: [[1, -2], [1, -1]], ok: true, kind: 'hand', items: [['hand', 1.1, -1.4, 13.7]] },
+    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, kind: 'gate', items: [['gate', -3.5, .6, 90]] },
+    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, kind: 'port', items: [['portable', 2.55, .95, 20]] }
   ];
   SITES.forEach(function (S, si) { S.wall = 0; });
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
   var SPR = {
-    'site-1t': [706, 645], 'site-3t': [705, 645],
+    'site-1t': [706, 645], 'site-3t': [705, 645], 'gate-t': [459, 329], 'gate': [459, 328], 'portable': [310, 451], 'hand': [155, 269],
     'site-1': [458, 415], 'site-2': [459, 423], 'site-3': [463, 416], 'site-4': [461, 469], 'site-5': [459, 419],
     'site-6': [463, 410], 'site-7': [418, 341], 'site-8': [469, 403], 'site-9': [420, 491], 'site-10': [482, 412]
   };
   var WALL = [.6, .6];
   // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
-  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535] };
+  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .56], 'portable': [.54, .2], 'hand': [.25, .28] };
+  var TWF = { 'gate-t': .035, 'portable': .2, 'hand': .16 };       // 화면 폭(그림 폭 대비)
+  // 작업자 그림(걷기 8장 · 카드 대기 2장 · 휴대형 들기 2장)은 모두 같은 캔버스 155×269, 발끝이 맨 아래
+  var MW = 41.5 * KS, MH = MW * 269 / 155;
+  var WALKV = .14;                                                 // 걷는 속도(칸/초)
   // 배경 부품(city-N): 그림 크기(px) · 지도 폭(u)
   var CITY = {
     1: [449, 383, 124], 2: [243, 446, 98], 3: [221, 280, 122], 4: [234, 217, 128], 5: [424, 386, 96],
@@ -125,14 +134,19 @@
   }
   // 현장마다: 단말기 자리(컨테이너 긴 벽 가운데) · 배지 자리(그 컨테이너 위)
   // 현장 부품 바닥 크기(그림 폭 대비) — 그림자 길이가 배경 부품과 같은 비례가 되도록
-  var SFOOT = { 'site-9': .3, 'site-6': .45, 'site-7': .6, 'site-8': .6, 'site-10': .6 };
+  var SFOOT = { 'site-9': .3, 'site-6': .45, 'site-7': .6, 'site-8': .6, 'site-10': .6, 'gate': .5, 'gate-t': .5, 'portable': .45 };
   var CONT = ['site-1', 'site-2', 'site-3', 'site-5', 'site-4'], MATS = [['site-7', 26], ['site-8', 32], ['site-10', 36], ['site-6', 44]];
   function hh(a, b, c) { var x = Math.sin(a * 91.3 + b * 47.7 + c * 13.1) * 24634.6345; return x - Math.floor(x); }
   SITES.forEach(function (S, si) {
     var W = S.items[0], spots = [];
     S.cells.forEach(function (c) { [[-.22, .22], [-.22, -.22], [.22, .22], [.22, -.22]].forEach(function (o) { spots.push([c[0] + o[0], c[1] + o[1]]); }); });
     // 단말기 벽(컨테이너 오른쪽 앞) 앞자리와 컨테이너 자리는 비운다 — 확대 창이 볼 곳
-    spots = spots.filter(function (q) { return Math.hypot(q[0] - W[1], q[1] - W[2]) > .3 && !(q[0] > W[1] && Math.abs(q[1] - W[2]) < .35); });
+    // 컨테이너는 오른쪽 앞(+u), 출입구 · 이동형 · 휴대형은 왼쪽 앞(−v)을 본다 — 그 앞도 비운다
+    var fu = S.kind === 'cont';
+    spots = spots.filter(function (q) {
+      if (Math.hypot(q[0] - W[1], q[1] - W[2]) <= (S.kind === 'gate' ? .45 : .3)) return false;
+      return fu ? !(q[0] > W[1] && Math.abs(q[1] - W[2]) < .35) : !(q[1] < W[2] + .1 && Math.abs(q[0] - W[1]) < .4);
+    });
     spots.sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });          // 뒤쪽(화면 위)부터
     // 타워크레인 — 칸이 둘 이상인 현장에만, 단말기 컨테이너와 떨어진 맨 뒤 자리에(확대 창을 가리지 않게)
     var ci = S.cells.length > 1 ? spots.findIndex(function (q) {
@@ -156,8 +170,14 @@
     });
     // 작업자 길 — 현장 칸 안의 두 점 사이를 오간다. 부품(컨테이너 · 자재 · 크레인)을 뚫고 지나가지 않게 고른다
     S.walks = [];
+    function inSiteCells(Q) { return S.cells.some(function (c) { return Math.abs(Q[0] - c[0]) < .38 && Math.abs(Q[1] - c[1]) < .38; }); }
+    function segDist(P, Q, X) {
+      var dx = Q[0] - P[0], dy = Q[1] - P[1], L = dx * dx + dy * dy || 1, t = clamp(((X[0] - P[0]) * dx + (X[1] - P[1]) * dy) / L);
+      return Math.hypot(P[0] + dx * t - X[0], P[1] + dy * t - X[1]);
+    }
     function clear(P, Q) {
       return S.items.every(function (it) {
+        if (it[0] === 'hand') return true;
         var r = it[3] / (2 * E1[0] * GRID) * (SFOOT[it[0]] || .62) + .08;
         var dx = Q[0] - P[0], dy = Q[1] - P[1], L = dx * dx + dy * dy || 1;
         var t = clamp(((it[1] - P[0]) * dx + (it[2] - P[1]) * dy) / L);
@@ -166,8 +186,9 @@
     }
     for (var w = 0, n = 0; w < 3 && n < 400; n++) {
       var c0 = S.cells[Math.floor(hh(si, n, 5) * S.cells.length)], c1 = S.cells[Math.floor(hh(si, n, 6) * S.cells.length)];
-      var P = [c0[0] + (hh(si, n, 7) - .5) * .7, c0[1] + (hh(si, n, 8) - .5) * .7], Q = [c1[0] + (hh(si, n, 9) - .5) * .7, c1[1] + (hh(si, n, 10) - .5) * .7];
-      if (Math.hypot(Q[0] - P[0], Q[1] - P[1]) < .3 || !clear(P, Q)) continue;
+      var P = [c0[0] + (hh(si, n, 7) - .5) * .7, c0[1] + (hh(si, n, 8) - .5) * .7], Q = [P[0] + (hh(si, n, 9) - .5) * .12, c1[1] + (hh(si, n, 10) - .5) * .7];
+      if (Math.abs(Q[1] - P[1]) < .3 || !inSiteCells(Q) || !clear(P, Q)) continue;
+      if (S.ok && segDist(P, Q, [W[1] - (fu ? -.15 : 0), W[2] - (fu ? 0 : .15)]) < .32) continue;
       S.walks.push([P, Q]); w++;
     }
     while (S.walks.length < 3) S.walks.push(S.walks[0] || [[S.cells[0][0] + .3, S.cells[0][1] + .3], [S.cells[0][0] + .3, S.cells[0][1] + .3]]);
@@ -175,8 +196,9 @@
   SITES.forEach(function (S) {
     var c = S.items[S.wall], sp = spot(c[0], c[1], c[2], c[3]);
     var at = TERMAT[c[0]] || WALL;
-    S.term = [sp.x + sp.w * at[0], sp.y + sp.h * at[1]]; S.tw = sp.w * .036;
-    S.mark = [sp.x + sp.w / 2, sp.y + 6];
+    S.term = [sp.x + sp.w * at[0], sp.y + sp.h * at[1]]; S.tw = sp.w * (TWF[c[0]] || .036);
+    // 배지 — 그 부품 위. 사람 · 이동형처럼 낮은 것은 머리 위로 띄워 가리지 않게
+    S.mark = S.kind === 'hand' || S.kind === 'port' ? [S.term[0] + 4, S.term[1] - 34] : S.kind === 'gate' ? [sp.x + sp.w * .42, sp.y - 6] : [sp.x + sp.w / 2, sp.y + 6];
   });
 
   // ── 지도 바닥 ─────────────────────────────────────────
@@ -278,8 +300,10 @@
       if (inSite(u, v, 0) || !seen(u, v)) continue;
       // 현장 앞쪽(화면 아래) 칸에는 높은 건물을 세우지 않는다 — 현장을 가린다
       var front = inSite(u - 1, v, 0) || inSite(u, v + 1, 0) || inSite(u - 1, v + 1, 0);
+      // 출입구 · 이동형 · 휴대형 현장은 왼쪽 앞(−v)을 본다 — 그 앞 칸은 비워 확대 창을 가리지 않게
+      var faceL = SITES.some(function (S) { return S.kind !== 'cont' && S.cells.some(function (c) { return Math.abs(c[0] - u) <= 1 && c[1] === v + 1; }); });
       // 칸마다: 건물 하나 · 빈 블록 · 나무 몇 그루 광장 · 건물 둘. 여백을 넉넉히 남긴다
-      var r = hash(u, v, 1), k = front ? (r < .5 ? 1 : 2) : (r < .38 ? 0 : r < .6 ? 1 : r < .85 ? 2 : 3);
+      var r = hash(u, v, 1), k = faceL ? 1 : front ? (r < .5 ? 1 : 2) : (r < .38 ? 0 : r < .6 ? 1 : r < .85 ? 2 : 3);
       function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
       if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1);
       else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
@@ -346,34 +370,47 @@
       var box = div('hx-site'), parts = { box: box, walkers: [] };
       // 바닥 판(판정 때 빛이 번진다)과 부품 그림자(배경 부품과 똑같이 기울어진 상자 그림자)를 따로 둔다
       box.appendChild(svgEl('plate', plateSVG(S)));
-      box.appendChild(svgEl('plate is-shd', '<defs>' + SHDEF.replace('hxShd', 'hxShdS' + si) + '</defs><g class="g-shd" filter="url(#hxShdS' + si + ')">' + S.items.map(function (it) {
+      box.appendChild(svgEl('plate is-shd', '<defs>' + SHDEF.replace('hxShd', 'hxShdS' + si) + '</defs><g class="g-shd" filter="url(#hxShdS' + si + ')">' + S.items.filter(function (it) { return it[0] !== 'hand'; }).map(function (it) {
         return boxShadow(spot(it[0], it[1], it[2], it[3]), SFOOT[it[0]] || .62);
       }).join('') + '</g>'));
       S.items.forEach(function (it) {
+        if (it[0] === 'hand') return;
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
         place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
         box.appendChild(e);
       });
+      function man(cls, names) {
+        var w = div('hx-man ' + cls);
+        names.forEach(function (n) { w.appendChild(img('man-' + n + '.webp', 155, 269, n)); });
+        return w;
+      }
       for (var i = 0; i < 3; i++) {
-        var w = div('hx-man');
-        w.appendChild(img('man-walk-a.webp', 115, 260, 'f0'));
-        w.appendChild(img('man-walk-b.webp', 114, 260, 'f1'));
-        w.appendChild(img('man-back.webp', 118, 261, 'f2'));
+        var w = man('', ['wf1', 'wf2', 'wf3', 'wf4', 'wb1', 'wb2', 'wb3', 'wb4']);
         box.appendChild(w); parts.walkers.push(w);
       }
+      var wc = S.items[S.wall], wsp = spot(wc[0], wc[1], wc[2], wc[3]), wz = Math.round(wsp.base + 3000);
+      if (S.kind === 'hand') {                  // 휴대형 — 단말기를 든 관리자
+        var hold = man('is-hold1', ['hold1', 'hold2']);
+        place(hold, wsp.x, wsp.y, wsp.w); hold.style.zIndex = String(wz);
+        box.appendChild(hold); parts.holder = hold;
+      }
       if (S.ok) {
-        // 단말기는 컨테이너 그림에 벽째로 그려져 있다. 여기선 카드를 대면 켜지는 화면만 얹는다
-        var wc = S.items[S.wall], wsp = spot(wc[0], wc[1], wc[2], wc[3]), wz = Math.round(wsp.base + 3000);
+        // 단말기는 그림에 그려져 있다(컨테이너 벽 · 출입구 기둥 · 이동형 가방 · 관리자 손). 카드를 대면 그 화면만 켜진다
         var term = div('hx-term');
         place(term, S.term[0] - S.tw / 2, S.term[1] - S.tw * .7, S.tw);
         term.style.height = cq(S.tw * 1.4);
         term.style.zIndex = String(wz + 1);
-        var man = div('hx-man is-tap');
-        man.appendChild(img('man-card.webp', 140, 258, 'f3'));
-        place(man, S.term[0] + 1, S.term[1] - 6, 12);
-        man.style.zIndex = String(wz + 2);
-        box.appendChild(term); box.appendChild(man);
-        parts.term = term; parts.tapper = man;
+        var tap;
+        if (S.kind === 'cont') {                // 컨테이너 벽(오른쪽 앞을 본다) — 왼쪽 위를 보고 카드를 드는 그림
+          tap = div('hx-man is-card'); tap.appendChild(img('man-card.webp', 140, 258, 'card'));
+          place(tap, S.term[0] + 1, S.term[1] - 6, 12); tap.style.zIndex = String(wz + 2);
+        } else {                                // 왼쪽 앞을 보는 단말기 — 오른쪽 위를 보고 카드를 드는 그림을 그 앞에
+          tap = man('is-tap1', ['tap1', 'tap2']);
+          var tx = S.term[0] - .871 * MW, ty = S.term[1] - .138 * MH;
+          place(tap, tx, ty, MW); tap.style.zIndex = String(Math.round(ty + MH + 3000));
+        }
+        box.appendChild(term); box.appendChild(tap);
+        parts.term = term; parts.tapper = tap;
       }
       world.appendChild(box);
       sitesEls[si].push(parts);
@@ -437,21 +474,30 @@
         parts.box.classList.toggle('is-caught', mo > 0 && !S.ok);
         parts.box.classList.toggle('is-pass', mo > 0 && S.ok);
         parts.walkers.forEach(function (w, wi) {
-          var W = S.walks[wi], per = 7 + wi * 1.9, x = mod(t / per + ph * .23 + wi * .47, 1);
-          var fwd = x < .5, f = fwd ? x * 2 : (1 - x) * 2;
-          f = inout(f) * .7 + f * .3;
-          var pu = W[0][0] + (W[1][0] - W[0][0]) * f, pv = W[0][1] + (W[1][1] - W[0][1]) * f;
-          var p = iso(pu, pv), step = Math.floor(t * 4.5 + wi) % 2;
-          var up = (W[1][0] - W[0][0]) - (W[1][1] - W[0][1]) < 0;       // B 가 화면 위쪽이면 B 로 갈 때 뒷모습
-          w.className = 'hx-man ' + ((up ? fwd : !fwd) ? 'is-back' : (step ? 'is-b' : 'is-a'));
-          var hop = Math.abs(Math.sin(t * Math.PI * 4.5 + wi)) * 2.2;
-          place(w, p[0] - 16 * KS, p[1] - (70 + hop) * KS, 32 * KS);
+          // 끝에서 잠깐 섰다가 되돌아온다. 걸음 그림(4장)은 걸은 거리로 넘긴다 — 발이 미끄러지지 않게
+          var W = S.walks[wi], du = W[1][0] - W[0][0], dv = W[1][1] - W[0][1], d = Math.hypot(du, dv) || .01;
+          var go = d / WALKV, rest = .7 + wi * .3, per = 2 * (go + rest), x = mod(t + ph * 1.3 + wi * 2.1, per);
+          var fwd, f, moving = true, along;
+          if (x < rest) { fwd = true; f = 0; moving = false; along = 0; }
+          else if (x < rest + go) { fwd = true; f = (x - rest) / go; along = x - rest; }
+          else if (x < 2 * rest + go) { fwd = false; f = 1; moving = false; along = 0; }
+          else { fwd = false; f = 1 - (x - 2 * rest - go) / go; along = x - 2 * rest - go; }
+          var pu = W[0][0] + du * f, pv = W[0][1] + dv * f, p = iso(pu, pv);
+          var up = (du - dv) < 0;                                   // 끝점 B 가 화면 위쪽이면 B 로 갈 때 뒷모습
+          var back = up ? fwd : !fwd;
+          if (!moving) back = up ? !fwd : fwd;                      // 서 있을 땐 다음에 갈 쪽을 본다
+          var fi = moving ? Math.floor(along * WALKV * GRID / 5.5) % 4 : 1;
+          w.className = 'hx-man is-' + (back ? 'wb' : 'wf') + (fi + 1);
+          place(w, p[0] - MW * .52, p[1] - MH + KS, MW);
           w.style.zIndex = String(Math.round(p[1] + 3000));
         });
         if (parts.term) {
           var c = mod(t + ph, 2.4), on = c > 1.2 && c < 1.9;
           parts.term.classList.toggle('is-on', on || judging);
-          parts.tapper.style.transform = 'translateY(' + cq(c > 1 && c < 1.3 ? -2 : 0) + ')';
+          var lift = (c > .95 && c < 1.9) || judging;
+          if (S.kind === 'cont') parts.tapper.style.transform = 'translateY(' + cq(c > 1 && c < 1.3 ? -2 : 0) + ')';
+          else parts.tapper.className = 'hx-man is-tap' + (lift ? 2 : 1);
+          if (parts.holder) parts.holder.className = 'hx-man is-hold' + ((c > .7 && c < 2) || judging ? 2 : 1);
         }
       });
       var ms = markEls[i].style;
