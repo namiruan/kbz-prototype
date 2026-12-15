@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=25">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=26">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 <section class="hero">
   <!-- 오른쪽(좁은 폭에서는 아래)의 돋보기 점검 장면. 현장 세 곳이 제자리에서 저마다
        움직이고, 돋보기가 옮겨 다니며 단말기 없는 현장을 골라낸다. 세 곳을 다 보면
-       현장이 바뀐다. card-reader-2027-hero.js 가 무대를 지어 돌린다.
+       현장이 바뀐다. 설명 글 없이 그림만으로 읽히게 한다. card-reader-2027-hero.js 가 무대를 지어 돌린다.
        아래 그림은 스크립트가 없을 때 서는 정지 장면이다. -->
   <div class="hx-stage" aria-hidden="true">
     <img class="hx-still" src="images/card-reader/hero/still.webp" alt="" width="1000" height="720">
@@ -40,10 +40,7 @@
       <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
     </div>
   </div>
-  <div class="hx-cap" aria-hidden="true">
-    <ol class="hx-steps"><li class="no on"><b>!</b>단말기 없는 현장은 적발될 때마다 과태료</li><li class="ok"><b>&check;</b>단말기 있는 현장은 과태료 0원</li></ol>
-  </div>
-  <p class="sr">돋보기가 현장 세 곳을 차례로 들여다보는 애니메이션입니다. 단말기가 없는 현장에는 경고 표시와 과태료 고지서가 붙고, 단말기가 있는 현장에는 확인 표시가 붙습니다.</p>
+  <p class="sr">돋보기가 현장 세 곳을 차례로 들여다보는 애니메이션입니다. 단말기가 없는 현장은 빈 단말기 자리가 빨갛게 깜빡이며 경고 표시가 붙고, 단말기가 있는 현장에는 확인 표시가 붙습니다.</p>
 </section>
 
 <!-- 히어로의 연장 — 「우리 얘긴가」에 먼저 답한다 -->
@@ -293,6 +290,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/card-reader-2027.js?v=12" defer></script>
-<script src="assets/card-reader-2027-hero.js?v=9" defer></script>
+<script src="assets/card-reader-2027-hero.js?v=10" defer></script>
 </body>
 </html>

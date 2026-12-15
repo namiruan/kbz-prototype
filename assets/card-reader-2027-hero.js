@@ -3,7 +3,7 @@
    현장 세 곳(P0 앞 왼쪽 · P1 뒤 가운데 · P2 앞 오른쪽)이 제자리에서 저마다
    움직인다 — 작업자가 오가고, 단말기 있는 현장은 작업자가 카드를 대 화면에
    체크가 켜졌다 꺼진다. 돋보기가 현장을 하나씩 옮겨 다니며 살펴보고(MOVE · SCAN)
-   판정한다(JUDGE): 단말기 없는 현장은 「!」 배지와 고지서, 있는 현장은 체크 배지.
+   판정한다(JUDGE): 단말기 없는 현장은 「!」 오류 배지, 있는 현장은 체크 배지.
    세 곳을 다 보면 배지가 걷히고 현장이 새 현장으로 바뀐다(SWAP). 세 바퀴가
    한 고리이고, 마지막 바퀴 뒤에 첫 바퀴 현장으로 바뀌므로 이음매 없이 돈다.
    모든 모습은 시각 t 하나로 정해진다(frame(t)). ?t=초 를 붙이면 그 순간에 멈춘다.
@@ -21,7 +21,7 @@
   var ROUND = INSPECT * 3 + SWAP, LOOP = ROUND * 3;
   var K = .9;                    // 타일 그림 px → u
   var Z = 1.6;         // 렌즈 확대 배율 · 렌즈 구멍 반지름(u)
-  var LENS = { w: 398, h: 389, cx: 154.5, cy: 149, s: 1.1 };   // 렌즈 그림의 구멍 중심
+  var LENS = { w: 259, h: 294, cx: 102, cy: 107, s: 1.58 };   // 렌즈 그림의 구멍 중심
   var POS = [[-10, 372], [270, 128], [540, 372]];
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
@@ -40,7 +40,6 @@
     { tiles: [3, 1, 2], ok: [false, false, true] }
   ];
 
-  var steps = hero.querySelectorAll('.hx-steps li');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = /[?&]t=([\d.]+)/.exec(location.search);
 
@@ -79,8 +78,17 @@
         w.appendChild(img('man-back.webp', 118, 261, 'f2'));
         box.appendChild(w); parts.walkers.push(w);
       }
+      var tx = T.term[0], ty = T.term[1], flip = T.term[2];
+      if (!ok) {
+        // 단말기가 있어야 할 자리 — 적발되면 빈 단말기 윤곽이 빨갛게 깜빡인다
+        var ghost = div('hx-ghost' + (flip ? ' is-flip' : ''));
+        ghost.appendChild(img('term.webp', 186, 245));
+        place(ghost, (tx - 26) * K, (ty - 34) * K, 52 * K);
+        ghost.style.zIndex = String(ty);
+        box.appendChild(ghost);
+        parts.ghost = ghost;
+      }
       if (ok) {
-        var tx = T.term[0], ty = T.term[1], flip = T.term[2];
         var term = div('hx-term' + (flip ? ' is-flip' : ''));
         term.appendChild(img('term.webp', 186, 245, 'off'));
         term.appendChild(img('term-ok.webp', 185, 245, 'on'));
@@ -99,8 +107,7 @@
     });
     var m = div('hx-mark ' + (ok ? 'is-ok' : 'is-no'));
     place(m, POS[p][0] + T.w * K / 2, POS[p][1] + 22);
-    m.appendChild(ok ? img('badge-ok.webp', 220, 221, 'bdg') : img('badge-warn.webp', 217, 246, 'bdg'));
-    if (!ok) m.appendChild(img('notice.webp', 291, 270, 'ntc'));
+    m.appendChild(ok ? img('badge-ok.webp', 231, 247, 'bdg') : img('badge-warn.webp', 248, 265, 'bdg'));
     marks.appendChild(m);
     g.mark = m;
     return g;
@@ -118,7 +125,6 @@
     return [POS[p][0] + T.term[0] * K, POS[p][1] + T.term[1] * K + 6];
   }
 
-  var lastOn = -1;
   function frame(t) {
     t = mod(t, LOOP);
     var r = Math.floor(t / ROUND), tr = t - r * ROUND;
@@ -149,7 +155,6 @@
     lens.style.top = cq(ly - LENS.cy * LENS.s);
     lens.style.transform = 'rotate(' + (Math.sin(t * 1.3) * 1.5).toFixed(2) + 'deg)';
 
-    var judged = null;
     for (var i = 0; i < sites.length; i++) {
       var g = sites[i];
       // 이 바퀴 현장은 서 있고, 바꾸는 중에는 내려앉아 사라진다. 다음 바퀴 현장은 위에서 내려온다
@@ -171,7 +176,7 @@
         else if (inSwap || g.p < k) since = 9;
         if (since >= 0) {
           pBadge = backOut(since / .45); pNote = clamp((since - .35) / .5); mo = 1;
-          if (!inSwap && g.p === k) { judged = g; g.judging = true; }
+          if (!inSwap && g.p === k) g.judging = true;
         }
         if (inSwap) mo = 1 - clamp(ts / .3);
       }
@@ -182,6 +187,13 @@
         if (!show) return;
         parts.box.style.opacity = vis.toFixed(3);
         parts.box.style.transform = 'translateY(' + cq(dy) + ')';
+        // 판정이 난 현장은 받침이 빨갛게(적발) · 파랗게(통과) 빛난다
+        parts.box.classList.toggle('is-caught', mo > 0 && !g.ok);
+        parts.box.classList.toggle('is-pass', mo > 0 && g.ok);
+        if (parts.ghost) {
+          var blink = g.judging ? (Math.sin(t * Math.PI * 4) > -.2) : true;
+          parts.ghost.classList.toggle('is-show', mo > 0 && blink);
+        }
         parts.walkers.forEach(function (w, wi) {
           var P = g.T.path, per = 5.2 + wi * 1.3, x = mod(t / per + ph * .23 + wi * .47, 1);
           var fwd = x < .5, f = fwd ? x * 2 : (1 - x) * 2;    // fwd: 뒤(B)로 · 아니면 앞(A)으로
@@ -206,11 +218,6 @@
       ms.opacity = mo.toFixed(3);
       ms.setProperty('--p', pBadge.toFixed(3));
       ms.setProperty('--q', pNote.toFixed(3));
-    }
-    var on = judged ? (judged.ok ? 1 : 0) : lastOn;
-    if (on !== lastOn && on >= 0) {
-      for (var s = 0; s < steps.length; s++) steps[s].classList.toggle('on', s === on);
-      lastOn = on;
     }
   }
 

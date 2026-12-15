@@ -21,7 +21,7 @@
    흐름이 순서대로 채워지기. 끝 모습이 CSS 기본값이라 스크립트가 안
    실려도 화면이 그대로 서고, 움직임 줄이기에서는 전부 꺼진다. */
 
-:root{--alert:#E5333F;
+:root{--alert:#C93A55;
   --cobalt:#004299;
   --navy:#07357A;
   --royal:#2064B9;
@@ -132,39 +132,33 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
 .hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
 .hx-term img{display:block;width:100%;height:auto}
+/* 판정 — 적발된 현장은 받침이 빨갛게, 통과한 현장은 파랗게 빛나고,
+   적발된 현장의 빈 벽에는 단말기 윤곽이 빨갛게 깜빡인다 */
+.hx-site .tile{transition:filter .25s}
+.hx-site.is-caught .tile{filter:drop-shadow(0 0 .8cqw rgba(201,58,85,.85)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.45))}
+.hx-site.is-pass .tile{filter:drop-shadow(0 0 1.1cqw rgba(32,100,185,.55))}
+.hx-ghost{position:absolute;opacity:0}
+.hx-ghost img{display:block;width:100%;height:auto;
+  filter:grayscale(1) brightness(1.9) drop-shadow(0 0 .35cqw rgba(201,58,85,1)) drop-shadow(0 0 .35cqw rgba(201,58,85,1))}
+.hx-ghost.is-show{opacity:.8}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
 .hx-zoom{position:absolute;inset:0;z-index:50;background:var(--ice-50);
-  clip-path:circle(11.2cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
+  clip-path:circle(9.5cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
 .hx-zoom > .hx-scene{transform:scale(1.6);transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
-.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 38%}
-/* 판정 배지와 고지서 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 고지서 들어옴 (0~1) */
+.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 36%}
+/* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}
 .hx-mark img{position:absolute;display:block;height:auto}
 /* 적발 — 배지 뒤로 빨간 빛이 퍼졌다 잦아든다 */
 .hx-mark.is-no::before{content:"";position:absolute;left:-7cqw;top:-10cqw;width:14cqw;height:14cqw;border-radius:50%;
-  background:radial-gradient(circle,rgba(229,51,63,.38) 0,rgba(229,51,63,0) 68%);
+  background:radial-gradient(circle,rgba(201,58,85,.34) 0,rgba(201,58,85,0) 68%);
   transform:scale(calc(.4 + var(--p,1) * .9));opacity:calc(1.4 - var(--q,1))}
 .hx-mark .bdg{left:-4cqw;top:-9cqw;width:8cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
   opacity:calc(var(--p,1) * 3)}
 .hx-mark.is-ok .bdg{top:-8cqw}
 .hx-mark.is-no .bdg{left:-5cqw;top:-11.5cqw;width:10cqw}
-.hx-mark .ntc{left:2.6cqw;top:-5.2cqw;width:7cqw;opacity:var(--q,1);
-  transform:translate(calc((1 - var(--q,1)) * 3cqw),calc((1 - var(--q,1)) * -5cqw)) rotate(14deg)}
-/* 판정 칸 — 지금 돋보기 밑 현장의 칸에 .on 이 붙는다 */
-.hx-cap{position:absolute;z-index:1;right:max(24px,calc(50% - 616px));bottom:28px;
-  width:min(48vw,620px);text-align:center}
-.hx-steps{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:5px;white-space:nowrap}
-.hx-steps li{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;
-  background:rgba(255,255,255,.72);color:var(--gray);font-size:12.5px;font-weight:600;letter-spacing:-.02em;
-  transition:background .3s,color .3s,box-shadow .3s}
-.hx-steps li b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
-  background:var(--ice-200);color:var(--cobalt);font-size:11px;font-weight:800}
-.hx-steps li.on{background:var(--cobalt);color:#fff;box-shadow:0 8px 20px rgba(7,53,122,.18)}
-.hx-steps li.no.on{background:var(--alert)}
-.hx-steps li.on b{background:#fff}
-.hx-steps li.no.on b{color:var(--alert)}
 .hero-in{position:relative;pointer-events:none}
 .hero-in > *{pointer-events:auto;max-width:620px}
 
@@ -333,14 +327,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .flow::before,.flow-line{display:none}
 }
 @media (max-width:860px){
-  /* 글이 위, 점검 장면이 아래다. 장면(5:4)과 판정 칸 몫으로 아래를 비워 둔다 */
-  .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .72 + 96px);
+  /* 글이 위, 점검 장면이 아래다. 장면 몫으로 아래를 비워 둔다 */
+  .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .72 + 40px);
     --hx-glow:radial-gradient(ellipse 70% 26% at 50% 80%,#D3E8F8 0%,rgba(211,232,248,0) 72%)}
-  .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:74px;transform:translateX(-50%)}
-  /* 지금 판정 칸 하나만 */
-  .hx-cap{left:var(--pad);right:var(--pad);width:auto;bottom:16px}
-  .hx-steps li{display:none}
-  .hx-steps li.on{display:flex}
+  .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:24px;transform:translateX(-50%)}
 }
 @media (max-width:620px){
   :root{--pad:20px}
