@@ -16,33 +16,32 @@
 
   var DIR = 'images/card-reader/hero/';
   var MOVE = .95, SCAN = .45, JUDGE = 1.5, SEG = MOVE + SCAN + JUDGE;
-  var LOUPE = 70, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
+  var LOUPE = 110, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
+  var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
-  var GRID = 203, E1 = [.866, .5], E2 = [.866, -.5], KS = .71;   // KS: 작업자 · 단말기 배율
+  var GRID = 203, E1 = [.866, .5], E2 = [.866, -.5], KS = .33;   // KS: 작업자 · 단말기 배율
   function iso(u, v) { return [(u * E1[0] + v * E2[0]) * GRID, (u * E1[1] + v * E2[1]) * GRID]; }
 
   // 길: 블록 사이(반 칸 자리)마다 있지는 않다 — 6칸 주기로 큰길 · 골목을 섞어 블록이 1×1 · 1×2 · 2×2 칸이 된다
   var PERIOD = 6, ROADU = { 0: 'main', 1: 'lane', 3: 'main', 4: 'lane' }, ROADV = { 0: 'lane', 2: 'main', 3: 'lane', 5: 'main' };
-  var HALF = { main: .11, lane: .065 };          // 길 반 폭(칸)
+  var HALF = { main: .14, lane: .085 };          // 길 반 폭(칸)
   function md(n, m) { return ((n % m) + m) % m; }
 
   // 현장: 칸 목록(블록 안에 맞춘다) · 단말기 유무 · 올려 둔 부품 [그림, 칸 u, 칸 v, 폭 u] ·
   // 단말기를 댈 컨테이너(부품 번호) · 작업자 길(칸). 도는 차례대로 적는다 — 이어지는 현장끼리
   // 지도가 움직이는 방향이 위 · 오른쪽 · 아래 · 왼쪽으로 바뀌게
+  // 비율 — 블록 한 변을 약 25m(1m ≈ 8u)로 본다. 사람은 보이도록 1.5배만 키우고(키 약 24u),
+  // 컨테이너(6m) 약 62u · 승용차 약 44u · 버스 약 88u · 건물은 블록을 채우고 크레인은 건물보다 높다.
+  // 현장마다 단말기를 댈(또는 비어 있는) 컨테이너 하나만 적고, 나머지(크레인 · 컨테이너 · 자재 · 작업자)는 채워 넣는다
   var SITES = [
-    { cells: [[1, 3]], ok: false, wall: 0, walk: [[1.25, 2.8], [.85, 3.25]],
-      items: [['site-5', 1, 3, 150], ['site-8', .74, 3.26, 70], ['site-10', 1.27, 3.27, 70], ['site-7', .72, 2.78, 58]] },
-    { cells: [[4, 4], [4, 5]], ok: true, wall: 0, walk: [[4.3, 4.9], [4.05, 5.35]],
-      items: [['site-3', 4, 4.3, 150], ['site-7', 4.1, 5.15, 78], ['site-9', 3.75, 5.3, 110], ['site-10', 4.27, 5.32, 78], ['site-8', 3.74, 4.02, 70]] },
-    { cells: [[8, 3], [9, 3]], ok: false, wall: 0, walk: [[8.75, 2.75], [9.35, 3.25]],
-      items: [['site-4', 8.3, 3, 132], ['site-10', 9.15, 2.95, 92], ['site-6', 8.9, 3.35, 96], ['site-9', 9.27, 3.3, 100], ['site-7', 7.76, 2.76, 62], ['site-8', 7.78, 3.25, 72]] },
-    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, wall: 1, walk: [[5.55, -2.15], [6.4, -1.95]],
-      items: [['site-9', 5.3, -1.55, 120], ['site-2', 5.9, -1.75, 160], ['site-5', 6.2, -1.15, 140], ['site-8', 5.35, -.95, 90], ['site-7', 6.3, -2.25, 70], ['site-10', 4.78, -1.7, 80], ['site-1', 4.8, -2.3, 118]] },
-    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, wall: 0, walk: [[2.4, .8], [3.25, .75]],
-      items: [['site-1', 2.85, 1.05, 150], ['site-7', 2.05, 2.1, 74], ['site-8', 2.2, 1.55, 80], ['site-9', 1.78, 2.3, 105], ['site-10', 2.3, .74, 80], ['site-4', 1.8, 1.02, 110]] },
-    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, wall: 0, walk: [[-3.75, 1.35], [-3.3, .75]],
-      items: [['site-2', -3.2, 1.6, 158], ['site-6', -3.9, .95, 96], ['site-10', -2.85, .95, 90], ['site-9', -3.25, 2.32, 105], ['site-7', -4.22, 1.26, 64], ['site-8', -2.76, 2.1, 78]] }
+    { cells: [[1, 3]], ok: false, items: [['site-5', 1.05, 2.95, 62]] },
+    { cells: [[4, 4], [4, 5]], ok: true, items: [['site-3', 4.05, 4.3, 62]] },
+    { cells: [[8, 3], [9, 3]], ok: false, items: [['site-4', 8.4, 3, 70]] },
+    { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, items: [['site-2', 5.95, -1.7, 64]] },
+    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, items: [['site-1', 2.9, 1.05, 62]] },
+    { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, items: [['site-2', -3.15, 1.6, 64]] }
   ];
+  SITES.forEach(function (S, si) { S.wall = 0; });
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
   var SPR = {
@@ -64,7 +63,7 @@
   var TREE = { 7: .45, 19: .4, 21: .7, 22: .6, 23: .35, 24: .55, 25: .8, 28: .3 };   // 나무 · 크레인처럼 바닥이 좁은 부품
   // 블록 채우기 — 칸마다 배치 하나: 큰 건물 하나 · 건물 넷 · 건물 둘 + 나무 · 공원. 앞쪽 가장자리엔 가로수
   // 레퍼런스처럼 단순한 상자형 건물 · 둥근 나무만 쓴다(집 · 창고 · 자재 같은 잔부품은 지도에 두지 않는다)
-  var TREES = [[7, 28], [23, 22], [24, 40], [22, 38], [6, 40], [7, 24]];   // 광장 나무 — 모양 · 크기를 섞는다
+  var TREES = [[7, 40], [23, 30], [24, 56], [22, 52], [6, 56], [7, 34]];   // 광장 나무 — 모양 · 크기를 섞는다
   var BIG = [2, 11, 14, 1, 16, 17, 18], LOWB = [1, 4, 17, 18], TREE1 = [7], TREEG = [24, 6];
   var TALL = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 28];           // 현장 바로 옆에는 세우지 않는다
   var LOW = [5, 6, 7, 10, 19, 20, 21, 22, 23, 24, 25, 29, 30];
@@ -115,10 +114,45 @@
     return { x: p[0] - w / 2, y: p[1] - hgt + w * .2, w: w, h: hgt, base: p[1] };
   }
   // 현장마다: 단말기 자리(컨테이너 긴 벽 가운데) · 배지 자리(그 컨테이너 위)
+  var CONT = ['site-1', 'site-2', 'site-3', 'site-5', 'site-4'], MATS = [['site-7', 26], ['site-8', 32], ['site-10', 36], ['site-6', 44]];
+  function hh(a, b, c) { var x = Math.sin(a * 91.3 + b * 47.7 + c * 13.1) * 24634.6345; return x - Math.floor(x); }
+  SITES.forEach(function (S, si) {
+    var W = S.items[0], spots = [];
+    S.cells.forEach(function (c) { [[-.22, .22], [-.22, -.22], [.22, .22], [.22, -.22]].forEach(function (o) { spots.push([c[0] + o[0], c[1] + o[1]]); }); });
+    // 단말기 벽(컨테이너 오른쪽 앞) 앞자리와 컨테이너 자리는 비운다 — 확대 창이 볼 곳
+    spots = spots.filter(function (q) { return Math.hypot(q[0] - W[1], q[1] - W[2]) > .3 && !(q[0] > W[1] && Math.abs(q[1] - W[2]) < .35); });
+    spots.sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });          // 뒤쪽(화면 위)부터
+    // 타워크레인 — 칸이 둘 이상인 현장에만, 단말기 컨테이너와 떨어진 맨 뒤 자리에(확대 창을 가리지 않게)
+    var ci = S.cells.length > 1 ? spots.findIndex(function (q) {
+      if (Math.hypot(q[0] - W[1], q[1] - W[2]) <= .6) return false;
+      // 다른 현장의 단말기 자리(확대 창이 볼 곳)를 크레인 몸통이 가리면 안 된다
+      var p = iso(q[0], q[1]);
+      return SITES.every(function (O) {
+        if (O === S) return true;
+        var o = O.items[0], op = iso(o[1], o[2]);
+        return !(Math.abs(op[0] - p[0]) < 140 && op[1] < p[1] + 20 && op[1] > p[1] - 260);
+      });
+    }) : -1;
+    if (ci >= 0) { var cq0 = spots.splice(ci, 1)[0]; S.items.push(['site-9', cq0[0] - .05, cq0[1] + .05, 120]); }
+    spots.forEach(function (q, i) {
+      var r = hh(si, i, 1);
+      if (i <= 1 || r < .35) { var cn = CONT[Math.floor(hh(si, i, 2) * CONT.length)]; S.items.push([cn, q[0], q[1], cn === 'site-4' ? 70 : 62]); }
+      else for (var j = 0; j < 2; j++) {
+        var M = MATS[Math.floor(hh(si, i, 3 + j) * MATS.length)];
+        S.items.push([M[0], q[0] + (j ? .08 : -.08), q[1] + (j ? -.06 : .06), M[1]]);
+      }
+    });
+    // 작업자 길 — 현장 칸 안의 두 점 사이를 오간다
+    S.walks = [];
+    for (var w = 0; w < 3; w++) {
+      var c0 = S.cells[Math.floor(hh(si, w, 5) * S.cells.length)], c1 = S.cells[Math.floor(hh(si, w, 6) * S.cells.length)];
+      S.walks.push([[c0[0] + (hh(si, w, 7) - .5) * .6, c0[1] + (hh(si, w, 8) - .5) * .6], [c1[0] + (hh(si, w, 9) - .5) * .6, c1[1] + (hh(si, w, 10) - .5) * .6]]);
+    }
+  });
   SITES.forEach(function (S) {
     var c = S.items[S.wall], sp = spot(c[0], c[1], c[2], c[3]);
     S.term = [sp.x + sp.w * WALL[0], sp.y + sp.h * WALL[1]];
-    S.mark = [sp.x + sp.w / 2, sp.y + 14];
+    S.mark = [sp.x + sp.w / 2, sp.y + 6];
   });
 
   // ── 지도 바닥 ─────────────────────────────────────────
@@ -183,19 +217,20 @@
   // 차 — 앞모습(car-1~4, 왼쪽 아래로 온다) · 뒷모습(car-5~8, 오른쪽 위로 간다). 둘 다 뒤집지 않아 빛이 그대로다.
   // 그래서 u 쪽 길(화면 오른쪽 위 ↔ 왼쪽 아래)에서만 달린다. 우측통행: 내려오는 차는 길 왼쪽 위 차로, 올라가는 차는 오른쪽 아래 차로.
   // 차로마다 여러 대가 같은 속도 · 같은 간격으로 — 한 고리(LOOP)에 길 하나를 꼭 한 번 지나 이음매 없이 돈다
-  var CARIMG = [[180, 145, 50], [180, 146, 50], [188, 167, 74], [170, 177, 70], [182, 133, 50], [185, 135, 50], [207, 157, 74], [182, 144, 70]];
+  var CARIMG = [[180, 145, 44], [180, 146, 44], [188, 167, 88], [170, 177, 66], [182, 133, 44], [185, 135, 44], [207, 157, 88], [182, 144, 66]];
+  var CARSPD = .3;   // 칸/초 — 약 시속 27km. 한 고리와 따로 계속 흐른다
   var ROUTES = (function () {
     var out = [];
     for (var k = -5; k <= 10; k++) {
       var kind = ROADU[md(k, PERIOD)];
       if (!kind) continue;
-      var off = kind === 'main' ? .05 : .028, cnt = kind === 'main' ? 5 : 2;
+      var off = kind === 'main' ? .07 : .042, cnt = kind === 'main' ? 4 : 1;
       [0, 1].forEach(function (dir) {                 // 0: 내려옴(−v), 1: 올라감(+v)
         for (var c = 0; c < cnt; c++) {
           var h = hash(k, dir, c), pool = h < .55 ? [0, 1] : h < .8 ? [3] : [2];
           var im = pool[Math.floor(hash(c, k, dir) * pool.length)] + dir * 4;
           out.push({ fix: k + .5 + (dir ? off : -off), a: dir ? -7 : 10, b: dir ? 10 : -7, alongV: true, img: im,
-                     ph: md(c / cnt + (hash(k, dir, 70) - .5) * .06 + dir * .13 + k * .07, 1) });
+                     ph: md(c / cnt + (hash(k, dir, 70) - .5) * .08 + dir * .13 + k * .07, 1) });
         }
       });
     }
@@ -222,11 +257,11 @@
       // 칸마다: 건물 하나 · 빈 블록 · 나무 몇 그루 광장 · 건물 둘. 여백을 넉넉히 남긴다
       var r = hash(u, v, 1), k = front ? (r < .5 ? 1 : 2) : (r < .38 ? 0 : r < .6 ? 1 : r < .85 ? 2 : 3);
       function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
-      if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1.15);
+      if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1.65);
       else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
         [-.24, 0, .24].forEach(function (t) { var T = TREES[Math.floor(hash(u + t, v, 31) * TREES.length)];
           put(u + t, v + .3, T[0], T[1] * (.85 + hash(t, u, v) * .3)); });
-      } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .2, v - .2, .95); bld(BIG, hash(u, v, 4), u + .2, v + .2, .95); }
+      } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .2, v - .2, 1.15); bld(BIG, hash(u, v, 4), u + .2, v + .2, 1.15); }
       // k === 1: 빈 블록
     }
     return list;
@@ -293,7 +328,7 @@
         place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
         box.appendChild(e);
       });
-      for (var i = 0; i < (S.ok ? 1 : 2); i++) {
+      for (var i = 0; i < 3; i++) {
         var w = div('hx-man');
         w.appendChild(img('man-walk-a.webp', 115, 260, 'f0'));
         w.appendChild(img('man-walk-b.webp', 114, 260, 'f1'));
@@ -301,7 +336,7 @@
         box.appendChild(w); parts.walkers.push(w);
       }
       if (S.ok) {
-        var tw = 34;
+        var tw = 15;
         var term = div('hx-term is-flip');
         term.appendChild(img('term.webp', 186, 245, 'off'));
         term.appendChild(img('term-ok.webp', 185, 245, 'on'));
@@ -309,7 +344,7 @@
         term.style.zIndex = '9000';
         var man = div('hx-man is-tap');
         man.appendChild(img('man-card.webp', 140, 258, 'f3'));
-        place(man, S.term[0] + 2, S.term[1] - 14, 28);
+        place(man, S.term[0] + 1, S.term[1] - 6, 12);
         man.style.zIndex = '9001';
         box.appendChild(term); box.appendChild(man);
         parts.term = term; parts.tapper = man;
@@ -330,6 +365,7 @@
 
   // ── 한 순간 ───────────────────────────────────────────
   function frame(t) {
+    var traw = t;
     t = mod(t, LOOP);
     var k = Math.floor(t / SEG), ti = t - k * SEG, prev = mod(k - 1, N);
     // 지도: 앞 현장에서 이 현장으로 빠르게 옮겨 와 확대 창 아래에 멈춘다
@@ -344,15 +380,15 @@
     var sj = ti - MOVE - SCAN, alert = !SITES[k].ok && sj >= 0;
     if (alert && sj < SHAKE) lx += Math.sin(sj / SHAKE * Math.PI * 7) * (1 - sj / SHAKE) * 9;
     stage.classList.toggle('is-alert', alert);
-    var ox = LX - cx, oy = LY - cy;                // 지도 → 무대 옮김
-    worlds.forEach(function (W) { W.style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ')'; });
+    var ox = LX - cx * MZ, oy = LY - cy * MZ;      // 지도 → 무대 옮김(확대 창 자리를 중심으로 MZ 배)
+    worlds.forEach(function (W) { W.style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')'; });
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
     stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
-    stage.style.setProperty('--lz', (1.2 + .7 * zin).toFixed(3));
+    stage.style.setProperty('--lz', (1.15 + .8 * zin).toFixed(3));
 
     ROUTES.forEach(function (R, ri) {
-      var f = mod(t / LOOP + R.ph, 1), along = R.a + (R.b - R.a) * f;
+      var f = mod(traw * CARSPD / Math.abs(R.b - R.a) + R.ph, 1), along = R.a + (R.b - R.a) * f;
       var p = R.alongV ? iso(R.fix, along) : iso(along, R.fix), C = CARIMG[R.img], hgt = C[2] * C[1] / C[0];
       var op = Math.min(1, f / .06, (1 - f) / .06).toFixed(3), z = String(Math.round(p[1] + 3000));
       carEls.forEach(function (L) {
@@ -375,10 +411,10 @@
         parts.box.classList.toggle('is-caught', mo > 0 && !S.ok);
         parts.box.classList.toggle('is-pass', mo > 0 && S.ok);
         parts.walkers.forEach(function (w, wi) {
-          var W = S.walk, per = 5.2 + wi * 1.3, x = mod(t / per + ph * .23 + wi * .47, 1);
+          var W = S.walks[wi], per = 7 + wi * 1.9, x = mod(t / per + ph * .23 + wi * .47, 1);
           var fwd = x < .5, f = fwd ? x * 2 : (1 - x) * 2;
           f = inout(f) * .7 + f * .3;
-          var pu = W[0][0] + (W[1][0] - W[0][0]) * f + (wi ? .12 : 0), pv = W[0][1] + (W[1][1] - W[0][1]) * f - (wi ? .1 : 0);
+          var pu = W[0][0] + (W[1][0] - W[0][0]) * f, pv = W[0][1] + (W[1][1] - W[0][1]) * f;
           var p = iso(pu, pv), step = Math.floor(t * 4.5 + wi) % 2;
           var up = (W[1][0] - W[0][0]) - (W[1][1] - W[0][1]) < 0;       // B 가 화면 위쪽이면 B 로 갈 때 뒷모습
           w.className = 'hx-man ' + ((up ? fwd : !fwd) ? 'is-back' : (step ? 'is-b' : 'is-a'));
@@ -395,7 +431,7 @@
       var ms = markEls[i].style;
       ms.display = mo > .001 ? '' : 'none';
       if (mo > .001) {
-        place(markEls[i], S.mark[0] + ox, S.mark[1] + oy);
+        place(markEls[i], S.mark[0] * MZ + ox, S.mark[1] * MZ + oy);
         ms.opacity = mo.toFixed(3);
         ms.setProperty('--p', pB.toFixed(3));
         ms.setProperty('--q', pQ.toFixed(3));
