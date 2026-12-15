@@ -315,25 +315,73 @@
     return false;
   }
   function pick(a, h) { return a[Math.floor(h * a.length) % a.length]; }
+  // 블록마다 부품을 세운다. 건물은 바닥 크기(그림에서 앞 모서리 자리 FX 로 잰 u · v 길이)가 블록 안쪽(보도 안)에
+  // 들어갈 때만 쓴다 — 그래야 도로 위로 삐져나가지 않는다. 들어갈 건물이 없으면 작은 건물 둘 · 나무 광장 · 빈 블록
+  var FX = { 1: .60, 2: .60, 5: .53, 6: .52, 7: .50, 11: .62, 14: .62, 16: .26, 17: .52, 18: .82, 22: .56, 23: .50,
+    31: .58, 32: .61, 33: .50, 34: .51, 35: .64, 37: .73, 38: .71, 39: .60, 40: .59, 41: .60 };
+  var CU = E1[0] * GRID;                         // 칸 하나가 화면에서 차지하는 가로(u 또는 v 쪽)
+  function foot(id, w) {                         // 바닥 크기(칸): a = u 쪽, b = v 쪽
+    var f = FX[id] || .5, t = TREE[id];
+    if (t) { var c = w * t / (2 * CU); return [c, c]; }
+    return [f * w / CU, (1 - f) * w / CU];
+  }
+  function lot(id, uc, vc, w) {                  // 바닥 가운데 (uc, vc) 에 세울 때의 그림 자리 · 그림자
+    var C = CITY[id], h = w * C[1] / C[0], ab = foot(id, w), a = ab[0], b = ab[1];
+    var u0 = uc - a / 2, u1 = uc + a / 2, v0 = vc - b / 2, v1 = vc + b / 2, fr = iso(u1, v0), f = TREE[id] ? .5 : (FX[id] || .5);
+    var r = { id: id, x: fr[0] - f * w, y: fr[1] - h, w: w, h: h, base: fr[1] };
+    // 그림자 — 바닥 네 모서리와, 그 모서리를 오른쪽 뒤로 민 네 점을 잇는다. 미는 길이는 벽 높이에 비례
+    var top = (a + b) * E1[1] * GRID, H = Math.max(0, h - top), L = H * SHLEN, pts = [];
+    [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(function (q) { var p = iso(q[0], q[1]); pts.push(p, [p[0] + SHDIR[0] * L, p[1] + SHDIR[1] * L]); });
+    r.shd = '<polygon points="' + hull(pts).map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>';
+    return r;
+  }
   function cityProps() {
-    var list = [];
-    function put(u, v, id, w) { list.push([u, v, id, w / CITY[id][2], false]); }
-    for (var u = B0; u <= B1; u++) for (var v = B0; v <= B1; v++) {
-      if (inSite(u, v, 0) || !seen(u, v)) continue;
-      // 현장 앞쪽(화면 아래) 칸에는 높은 건물을 세우지 않는다 — 현장을 가린다
-      var front = inSite(u - 1, v, 0) || inSite(u, v + 1, 0) || inSite(u - 1, v + 1, 0);
-      // 출입구 · 이동형 · 휴대형 현장은 왼쪽 앞(−v)을 본다 — 그 앞 칸은 비워 확대 창을 가리지 않게
-      var faceL = SITES.some(function (S) { return S.kind !== 'cont' && S.cells.some(function (c) { return Math.abs(c[0] - u) <= 1 && c[1] === v + 1; }); });
-      // 칸마다: 건물 하나 · 빈 블록 · 나무 몇 그루 광장 · 건물 둘. 여백을 넉넉히 남긴다
-      var r = hash(u, v, 1), k = faceL ? 1 : front ? (r < .5 ? 1 : 2) : (r < .38 ? 0 : r < .6 ? 1 : r < .85 ? 2 : 3);
-      function bld(pool, h, uu, vv, sc) { var id = pick(pool, h); put(uu, vv, id, CITY[id][2] * sc); }
-      if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1);
-      else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
-        [-.24, 0, .24].forEach(function (t) { var T = TREES[Math.floor(hash(u + t, v, 31) * TREES.length)];
-          put(u + t, v + .24, T[0], T[1] * (.85 + hash(t, u, v) * .3)); });
-      } else if (k === 3) { var a = Math.floor(hash(u, v, 3) * LOWB.length), b = (a + 1 + Math.floor(hash(u, v, 4) * (LOWB.length - 1))) % LOWB.length;
-        put(u - .15, v - .15, LOWB[a], CITY[LOWB[a]][2]); put(u + .15, v + .15, LOWB[b], CITY[LOWB[b]][2]); }   // 길로 삐져나가지 않게
-      // k === 1: 빈 블록
+    var list = [], eu = edges(ROADU, B0 - 1, B1 + 1), ev = edges(ROADV, B0 - 1, B1 + 1), M = .09;
+    function fits(id, du, dv) { var ab = foot(id, CITY[id][2]); return ab[0] <= du && ab[1] <= dv; }
+    function fill(U0, V0, du, dv, front) {          // 필지 하나: 큰 건물 · 작은 건물 둘 · 나무 광장 · 빈 필지
+      var U1 = U0 + du, V1 = V0 + dv, uc = (U0 + U1) / 2, vc = (V0 + V1) / 2;
+      var r = hash(uc, vc, 1), k = front ? (r < .5 ? 1 : 2) : (r < .5 ? 0 : r < .62 ? 1 : r < .8 ? 2 : 3);
+      if (k === 0) {                             // 큰 건물 하나 — 블록에 들어가는 것 가운데서
+        var ok = BIG.filter(function (id) { return fits(id, du, dv); });
+        if (ok.length) { var id = pick(ok, hash(uc, vc, 2)); list.push(lot(id, uc, vc, CITY[id][2])); return; }
+        k = 3;
+      }
+      if (k === 3) {                             // 작은 건물 둘 — 블록의 긴 쪽으로 반씩 나눠
+        var alongU = du >= dv, hd = (alongU ? du : dv) / 2 - .03, pool = LOWB.filter(function (id) { return alongU ? fits(id, hd, dv) : fits(id, du, hd); });
+        if (pool.length) {
+          var x0 = Math.floor(hash(uc, vc, 3) * pool.length), x1 = (x0 + 1 + Math.floor(hash(uc, vc, 4) * Math.max(1, pool.length - 1))) % pool.length, o = hd / 2 + .015;
+          [[pool[x0], -o], [pool[x1], o]].forEach(function (q) { list.push(lot(q[0], alongU ? uc + q[1] : uc, alongU ? vc : vc + q[1], CITY[q[0]][2])); });
+          return;
+        }
+        k = 2;
+      }
+      if (k === 2) {                             // 나무 광장 — 뒤쪽(화면 위) 가장자리에 서로 띄워
+        var n = Math.max(2, Math.min(4, Math.round(du / .25)));
+        for (var t = 0; t < n; t++) {
+          var T = TREES[Math.floor(hash(uc + t, vc, 31) * TREES.length)], tw = T[1] * (.85 + hash(t, uc, vc) * .3);
+          list.push(lot(T[0], U0 + (t + .5) * du / n, V1 - .14, tw));
+        }
+      }
+      // k === 1: 빈 필지
+    }
+    for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
+      var U0 = eu[i][0] + HALF[eu[i][1]] + M, U1 = eu[i + 1][0] - HALF[eu[i + 1][1]] - M;
+      var V0 = ev[j][0] + HALF[ev[j][1]] + M, V1 = ev[j + 1][0] - HALF[ev[j + 1][1]] - M;
+      var uc = (U0 + U1) / 2, vc = (V0 + V1) / 2, du = U1 - U0, dv = V1 - V0, cells = [];
+      for (var u = Math.ceil(U0); u <= U1; u++) for (var v = Math.ceil(V0); v <= V1; v++) cells.push([u, v]);
+      if (!cells.length || !seen(uc, vc) || cells.some(function (c) { return inSite(c[0], c[1], 0); })) continue;
+      // 현장 앞쪽(화면 아래) 블록에는 높은 건물을 세우지 않는다. 왼쪽 앞을 보는 단말기 현장 앞은 비운다
+      var front = cells.some(function (c) { return inSite(c[0] - 1, c[1], 0) || inSite(c[0], c[1] + 1, 0) || inSite(c[0] - 1, c[1] + 1, 0); });
+      var faceL = cells.some(function (c) { return SITES.some(function (S) { return S.kind !== 'cont' && S.cells.some(function (q) { return Math.abs(q[0] - c[0]) <= 1 && q[1] === c[1] + 1; }); }); });
+      if (faceL) continue;
+      // 넓은 블록은 필지(칸 하나 크기)로 나눈다. 가끔은 필지 둘을 다 쓰는 긴 건물 하나
+      var nu = du > 1 ? 2 : 1, nv = dv > 1 ? 2 : 1, G = .06, lu = (du - (nu - 1) * G) / nu, lv = (dv - (nv - 1) * G) / nv;
+      if (!front && nu * nv === 2 && hash(uc, vc, 7) < .35) {
+        var wide = BIG.filter(function (id) { return fits(id, du, dv) && !fits(id, lu, lv); });
+        if (wide.length) { var wd = pick(wide, hash(uc, vc, 8)); list.push(lot(wd, uc, vc, CITY[wd][2])); continue; }
+      }
+      for (var pu = 0; pu < nu; pu++) for (var pv = 0; pv < nv; pv++)
+        fill(U0 + pu * (lu + G), V0 + pv * (lv + G), lu, lv, front);
     }
     return list;
   }
@@ -365,16 +413,14 @@
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
   var MAP = mapSVG(), PROPS = cityProps(),
-    SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) {
-      var C = CITY[pr[2]]; return boxShadow(spot(pr[2], pr[0], pr[1], C[2] * pr[3]), TREE[pr[2]] || .78);
-    }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
+    SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
     world.appendChild(svgEl('g-map', MAP + SHMAP));
     PROPS.forEach(function (pr) {
-      var C = CITY[pr[2]], s = spot(pr[2], pr[0], pr[1], C[2] * pr[3]);
+      var C = CITY[pr.id], s = pr;
       if (layer === zscene && !nearTerm(s)) return;   // 확대 창에는 현장 둘레만 보인다
-      var e = img('city-' + pr[2] + '.webp', C[0], C[1], 'prop' + (pr[4] ? ' is-flip' : ''));
+      var e = img('city-' + pr.id + '.webp', C[0], C[1], 'prop');
       place(e, s.x, s.y, s.w);
       e.style.zIndex = String(Math.round(s.base + 3000));
       world.appendChild(e);
