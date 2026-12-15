@@ -3,7 +3,7 @@
    현장 세 곳(P0 앞 왼쪽 · P1 뒤 가운데 · P2 앞 오른쪽)이 제자리에서 저마다
    움직인다 — 작업자가 오가고, 단말기 있는 현장은 작업자가 카드를 대 화면에
    체크가 켜졌다 꺼진다. 확대 창이 지도 위 현장을 하나씩 옮겨 다니며 살펴보고(MOVE · SCAN)
-   판정한다(JUDGE): 단말기 없는 현장은 「!」 오류 배지, 있는 현장은 체크 배지.
+   판정한다(JUDGE): 단말기 없는 현장은 확대 창이 떨린 뒤 「!」 오류 배지, 있는 현장은 체크 배지.
    세 곳을 다 보면 배지가 걷히고 현장이 새 현장으로 바뀐다(SWAP). 세 바퀴가
    한 고리이고, 마지막 바퀴 뒤에 첫 바퀴 현장으로 바뀌므로 이음매 없이 돈다.
    모든 모습은 시각 t 하나로 정해진다(frame(t)). ?t=초 를 붙이면 그 순간에 멈춘다.
@@ -26,7 +26,7 @@
   var PLATE = [212, 218];                        // 타일 그림에서 받침 가운데(그림 px)
   function iso(u, v) { return [O[0] + (u * E1[0] + v * E2[0]) * GRID, O[1] + (u * E1[1] + v * E2[1]) * GRID]; }
   var POS = CELLS.map(function (c) { var q = iso(c[0], c[1]); return [q[0] - PLATE[0] * K, q[1] - PLATE[1] * K]; });
-  var LOUPE = 60;
+  var LOUPE = 60, SHAKE = .55;     // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   // 빈 블록 타일: 그림 크기와 받침 가운데 높이(그림 px). 받침 폭은 현장 타일과 같은 416px
   var LOTS = { 1: [417, 335, 194], 2: [417, 323, 181], 3: [417, 283, 140], 4: [417, 303, 161], 5: [417, 341, 200], 6: [417, 299, 157] };      // 확대 창 반지름(u)
 
@@ -111,15 +111,6 @@
         box.appendChild(w); parts.walkers.push(w);
       }
       var tx = T.term[0], ty = T.term[1], flip = T.term[2];
-      if (!ok) {
-        // 단말기가 있어야 할 자리 — 적발되면 빈 단말기 윤곽이 빨갛게 깜빡인다
-        var ghost = div('hx-ghost' + (flip ? ' is-flip' : ''));
-        ghost.appendChild(img('term.webp', 186, 245));
-        place(ghost, (tx - 26) * K, (ty - 34) * K, 52 * K);
-        ghost.style.zIndex = String(ty);
-        box.appendChild(ghost);
-        parts.ghost = ghost;
-      }
       if (ok) {
         var term = div('hx-term' + (flip ? ' is-flip' : ''));
         term.appendChild(img('term.webp', 186, 245, 'off'));
@@ -181,6 +172,10 @@
       }
     }
     ly -= lift;
+    // 단말기 없는 현장: 판정하는 순간 확대 창이 좌우로 떨리고 테가 빨개진 뒤에 「!」 배지가 뜬다
+    var cur = ROUNDS[r].ok[k], sj = ti - MOVE - SCAN, alert = !inSwap && !cur && sj >= 0;
+    if (alert && sj < SHAKE) lx += Math.sin(sj / SHAKE * Math.PI * 7) * (1 - sj / SHAKE) * 9;
+    stage.classList.toggle('is-alert', alert);
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
     stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
@@ -203,7 +198,7 @@
       g.judging = false;
       if (g.r === r) {
         var since = -1;
-        if (!inSwap && g.p === k && ti >= MOVE + SCAN) since = ti - MOVE - SCAN;
+        if (!inSwap && g.p === k && ti >= MOVE + SCAN) since = ti - MOVE - SCAN - (g.ok ? 0 : SHAKE);
         else if (inSwap || g.p < k) since = 9;
         if (since >= 0) {
           pBadge = backOut(since / .45); pNote = clamp((since - .35) / .5); mo = 1;
@@ -221,10 +216,6 @@
         // 판정이 난 현장은 받침이 빨갛게(적발) · 파랗게(통과) 빛난다
         parts.box.classList.toggle('is-caught', mo > 0 && !g.ok);
         parts.box.classList.toggle('is-pass', mo > 0 && g.ok);
-        if (parts.ghost) {
-          var blink = g.judging ? (Math.sin(t * Math.PI * 4) > -.2) : true;
-          parts.ghost.classList.toggle('is-show', mo > 0 && blink);
-        }
         parts.walkers.forEach(function (w, wi) {
           var P = g.T.path, per = 5.2 + wi * 1.3, x = mod(t / per + ph * .23 + wi * .47, 1);
           var fwd = x < .5, f = fwd ? x * 2 : (1 - x) * 2;    // fwd: 뒤(B)로 · 아니면 앞(A)으로
