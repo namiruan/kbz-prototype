@@ -2,7 +2,7 @@
    ─────────────────────────────────────────────────────────
    현장 세 곳(P0 앞 왼쪽 · P1 뒤 가운데 · P2 앞 오른쪽)이 제자리에서 저마다
    움직인다 — 작업자가 오가고, 단말기 있는 현장은 작업자가 카드를 대 화면에
-   체크가 켜졌다 꺼진다. 돋보기가 현장을 하나씩 옮겨 다니며 살펴보고(MOVE · SCAN)
+   체크가 켜졌다 꺼진다. 확대 창이 지도 위 현장을 하나씩 옮겨 다니며 살펴보고(MOVE · SCAN)
    판정한다(JUDGE): 단말기 없는 현장은 「!」 오류 배지, 있는 현장은 체크 배지.
    세 곳을 다 보면 배지가 걷히고 현장이 새 현장으로 바뀐다(SWAP). 세 바퀴가
    한 고리이고, 마지막 바퀴 뒤에 첫 바퀴 현장으로 바뀌므로 이음매 없이 돈다.
@@ -20,18 +20,22 @@
   var MOVE = 1.1, SCAN = .6, JUDGE = 1.1, INSPECT = MOVE + SCAN + JUDGE, SWAP = 1.2;
   var ROUND = INSPECT * 3 + SWAP, LOOP = ROUND * 3;
   var K = .9;                    // 타일 그림 px → u
-  var Z = 1.6;         // 렌즈 확대 배율 · 렌즈 구멍 반지름(u)
-  var LENS = { w: 259, h: 294, cx: 102, cy: 107, s: .98 };   // 렌즈 그림의 구멍 중심
-  var POS = [[-10, 372], [270, 128], [540, 372]];
+  // 지도: 현장은 등각 격자(한 칸 GRID u)의 블록 위에 선다. 블록 (u,v) → 화면 = O + u·e1 + v·e2
+  var GRID = 285, O = [241, 520], E1 = [.866, .5], E2 = [.866, -.5];
+  var CELLS = [[0, 0], [0, 1], [1, 1]];          // 앞 왼쪽 · 뒤 가운데 · 앞 오른쪽
+  var PLATE = [212, 218];                        // 타일 그림에서 받침 가운데(그림 px)
+  function iso(u, v) { return [O[0] + (u * E1[0] + v * E2[0]) * GRID, O[1] + (u * E1[1] + v * E2[1]) * GRID]; }
+  var POS = CELLS.map(function (c) { var q = iso(c[0], c[1]); return [q[0] - PLATE[0] * K, q[1] - PLATE[1] * K]; });
+  var LOUPE = 78;      // 확대 창 반지름(u)
 
   // 타일마다: 그림 크기, 단말기 자리(벽 가운데, 그림 px)와 벽 방향, 작업자 길(A 앞 → B 뒤)
   var TILES = {
-    1: { w: 426, h: 343, term: [212, 155, 1], path: [[178, 292], [318, 214]] },
-    2: { w: 425, h: 343, term: [214, 196, 1], path: [[196, 322], [300, 262]] },
-    3: { w: 426, h: 341, term: [118, 157, 0], path: [[192, 300], [330, 222]] },
-    4: { w: 427, h: 282, term: [192, 98, 1],  path: [[172, 228], [300, 158]] },
-    5: { w: 427, h: 272, term: [226, 110, 1], path: [[166, 236], [250, 190]] },
-    6: { w: 428, h: 279, term: [222, 95, 1],  path: [[168, 222], [256, 176]] }
+    1: { w: 426, h: 343, cy: 218, term: [212, 155, 1], path: [[178, 292], [318, 214]] },
+    2: { w: 425, h: 343, cy: 218, term: [214, 196, 1], path: [[196, 322], [300, 262]] },
+    3: { w: 426, h: 341, cy: 217, term: [118, 157, 0], path: [[192, 300], [330, 222]] },
+    4: { w: 427, h: 282, cy: 154, term: [192, 98, 1],  path: [[172, 228], [300, 158]] },
+    5: { w: 427, h: 272, cy: 144, term: [226, 110, 1], path: [[166, 236], [250, 190]] },
+    6: { w: 428, h: 279, cy: 151, term: [222, 95, 1],  path: [[168, 222], [256, 176]] }
   };
   // 바퀴마다 세 자리의 현장과 단말기 유무
   var ROUNDS = [
@@ -43,6 +47,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = /[?&]t=([\d.]+)/.exec(location.search);
 
+  function oy(T) { return (PLATE[1] - T.cy) * K; }   // 받침 높이가 다른 타일도 같은 블록에 앉힌다
   function cq(u) { return (u * .1).toFixed(3) + 'cqw'; }
   function img(src, w, h, cls) {
     var e = document.createElement('img');
@@ -56,10 +61,42 @@
   // ── 무대 짓기 ─────────────────────────────────────────
   stage.textContent = '';
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks');
-  var lens = img('lens.webp', LENS.w, LENS.h, 'hx-lens');
-  lens.style.width = cq(LENS.w * LENS.s);
+  var lens = div('hx-loupe');
   zoom.appendChild(zscene);
+  scene.appendChild(ground()); zscene.appendChild(ground());
   stage.appendChild(scene); stage.appendChild(zoom); stage.appendChild(lens); stage.appendChild(marks);
+
+  // 지도 바닥 — 흰 길 사이로 블록이 놓이고, 빈 블록에는 낮은 건물이 흐리게 선다
+  function ground() {
+    var NS = 'http://www.w3.org/2000/svg', h = '', u, v;
+    function pt(a, b) { var q = iso(a, b); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }
+    function quad(u0, v0, u1, v1) { return pt(u0, v0) + ' ' + pt(u1, v0) + ' ' + pt(u1, v1) + ' ' + pt(u0, v1); }
+    var R0 = -3, R1 = 4, half = 118 / GRID;
+    h += '<polygon class="g-road" points="' + quad(R0 - .5, R0 - .5, R1 + .5, R1 + .5) + '"/>';
+    for (u = R0; u <= R1; u++) {
+      h += '<line class="g-lane" x1="' + pt(u + .5, R0 - .5).split(',')[0] + '" y1="' + pt(u + .5, R0 - .5).split(',')[1] +
+           '" x2="' + pt(u + .5, R1 + .5).split(',')[0] + '" y2="' + pt(u + .5, R1 + .5).split(',')[1] + '"/>';
+      h += '<line class="g-lane" x1="' + pt(R0 - .5, u + .5).split(',')[0] + '" y1="' + pt(R0 - .5, u + .5).split(',')[1] +
+           '" x2="' + pt(R1 + .5, u + .5).split(',')[0] + '" y2="' + pt(R1 + .5, u + .5).split(',')[1] + '"/>';
+    }
+    var BLD = { '1,0': [.55, .5, 26], '-1,1': [.6, .45, 40], '-1,0': [.5, .6, 22], '1,2': [.5, .5, 34], '0,2': [.6, .4, 28],
+                '2,1': [.45, .6, 30], '2,2': [.55, .5, 24], '-1,2': [.5, .5, 30], '2,0': [.5, .5, 20], '1,-1': [.5, .55, 26], '0,-1': [.55, .5, 32] };
+    for (u = R0; u <= R1; u++) for (v = R0; v <= R1; v++) {
+      h += '<polygon class="g-block" points="' + quad(u - half, v - half, u + half, v + half) + '"/>';
+      var b = BLD[u + ',' + v];
+      if (b) {   // 낮은 상자 건물: 윗면 · 왼쪽 면 · 오른쪽 면
+        var a0 = u - b[0] / 2, a1 = u + b[0] / 2, c0 = v - b[1] / 2, c1 = v + b[1] / 2, z = b[2];
+        function up(s) { return s.split(' ').map(function (q) { var xy = q.split(','); return xy[0] + ',' + (xy[1] - z).toFixed(1); }).join(' '); }
+        h += '<polygon class="g-side-l" points="' + pt(a0, c0) + ' ' + pt(a1, c0) + ' ' + up(pt(a1, c0)) + ' ' + up(pt(a0, c0)) + '"/>';
+        h += '<polygon class="g-side-r" points="' + pt(a1, c0) + ' ' + pt(a1, c1) + ' ' + up(pt(a1, c1)) + ' ' + up(pt(a1, c0)) + '"/>';
+        h += '<polygon class="g-top" points="' + up(quad(a0, c0, a1, c1)) + '"/>';
+      }
+    }
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'hx-ground'); svg.setAttribute('viewBox', '0 0 1000 720'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = h;
+    return svg;
+  }
 
   // 현장 무리 하나 = 타일 + (단말기) + 작업자들. 바닥용 · 확대용 두 벌을 같이 움직인다
   function buildSite(r, p) {
@@ -67,7 +104,7 @@
     var g = { r: r, p: p, ok: ok, T: T, els: [], walkers: [], term: null, tapper: null };
     [scene, zscene].forEach(function (layer, li) {
       var box = div('hx-site');
-      place(box, POS[p][0], POS[p][1], T.w * K);
+      place(box, POS[p][0], POS[p][1] + oy(T), T.w * K);
       box.appendChild(img('tile-' + R.tiles[p] + '.webp', T.w, T.h, 'tile'));
       var parts = { box: box, walkers: [] };
       var nw = ok ? 1 : 2;
@@ -106,7 +143,7 @@
       g.els.push(parts);
     });
     var m = div('hx-mark ' + (ok ? 'is-ok' : 'is-no'));
-    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + 22);
+    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + oy(T) + 22);
     m.appendChild(ok ? img('badge-ok.webp', 231, 247, 'bdg') : img('badge-warn.webp', 248, 265, 'bdg'));
     marks.appendChild(m);
     g.mark = m;
@@ -122,7 +159,7 @@
   function mod(a, n) { return ((a % n) + n) % n; }
   function lensAt(p, r) {     // 렌즈가 멈출 곳 = 그 현장 벽 가운데
     var T = TILES[ROUNDS[r].tiles[p]];
-    return [POS[p][0] + T.term[0] * K, POS[p][1] + T.term[1] * K + 6];
+    return [POS[p][0] + T.term[0] * K, POS[p][1] + oy(T) + T.term[1] * K + 6];
   }
 
   function frame(t) {
@@ -132,28 +169,27 @@
     var inSwap = tr >= INSPECT * 3, ts = tr - INSPECT * 3;   // 바꾸는 중 · 바꾼 뒤 지난 시간
 
     // 돋보기: 앞 현장에서 이 현장으로 옮겨 와(MOVE) 동그랗게 살피고(SCAN) 머문다
-    var from, to, lx, ly, lift = 0;
+    var from, to, lx, ly, lift = 0, zin = 1;   // zin: 확대 정도 (0 이동 중 → 1 도착)
     if (inSwap) {
-      to = lensAt(2, r); lx = to[0]; ly = to[1]; lift = Math.sin(clamp(ts / SWAP) * Math.PI) * 10;
+      to = lensAt(2, r); lx = to[0]; ly = to[1]; lift = Math.sin(clamp(ts / SWAP) * Math.PI) * 6;
+      zin = 1 - Math.sin(clamp(ts / SWAP) * Math.PI) * .6;
     } else {
       to = lensAt(k, r);
       from = k === 0 ? lensAt(2, mod(r - 1, 3)) : lensAt(k - 1, r);
       var m = inout(ti / MOVE);
       lx = from[0] + (to[0] - from[0]) * m;
-      ly = from[1] + (to[1] - from[1]) * m - Math.sin(m * Math.PI) * 14;   // 살짝 떠서 건너간다
+      ly = from[1] + (to[1] - from[1]) * m;
+      zin = ti < MOVE ? 1 - Math.sin(m * Math.PI) : 1;    // 옮기는 동안 확대를 풀었다가 도착하면 다시 당긴다
       if (ti > MOVE && ti < MOVE + SCAN) {
         var a = (ti - MOVE) / SCAN * Math.PI * 2, e = Math.sin((ti - MOVE) / SCAN * Math.PI);
-        lx += Math.cos(a) * 4 * e; ly += Math.sin(a) * 3 * e;
+        lx += Math.cos(a) * 3 * e; ly += Math.sin(a) * 2 * e;
       }
     }
     ly -= lift;
-    var bob = Math.sin(t * 1.4) * 1.5;
-    ly += bob;
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
-    lens.style.left = cq(lx - LENS.cx * LENS.s);
-    lens.style.top = cq(ly - LENS.cy * LENS.s);
-    lens.style.transform = 'rotate(' + (Math.sin(t * 1.3) * .6).toFixed(2) + 'deg)';
+    stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
+    stage.style.setProperty('--lz', (1.12 + .53 * zin).toFixed(3));
 
     for (var i = 0; i < sites.length; i++) {
       var g = sites[i];

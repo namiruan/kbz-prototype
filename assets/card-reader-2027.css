@@ -143,11 +143,30 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-ghost.is-show{opacity:.8}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
-.hx-zoom{position:absolute;inset:0;z-index:50;background:var(--ice-50);
-  clip-path:circle(5.9cqw at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
-.hx-zoom > .hx-scene{transform:scale(1.45);transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
-.hx-lens{position:absolute;z-index:60;height:auto;transform-origin:39% 36%;
-  filter:saturate(.45) brightness(1.22) drop-shadow(0 .5cqw 1cqw rgba(7,53,122,.14));opacity:.88}
+/* 지도 바닥 — 흰 길과 옅은 블록. 가장자리는 배경으로 녹아든다 */
+.hx-ground{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;
+  -webkit-mask-image:radial-gradient(ellipse 54% 44% at 50% 54%,#000 50%,transparent 100%);
+          mask-image:radial-gradient(ellipse 54% 44% at 50% 54%,#000 50%,transparent 100%)}
+.hx-ground .g-road{fill:#F7FBFE}
+.hx-ground .g-lane{stroke:#D3E6F4;stroke-width:1.6;stroke-dasharray:7 9}
+.hx-ground .g-block{fill:#DCEBF7}
+.hx-ground .g-top{fill:#EEF6FC}
+.hx-ground .g-side-l{fill:#C9DEEF}
+.hx-ground .g-side-r{fill:#B7D2EA}
+/* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
+   옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
+.hx-zoom{position:absolute;inset:0;z-index:50;background:#F7FBFE;
+  clip-path:circle(calc(var(--lr,64) * .1cqw) at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
+.hx-zoom > .hx-scene{transform:scale(var(--lz,1.6));transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
+.hx-loupe{position:absolute;z-index:60;border-radius:50%;
+  left:calc((var(--lx,500) - var(--lr,64)) * .1cqw);top:calc((var(--ly,400) - var(--lr,64)) * .1cqw);
+  width:calc(var(--lr,64) * .2cqw);height:calc(var(--lr,64) * .2cqw);
+  border:.45cqw solid #fff;box-sizing:border-box;
+  box-shadow:0 .7cqw 1.8cqw rgba(7,53,122,.26),0 0 0 .1cqw rgba(32,100,185,.22),inset 0 0 0 .1cqw rgba(32,100,185,.18)}
+/* 오른쪽 아래의 확대 표시(＋ 돋보기) */
+.hx-loupe::after{content:"";position:absolute;right:-1.1cqw;bottom:-1.1cqw;width:3.4cqw;height:3.4cqw;border-radius:50%;
+  background:#2064B9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l4.5 4.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/62% no-repeat;
+  border:.3cqw solid #fff;box-shadow:0 .3cqw .8cqw rgba(7,53,122,.25)}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}
