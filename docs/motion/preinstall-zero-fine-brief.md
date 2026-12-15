@@ -1,6 +1,7 @@
 # preinstall-zero-fine — 장면 기획
 
-상태: **1단계(기획)까지.** 2단계부터는 Figma 로 생성한다 (에이전트가 Recraft → Figma 로 바뀜).
+상태: **3단계(Figma 정리)까지.** 사용자 손보기 대기 → 『이어서 해줘』면 4단계(SVG 가져오기·리깅)부터.
+생성·선택 기록: `preinstall-zero-fine-review.md` · Figma: `figma.md`
 
 ## 메시지 한 줄
 착공 전날 단말기를 설치해 두면 과태료 0원.
