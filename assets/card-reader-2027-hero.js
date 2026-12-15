@@ -16,7 +16,7 @@
 
   var DIR = 'images/card-reader/hero/';
   var MOVE = .95, SCAN = .45, JUDGE = 1.5, SEG = MOVE + SCAN + JUDGE;
-  var LOUPE = 110, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
+  var LOUPE = 145, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
   var GRID = 203, E1 = [.866, .5], E2 = [.866, -.5], KS = .33;   // KS: 작업자 · 단말기 배율
