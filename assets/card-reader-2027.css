@@ -127,25 +127,27 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-scene{position:absolute;inset:0;isolation:isolate}
 .hx-site{position:absolute;left:0;top:0}
 /* 현장 바닥 — 칸 모양대로(네모 · 긴 네모 · ㄱ자) 바닥 색만 바꾸고 테두리 띠를 두른다. 그 위에 현장 부품 */
-.hx-site .plate{position:absolute;overflow:visible}
+.hx-site .plate{position:absolute;overflow:visible;z-index:1200}
+.hx-site .plate.is-shd{z-index:1300}
+.hx-site .plate.is-shd .g-shd{opacity:.3}
 .hx-site .p-ring{fill:#9DC0E2}
 .hx-site .p-top{fill:#DCEBF8}
-.hx-site .it{position:absolute;height:auto;filter:drop-shadow(.25cqw .2cqw .2cqw rgba(40,75,125,.3)) drop-shadow(.6cqw .5cqw .7cqw rgba(40,75,125,.14))}
+.hx-site .it{position:absolute;height:auto}
 .hx-man{filter:drop-shadow(.15cqw .1cqw .1cqw rgba(30,60,110,.35))}
 .hx-man,.hx-term{position:absolute}
-/* 단말기는 컨테이너 긴 벽(앞 오른쪽)에 붙는다 — 벽면 기울기만큼 비스듬히 */
-.hx-term{transform:skewY(-23deg);transform-origin:50% 50%}
+/* 단말기는 컨테이너 그림에 벽째로 그려져 있다. 카드를 대면 그 화면만 켜진다 */
+.hx-term{border-radius:.12cqw;opacity:0;transition:opacity .15s;
+  background:#9FD0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 7.2l1.7 1.7 3.2-3.6'/%3E%3C/svg%3E") center/100% no-repeat;
+  box-shadow:0 0 .5cqw .1cqw rgba(146,193,225,.9)}
+.hx-term.is-on{opacity:1}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
-.hx-man.is-flip img,.hx-term.is-flip img{transform:scaleX(-1)}
-.hx-term img{display:block;width:100%;height:auto}
+.hx-man.is-flip img{transform:scaleX(-1)}
 /* 판정 — 적발된 현장은 판이 빨갛게, 통과한 현장은 파랗게 빛난다 */
 .hx-site.is-caught .p-ring{fill:#C93A55}
-.hx-site.is-caught .plate{filter:drop-shadow(0 0 .9cqw rgba(201,58,85,.55))}
+.hx-site.is-caught .plate:not(.is-shd){filter:drop-shadow(0 0 .9cqw rgba(201,58,85,.55))}
 .hx-site.is-pass .p-ring{fill:#2064B9}
-.hx-site.is-pass .plate{filter:drop-shadow(0 0 .9cqw rgba(32,100,185,.45))}
-.hx-term .on{position:absolute;left:0;top:0;opacity:0}
-.hx-term.is-on .on{opacity:1}
+.hx-site.is-pass .plate:not(.is-shd){filter:drop-shadow(0 0 .9cqw rgba(32,100,185,.45))}
 /* 지도 — 길 색 바닥 위에 블록마다 살짝 도톰한 흰 클레이 판, 판 위에 아주 연한 파랑 · 흰 부품.
    무대보다 넓게 깔아 히어로 끝까지 열고, 글 쪽(왼쪽)으로만 녹아든다. 무대 (0,0) = 바닥 (100cqw,60cqw).
    현장을 찾아 옮겨 갈 때 지도 전체(.hx-world)가 위아래 · 좌우로 움직인다(스크립트) */

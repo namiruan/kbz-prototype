@@ -19,7 +19,7 @@
   var LOUPE = 145, SHAKE = .55;                 // 확대 창 반지름(u) · 적발 때 떨리는 시간(초)
   var MZ = 1.25;                               // 지도 배율 — 사람이 보이도록 당겨 본다
   var LX = 540, LY = 410;                      // 확대 창이 머무는 무대 자리
-  var GRID = 203, E1 = [.866, .5], E2 = [.866, -.5], KS = .33;   // KS: 작업자 · 단말기 배율
+  var GRID = 203, E1 = [.894, .447], E2 = [.894, -.447], KS = .33;   // 2:1 투영(부품 그림 각도 25~27°에 맞춤) · KS: 작업자 배율
   function iso(u, v) { return [(u * E1[0] + v * E2[0]) * GRID, (u * E1[1] + v * E2[1]) * GRID]; }
 
   // 길: 블록 사이(반 칸 자리)마다 있지는 않다 — 6칸 주기로 큰길 · 골목을 섞어 블록이 1×1 · 1×2 · 2×2 칸이 된다
@@ -35,20 +35,23 @@
   // 현장마다 단말기를 댈(또는 비어 있는) 컨테이너 하나만 적고, 나머지(크레인 · 컨테이너 · 자재 · 작업자)는 채워 넣는다
   var SITES = [
     { cells: [[1, 3]], ok: false, items: [['site-5', 1.05, 2.95, 62]] },
-    { cells: [[4, 4], [4, 5]], ok: true, items: [['site-3', 4.05, 4.3, 62]] },
+    { cells: [[4, 4], [4, 5]], ok: true, items: [['site-3t', 4.05, 4.3, 62]] },
     { cells: [[8, 3], [9, 3]], ok: false, items: [['site-4', 8.4, 3, 70]] },
     { cells: [[5, -2], [6, -2], [5, -1], [6, -1]], ok: false, items: [['site-2', 5.95, -1.7, 64]] },
-    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, items: [['site-1', 2.9, 1.05, 62]] },
+    { cells: [[2, 1], [3, 1], [2, 2]], ok: true, items: [['site-1t', 2.9, 1.05, 62]] },
     { cells: [[-4, 1], [-3, 1], [-3, 2]], ok: false, items: [['site-2', -3.15, 1.6, 64]] }
   ];
   SITES.forEach(function (S, si) { S.wall = 0; });
   var N = SITES.length, LOOP = SEG * N;
   // 현장 부품 그림 크기(px). 컨테이너는 긴 벽(앞 오른쪽) 가운데에 단말기를 단다(그림 비율 WALL)
   var SPR = {
+    'site-1t': [706, 645], 'site-3t': [705, 645],
     'site-1': [458, 415], 'site-2': [459, 423], 'site-3': [463, 416], 'site-4': [461, 469], 'site-5': [459, 419],
     'site-6': [463, 410], 'site-7': [418, 341], 'site-8': [469, 403], 'site-9': [420, 491], 'site-10': [482, 412]
   };
   var WALL = [.6, .6];
+  // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
+  var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535] };
   // 배경 부품(city-N): 그림 크기(px) · 지도 폭(u)
   var CITY = {
     1: [449, 383, 118], 2: [243, 446, 80], 3: [221, 280, 122], 4: [234, 217, 128], 5: [424, 386, 96],
@@ -91,7 +94,7 @@
     return lo.slice(0, -1).concat(up.slice(0, -1));
   }
   function boxShadow(sp, foot) {
-    var c = foot * sp.w / (2 * E1[0] * GRID), dh = GRID * c;            // 바닥 마름모 크기(칸) · 화면 높이
+    var c = foot * sp.w / (2 * E1[0] * GRID), dh = 2 * E1[1] * GRID * c;            // 바닥 마름모 크기(칸) · 화면 높이
     var cx = sp.x + sp.w / 2, cy = sp.y + sp.h - sp.w * .06 - dh / 2;
     var H = Math.max(0, sp.h - dh - sp.w * .06), L = H * SHLEN, dx = SHDIR[0] * L, dy = SHDIR[1] * L;
     var hw = E1[0] * GRID * c, hh = dh / 2, pts = [];
@@ -114,6 +117,8 @@
     return { x: p[0] - w / 2, y: p[1] - hgt + w * .2, w: w, h: hgt, base: p[1] };
   }
   // 현장마다: 단말기 자리(컨테이너 긴 벽 가운데) · 배지 자리(그 컨테이너 위)
+  // 현장 부품 바닥 크기(그림 폭 대비) — 그림자 길이가 배경 부품과 같은 비례가 되도록
+  var SFOOT = { 'site-9': .3, 'site-6': .45, 'site-7': .6, 'site-8': .6, 'site-10': .6 };
   var CONT = ['site-1', 'site-2', 'site-3', 'site-5', 'site-4'], MATS = [['site-7', 26], ['site-8', 32], ['site-10', 36], ['site-6', 44]];
   function hh(a, b, c) { var x = Math.sin(a * 91.3 + b * 47.7 + c * 13.1) * 24634.6345; return x - Math.floor(x); }
   SITES.forEach(function (S, si) {
@@ -142,16 +147,28 @@
         S.items.push([M[0], q[0] + (j ? .08 : -.08), q[1] + (j ? -.06 : .06), M[1]]);
       }
     });
-    // 작업자 길 — 현장 칸 안의 두 점 사이를 오간다
+    // 작업자 길 — 현장 칸 안의 두 점 사이를 오간다. 부품(컨테이너 · 자재 · 크레인)을 뚫고 지나가지 않게 고른다
     S.walks = [];
-    for (var w = 0; w < 3; w++) {
-      var c0 = S.cells[Math.floor(hh(si, w, 5) * S.cells.length)], c1 = S.cells[Math.floor(hh(si, w, 6) * S.cells.length)];
-      S.walks.push([[c0[0] + (hh(si, w, 7) - .5) * .6, c0[1] + (hh(si, w, 8) - .5) * .6], [c1[0] + (hh(si, w, 9) - .5) * .6, c1[1] + (hh(si, w, 10) - .5) * .6]]);
+    function clear(P, Q) {
+      return S.items.every(function (it) {
+        var r = it[3] / (2 * E1[0] * GRID) * (SFOOT[it[0]] || .62) + .08;
+        var dx = Q[0] - P[0], dy = Q[1] - P[1], L = dx * dx + dy * dy || 1;
+        var t = clamp(((it[1] - P[0]) * dx + (it[2] - P[1]) * dy) / L);
+        return Math.hypot(P[0] + dx * t - it[1], P[1] + dy * t - it[2]) > r;
+      });
     }
+    for (var w = 0, n = 0; w < 3 && n < 400; n++) {
+      var c0 = S.cells[Math.floor(hh(si, n, 5) * S.cells.length)], c1 = S.cells[Math.floor(hh(si, n, 6) * S.cells.length)];
+      var P = [c0[0] + (hh(si, n, 7) - .5) * .7, c0[1] + (hh(si, n, 8) - .5) * .7], Q = [c1[0] + (hh(si, n, 9) - .5) * .7, c1[1] + (hh(si, n, 10) - .5) * .7];
+      if (Math.hypot(Q[0] - P[0], Q[1] - P[1]) < .3 || !clear(P, Q)) continue;
+      S.walks.push([P, Q]); w++;
+    }
+    while (S.walks.length < 3) S.walks.push(S.walks[0] || [[S.cells[0][0] + .3, S.cells[0][1] + .3], [S.cells[0][0] + .3, S.cells[0][1] + .3]]);
   });
   SITES.forEach(function (S) {
     var c = S.items[S.wall], sp = spot(c[0], c[1], c[2], c[3]);
-    S.term = [sp.x + sp.w * WALL[0], sp.y + sp.h * WALL[1]];
+    var at = TERMAT[c[0]] || WALL;
+    S.term = [sp.x + sp.w * at[0], sp.y + sp.h * at[1]]; S.tw = sp.w * .036;
     S.mark = [sp.x + sp.w / 2, sp.y + 6];
   });
 
@@ -260,8 +277,8 @@
       if (k === 0) bld(BIG, hash(u, v, 2), u, v, 1.65);
       else if (k === 2) {                       // 광장 — 뒤쪽 가장자리에 나무 세 그루, 서로 띄워서
         [-.24, 0, .24].forEach(function (t) { var T = TREES[Math.floor(hash(u + t, v, 31) * TREES.length)];
-          put(u + t, v + .3, T[0], T[1] * (.85 + hash(t, u, v) * .3)); });
-      } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .2, v - .2, 1.15); bld(BIG, hash(u, v, 4), u + .2, v + .2, 1.15); }
+          put(u + t, v + .24, T[0], T[1] * (.85 + hash(t, u, v) * .3)); });
+      } else if (k === 3) { bld(LOWB, hash(u, v, 3), u - .14, v - .14, 1.05); bld(BIG, hash(u, v, 4), u + .14, v + .14, 1.05); }   // 길로 삐져나가지 않게
       // k === 1: 빈 블록
     }
     return list;
@@ -319,10 +336,11 @@
     carEls.push(cl);
     SITES.forEach(function (S, si) {
       var box = div('hx-site'), parts = { box: box, walkers: [] };
-      box.appendChild(svgEl('plate', plateSVG(S) + '<g class="g-shd" filter="url(#hxShd)">' + S.items.map(function (it) {
-        return boxShadow(spot(it[0], it[1], it[2], it[3]), it[0] === 'site-9' ? .3 : it[0] === 'site-6' ? .5 : .82);
+      // 바닥 판(판정 때 빛이 번진다)과 부품 그림자(배경 부품과 똑같이 기울어진 상자 그림자)를 따로 둔다
+      box.appendChild(svgEl('plate', plateSVG(S)));
+      box.appendChild(svgEl('plate is-shd', '<defs>' + SHDEF.replace('hxShd', 'hxShdS' + si) + '</defs><g class="g-shd" filter="url(#hxShdS' + si + ')">' + S.items.map(function (it) {
+        return boxShadow(spot(it[0], it[1], it[2], it[3]), SFOOT[it[0]] || .62);
       }).join('') + '</g>'));
-      box.style.zIndex = String(Math.round(iso(S.cells[0][0], S.cells[0][1])[1] + 3000));
       S.items.forEach(function (it) {
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
         place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
@@ -336,16 +354,16 @@
         box.appendChild(w); parts.walkers.push(w);
       }
       if (S.ok) {
-        var tw = 11;
-        var term = div('hx-term is-flip');
-        term.appendChild(img('term.webp', 280, 443, 'off'));
-        term.appendChild(img('term-ok.webp', 280, 443, 'on'));
-        place(term, S.term[0] - tw / 2, S.term[1] - tw * .79, tw);
-        term.style.zIndex = '9000';
+        // 단말기는 컨테이너 그림에 벽째로 그려져 있다. 여기선 카드를 대면 켜지는 화면만 얹는다
+        var wc = S.items[S.wall], wsp = spot(wc[0], wc[1], wc[2], wc[3]), wz = Math.round(wsp.base + 3000);
+        var term = div('hx-term');
+        place(term, S.term[0] - S.tw / 2, S.term[1] - S.tw * .7, S.tw);
+        term.style.height = cq(S.tw * 1.4);
+        term.style.zIndex = String(wz + 1);
         var man = div('hx-man is-tap');
         man.appendChild(img('man-card.webp', 140, 258, 'f3'));
         place(man, S.term[0] + 1, S.term[1] - 6, 12);
-        man.style.zIndex = '9001';
+        man.style.zIndex = String(wz + 2);
         box.appendChild(term); box.appendChild(man);
         parts.term = term; parts.tapper = man;
       }
