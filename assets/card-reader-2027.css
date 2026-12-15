@@ -184,7 +184,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 적발 — 확대 창 테가 빨개지고(떨림은 스크립트) 표시도 빨갛게 바뀐다 */
 .hx-loupe{transition:border-color .15s}
 .hx-stage.is-alert .hx-loupe{box-shadow:0 0 0 .3cqw var(--alert),0 1cqw 2.4cqw rgba(201,58,85,.4),inset 0 0 0 .12cqw rgba(201,58,85,.3)}
-/* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
+/* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1). 통과 · 적발 배지는 같은 크기 */
 .hx-marks{position:absolute;inset:0;z-index:70}
 .hx-mark{position:absolute;width:0;height:0}
 .hx-mark img{position:absolute;display:block;height:auto}
@@ -192,15 +192,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-mark.is-no::before{content:"";position:absolute;left:-5.5cqw;top:-8cqw;width:11cqw;height:11cqw;border-radius:50%;
   background:radial-gradient(circle,rgba(201,58,85,.34) 0,rgba(201,58,85,0) 68%);
   transform:scale(calc(.4 + var(--p,1) * .9));opacity:calc(1.4 - var(--q,1))}
-.hx-mark .bdg{left:-3cqw;top:-7cqw;width:6cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
+.hx-mark .bdg{left:-3.6cqw;top:-7.6cqw;width:7.2cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
   opacity:calc(var(--p,1) * 3)}
-.hx-mark.is-ok .bdg{top:-6.2cqw}
-.hx-mark.is-no .bdg{position:absolute;left:-5.4cqw;top:-10.6cqw;width:10.6cqw}
-.hx-mark.is-no .bdg > img{position:static;width:100%}
-/* 「-₩」 — 말풍선 얼굴 가운데(꼬리 위). --q 가 0→1(조금 넘쳤다 돌아옴) 동안 위에서 떨어져 출렁이고 선다 */
-.hx-mark .won{position:absolute;left:15%;width:70%;top:38%;
-  transform:translateY(calc(-50% - (1 - var(--q,1)) * 3cqw));opacity:calc(var(--q,1) * 4)}
-.hx-mark .won svg{display:block;width:100%;height:auto}
 .hero-in{position:relative;pointer-events:none}
 .hero-in > *{pointer-events:auto;max-width:620px}
 

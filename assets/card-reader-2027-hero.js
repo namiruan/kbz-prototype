@@ -488,26 +488,8 @@
   });
   var markEls = SITES.map(function (S) {
     var m = div('hx-mark ' + (S.ok ? 'is-ok' : 'is-no'));
-    if (S.ok) m.appendChild(img('badge-ok.webp', 231, 247, 'bdg'));
-    else {
-      // 적발 — 말풍선 안에 「-₩」 하나. 말풍선이 튀어나오면 글자가 위에서 툭 떨어지며 한 번 출렁인다(--q).
-      // 기호는 그림이 아니라 선(SVG)으로 얹어 또렷하게
-      var b = div('bdg');
-      b.appendChild(img('badge-won.webp', 409, 370, ''));
-      // 글꼴의 ₩ 는 가로줄이 둘이다 — 가로줄 하나인 「-₩」 를 선으로 그린다. 체크 배지처럼 도톰한 입체로:
-      // 그림자 · 옆면(아래로 밀린 같은 선) · 윗면(위가 밝은 그러데이션) · 왼쪽 위 하이라이트를 겹친다
-      var G = '<path d="M5 34H16"/><path d="M29 10L43 55L62 16L81 55L95 10"/><path d="M26 28H98"/>';   // 가로줄 아래 W 속이 뚫려 보이게 선을 가늘게 · 줄을 위로
-      var t = document.createElement('span'); t.className = 'won';
-      t.innerHTML = '<svg viewBox="0 0 102 66" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<defs><linearGradient id="hxWon" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="58"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#FCEFF2"/><stop offset="1" stop-color="#EDCCD5"/></linearGradient>' +
-        '<linearGradient id="hxWonH" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="58"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-        '<filter id="hxWonS" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>' +
-        '<g stroke="rgba(90,8,30,.45)" stroke-width="9" filter="url(#hxWonS)" transform="translate(1 3.5)">' + G + '</g>' +
-        '<g stroke="#D7A9B7" stroke-width="9" transform="translate(.4 2)">' + G + '</g>' +
-        '<g stroke="url(#hxWon)" stroke-width="9">' + G + '</g>' +
-        '<g stroke="url(#hxWonH)" stroke-width="3.8" transform="translate(-.5 -1.1)">' + G + '</g></svg>';
-      b.appendChild(t); m.appendChild(b);
-    }
+    // 통과 · 적발 배지는 한 장에서 함께 만든 짝 — 같은 동전 모양 · 각도 · 재질. 적발은 「-₩」(가로줄 하나)가 새겨져 있다
+    m.appendChild(img(S.ok ? 'badge-ok.webp' : 'badge-won.webp', S.ok ? 409 : 411, S.ok ? 422 : 424, 'bdg'));
     marks.appendChild(m);
     return m;
   });
@@ -553,7 +535,7 @@
       var pB = 0, pQ = 0, mo = 0, judging = false;
       if (i === k && sj >= 0) {
         var since = sj - (S.ok ? 0 : SHAKE);
-        if (since >= 0) { pB = backOut(since / .45); pQ = S.ok ? clamp((since - .35) / .5) : backOut((since - .15) / .55); mo = 1; }   // 적발: 「-₩」 가 떨어져 한 번 넘쳤다 선다
+        if (since >= 0) { pB = backOut(since / .45); pQ = S.ok ? clamp((since - .35) / .5) : backOut((since - .15) / .55); mo = 1; }   // 적발: 배지 뒤 빨간 빛이 잦아든다
         judging = true;
       } else if (i === prev && ti < MOVE) { pB = 1; pQ = 1; mo = 1 - clamp(ti / (MOVE * .6)); }
       var ph = i * 1.7;
