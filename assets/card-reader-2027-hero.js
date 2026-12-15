@@ -19,14 +19,14 @@
   var DIR = 'images/card-reader/hero/';
   var MOVE = 1.1, SCAN = .6, JUDGE = 1.1, INSPECT = MOVE + SCAN + JUDGE, SWAP = 1.2;
   var ROUND = INSPECT * 3 + SWAP, LOOP = ROUND * 3;
-  var K = .9;                    // 타일 그림 px → u
+  var K = .64, KS = K / .9;      // 타일 그림 px → u · 처음 크기(.9) 대비 배율
   // 지도: 현장은 등각 격자(한 칸 GRID u)의 블록 위에 선다. 블록 (u,v) → 화면 = O + u·e1 + v·e2
-  var GRID = 285, O = [241, 520], E1 = [.866, .5], E2 = [.866, -.5];
-  var CELLS = [[0, 0], [0, 1], [1, 1]];          // 앞 왼쪽 · 뒤 가운데 · 앞 오른쪽
+  var GRID = 203, O = [500, 432], E1 = [.866, .5], E2 = [.866, -.5];
+  var CELLS = [[0, -1], [-1, 1], [1, 0]];        // 앞 왼쪽 · 뒤 가운데 · 앞 오른쪽 — 서로 한 블록씩 떨어져 세모로 선다
   var PLATE = [212, 218];                        // 타일 그림에서 받침 가운데(그림 px)
   function iso(u, v) { return [O[0] + (u * E1[0] + v * E2[0]) * GRID, O[1] + (u * E1[1] + v * E2[1]) * GRID]; }
   var POS = CELLS.map(function (c) { var q = iso(c[0], c[1]); return [q[0] - PLATE[0] * K, q[1] - PLATE[1] * K]; });
-  var LOUPE = 78;
+  var LOUPE = 60;
   // 빈 블록 타일: 그림 크기와 받침 가운데 높이(그림 px). 받침 폭은 현장 타일과 같은 416px
   var LOTS = { 1: [417, 335, 194], 2: [417, 323, 181], 3: [417, 283, 140], 4: [417, 303, 161], 5: [417, 341, 200], 6: [417, 299, 157] };      // 확대 창 반지름(u)
 
@@ -71,23 +71,24 @@
   // 지도 바닥 — 현장 둘레의 블록마다 같은 클레이 타일(나무 · 사무동 · 주차장 · 창고 · 자재 · 빈터)을 깐다.
   // 가운데서 멀수록 흐리고 옅게 해서(틸트시프트) 현장 셋이 앞에 서게 한다
   function ground() {
-    var g = div('hx-ground'), u, v, list = [];
-    for (u = -3; u <= 4; u++) for (v = -3; v <= 4; v++) {
+    var g = div('hx-ground'), u, v, pick = {};
+    // 블록마다 타일을 고른다 — 빈터(6)를 자주 섞고, 이웃(앞 · 옆)과 같은 타일이 이어지지 않게
+    var BAG = [6, 1, 3, 6, 2, 4, 6, 5, 1, 6, 3, 2];
+    for (u = -4; u <= 5; u++) for (v = -4; v <= 5; v++) {
       if (CELLS.some(function (c) { return c[0] === u && c[1] === v; })) continue;
-      var q = iso(u, v), d = Math.hypot(q[0] - 480, (q[1] - 470) * 1.5);
-      if (d > 640 || q[0] < 90) continue;          // 왼쪽 글 쪽으로는 깔지 않는다
-      list.push([q, d, ((u * 7 + v * 13) % 6 + 6) % 6 + 1]);
-    }
-    list.forEach(function (it) {
-      var q = it[0], d = it[1], L = LOTS[it[2]];
-      var e = img('lot-' + it[2] + '.webp', L[0], L[1], 'lot');
+      var q = iso(u, v);
+      if (q[0] < -120 || q[0] > 1120 || q[1] < 20 || q[1] > 860) continue;
+      var h = Math.abs((u * 73856093) ^ (v * 19349663)) % BAG.length, n = 0, id;
+      do { id = BAG[(h + n++) % BAG.length]; }
+      while (n < BAG.length && (id === pick[(u - 1) + ',' + v] || id === pick[u + ',' + (v - 1)] || (id !== 6 && id === pick[(u - 1) + ',' + (v + 1)])));
+      pick[u + ',' + v] = id;
+      var L = LOTS[id], e = img('lot-' + id + '.webp', L[0], L[1], 'lot');
       place(e, q[0] - 208 * K, q[1] - L[2] * K, L[0] * K);
       e.style.zIndex = String(Math.round(q[1]));
-      var f = Math.max(.3, Math.min(1, (d - 200) / 380));   // 가까운 블록도 현장보다 한 톤 옅게
-      e.style.opacity = (1 - f * .85).toFixed(2);
-      if (f > .15) e.style.filter = 'blur(' + (f * .45).toFixed(2) + 'cqw)';
+      var d = Math.hypot(q[0] - 520, (q[1] - 430) * 1.4);
+      if (d > 380) e.style.filter = 'blur(' + Math.min(.4, (d - 380) / 900).toFixed(2) + 'cqw)';   // 가장자리는 살짝 흐리게
       g.appendChild(e);
-    });
+    }
     return g;
   }
 
@@ -137,7 +138,7 @@
       g.els.push(parts);
     });
     var m = div('hx-mark ' + (ok ? 'is-ok' : 'is-no'));
-    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + oy(T) + 22);
+    place(m, POS[p][0] + T.w * K / 2, POS[p][1] + oy(T) + 22 * KS);
     m.appendChild(ok ? img('badge-ok.webp', 231, 247, 'bdg') : img('badge-warn.webp', 248, 265, 'bdg'));
     marks.appendChild(m);
     g.mark = m;
@@ -183,7 +184,7 @@
     stage.style.setProperty('--lx', lx.toFixed(1));
     stage.style.setProperty('--ly', ly.toFixed(1));
     stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
-    stage.style.setProperty('--lz', (1.12 + .53 * zin).toFixed(3));
+    stage.style.setProperty('--lz', (1.2 + .7 * zin).toFixed(3));
 
     for (var i = 0; i < sites.length; i++) {
       var g = sites[i];
@@ -191,10 +192,10 @@
       var vis = 0, dy = 0;
       if (g.r === r) {
         vis = 1;
-        if (inSwap) { var d = clamp((ts - .3 - g.p * .08) / .4); vis = 1 - d; dy = d * 22; }
+        if (inSwap) { var d = clamp((ts - .3 - g.p * .08) / .4); vis = 1 - d; dy = d * 22 * KS; }
       } else if (g.r === mod(r + 1, 3) && inSwap) {
         var u = clamp((ts - .55 - g.p * .08) / .5);
-        vis = clamp(u * 2.5); dy = (1 - backOut(u)) * -46;
+        vis = clamp(u * 2.5); dy = (1 - backOut(u)) * -46 * KS;
       }
       var show = vis > .001;
       // 판정 배지 — 이 바퀴에서 돋보기가 지나간 현장에만 붙는다
@@ -233,7 +234,7 @@
           var step = Math.floor(t * 4.5 + wi) % 2;
           w.className = 'hx-man ' + (fwd ? 'is-back' : (step ? 'is-b' : 'is-a'));
           var hop = Math.abs(Math.sin(t * Math.PI * 4.5 + wi)) * 2.2;
-          place(w, px * K - 16, py * K - 70 - hop, 32);
+          place(w, px * K - 16 * KS, py * K - (70 + hop) * KS, 32 * KS);
           w.style.zIndex = String(Math.round(py));
         });
         if (parts.term) {

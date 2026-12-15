@@ -127,6 +127,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-scene{position:absolute;inset:0;isolation:isolate}
 .hx-site{position:absolute}
 .hx-site .tile{position:absolute;left:0;top:0;width:100%;height:auto;z-index:0}
+/* 현장 타일은 빈 블록 타일보다 진하고 대비가 세서 한 톤 눌러 같은 결로 맞춘다 */
+.hx-site > .tile{--tone:saturate(.82) brightness(1.05) contrast(.94)}
+.hx-site > .tile{filter:var(--tone)}
 .hx-man,.hx-term{position:absolute}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-a .f0,.hx-man.is-b .f1,.hx-man.is-back .f2,.hx-man.is-tap .f3{display:block}
@@ -135,16 +138,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 판정 — 적발된 현장은 받침이 빨갛게, 통과한 현장은 파랗게 빛나고,
    적발된 현장의 빈 벽에는 단말기 윤곽이 빨갛게 깜빡인다 */
 .hx-site .tile{transition:filter .25s}
-.hx-site.is-caught .tile{filter:drop-shadow(0 0 .8cqw rgba(201,58,85,.85)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.45))}
-.hx-site.is-pass .tile{filter:drop-shadow(0 0 1.1cqw rgba(32,100,185,.55))}
+.hx-site.is-caught .tile{filter:var(--tone) drop-shadow(0 0 .8cqw rgba(201,58,85,.85)) drop-shadow(0 0 1.6cqw rgba(201,58,85,.45))}
+.hx-site.is-pass .tile{filter:var(--tone) drop-shadow(0 0 1.1cqw rgba(32,100,185,.55))}
 .hx-ghost{position:absolute;opacity:0}
 .hx-ghost img{display:block;width:100%;height:auto;
   filter:grayscale(1) brightness(1.9) drop-shadow(0 0 .35cqw rgba(201,58,85,1)) drop-shadow(0 0 .35cqw rgba(201,58,85,1))}
 .hx-ghost.is-show{opacity:.8}
 .hx-term .on{position:absolute;left:0;top:0;opacity:0}
 .hx-term.is-on .on{opacity:1}
-/* 지도 바닥 — 빈 블록 타일. 멀수록 흐리고 옅다(스크립트가 정한다) */
-.hx-ground{position:absolute;inset:0}
+/* 지도 바닥 — 빈 블록 타일. 가장자리는 배경으로 녹아든다 */
+.hx-ground{position:absolute;inset:0;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 52% 50%,#000 52%,transparent 100%);
+          mask-image:radial-gradient(ellipse 50% 50% at 52% 50%,#000 52%,transparent 100%)}
 .hx-ground .lot{position:absolute;height:auto}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
@@ -157,7 +162,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   border:.45cqw solid #fff;box-sizing:border-box;
   box-shadow:0 .7cqw 1.8cqw rgba(7,53,122,.26),0 0 0 .1cqw rgba(32,100,185,.22),inset 0 0 0 .1cqw rgba(32,100,185,.18)}
 /* 오른쪽 아래의 확대 표시(＋ 돋보기) */
-.hx-loupe::after{content:"";position:absolute;right:-1.1cqw;bottom:-1.1cqw;width:3.4cqw;height:3.4cqw;border-radius:50%;
+.hx-loupe::after{content:"";position:absolute;right:-.9cqw;bottom:-.9cqw;width:2.8cqw;height:2.8cqw;border-radius:50%;
   background:#2064B9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l4.5 4.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/62% no-repeat;
   border:.3cqw solid #fff;box-shadow:0 .3cqw .8cqw rgba(7,53,122,.25)}
 /* 판정 배지 — 돋보기 위에 얹는다. --p 배지 튀어나옴, --q 빛이 잦아듦 (0~1) */
@@ -165,13 +170,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-mark{position:absolute;width:0;height:0}
 .hx-mark img{position:absolute;display:block;height:auto}
 /* 적발 — 배지 뒤로 빨간 빛이 퍼졌다 잦아든다 */
-.hx-mark.is-no::before{content:"";position:absolute;left:-7cqw;top:-10cqw;width:14cqw;height:14cqw;border-radius:50%;
+.hx-mark.is-no::before{content:"";position:absolute;left:-5.5cqw;top:-8cqw;width:11cqw;height:11cqw;border-radius:50%;
   background:radial-gradient(circle,rgba(201,58,85,.34) 0,rgba(201,58,85,0) 68%);
   transform:scale(calc(.4 + var(--p,1) * .9));opacity:calc(1.4 - var(--q,1))}
-.hx-mark .bdg{left:-4cqw;top:-9cqw;width:8cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
+.hx-mark .bdg{left:-3cqw;top:-7cqw;width:6cqw;transform:scale(var(--p,1));transform-origin:50% 100%;
   opacity:calc(var(--p,1) * 3)}
-.hx-mark.is-ok .bdg{top:-8cqw}
-.hx-mark.is-no .bdg{left:-5cqw;top:-11.5cqw;width:10cqw}
+.hx-mark.is-ok .bdg{top:-6.2cqw}
+.hx-mark.is-no .bdg{left:-3.7cqw;top:-8.6cqw;width:7.4cqw}
 .hero-in{position:relative;pointer-events:none}
 .hero-in > *{pointer-events:auto;max-width:620px}
 
