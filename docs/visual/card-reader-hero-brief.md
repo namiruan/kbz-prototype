@@ -121,3 +121,7 @@ AI 영상 대신 디오라마 부품 이미지를 페이지 안에서 움직인�
 - 부품: `images/card-reader/hero/` tile-1~6 · man-walk-a · man-walk-b · man-back · man-card · term · term-ok · lens · badge-warn · badge-ok · notice · still(스크립트 없을 때)
   - 원본 시트: `assets/visual/src/parts/sheet-sites2.png` · `sheet-actors.png` · `sheet-props.png`
 - 타일마다 단말기 벽 자리와 작업자 길은 `card-reader-2027-hero.js` 의 TILES 에 그림 px 로 적었다
+
+## 경고 색 (2026-12-15, 사용자 지시)
+경고가 경고로 안 읽혀서 **경고 요소에만 빨강(#E5333F, CSS `--alert`)** 을 쓴다 — 브랜드 색 규칙보다 사용자 지시가 앞선다.
+「!」 배지 · 고지서 덮개 · 적발 판정 칸, 그리고 적발 순간 배지 뒤로 퍼지는 빨간 빛. 그 밖은 계속 파랑 한 가족.
