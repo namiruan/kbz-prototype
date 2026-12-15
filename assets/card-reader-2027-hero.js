@@ -55,7 +55,6 @@
   };
   var TALL = [1, 2, 3, 4, 11, 12, 13, 14, 15, 16, 17, 18, 28];           // 현장 바로 옆에는 세우지 않는다
   var LOW = [5, 6, 7, 10, 19, 20, 21, 22, 23, 24, 25, 29, 30];
-  var CARS = [8, 9, 26, 27];
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = /[?&]t=([\d.]+)/.exec(location.search);
@@ -109,20 +108,44 @@
     var x0 = Math.min.apply(0, xs), y0 = Math.min.apply(0, ys) - 200;
     return [x0, y0, Math.max.apply(0, xs) - x0, Math.max.apply(0, ys) - y0 + 200];
   })();
+  // 블록은 칸 좌표(u,v)의 둥근 네모를 등각 행렬로 눕혀 그린다 — 모서리가 둥글게 눕는다.
+  // 맨 아래 보도(옅은 판) 위에 살짝 도톰한 흰 블록. 길은 그 사이의 옅은 바닥
+  var ISO = 'matrix(' + [E1[0] * GRID, E1[1] * GRID, E2[0] * GRID, E2[1] * GRID, 0, 0].map(function (n) { return n.toFixed(3); }).join(' ') + ')';
+  function rr(cls, u0, v0, u1, v1, r) {
+    return '<rect class="' + cls + '" x="' + u0.toFixed(3) + '" y="' + v0.toFixed(3) + '" width="' + (u1 - u0).toFixed(3) + '" height="' + (v1 - v0).toFixed(3) + '" rx="' + r + '"/>';
+  }
   function mapSVG() {
-    var h = '<defs><filter id="hxSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="2" dy="6" stdDeviation="6" flood-color="#5D80A6" flood-opacity=".13"/></filter></defs>';
+    var h = '<defs><filter id="hxSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#6F8FB3" flood-opacity=".12"/></filter></defs>';
     h += '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
+    var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', side = '', top = '';
+    for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
+      var u0 = eu[i][0] + HALF[eu[i][1]], u1 = eu[i + 1][0] - HALF[eu[i + 1][1]];
+      var v0 = ev[j][0] + HALF[ev[j][1]], v1 = ev[j + 1][0] - HALF[ev[j + 1][1]];
+      walk += rr('g-walk', u0, v0, u1, v1, .16);
+      side += rr('g-side', u0 + .05, v0 + .05, u1 - .05, v1 - .05, .12);
+      top += rr('g-block', u0 + .05, v0 + .05, u1 - .05, v1 - .05, .12);
+    }
+    h += '<g transform="' + ISO + '">' + walk + '</g>';
     edges(ROADU, B0, B1).forEach(function (e) { if (e[1] === 'main') h += '<polyline class="g-dash" points="' + P(e[0], B0) + ' ' + P(e[0], B1) + '"/>'; });
     edges(ROADV, B0, B1).forEach(function (e) { if (e[1] === 'main') h += '<polyline class="g-dash" points="' + P(B0, e[0]) + ' ' + P(B1, e[0]) + '"/>'; });
-    var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), blocks = '';
-    for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
-      var u0 = eu[i][0] + HALF[eu[i][1]] + .03, u1 = eu[i + 1][0] - HALF[eu[i + 1][1]] - .03;
-      var v0 = ev[j][0] + HALF[ev[j][1]] + .03, v1 = ev[j + 1][0] - HALF[ev[j + 1][1]] - .03;
-      blocks += '<polygon class="g-side" points="' + P(u0, v0) + ' ' + P(u1, v0) + ' ' + P(u1, v1) + ' ' + P(u1, v1, 7) + ' ' + P(u1, v0, 7) + ' ' + P(u0, v0, 7) + '"/>';
-      blocks += '<polygon class="g-block" points="' + P(u0, v0) + ' ' + P(u1, v0) + ' ' + P(u1, v1) + ' ' + P(u0, v1) + '"/>';
-    }
-    return h + '<g filter="url(#hxSoft)">' + blocks + '</g>';
+    return h + '<g filter="url(#hxSoft)"><g transform="translate(0 5) ' + ISO + '">' + side + '</g><g transform="' + ISO + '">' + top + '</g></g>';
   }
+  // 달리는 차 — 큰길마다 두 차로. 그림이 모두 앞쪽(화면 아래)을 보고 있어 아래로 내려오는 방향으로만 달린다:
+  // u 쪽 큰길은 v 가 줄어드는 쪽(왼쪽 아래), v 쪽 큰길은 u 가 느는 쪽(오른쪽 아래, 그림을 뒤집는다).
+  // 한 고리(LOOP)에 길 하나를 꼭 한 번 지나므로 이음매 없이 돈다
+  var CARIMG = [[180, 145, 50], [180, 146, 50], [188, 167, 74], [170, 177, 70]];
+  var ROUTES = (function () {
+    var out = [], n = 0;
+    for (var k = -5; k <= 10; k++) {
+      if (ROADU[md(k, PERIOD)] === 'main') [-.04, .04].forEach(function (o, li) {
+        out.push({ fix: k + .5 + o, a: 10, b: -7, alongV: true, img: (n * 3 + li) % 4, ph: hash(k, li, 50) }); n++;
+      });
+      if (ROADV[md(k, PERIOD)] === 'main') [-.04, .04].forEach(function (o, li) {
+        out.push({ fix: k + .5 + o, a: -8, b: 13, alongV: false, img: (n * 3 + li + 1) % 4, ph: hash(k, li, 60) }); n++;
+      });
+    }
+    return out;
+  })();
   // 카메라가 지나는 곳 둘레만 부품을 세운다(보이지 않는 곳까지 세우면 그림이 수천 장이 된다)
   var VIEW = (function () {
     var xs = SITES.map(function (S) { return S.term[0]; }), ys = SITES.map(function (S) { return S.term[1]; });
@@ -140,24 +163,21 @@
         var id = pool[Math.floor(hash(u, v, 10 + i) * pool.length)], jit = (hash(u, v, 20 + i) - .5) * .08;
         list.push([u + OFF[i][0] + jit, v + OFF[i][1] - jit, id, n > 1 ? .8 : 1, hash(u, v, 30 + i) < .5]);
       }
-      var rc = hash(u, v, 40);                   // 차 — 큰길 위
-      if (rc > .8 && ROADU[md(u, PERIOD)] === 'main') list.push([u + .5, v + (rc - .9) * 3, CARS[Math.floor(rc * 37) % CARS.length], .9, rc > .9]);
     }
     return list;
   }
   // 현장 판: 칸 모양대로(ㄱ자 · 긴 네모 · 네모) 도톰한 하늘색 판. 이웃한 칸 사이는 이어 붙인다
   function plateSVG(S) {
-    var set = {}, m = .4, sides = '', tops = '';
+    // 칸마다 둥근 네모를 깔되, 이웃한 칸 쪽으로는 넉넉히 겹쳐 이음매 없이 한 판(ㄱ자 · 긴 네모)이 되게 한다
+    var set = {}, m = .38, r = .1, ov = .25, rects = '';
     S.cells.forEach(function (c) { set[c[0] + ',' + c[1]] = 1; });
     S.cells.forEach(function (c) {
       var u = c[0], v = c[1];
-      var u0 = u - (set[(u - 1) + ',' + v] ? .5 : m), u1 = u + (set[(u + 1) + ',' + v] ? .5 : m);
-      var v0 = v - (set[u + ',' + (v - 1)] ? .5 : m), v1 = v + (set[u + ',' + (v + 1)] ? .5 : m);
-      tops += '<polygon class="p-top" points="' + P(u0, v0) + ' ' + P(u1, v0) + ' ' + P(u1, v1) + ' ' + P(u0, v1) + '"/>';
-      if (!set[u + ',' + (v - 1)]) sides += '<polygon class="p-l" points="' + P(u0, v0) + ' ' + P(u1, v0) + ' ' + P(u1, v0, 12) + ' ' + P(u0, v0, 12) + '"/>';
-      if (!set[(u + 1) + ',' + v]) sides += '<polygon class="p-r" points="' + P(u1, v0) + ' ' + P(u1, v1) + ' ' + P(u1, v1, 12) + ' ' + P(u1, v0, 12) + '"/>';
+      var u0 = u - (set[(u - 1) + ',' + v] ? .5 + ov : m), u1 = u + (set[(u + 1) + ',' + v] ? .5 + ov : m);
+      var v0 = v - (set[u + ',' + (v - 1)] ? .5 + ov : m), v1 = v + (set[u + ',' + (v + 1)] ? .5 + ov : m);
+      rects += '<rect x="' + u0.toFixed(3) + '" y="' + v0.toFixed(3) + '" width="' + (u1 - u0).toFixed(3) + '" height="' + (v1 - v0).toFixed(3) + '" rx="' + r + '"/>';
     });
-    return sides + tops;
+    return '<g class="p-side" transform="translate(0 11) ' + ISO + '">' + rects + '</g><g class="p-top" transform="' + ISO + '">' + rects + '</g>';
   }
   function svgEl(cls, html) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -172,7 +192,7 @@
   stage.textContent = '';
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
-  var MAP = mapSVG(), PROPS = cityProps(), worlds = [], sitesEls = SITES.map(function () { return []; });
+  var MAP = mapSVG(), PROPS = cityProps(), worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
     world.appendChild(svgEl('g-map', MAP));
@@ -183,6 +203,13 @@
       e.style.zIndex = String(Math.round(s.base + 3000));
       world.appendChild(e);
     });
+    var cl = ROUTES.map(function (R) {
+      var C = CARIMG[R.img], e = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'car' + (R.alongV ? '' : ' is-flip'));
+      e.style.width = cq(C[2]);
+      world.appendChild(e);
+      return e;
+    });
+    carEls.push(cl);
     SITES.forEach(function (S, si) {
       var box = div('hx-site'), parts = { box: box, walkers: [] };
       box.appendChild(svgEl('plate', plateSVG(S)));
@@ -250,6 +277,16 @@
     stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
     stage.style.setProperty('--lz', (1.2 + .7 * zin).toFixed(3));
 
+    ROUTES.forEach(function (R, ri) {
+      var f = mod(t / LOOP + R.ph, 1), along = R.a + (R.b - R.a) * f;
+      var p = R.alongV ? iso(R.fix, along) : iso(along, R.fix), C = CARIMG[R.img], hgt = C[2] * C[1] / C[0];
+      var op = Math.min(1, f / .06, (1 - f) / .06).toFixed(3), z = String(Math.round(p[1] + 3000));
+      carEls.forEach(function (L) {
+        var e = L[ri];
+        e.style.left = cq(p[0] - C[2] / 2); e.style.top = cq(p[1] - hgt * .78);
+        e.style.zIndex = z; e.style.opacity = op;
+      });
+    });
     for (var i = 0; i < N; i++) {
       var S = SITES[i];
       // 판정 — 지금 현장은 판정 뒤부터, 바로 앞 현장은 지도가 떠나는 동안 잦아든다
