@@ -78,21 +78,47 @@
     });
   }
 
-  /* ── 단계 흐름이 순서대로 채워진다 ───────────────────
-     from 을 ScrollTrigger 와 같이 걸면 만들어지는 즉시 opacity 0 을 먹인다.
-     방아쇠가 안 당겨지면 그대로 숨은 채 남아 「끝 모습이 기본값」이 깨진다.
-     그래서 onEnter 안에서 비로소 from 을 만든다 — 숫자 띠와 같은 꼴이다.
-     잇는 선은 좁은 폭에서 없다(세로로 쌓인다) */
-  if (hasGsap && !reduce && document.querySelector('.flow')) {
-    ScrollTrigger.create({
-      trigger: '.flow', start: 'top 80%', once: true,
-      onEnter: function () {
-        if (window.innerWidth >= 981) {
-          gsap.from('.flow-line', { scaleX: 0, duration: 1, ease: 'none' });
-        }
-        gsap.from('.flow .step', { opacity: 0, y: 14, duration: .5, ease: 'power2.out', stagger: .16 });
-      }
+  /* ── 매달 도는 네 단계 ───────────────────────────────
+     화면에 들어오면 2.6초마다 다음 단계로 넘어간다. --k 는 줄곧 늘려서 원 위의 점이
+     4 다음에도 앞으로(시계 방향) 돈다. 단계를 누르면 그 단계로 앞으로 돌아가 잠시 멈췄다 이어 간다.
+     좁은 폭에서는 옆 글이 숨으니 가운데 글을 지금 단계로 바꿔 쓴다 */
+  var cyc = document.getElementById('cycle');
+  if (cyc) {
+    var cst = cyc.querySelectorAll('.cyc-st');
+    var midT = cyc.querySelector('.cyc-mid-t'), midD = cyc.querySelector('.cyc-mid-d');
+    var base = { t: midT.textContent, d: midD.textContent };
+    var narrow = window.matchMedia('(max-width:900px)');
+    var k = 0, timer = null, hold = 0;
+    function paint() {
+      var n = ((k % 4) + 4) % 4;
+      cyc.style.setProperty('--k', k);
+      Array.prototype.forEach.call(cst, function (li, i) {
+        li.classList.toggle('is-on', i === n);
+        li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
+      });
+      if (narrow.matches) {
+        midT.textContent = cst[n].querySelector('.cyc-t').textContent;
+        midD.textContent = cst[n].querySelector('.cyc-d').textContent;
+      } else { midT.textContent = base.t; midD.textContent = base.d; }
+    }
+    function tick() { if (hold > Date.now()) return; k++; paint(); }
+    function play() { if (!timer && !reduce) timer = setInterval(tick, 2600); }
+    function stop() { clearInterval(timer); timer = null; }
+    Array.prototype.forEach.call(cst, function (li, i) {
+      li.querySelector('.cyc-b').addEventListener('click', function () {
+        k += (i - (k % 4) + 4) % 4;      // 언제나 앞으로 돈다
+        hold = Date.now() + 6000; paint();
+      });
     });
+    cyc.addEventListener('mouseenter', function () { hold = Date.now() + 1e9; });
+    cyc.addEventListener('mouseleave', function () { hold = Date.now() + 1200; });
+    if (narrow.addEventListener) narrow.addEventListener('change', paint);
+    paint();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); });
+      }, { threshold: .35 }).observe(cyc);
+    } else play();
   }
 
   /* ── 자가진단 ─────────────────────────────────────────
