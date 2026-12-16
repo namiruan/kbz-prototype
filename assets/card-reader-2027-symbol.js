@@ -13,8 +13,8 @@ const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
 
-/* 바탕 — 섹션 전체에 하늘빛 물결이 천천히 흐른다(WebGL 셰이더 한 장, three.js 와 따로).
- * 겹친 물결이 서로 밀어 비단처럼 휘어진 결을 만든다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
+/* 바탕 — 섹션 전체에 푸른 물결이 흐르고, 물결 결을 따라 전류 같은 빛줄이 지나간다(WebGL 셰이더 한 장, three.js 와 따로).
+ * 겹친 물결이 서로 밀어 휘어진 결을 만든다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
  * 화면 크기의 절반 해상도로 그려 늘린다(매끈한 그라데이션이라 티가 나지 않는다). 움직임 줄이기면 멈춘 한 장면 */
 const waveSec = host && host.closest('.cyc-sec');
 if (waveSec) { try { wave(waveSec); } catch (e) { /* CSS 바탕이 남는다 */ } }
@@ -41,16 +41,21 @@ void main(){
     w.y += .26 / k * cos(k * 1.7 * w.x - t * (1.1 + k * .3) + k * .9 + uM.y * .6);
   }
   float band = .5 + .5 * sin(w.x * 2.4 + w.y * 1.3);
-  float fine = .5 + .5 * sin(w.x * 6.1 - w.y * 3.7 + t * 2.);
-  vec3 base = vec3(.953, .976, .992);           // #F3F9FD
-  vec3 sky = vec3(.827, .910, .973);            // #D3E8F8
-  vec3 deep = vec3(.725, .843, .953);           // #B9D7F3
-  vec3 col = mix(base, sky, smoothstep(.2, .95, band));
-  col = mix(col, deep, smoothstep(.72, 1., band) * .55);
-  col += vec3(1.) * smoothstep(.86, 1., fine) * .25 * band;   // 결 위의 은은한 빛
-  // 왼쪽(글 자리)과 위쪽은 옅게, 오른쪽 오브젝트 쪽은 진하게
-  float side = smoothstep(.05, .75, uv.x) * (.55 + .45 * smoothstep(1., .25, uv.y));
-  col = mix(base * 1.01, col, .25 + .75 * side);
+  vec3 base = vec3(.835, .910, .980);           // #D5E8FA
+  vec3 mid = vec3(.620, .780, .945);            // #9EC7F1
+  vec3 deep = vec3(.365, .600, .890);           // #5D99E3
+  vec3 col = mix(base, mid, smoothstep(.1, .9, band));
+  col = mix(col, deep, smoothstep(.65, 1., band) * .6);
+  // 전류 결 — 물결의 등고선을 따라 가는 빛줄이 흐르고, 그 위로 빛 알맹이가 지나간다
+  float f = w.x * 2.4 + w.y * 1.3;
+  float ln = abs(fract(f * 1.6) - .5);
+  float wire = exp(-ln * ln * 900.) * .9 + exp(-ln * ln * 90.) * .25;
+  float pulse = pow(.5 + .5 * sin(w.y * 5. - t * 9. + floor(f * 1.6) * 2.1), 8.);
+  col += vec3(.85, .97, 1.) * wire * (.25 + 1.1 * pulse);
+  col += vec3(.75, .92, 1.) * pow(.5 + .5 * sin(w.x * 7.3 + w.y * 4.1 - t * 3.), 14.) * .18;   // 물빛 반짝임
+  // 왼쪽(글 자리)은 옅고 고르게, 오른쪽으로 갈수록 진하고 빛줄이 또렷하다
+  float side = smoothstep(.0, .8, uv.x);
+  col = mix(vec3(.890, .941, .988), col, .35 + .65 * side);
   gl_FragColor = vec4(min(col, vec3(1.)), 1.);
 }`));
   gl.bindAttribLocation(p, 0, 'a');
