@@ -348,7 +348,7 @@ async function init() {
     shadow.scale.set(2.6 * k, 1.9 * k, 1); shadow.material.opacity = .22 * k;
     renderer.render(scene, cam);
   }
-  function frame(now) { render(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
+  function frame() { render(performance.now()); if (live && !reduce) raf = requestAnimationFrame(frame); }
 
   function size() {
     const w = host.clientWidth || 1;
