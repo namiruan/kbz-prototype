@@ -105,6 +105,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .award{background:var(--navy);color:#fff}
 .award p{display:flex;align-items:center;gap:8px;margin-block:0;padding-block:11px;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:left}
 .award p::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h4l2 5-3 2z' fill='%235397CD'/%3E%3Cpath d='M17 2h-4l-2 5 3 2z' fill='%2392C1E1'/%3E%3Ccircle cx='12' cy='15' r='7' fill='%23F5C443'/%3E%3Ccircle cx='12' cy='15' r='4.6' fill='none' stroke='%23FFF3C4' stroke-width='1.4'/%3E%3Cpath d='M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z' fill='%23FFF3C4'/%3E%3C/svg%3E") center/contain no-repeat}   /* 메달 */   /* 히어로 글과 같은 왼쪽 선에서 시작 */
+/* 문구 위로 빛이 한 줄기 스치며 반짝인다 */
+.award-t{background:linear-gradient(100deg,#C9DCEF 0%,#C9DCEF 42%,#fff 48%,#FFFFFF 50%,#fff 52%,#C9DCEF 58%,#C9DCEF 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:award-shine 3.6s ease-in-out infinite}
+@keyframes award-shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.award-t{animation:none;color:#fff;background:none}}
 
 /* ── 히어로 ───────────────────────────────────────────── */
 .hero{position:relative;overflow:hidden;isolation:isolate;
