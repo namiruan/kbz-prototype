@@ -7,7 +7,7 @@
  *   고지서 검증: 문서에 줄이 차례로 써지고 체크 동전이 튀어나온다
  *
  * 그리는 법(두 번)
- *   1) 칸 화면 — 점 하나 크기(3.2 CSS px)의 칸마다 광선을 하나 쏘아 액체 유리를 찾는다.
+ *   1) 칸 화면 — 점 하나(2.6 CSS px)마다 광선을 2×2 개 쏘아 액체 유리를 찾는다(점 밝기는 넷의 평균이라 테가 매끈하다).
  *      몸은 비치고 가장자리만 하늘색 · 청록 · 라벤더로 빛난다(프레넬)
  *   2) 점 화면 — 칸마다 둥근 점 하나로 다시 찍고, 흐린 사본으로 빛 번짐을 얹는다.
  *      한 바퀴마다 · 처음 보일 때 · 누를 때 모양 자리에서 점 빛 고리가 섹션 끝까지 퍼진다.
@@ -67,19 +67,19 @@ vec2 bars(vec3 p, float t){
 vec2 plane(vec3 p, float t){
   p.xz = rot(-PI / 4.) * p.xz;          // 화면 오른쪽으로 난다
   vec3 f = vec3(sin(t * 1.3) * .14, .5 + sin(t * 2.6) * .07, sin(t * .9) * .08);
-  vec3 q = (p - f) / 1.4;
+  vec3 q = (p - f) / 1.2;
   float ds = 1e3;
   for (int i = 0; i < 6; i++) {          // 바람 줄 — 뒤로 스치며 늘었다 준다
     float k = float(i), ph = fract(t * 1.9 + k / 6.);
     vec3 c = vec3(.1 - ph * 1.5, (mod(k, 3.) - 1.) * .14 + (k > 2.5 ? .05 : -.04), (mod(k, 2.) > .5 ? 1. : -1.) * (.12 + mod(k, 3.) * .1));
     float L = sin(ph * PI) * .33 + .001;
-    ds = min(ds, sdCap(q, c - vec3(L, 0., 0.), c + vec3(L, 0., 0.), .012));
+    ds = min(ds, sdCap(q, c - vec3(L, 0., 0.), c + vec3(L, 0., 0.), .02));
   }
-  vec2 r = vec2(ds * 1.4, 0.);
+  vec2 r = vec2(ds * 1.2, 0.);
   q.yz = rot(-(cos(t * 1.3) * .32)) * q.yz;
   q.xy = rot(-(sin(t * 2.6) * .12 + .06)) * q.xy;
   vec3 N = vec3(.62, 0., 0.), L = vec3(-.5, .06, .46), R = vec3(-.5, .06, -.46), C = vec3(-.4, 0., 0.), K = vec3(-.46, -.2, 0.);
-  float d = (min(min(udTri(q, N, L, C), udTri(q, N, C, R)), udTri(q, N, C, K)) - .022) * 1.4;
+  float d = (min(min(udTri(q, N, L, C), udTri(q, N, C, R)), udTri(q, N, C, K)) - .022) * 1.2;
   if (d < r.x) r = vec2(d, 1.);
   return r;
 }
@@ -130,16 +130,16 @@ void main(){
   if (abs(uv.x) > 1.2 || abs(uv.y) > 1.2) { gl_FragColor = vec4(0.); return; }
   vec3 ta = vec3(0., .5, 0.), ro = ta + normalize(vec3(4.1, 3.2, 4.1)) * 6.62;
   vec3 fw = normalize(ta - ro), rt = normalize(cross(fw, vec3(0., 1., 0.))), up = cross(rt, fw);
-  vec3 rd = normalize(fw + (uv.x * rt + uv.y * up) * tan(radians(12.5)));
+  vec3 rd = normalize(fw + (uv.x * rt + uv.y * up) * tan(radians(10.)));
   // 둘레 공 밖이면 건너뛴다
   vec3 oc = ro - ta; float bq = dot(oc, rd), hq = bq * bq - dot(oc, oc) + 1.7 * 1.7;
   if (hq < 0.) { gl_FragColor = vec4(0.); return; }
   float t = max(0., -bq - sqrt(hq)), tmax = -bq + sqrt(hq);
   vec2 h = vec2(1.); bool hit = false;
-  for (int i = 0; i < 80; i++) {
+  for (int i = 0; i < 110; i++) {
     h = map(ro + rd * t);
-    if (h.x < .002) { hit = true; break; }
-    t += h.x * .9;
+    if (h.x < .0015) { hit = true; break; }
+    t += h.x * .7;                     // 출렁임 때문에 거리가 정확하지 않아 조금씩 나아간다
     if (t > tmax) break;
   }
   vec3 col = vec3(0.);
@@ -208,7 +208,7 @@ void main(){
   gl.bindTexture(gl.TEXTURE_2D, tex);
   [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
 
-  const CELL = 3.2;
+  const CELL = 2.6, SS = 2;                      // 점 간격(CSS px) · 점 하나에 쏘는 광선 SS×SS
   let W = 1, H = 1, dpr = 1, cw = 1, ch = 1;
 
   /* ── 움직임 ─────────────────────────────────────── */
@@ -226,7 +226,7 @@ void main(){
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cw = Math.ceil(W / CELL); ch = Math.ceil(H / CELL);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cw, ch, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cw * SS, ch * SS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
     if (!live) draw(performance.now());
@@ -245,10 +245,10 @@ void main(){
     const sx = hr.left + hr.width / 2 - sr.left, sy = H - (hr.top + hr.height / 2 - sr.top), side = hr.width;
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-    gl.viewport(0, 0, cw, ch);
+    gl.viewport(0, 0, cw * SS, ch * SS);
     gl.useProgram(PM.p);
     const u = PM.u;
-    gl.uniform1f(u.uCell, CELL);
+    gl.uniform1f(u.uCell, CELL / SS);
     gl.uniform3f(u.uStage, sx, sy, side);
     gl.uniform1f(u.uTime, reduce ? 0 : t); gl.uniform1f(u.uPulse, pulse);
     gl.uniform1f(u.uMix, m < 0 ? 0 : m);

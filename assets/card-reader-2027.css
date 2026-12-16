@@ -381,15 +381,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* 오른쪽 — 점 화면 속 유리 심볼(card-reader-2027-symbol.js) */
 .cyc-stage{display:flex;justify-content:center}
-.cyc{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center}
+.cyc{position:relative;width:min(100%,620px);aspect-ratio:1;display:grid;place-items:center}
 .cyc-mid{display:contents}
-.cyc-sym{--d:min(100%,460px);position:relative;width:var(--d);aspect-ratio:1;cursor:grab;touch-action:pan-y}
+.cyc-sym{--d:100%;position:relative;width:var(--d);aspect-ratio:1;cursor:grab;touch-action:pan-y}
 .cyc-sym:active{cursor:grabbing}
 
 @media (max-width:900px){
   .cyc-grid{grid-template-columns:1fr}
   .cyc-stage{order:-1;margin:-8px 0 -12px}
-  .cyc{width:min(100%,360px)}
+  .cyc{width:min(100%,420px)}
   .cyc-copy{text-align:left}
 }
 
