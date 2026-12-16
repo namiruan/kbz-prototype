@@ -17,10 +17,10 @@
 
   /* 숫자가 굴러 올라간다. 끝 값은 이미 들어가 있으니 실패해도 손해가 없다 */
   function roll(el, to, dur, from) {
-    var o = { v: from || 0 };
+    var o = { v: from || 0 }, fine = to < 10;   // 작은 수(3억)는 정수로 세면 0·1·2·3 네 번만 바뀌어 뚝뚝 끊긴다 — 소수 한 자리로 굴린다
     gsap.to(o, {
       v: to, duration: dur, ease: 'power2.out',
-      onUpdate: function () { el.textContent = Math.round(o.v); },
+      onUpdate: function () { el.textContent = fine ? o.v.toFixed(1) : Math.round(o.v); },
       onComplete: function () { el.textContent = to; }
     });
   }
@@ -50,7 +50,7 @@
           if (n) n.textContent = '0';           // 떠오르는 동안 끝 값이 먼저 보였다가 0 으로 튀지 않게
           gsap.from(li, { opacity: 0, y: 14, duration: .5, ease: 'power3.out', delay: d });
           gsap.from(li, { '--chk': 0, duration: .35, ease: 'back.out(2.4)', delay: d + .1 });
-          if (n) gsap.delayedCall(d + .15, function () { roll(n, parseInt(n.getAttribute('data-to'), 10), .9); });
+          if (n) gsap.delayedCall(d + .15, function () { roll(n, parseInt(n.getAttribute('data-to'), 10), .6); });
         });
       }
     });
