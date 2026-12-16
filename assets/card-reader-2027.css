@@ -231,8 +231,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .gate-card{margin-top:24px}
 }
 
-/* 금액에는 확정 전임을 늘 붙인다 — 접는 칸에 넣지 않는다 */
-.nums-note{font-size:13.5px;color:rgba(255,255,255,.62)}
 
 /* ── 과태료 — 왼쪽: 제목 · 위반 목록, 오른쪽: 위반 횟수만큼 높아지는 계단 ── */
 .fine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:end}
@@ -246,15 +244,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   background:var(--alert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center/13px no-repeat}
 .viol b{font-weight:800;color:#fff}
 
-/* ── 법령 근거는 접어 둔다 — 필요한 사람만 편다 ───── */
-.law{margin-top:clamp(22px,2.6vw,30px);border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
-.law summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sky-200);
-  list-style:none;display:inline-flex;align-items:center;gap:6px}
-.law summary::-webkit-details-marker{display:none}
-.law summary::after{content:"+";font-size:15px;font-weight:800}
-.law[open] summary::after{content:"–"}
-.law summary:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
-.law p{margin:12px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);max-width:46em}
 /* ── 과태료 계단 — 막대 높이가 금액에 비례한다(100 · 200 · 300) ── */
 .nums{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(10px,1.6vw,18px);align-items:end;height:clamp(260px,26vw,340px)}
@@ -269,9 +258,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .num.is-3 .bar{height:74%;background:linear-gradient(180deg,var(--sky-200),var(--royal))}
 .num .t{margin-top:12px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
 .num.is-3 .t{color:#fff;font-weight:800}
-.nums-note{margin:clamp(20px,2.4vw,28px) 0 0}
 /* 겁주고 끝내지 않는다 — 해결책을 바로 다음 줄에 붙인다 */
-.fix{margin-top:clamp(28px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;
+.fix{margin-top:clamp(36px,4.4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;
   background:rgba(255,255,255,.07);border-radius:var(--radius);padding:22px clamp(22px,2.6vw,30px)}
 .fix p{margin:0;font-size:clamp(17px,1.9vw,21px);font-weight:700;letter-spacing:-.03em}
 .fix .cta-row{margin-top:0}
