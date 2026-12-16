@@ -342,7 +342,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 바탕 — 화면이 꺼진 듯 깊은 남색. 오른쪽 심볼 둘레만 아주 옅게 밝다 */
 .cyc-sec{background:radial-gradient(42% 52% at 74% 46%,rgba(40,120,200,.18),transparent 70%),#03163A}
 .cyc-sec{position:relative;overflow:hidden;isolation:isolate}
-/* 섹션 바탕 전체를 덮는 점 화면 — 액체 유리 모양과 퍼지는 빛 고리(card-reader-2027-symbol.js 가 그린다) */
+/* 섹션 바탕 전체를 덮는 캔버스 — 빛나는 유리 모양과 퍼지는 빛 물결(card-reader-2027-symbol.js 가 그린다) */
 .cyc-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .cyc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px)}
 
@@ -379,7 +379,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-row.is-pr .cyc-rn{border-color:#fff}
 .cyc-row.is-pr.is-on .cyc-rn{background:#fff;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.55)}
 
-/* 오른쪽 — 점 화면 속 유리 심볼(card-reader-2027-symbol.js) */
+/* 오른쪽 — 유리 모양이 놓이는 자리(card-reader-2027-symbol.js) */
 .cyc-stage{display:flex;justify-content:center}
 .cyc{position:relative;width:min(100%,620px);aspect-ratio:1;display:grid;place-items:center}
 .cyc-mid{display:contents}

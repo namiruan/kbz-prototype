@@ -1,16 +1,16 @@
-/* 순환 섹션 — 디지털 점 화면 속 액체 유리
+/* 순환 섹션 — 빛나는 단단한 유리
  *
  * three.js 없이 WebGL 셰이더 하나로 그린다. 모양은 메시가 아니라 거리장(SDF)이라,
- * 한 모양에서 다음 모양으로 바뀔 때 두 거리장을 섞어 짧게 이어진다(겉은 단단한 유리). 단계(cyc:step)마다
+ * 단계(cyc:step)마다 두 거리장을 섞어 짧게 이어 바뀐다.
  *   출역 집계: 받침 위 막대 셋이 차례로 차오른다
  *   신고 대행: 종이비행기가 흔들리며 날고 바람 줄이 뒤로 스친다
  *   고지서 검증: 문서에 줄이 차례로 써지고 체크 동전이 튀어나온다
  *
  * 그리는 법(두 번)
- *   1) 칸 화면 — 점 하나(약 3.4 CSS px)마다 광선을 2×2 개 쏘아 액체 유리를 찾는다(점 밝기는 넷의 평균이라 테가 매끈하다).
- *      몸은 비치고 가장자리만 하늘색 · 청록 · 라벤더로 빛난다(프레넬)
- *   2) 망점 — 칸마다 밝기만큼 큰 둥근 점 하나로 다시 찍고(어두우면 점이 없다), 흐린 사본으로 빛 번짐을 얹는다.
- *      한 바퀴마다 · 처음 보일 때 · 누를 때 모양 자리에서 점 빛 고리가 섹션 끝까지 퍼진다.
+ *   1) 칸 화면 — 1.25 CSS px 마다 광선을 쏘아 유리를 찾는다. 몸은 비치고 가장자리만
+ *      하늘색 · 청록 · 라벤더로 빛난다(프레넬). 모양 둘레 칸만 계산한다
+ *   2) 합성 — 격자 없이 부드럽게 늘려 그리고, 빛 번짐 · 가장자리 색 갈라짐 · 아주 옅은 입자를 얹는다.
+ *      한 바퀴마다 · 처음 보일 때 · 누를 때 모양 자리에서 빛 물결이 섹션 끝까지 퍼진다.
  * 캔버스는 섹션 전체를 덮는 바탕(.cyc-gl)이고, 모양은 #cycSym 자리에 맞춰 그린다.
  * WebGL 이 없으면 그리지 않는다. 움직임 줄이기면 지금 단계 모양을 멈춘 한 장면으로 그린다.
  */
@@ -161,30 +161,29 @@ void main(){
   /* ── 2) 점 화면 ───────────────────────────────── */
   const DOTS = `
 precision highp float;
-uniform sampler2D tC; uniform vec2 uCells; uniform float uCell, uDev;   // 칸 = CSS px · 기기 px(정수)
+uniform sampler2D tC; uniform vec2 uCells; uniform float uCell, uDpr;   // 칸 화면 크기 · 칸 = CSS px
 uniform vec3 uRing;          // 가운데 x, y(아래에서, CSS px), 진행 0..1(없으면 −1)
-uniform float uFar;
+uniform float uFar, uTime;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main(){
-  // 망점 — 칸 간격을 기기 픽셀 정수로 맞춰 물결무늬가 생기지 않게 하고, 점 크기를 밝기에 맞춰
-  // 어두운 곳은 점이 사라진다(격자가 바탕에 깔리지 않는다)
-  vec2 g = gl_FragCoord.xy / uDev, id = floor(g) + .5, f = fract(g) - .5;
-  vec3 c = texture2D(tC, id / uCells).rgb;
-  vec2 u = g / uCells, o = 2.5 / uCells;      // 빛 번짐
+  // 격자 없이 매끈하게 — 칸 화면을 부드럽게 늘려 그리고, 가장자리에만 빛이 살짝 갈라진다(색수차)
+  vec2 px = gl_FragCoord.xy / uDpr, u = px / (uCells * uCell);
+  vec2 dir = (px - uRing.xy) / max(1., length(px - uRing.xy)), sh = dir * 1.2 / (uCells * uCell);
+  vec3 c = vec3(texture2D(tC, u + sh).r, texture2D(tC, u).g, texture2D(tC, u - sh).b);
+  vec2 o = 3. / uCells;                         // 빛 번짐
   vec3 bl = texture2D(tC, u + vec2(o.x, 0.)).rgb + texture2D(tC, u - vec2(o.x, 0.)).rgb + texture2D(tC, u + vec2(0., o.y)).rgb + texture2D(tC, u - vec2(0., o.y)).rgb;
-  bl += .6 * (texture2D(tC, u + o * 2.).rgb + texture2D(tC, u - o * 2.).rgb + texture2D(tC, u + vec2(o.x, -o.y) * 2.).rgb + texture2D(tC, u + vec2(-o.x, o.y) * 2.).rgb);
-  float ring = 0.;
-  if (uRing.z >= 0.) {                          // 빛 고리 — 섹션 끝까지 점을 키우며 퍼진다
+  bl += .7 * (texture2D(tC, u + o * 2.).rgb + texture2D(tC, u - o * 2.).rgb + texture2D(tC, u + vec2(o.x, -o.y) * 2.).rgb + texture2D(tC, u + vec2(-o.x, o.y) * 2.).rgb);
+  bl += .5 * (texture2D(tC, u + vec2(o.x * 4., 0.)).rgb + texture2D(tC, u - vec2(o.x * 4., 0.)).rgb + texture2D(tC, u + vec2(0., o.y * 4.)).rgb + texture2D(tC, u - vec2(0., o.y * 4.)).rgb);
+  vec3 col = c + bl * .07;
+  if (uRing.z >= 0.) {                          // 빛 물결 — 모양 자리에서 섹션 끝까지 부드럽게 퍼진다
     float e = 1. - pow(1. - uRing.z, 2.2), r = e * uFar * 1.05;
-    float q = (length(id * uCell - uRing.xy) - r) / 60.;
-    ring = exp(-q * q * 1.4) * pow(1. - uRing.z, 1.2) * (q > 0. ? 1. : .5) * .55;
+    float q = (length(px - uRing.xy) - r) / 70.;
+    col += vec3(.35, .7, 1.) * exp(-q * q * 1.6) * pow(1. - uRing.z, 1.3) * (q > 0. ? .32 : .14);
   }
-  vec3 src = c + vec3(.5, .85, 1.) * ring;
-  float lum = max(src.r, max(src.g, src.b));
-  float rad = .5 * sqrt(clamp(lum * 1.15, 0., 1.)), aa = .75 / uDev;
-  float dt = 1. - smoothstep(rad - aa, rad + aa, length(f));
-  vec3 col = src / max(lum, 1e-4) * min(1., .35 + lum) * dt + bl * .08;
-  float a = clamp(max(col.r, max(col.g, col.b)), 0., 1.);
-  gl_FragColor = vec4(min(col, vec3(1.)), a);
+  float lum = max(col.r, max(col.g, col.b));
+  col += (hash(px + fract(uTime) * 91.) - .5) * .05 * smoothstep(.02, .3, lum);   // 빛 위에만 아주 옅은 입자
+  float a = clamp(lum, 0., 1.);
+  gl_FragColor = vec4(clamp(col, 0., 1.), a);
 }`;
 
   function prog(fs) {
@@ -211,8 +210,8 @@ void main(){
   gl.bindTexture(gl.TEXTURE_2D, tex);
   [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
 
-  const SS = 2;                                  // 점 하나에 쏘는 광선 SS×SS
-  let W = 1, H = 1, dpr = 1, cw = 1, ch = 1, DEV = 7, CELL = 3.5;
+  const CELL = 1.25;                             // 칸 하나 = CSS px(광선 하나)
+  let W = 1, H = 1, dpr = 1, cw = 1, ch = 1;
 
   /* ── 움직임 ─────────────────────────────────────── */
   let live = false, raf = 0, t0 = performance.now(), ringAt = -9e9, pulse = 0;
@@ -224,13 +223,12 @@ void main(){
   function ring() { if (!reduce) ringAt = performance.now(); }
 
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 3);
-    DEV = Math.max(3, Math.round(3.4 * dpr)); CELL = DEV / dpr;   // 점 간격 ≈ 3.4 CSS px, 기기 픽셀로는 정수
+    dpr = Math.min(devicePixelRatio || 1, 2);
     W = sec.clientWidth; H = sec.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cw = Math.ceil(cv.width / DEV); ch = Math.ceil(cv.height / DEV);
+    cw = Math.ceil(W / CELL); ch = Math.ceil(H / CELL);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cw * SS, ch * SS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cw, ch, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
     if (!live) draw(performance.now());
@@ -249,10 +247,10 @@ void main(){
     const sx = hr.left + hr.width / 2 - sr.left, sy = H - (hr.top + hr.height / 2 - sr.top), side = hr.width;
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-    gl.viewport(0, 0, cw * SS, ch * SS);
+    gl.viewport(0, 0, cw, ch);
     gl.useProgram(PM.p);
     const u = PM.u;
-    gl.uniform1f(u.uCell, CELL / SS);
+    gl.uniform1f(u.uCell, CELL);
     gl.uniform3f(u.uStage, sx, sy, side);
     gl.uniform1f(u.uTime, reduce ? 0 : t); gl.uniform1f(u.uPulse, pulse);
     gl.uniform1f(u.uMix, m < 0 ? 0 : m);
@@ -268,7 +266,7 @@ void main(){
     const d = PD.u;
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(d.tC, 0);
     gl.uniform2f(d.uCells, cw, ch);
-    gl.uniform1f(d.uCell, CELL); gl.uniform1f(d.uDev, DEV);
+    gl.uniform1f(d.uCell, CELL); gl.uniform1f(d.uDpr, dpr); gl.uniform1f(d.uTime, (now - t0) / 1000);
     const rt = (now - ringAt) / 1900;
     gl.uniform3f(d.uRing, sx, sy, rt >= 0 && rt <= 1 ? rt : -1);
     gl.uniform1f(d.uFar, Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)));
