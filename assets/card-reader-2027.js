@@ -99,6 +99,7 @@
     function place(a) {
       var p = P(a), q = P(a - 40);
       dot.setAttribute('cx', p[0].toFixed(1)); dot.setAttribute('cy', p[1].toFixed(1));
+      dot.setAttribute('r', (5 + 3.5 * (1 - Math.cos(a * Math.PI / 180)) / 2).toFixed(2));   // 앞으로 올수록 크게
       tail.setAttribute('d', 'M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' A170 90 0 0 1 ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1));
     }
     function glide(to) {

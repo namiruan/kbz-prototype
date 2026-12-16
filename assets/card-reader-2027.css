@@ -341,9 +341,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-head .h2{margin-inline:auto}
 .cyc-flow{display:flex;flex-direction:column;align-items:center;margin-top:clamp(36px,4.4vw,56px)}
 .cyc-in{display:flex;flex-direction:column;align-items:center;text-align:center}
-.cyc-in-n{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:var(--navy);
-  background:radial-gradient(circle at 34% 28%,#fff 0,#fff 30%,#D6E4F2 70%,#9DB8D6 100%);
-  box-shadow:inset -4px -6px 10px rgba(30,60,110,.3),0 8px 14px rgba(2,16,40,.4)}
+.cyc-in-n{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff}
 .cyc-in-n svg{width:26px;height:26px}
 /* 한 바퀴를 시작할 때마다 카드가 한 번 찍힌다 — 물결이 퍼진다 */
 .cyc-in-n::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
@@ -362,14 +360,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 원은 비스듬히 누운 원판 — 지름 대비 높이 3:4. 점선이 판 뒤쪽 트랙에 닿게 위로 당긴다 */
 .cyc{--ring:clamp(340px,40vw,560px);position:relative;width:var(--ring);height:calc(var(--ring) * .75);margin-top:calc(var(--ring) * -.125)}
 .cyc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cyc-floor{fill:rgba(2,16,40,.45);filter:blur(10px)}
-.cyc-side{fill:url(#cycSide)}
-.cyc-top{fill:url(#cycTop);stroke:rgba(146,193,225,.35);stroke-width:1}
-.cyc-inner{fill:rgba(3,25,62,.35);stroke:rgba(146,193,225,.18);stroke-width:1}
 .cyc-track{fill:none;stroke:rgba(146,193,225,.22);stroke-width:2;stroke-dasharray:4 7}
 .cyc-seg{fill:none;stroke-linecap:round}
-.cyc-seg.is-kb{stroke:var(--sky-200);stroke-width:6}
-.cyc-seg.is-pr{stroke:url(#cycPr);stroke-width:10;filter:drop-shadow(0 0 6px rgba(146,193,225,.6))}
+.cyc-seg.is-kb{stroke:var(--sky-200);stroke-width:3}
+.cyc-seg.is-pr{stroke:#fff;stroke-width:5}
 .cyc-tail{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.7}
 .cyc-dot{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
 .cyc-mid{position:absolute;inset:27% 24% 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -384,12 +378,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-b{position:absolute;left:-23px;top:-23px;display:flex;align-items:flex-start;gap:28px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .cyc-st[data-k="2"] .cyc-b{left:auto;right:-23px;flex-direction:row-reverse;text-align:right}
 .cyc-st[data-k="1"] .cyc-b{left:50%;translate:-50% 0;flex-direction:column;align-items:center;gap:10px;text-align:center}
-/* 단계 배지는 판 위에 선 광택 구슬 — 윗면 왼쪽 위에서 빛을 받고, 판에 그림자를 떨군다 */
-.cyc-n{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;
-  background:radial-gradient(circle at 34% 28%,#fff 0,#DCEBF7 18%,#5F9BD3 62%,#1B4F99 100%);
-  color:var(--navy);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.6);
-  box-shadow:inset -4px -6px 10px rgba(7,40,100,.45),0 6px 10px rgba(2,16,40,.35);transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s}
-.cyc-n::after{content:"";position:absolute;left:12%;right:12%;bottom:-12px;height:8px;border-radius:50%;background:rgba(2,16,40,.45);filter:blur(3px);transition:transform .35s,opacity .35s}
+/* 단계 배지 — 평평한 원. 원근감은 크기로만 낸다(뒤쪽 둘은 작고 옅게, 앞쪽은 크게).
+   지금 단계는 살짝 떠오르고 바닥에 옅은 타원 그림자가 남는다 */
+.cyc-n{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(146,193,225,.6);background:var(--navy);
+  color:var(--sky-200);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s,border-color .3s}
+.cyc-n::after{content:"";position:absolute;left:18%;right:18%;bottom:-10px;height:5px;border-radius:50%;background:rgba(0,10,30,.5);opacity:0;transition:opacity .3s,transform .35s}
+.cyc-st[data-k="0"] .cyc-n,.cyc-st[data-k="2"] .cyc-n{scale:.86}
+.cyc-st[data-k="1"] .cyc-n{scale:1.14}
 .cyc-tx{display:flex;flex-direction:column;width:clamp(170px,17vw,220px);padding-top:1px;opacity:.55;transition:opacity .3s}
 .cyc-st[data-k="1"] .cyc-tx{align-items:center}
 .cyc-f{align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800}
@@ -398,25 +394,23 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 누가 하는 일인지 — 근로자는 빈 테, 김반장은 하늘색, 프리미엄은 흰색→하늘색으로 빛난다 */
 .cyc-f.is-me{border:1px solid rgba(255,255,255,.6);color:#fff}
 .cyc-f.is-kb{background:var(--sky-200);color:var(--navy)}
-.cyc-f.is-pr{background:linear-gradient(90deg,#fff,var(--sky-200));color:var(--navy);box-shadow:0 0 10px rgba(146,193,225,.5)}
+.cyc-f.is-pr{background:#fff;color:var(--navy)}
 .cyc-t{margin-top:6px;font-size:clamp(17px,1.8vw,20px);font-weight:800;letter-spacing:-.035em}
 .cyc-d{margin-top:4px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.75)}
 .cyc-b:hover .cyc-tx{opacity:.85}
 .cyc-b:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
-.cyc-st:not(.is-on) .cyc-n{filter:saturate(.6) brightness(.8)}
-.cyc-st.is-on .cyc-n{transform:translateY(-8px) scale(1.1)}
-.cyc-st.is-on .cyc-n::after{transform:translateY(8px) scale(.8);opacity:.6}
+.cyc-st.is-on .cyc-n{transform:translateY(-6px);background:var(--sky-200);border-color:var(--sky-200);color:var(--navy)}
+.cyc-st.is-on .cyc-n::after{transform:translateY(6px);opacity:1}
 .cyc-st.is-on .cyc-tx{opacity:1}
-/* 프리미엄 단계는 진주빛 구슬로 빛난다 */
-.cyc-st.is-pr .cyc-n{background:radial-gradient(circle at 34% 28%,#fff 0,#fff 22%,#CFE4F5 55%,#7FB0DA 100%);
-  box-shadow:inset -4px -6px 10px rgba(30,80,150,.35),0 6px 10px rgba(2,16,40,.35),0 0 18px rgba(146,193,225,.55)}
+.cyc-st.is-pr .cyc-n{border-color:#fff;color:#fff}
+.cyc-st.is-pr.is-on .cyc-n{background:#fff;border-color:#fff;color:var(--navy)}
 /* 원 아래 범례 — 아래 단계 글과 겹치지 않게 띄운다 */
 .cyc-key{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:clamp(96px,9vw,120px) 0 0;padding:0}
 .cyc-key li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.85)}
 .cyc-key li::before{content:"";width:22px;height:0;border-radius:4px}
 .cyc-key .is-me::before{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
-.cyc-key .is-kb::before{border-top:5px solid var(--sky-200)}
-.cyc-key .is-pr::before{height:9px;background:linear-gradient(90deg,var(--sky-200),#fff);box-shadow:0 0 6px rgba(146,193,225,.6)}
+.cyc-key .is-kb::before{border-top:3px solid var(--sky-200)}
+.cyc-key .is-pr::before{border-top:5px solid #fff}
 /* 좁은 폭 — 원 옆 · 아래 글은 숨기고, 가운데가 지금 단계를 보여 준다(스크립트가 바꿔 쓴다) */
 @media (max-width:900px){
   .cyc{--ring:min(360px,92vw)}
