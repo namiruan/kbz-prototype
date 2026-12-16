@@ -78,19 +78,25 @@
     });
   }
 
-  /* ── 매달 도는 네 단계 ───────────────────────────────
+  /* ── 근로자가 찍으면, 김반장이 매달 돌린다 ─────────────────
      화면에 들어오면 2.6초마다 다음 단계로 넘어간다. --k 는 줄곧 늘려서 원 위의 점이
-     4 다음에도 앞으로(시계 방향) 돈다. 단계를 누르면 그 단계로 앞으로 돌아가 잠시 멈췄다 이어 간다.
-     좁은 폭에서는 옆 글이 숨으니 가운데 글을 지금 단계로 바꿔 쓴다 */
+     마지막 다음에도 앞으로(시계 방향) 돈다. 한 바퀴를 새로 시작할 때(첫 단계로 돌아올 때)
+     위의 1단계가 한 번 찍힌다. 단계를 누르면 그 단계로 앞으로 돌아가 잠시 멈췄다 이어 간다.
+     좁은 폭에서는 원 옆 글이 숨으니 가운데 글을 지금 단계로 바꿔 쓴다 */
   var cyc = document.getElementById('cycle');
   if (cyc) {
-    var cst = cyc.querySelectorAll('.cyc-st');
+    var cst = cyc.querySelectorAll('.cyc-st'), N = cst.length;
+    var tapEl = document.querySelector('.cyc-in');
     var midT = cyc.querySelector('.cyc-mid-t'), midD = cyc.querySelector('.cyc-mid-d'), tag = cyc.querySelector('.cyc-tag');
     var base = { t: midT.textContent, d: midD.textContent, g: tag.textContent };
     var narrow = window.matchMedia('(max-width:900px)');
     var k = 0, timer = null, hold = 0;
+    function tap() {
+      if (!tapEl || reduce) return;
+      tapEl.classList.remove('is-tap'); void tapEl.offsetWidth; tapEl.classList.add('is-tap');
+    }
     function paint() {
-      var n = ((k % 4) + 4) % 4;
+      var n = ((k % N) + N) % N;
       cyc.style.setProperty('--k', k);
       Array.prototype.forEach.call(cst, function (li, i) {
         li.classList.toggle('is-on', i === n);
@@ -99,15 +105,15 @@
       if (narrow.matches) {
         midT.textContent = cst[n].querySelector('.cyc-t').textContent;
         midD.textContent = cst[n].querySelector('.cyc-d').textContent;
-        tag.textContent = cst[n].querySelector('.cyc-f').textContent;    // 근로자 · 매일 / 김반장 · 매달
+        tag.textContent = cst[n].querySelector('.cyc-f').textContent;
       } else { midT.textContent = base.t; midD.textContent = base.d; tag.textContent = base.g; }
     }
-    function tick() { if (hold > Date.now()) return; k++; paint(); }
-    function play() { if (!timer && !reduce) timer = setInterval(tick, 2600); }
+    function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) tap(); paint(); }
+    function play() { if (!timer && !reduce) { timer = setInterval(tick, 2600); tap(); } }
     function stop() { clearInterval(timer); timer = null; }
     Array.prototype.forEach.call(cst, function (li, i) {
       li.querySelector('.cyc-b').addEventListener('click', function () {
-        k += (i - (k % 4) + 4) % 4;      // 언제나 앞으로 돈다
+        k += (i - (k % N) + N) % N;      // 언제나 앞으로 돈다
         hold = Date.now() + 6000; paint();
       });
     });
