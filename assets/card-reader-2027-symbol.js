@@ -1,7 +1,7 @@
 /* 순환 섹션 — 디지털 점 화면 속 액체 유리
  *
  * three.js 없이 WebGL 셰이더 하나로 그린다. 모양은 메시가 아니라 거리장(SDF)이라,
- * 한 모양에서 다음 모양으로 바뀔 때 두 거리장을 섞어 녹아내리듯 이어진다. 단계(cyc:step)마다
+ * 한 모양에서 다음 모양으로 바뀔 때 두 거리장을 섞어 짧게 이어진다(겉은 단단한 유리). 단계(cyc:step)마다
  *   출역 집계: 받침 위 막대 셋이 차례로 차오른다
  *   신고 대행: 종이비행기가 흔들리며 날고 바람 줄이 뒤로 스친다
  *   고지서 검증: 문서에 줄이 차례로 써지고 체크 동전이 튀어나온다
@@ -113,14 +113,14 @@ vec2 map(vec3 p){
   p -= vec3(0., .45, 0.);
   p.yz = rot(-uRot.x) * p.yz; p.xz = rot(-uRot.y) * p.xz;
   p += vec3(0., .45, 0.);
-  // 출렁임 — 겉면이 느린 물결로 일렁이고, 바뀔 때 크게
-  float wob = wave(p, uTime) * .03 + wave(p * 1.7, uTime * 1.3) * .012;
-  wob *= 1. + uPulse * 3. + sin(uMix * PI) * 4.;
+  // 단단한 유리 — 평소엔 거의 일렁이지 않고, 바뀌는 순간에만 짧게 떨린다
+  float wob = wave(p, uTime) * .004 + wave(p * 1.7, uTime * 1.3) * .002;
+  wob *= 1. + uPulse * 2. + sin(uMix * PI) * 6.;
   vec2 a = shape(p, uA, uTA);
   if (uMix <= 0.) return vec2(a.x + wob, a.y);
   vec2 b = shape(p, uB, uTB);
   float m = uMix * uMix * (3. - 2. * uMix);
-  return vec2(mix(a.x, b.x, m) + wob - sin(uMix * PI) * .05, m < .5 ? a.y : b.y);
+  return vec2(mix(a.x, b.x, m) + wob - sin(uMix * PI) * .015, m < .5 ? a.y : b.y);
 }
 vec3 nrm(vec3 p){ vec2 e = vec2(.004, 0.); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
 
@@ -139,21 +139,21 @@ void main(){
   for (int i = 0; i < 110; i++) {
     h = map(ro + rd * t);
     if (h.x < .0015) { hit = true; break; }
-    t += h.x * .7;                     // 출렁임 때문에 거리가 정확하지 않아 조금씩 나아간다
+    t += h.x * .85;
     if (t > tmax) break;
   }
   vec3 col = vec3(0.);
   if (hit) {
     vec3 p = ro + rd * t, n = nrm(p);
-    float f = pow(1. - abs(dot(n, -rd)), 1.7);
+    float f = pow(1. - abs(dot(n, -rd)), 2.4);
     float hh = dot(n, vec3(.6, .3, .7)) * 1.4 + uTime * .18 + p.y * 1.2;
     vec3 iri = mix(vec3(.45, .82, .98), vec3(.42, .95, .9), .5 + .5 * sin(hh * 6.283));
     iri = mix(iri, vec3(.76, .66, 1.), pow(.5 + .5 * cos(hh * 4.3 + 1.1), 3.) * .6);
     vec3 tint = h.y > 1.5 ? vec3(1., .82, .2) : (h.y > .5 ? vec3(1.) : vec3(.37, .7, .93));
     vec3 body = h.y > 1.5 ? vec3(.35, .28, .05) : vec3(.04, .2, .45);
     vec3 rim = mix(tint, iri, h.y > 1.5 ? .25 : .55);
-    float sp = pow(max(dot(reflect(rd, n), normalize(vec3(.3, 1., .5))), 0.), 24.);
-    col = body * .55 + rim * f * 1.9 + vec3(pow(f, 5.) * .7 + sp * .5);
+    float sp = pow(max(dot(reflect(rd, n), normalize(vec3(.3, 1., .5))), 0.), 70.);
+    col = body * .6 + rim * f * 2.2 + vec3(pow(f, 6.) * .6 + sp * 1.1);
   }
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -219,7 +219,7 @@ void main(){
   const onRow = () => Math.max(0, [...document.querySelectorAll('.cyc-row')].findIndex((r) => r.classList.contains('is-on')));
   let A = 1 + onRow(), B = A, aAt = t0, bAt = t0, mixAt = -9e9, want = A, wantAt = 0;
   let rx = 0, ry = 0, rxT = 0, ryT = 0, spin = 0, spinT = 0, drag = null;
-  const MIX = 900;
+  const MIX = 620;
   function go(i, delay) { want = i; wantAt = performance.now() + (delay || 0); }
   function ring() { if (!reduce) ringAt = performance.now(); }
 
