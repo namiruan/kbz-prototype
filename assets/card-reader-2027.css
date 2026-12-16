@@ -297,11 +297,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   background:linear-gradient(110deg,var(--cobalt) 0 38%,#6FB0EC 50%,var(--cobalt) 62% 100%) 100% 0/250% 100%;
   box-shadow:0 2px 6px rgba(0,66,153,.3);animation:pk-shine 2.4s ease-in-out infinite}
 @keyframes pk-shine{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
-.dv{display:none;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.4vw,30px);align-items:center;
+.dv{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:stretch;
   padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,24px) 0}
 .pk-main[data-view="W400"] .dv[data-id="W400"],.pk-main[data-view="T900"] .dv[data-id="T900"],.pk-main[data-view="M400"] .dv[data-id="M400"]{display:grid}
-.dv-pic{display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,260px);border-radius:var(--radius);background:var(--ice-50)}
-.dv-pic img{height:78%;width:auto}
+.dv-pic{display:flex;align-items:center;justify-content:center;min-height:clamp(200px,20vw,260px);border-radius:var(--radius);background:var(--ice-50)}
+.dv-pic img{height:auto;width:auto;max-width:86%;max-height:clamp(220px,22vw,300px)}
 .dv-nm{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:900;letter-spacing:-.045em;color:var(--cobalt)}
 .dv-ds{margin:4px 0 0;font-size:15px;color:var(--gray)}
 .dv-spec{margin:14px 0 0;border-top:1px solid var(--ice-200)}
@@ -309,13 +309,16 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .dv-spec dt{font-size:13.5px;font-weight:700;color:var(--gray)}
 .dv-spec dd{margin:0;font-size:15px;line-height:1.5}
 .dv-btn{margin-top:16px;width:100%}
+/* 두 단 배치에서 오른쪽 칸이 좁아지는 중간 폭(981~1199)은 사진 칸을 줄인다 */
+@media (min-width:981px) and (max-width:1199px){.dv{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
 @media (max-width:980px){
   .pk{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .q{grid-template-columns:26px minmax(0,1fr) 104px;gap:10px}
   .dv{grid-template-columns:1fr}
-  .dv-pic{height:180px}
+  .dv-pic{min-height:0;height:180px}
+  .dv-pic img{max-height:150px}
   .pk-tab{min-height:44px;font-size:14px}
 }
 
