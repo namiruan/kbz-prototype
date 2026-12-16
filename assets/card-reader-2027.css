@@ -288,8 +288,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .h2 .pk-rec{color:var(--cobalt);font-weight:500}
 .pk-rec .pk-dev{font-weight:900}   /* 단말기 이름만 가장 굵게 */
 .pk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:var(--radius);background:var(--ice-50)}
-.pk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:50px;border:0;border-radius:10px;
-  background:transparent;cursor:pointer;font:inherit;font-size:15.5px;font-weight:700;color:var(--gray);transition:background .15s,color .15s}
+.pk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:60px;border:0;border-radius:12px;
+  background:transparent;cursor:pointer;font:inherit;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.04em;color:var(--gray);transition:background .15s,color .15s}
 .pk-tab:hover{color:var(--cobalt)}
 .pk-tab:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 .pk-main[data-view="W400"] .pk-tab[data-id="W400"],.pk-main[data-view="T900"] .pk-tab[data-id="T900"],.pk-main[data-view="M400"] .pk-tab[data-id="M400"]{
@@ -305,8 +305,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .pk-main[data-view="W400"] .dv[data-id="W400"],.pk-main[data-view="T900"] .dv[data-id="T900"],.pk-main[data-view="M400"] .dv[data-id="M400"]{display:grid}
 .dv-pic{position:absolute;left:0;right:0;top:calc(var(--lift) * -1);height:var(--pic);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .dv-pic img{height:100%;width:auto;max-width:80%;filter:drop-shadow(0 18px 22px rgba(7,53,122,.22))}
-.dv-nm{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:900;letter-spacing:-.045em;color:var(--cobalt)}
-.dv-ds{margin:4px 0 0;font-size:15px;color:var(--gray)}
+.dv-ds{margin:0;font-size:15px;color:var(--gray)}
 .dv-spec{margin:14px 0 0;border-top:1px solid var(--ice-200)}
 .dv-spec div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ice-200)}
 .dv-spec dt{font-size:13.5px;font-weight:700;color:var(--gray)}
@@ -319,7 +318,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .q{grid-template-columns:26px minmax(0,1fr) 104px;gap:10px}
   .dv{grid-template-columns:1fr}
   .pk-main{--pic:220px}
-  .pk-tab{min-height:44px;font-size:14px}
+  .pk-tab{min-height:52px;font-size:18px;flex-direction:column;gap:2px;padding:6px 0}
 }
 
 /* ── 1 → 2 → 3 → 4 단계 흐름 ────────────────────────── */
