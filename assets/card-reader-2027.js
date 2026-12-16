@@ -103,7 +103,7 @@
       tell('cyc:step', n);
     }
     function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) { tap(); tell('cyc:lap', 0); } paint(); }
-    function play() { if (!timer && !reduce) { timer = setInterval(tick, 3200); tap(); } }
+    function play() { if (!timer && !reduce) { timer = setInterval(tick, 3600); tap(); } }
     function stop() { clearTimeout(timer); clearInterval(timer); timer = null; }
     Array.prototype.forEach.call(rows, function (li, i) {
       li.querySelector('.cyc-rb').addEventListener('click', function () {
