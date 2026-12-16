@@ -259,35 +259,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .num .t{margin-top:12px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
 .num.is-3 .t{color:#fff;font-weight:800}
 
-/* ── 비교표 ───────────────────────────────────────────── */
-.cmp-scroll{margin-top:clamp(28px,3.6vw,42px);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+/* ── 단말기 고르기 — 위: 질문 세 개(한 줄), 아래: 단말기 카드 세 장.
+   셋을 다 고르면 맞는 카드만 또렷해지고 그 카드에 견적 버튼이 선다(스크립트가 data-pick 을 붙인다) ── */
+.qs{margin:clamp(28px,3.6vw,40px) 0 0;padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,32px);border:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);
   background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
-.cmp{width:100%;min-width:680px;table-layout:fixed;border-collapse:collapse;text-align:left}
-.cmp th,.cmp td{padding:17px 22px;vertical-align:top}
-.cmp tbody tr{border-top:1px solid var(--ice-200)}
-.cmp thead th{text-align:center;vertical-align:bottom;padding:30px 22px 24px}
-.cmp .pic{display:flex;align-items:flex-end;justify-content:center;height:106px;margin:0 0 16px}
-.cmp .pic img{height:100%;width:auto}
-.cmp .is-main .pic{height:148px}
-.cmp .nm{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.25}
-.cmp .is-main .nm{font-size:26px;font-weight:900;color:var(--cobalt)}
-.cmp .ds{display:block;margin-top:7px;min-height:45px;font-size:14.5px;font-weight:400;line-height:1.55;color:var(--gray)}
-.cmp .flag{display:inline-block;margin-bottom:12px;padding:5px 14px;border-radius:999px;
-  background:var(--cobalt);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.02em}
-.cmp tbody th{font-size:14.5px;font-weight:700;color:var(--gray);white-space:nowrap}
-.cmp tbody td{font-size:16px;line-height:1.6}
-/* 면 색이 곧 뜻이다 — 밀어 주는 칸만 파란 면 */
-.cmp .is-main{background:var(--ice)}
-.cmp tbody .is-main{font-weight:600;color:var(--navy)}
-.cmp-hint{display:none;margin:14px 0 0;font-size:14px;color:var(--gray)}
-@media (max-width:770px){.cmp-hint{display:block}}
-
-/* ── 자가진단 ─────────────────────────────────────────── */
-.diag{margin-top:clamp(30px,4vw,42px);display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);gap:clamp(26px,4vw,54px);align-items:start}
-.qs{margin:0;padding:0;border:0;display:grid}
-.q{border-top:1px solid var(--ice-200);padding:22px 0}
-.q:last-child{border-bottom:1px solid var(--ice-200)}
-.q .qt{display:block;font-size:18px;font-weight:700;letter-spacing:-.025em;margin-bottom:13px}
+.q .qt{display:block;font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.45;margin-bottom:12px;min-height:2.9em}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opts label{position:relative}
 .opts input{position:absolute;opacity:0;width:0;height:0}
@@ -299,21 +276,36 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .opts span:hover{border-color:var(--sky)}
 .opts input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .opts input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:3px}
-.res{position:sticky;top:20px;background:var(--ice);border-radius:var(--radius);padding:28px 26px 30px;box-shadow:var(--shadow)}
-.res-pic{position:relative;height:124px;margin:0 0 20px}
-.res-pic img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-  height:100%;width:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:center;
-  opacity:0;transition:opacity .25s}
-.res[data-pick="W400"] .res-pic img.dev-wall,
-.res[data-pick="M400"] .res-pic img.dev-case,
-.res[data-pick="T900"] .res-pic img.dev-hand{opacity:1}
-.res .k{margin:0 0 8px;font-size:14.5px;font-weight:700;color:var(--royal)}
-.res .v{margin:0 0 10px;font-size:30px;font-weight:900;letter-spacing:-.045em;color:var(--cobalt)}
-.res .d{margin:0;font-size:15.5px;line-height:1.68;color:var(--gray)}
-.res .btn{margin-top:22px;width:100%}
-.res[data-state="wait"] .res-pic{display:none}
-.res[data-state="wait"] .v{font-size:20px;font-weight:800;color:var(--gray);letter-spacing:-.03em}
-.res[data-state="wait"] .btn{display:none}
+
+.dvs{margin:clamp(16px,2vw,22px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+.dv{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px clamp(18px,2vw,26px) 24px;border:2px solid transparent;transition:opacity .25s,border-color .25s,transform .25s}
+.dv-pic{display:flex;align-items:flex-end;justify-content:center;height:130px;margin:0 0 16px}
+.dv-pic img{height:100%;width:auto}
+.dv-nm{margin:0;text-align:center;font-size:22px;font-weight:800;letter-spacing:-.04em}
+.dv-ds{margin:6px 0 0;text-align:center;font-size:14.5px;color:var(--gray)}
+.dv-spec{margin:18px 0 0;border-top:1px solid var(--ice-200)}
+.dv-spec div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--ice-200)}
+.dv-spec dt{font-size:13.5px;font-weight:700;color:var(--gray)}
+.dv-spec dd{margin:0;font-size:15px;line-height:1.5}
+.dv-fit{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;white-space:nowrap;
+  background:var(--cobalt);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.02em;display:none}
+.dv-btn{margin-top:20px;width:100%;display:none}
+/* 고른 뒤 — 맞는 카드는 파란 테두리 · 표시 · 버튼, 나머지는 물러난다 */
+.dvs[data-state="done"] .dv{opacity:.45}
+.dvs[data-pick="W400"] .dv[data-id="W400"],.dvs[data-pick="T900"] .dv[data-id="T900"],.dvs[data-pick="M400"] .dv[data-id="M400"]{
+  opacity:1;border-color:var(--cobalt);transform:translateY(-4px)}
+.dvs[data-pick="W400"] .dv[data-id="W400"] :is(.dv-fit,.dv-btn),.dvs[data-pick="T900"] .dv[data-id="T900"] :is(.dv-fit,.dv-btn),
+.dvs[data-pick="M400"] .dv[data-id="M400"] :is(.dv-fit,.dv-btn){display:block}
+.dvs[data-pick="W400"] .dv[data-id="W400"] .dv-btn,.dvs[data-pick="T900"] .dv[data-id="T900"] .dv-btn,.dvs[data-pick="M400"] .dv[data-id="M400"] .dv-btn{display:inline-flex}
+.dvs[data-pick="W400"] .dv[data-id="W400"] .dv-nm,.dvs[data-pick="T900"] .dv[data-id="T900"] .dv-nm,.dvs[data-pick="M400"] .dv[data-id="M400"] .dv-nm{color:var(--cobalt)}
+@media (max-width:860px){
+  .qs,.dvs{grid-template-columns:1fr}
+  .q .qt{min-height:0}
+  /* 좁은 폭에서는 맞는 카드를 맨 위로 */
+  .dvs[data-pick="W400"] .dv[data-id="W400"],.dvs[data-pick="T900"] .dv[data-id="T900"],.dvs[data-pick="M400"] .dv[data-id="M400"]{order:-1}
+  .dvs[data-state="done"]{row-gap:22px}
+}
 
 /* ── 1 → 2 → 3 → 4 단계 흐름 ────────────────────────── */
 .flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,30px);margin-top:clamp(34px,4vw,50px)}
@@ -343,8 +335,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 좁은 폭 ──────────────────────────────────────────── */
 @media (max-width:980px){
-  .diag,.foot-grid,.fine{grid-template-columns:1fr}
-  .res{position:static}
+  .foot-grid,.fine{grid-template-columns:1fr}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .flow::before,.flow-line{display:none}
 }
@@ -397,7 +388,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 모든 연출의 끝 모습이 기본값이라, 꺼도 내용이 그대로 선다 */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.opts span,.res-pic img{transition:none}
+  .btn,.opts span,.dv{transition:none}
 }
 
 /* ── 실적 세 가지 ─────────────────────────────────────── */

@@ -99,11 +99,7 @@
      출입구가 없거나 공구가 나뉘면 들고 다녀야 하니 휴대형, 그게 아니고
      현장을 자주 옮기면 이동형, 둘 다 아니면 벽부형이다. 식별자(W400·
      M400·T900)는 견적 화면이 읽는 내부 값이다 */
-  var PICK = {
-    T900: { name: '휴대형', why: '들고 다니며 그 자리에서 찍어요. 출입구가 없거나 작업 구역이 나뉜 현장에 맞습니다.' },
-    M400: { name: '이동형', why: '케이스에 담아 옮겨요. 현장을 자주 바꾸는 공사에 맞습니다.' },
-    W400: { name: '벽부형', why: '출입구에 고정해요. 드나드는 길이 하나로 모이는 현장에 맞습니다.' }
-  };
+  // 맞는 카드를 켜는 것은 CSS 몫이다(#diagRes[data-pick]). 카드마다 견적 버튼이 이미 있다
   var form = document.getElementById('diag');
   var res = document.getElementById('diagRes');
   if (form && res) {
@@ -112,14 +108,13 @@
       var gate = d.get('gate'), split = d.get('split'), move = d.get('move');
       if (!gate || !split || !move) return;
       var id = (gate === 'no' || split === 'yes') ? 'T900' : (move === 'yes' ? 'M400' : 'W400');
-      var p = PICK[id];
       res.setAttribute('data-state', 'done');
       res.setAttribute('data-pick', id);
-      res.querySelector('.k').textContent = '이 현장에 맞는 단말기';
-      res.querySelector('.v').textContent = p.name;
-      res.querySelector('.d').textContent = p.why;
-      res.querySelector('.btn').setAttribute('href', 'quote.html?dev=' + id);
-      res.querySelector('.btn').textContent = p.name + '으로 견적받기';
+      // 좁은 폭에서는 맞는 카드가 맨 위로 오므로, 거기까지 내려 보여 준다
+      if (window.innerWidth <= 860) {
+        var card = res.querySelector('[data-id="' + id + '"]');
+        if (card) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }
     });
   }
 
