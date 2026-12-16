@@ -438,7 +438,11 @@
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
   var ZM = 3.7, ZS = ZM * MZ;                    // 확대 창 배율(바깥 지도 대비)과, 지도 그림 기준의 전체 배율
-  zscene.style.transformOrigin = '0 0'; zscene.style.transform = 'scale(' + ZS + ')';
+  // 확대 장면은 배율(transform: scale)로 키우지 않고, 처음부터 ZS 배 넓은 「크기 기준 상자」로 만든다.
+  // 안쪽의 모든 자리 · 크기가 cqw 라서 이 상자 너비를 따라 ZS 배로 커진다 — 진짜 크기로 배치되니 그 크기로 그려진다.
+  // scale 로 키우면 iOS 사파리가 안쪽 지도가 움직이는 동안 작은 해상도로 그린 그림을 늘려 써서, 확대 창 안만 간헐적으로 픽셀처럼 깨졌다
+  zscene.style.right = zscene.style.bottom = 'auto'; zscene.style.width = (100 * ZS).toFixed(3) + 'cqw';
+  zscene.style.height = (100 * ZS).toFixed(3) + '%'; zscene.style.containerType = 'inline-size';
   var MAP = mapSVG(), ZMAP, PROPS = cityProps(),
     SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   ZMAP = mapSVG(nearUV) + '<defs>' + SHDEF.replace('hxShd', 'hxShdZ') + '</defs><g class="g-shd" filter="url(#hxShdZ)">' +
