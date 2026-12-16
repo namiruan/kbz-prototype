@@ -10,7 +10,7 @@
  *   · 알갱이는 저마다 물결을 타고 흐른다(유동). 모일수록 물결이 잦아들어 심볼이 또렷해지고,
  *     풀릴수록 커다란 소용돌이로 흩어진다
  *   · 화면에 들어오면 흩어진 알갱이가 모여 심볼이 되고, 순환이 한 바퀴 돌 때마다(cyc:lap)
- *     한 번 풀렸다가 다시 모인다. 누르거나 탭해도 같다
+ *     살짝 풀렸다가 다시 모인다. 누르거나 탭해도 같다. 번잡하지 않게 알갱이는 작고 느리다
  *   · 마우스 가까이의 알갱이는 물처럼 밀려났다 돌아온다. 좌우로 끌면 돌아간다
  *   · 지금 단계(cyc:step) 쪽으로 살짝 고개를 돌린다
  * three.js 를 못 불러오면 평면 심볼(img)이 그대로 남는다. 움직임 줄이기면 모인 채 멈춘다.
@@ -35,7 +35,7 @@ async function init() {
   cam.lookAt(0, 0.34, 0);
 
   /* ── 알갱이 자리 뽑기 ───────────────────────────── */
-  const N = small ? 4200 : 7000;
+  const N = small ? 3000 : 4800;
   const tgt = new Float32Array(N * 3), seed = new Float32Array(N * 4), col = new Float32Array(N * 3);
   const C = (h) => new THREE.Color(h);
   const PAL = {
@@ -99,7 +99,7 @@ async function init() {
 
   /* ── 알갱이 재질 ───────────────────────────────── */
   const U = {
-    uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.6 : 2.3) * dpr },
+    uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.2 : 2.0) * dpr },
     uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }
   };
   const mat = new THREE.ShaderMaterial({
@@ -110,15 +110,15 @@ async function init() {
       varying vec3 vCol; varying float vA;
       void main() {
         vec3 p = position;
-        float t = uTime * (.35 + aSeed.w * .35), loose = 1. - uGather;
+        float t = uTime * (.2 + aSeed.w * .15), loose = 1. - uGather;
         // 물결 — 알갱이마다 다른 위상으로 흐른다. 모이면 잦아든다
         vec3 flow = vec3(
           sin(t * 1.3 + aSeed.x * 6.283 + p.y * 3.1),
           sin(t * 1.1 + aSeed.y * 6.283 + p.z * 2.7),
           sin(t * 1.5 + aSeed.z * 6.283 + p.x * 2.9));
-        p += flow * (.012 + .32 * loose * loose);
+        p += flow * (.006 + .32 * loose * loose);
         // 소용돌이 — 풀릴수록 크게 돌며 퍼진다
-        float sw = loose * (2.2 + aSeed.x * 2.);
+        float sw = loose * loose * (2.2 + aSeed.x * 2.);   // 살짝 풀릴 때는 거의 돌지 않는다
         float c = cos(sw), s = sin(sw);
         p.xz = mat2(c, -s, s, c) * p.xz;
         p *= 1. + loose * (.25 + aSeed.y * .45);
@@ -128,11 +128,11 @@ async function init() {
         vec4 cp = projectionMatrix * mv;
         vec2 d = cp.xy / cp.w - uMouse;
         float k = exp(-dot(d, d) * 26.) * uPush;
-        mv.xy += normalize(d + 1e-4) * k * .32;
+        mv.xy += normalize(d + 1e-4) * k * .18;
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = uSize * (.55 + aSeed.w * .9) * (6.5 / -mv.z);
+        gl_PointSize = uSize * (.7 + aSeed.w * .5) * (6.5 / -mv.z);
         vCol = aCol;
-        vA = (.55 + .45 * sin(uTime * 2. + aSeed.x * 40.)) * (.5 + .5 * uGather);
+        vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather) * .85;
       }`,
     fragmentShader: `
       varying vec3 vCol; varying float vA;
@@ -140,7 +140,7 @@ async function init() {
         float d = length(gl_PointCoord - .5);
         float a = smoothstep(.5, .0, d);
         a *= a * vA;
-        gl_FragColor = vec4(vCol * (1. + a * .6), a);
+        gl_FragColor = vec4(vCol, a);
       }`
   });
   const sym = new THREE.Points(geo, mat);
@@ -164,19 +164,19 @@ async function init() {
 
   function scatter() {                     // 한 번 풀렸다가 다시 모인다
     if (reduce) return;
-    scatterUntil = performance.now() + 700;
+    scatterUntil = performance.now() + 450;
   }
   function frame(now) {
     const t = (now - t0) / 1000;
-    const goal = now < scatterUntil ? 0.15 : 1;
-    gather += (goal - gather) * (goal < gather ? 0.07 : 0.028);
+    const goal = now < scatterUntil ? 0.55 : 1;      // 한 바퀴마다는 살짝만 풀린다
+    gather += (goal - gather) * (goal < gather ? 0.05 : 0.022);
     lean += (leanT - lean) * 0.05;
     spin += (spinT - spin) * 0.06;
     push += (pushT - push) * 0.1;
     U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push;
-    const sway = reduce ? 0 : Math.sin(t * 0.45) * 0.22;
+    const sway = reduce ? 0 : Math.sin(t * 0.3) * 0.16;
     sym.rotation.y = FACE + spin + lean + sway;
-    sym.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.025;
+    sym.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.015;
     renderer.render(scene, cam);
     if (live && !reduce) raf = requestAnimationFrame(frame);
   }
