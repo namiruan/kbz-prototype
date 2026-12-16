@@ -1,16 +1,19 @@
-/* 순환 원 가운데 김반장 심볼 — 3D
+/* 순환 원 가운데 김반장 심볼 — 빛 알갱이가 모여 이루는 3D
  *
- * 심볼(images/card-reader/kbz-symbol.svg, kbz.co.kr 헤더의 것)은 아이소메트릭으로 그린
- * 평면 그림이라 돌릴 수 없다. 그래서 같은 구성을 three.js 로 세운다.
- *   · 바닥 판 — 모서리가 둥근 정사각 판. 위에서 비스듬히 보면 마름모로 보인다
- *   · 재질은 비치는 유리 — 가장자리만 무지갯빛으로 빛나고 몸은 천천히 비틀린다
- *   · 흰 「)」 띠와 노란 「C」 띠 — 판을 꿰뚫고 서 있는 두께 있는 곡선 띠
- * 띠는 (y · −z) 세로 면에 그리고 x 쪽으로 두께를 준다 — 카메라가 (+x,+y,+z) 에서 보면
- * −z 는 화면 오른쪽 위, x 는 오른쪽 아래로 누워, 원본 심볼과 같은 방향으로 읽힌다.
+ * 심볼(images/card-reader/kbz-symbol.svg, kbz.co.kr 헤더의 것)과 같은 구성을 3D 로 세우고,
+ * 그 겉면에 빛 알갱이 수천 개를 흩뿌린다.
+ *   · 바닥 판 — 모서리가 둥근 정사각 판(위에서 비스듬히 보면 마름모)
+ *   · 흰 「)」 띠와 노란 「C」 띠 — 판 앞쪽에 선 둥근 관
+ * 띠는 (y · −z) 세로 면에 그린다 — 카메라가 (+x,+y,+z) 에서 보면 원본 심볼과 같은 방향으로 읽힌다.
  *
- * 움직임: 천천히 흔들리며 떠 있고, 마우스를 따라 기울고, 끌면 돈다. card-reader-2027.js 의
- * 순환이 보내는 cyc:step(지금 단계 쪽으로 고개) · cyc:lap(한 바퀴마다 한 번 돈다)을 받는다.
- * three.js 를 못 불러오면 평면 심볼(img)이 그대로 남는다.
+ * 움직임
+ *   · 알갱이는 저마다 물결을 타고 흐른다(유동). 모일수록 물결이 잦아들어 심볼이 또렷해지고,
+ *     풀릴수록 커다란 소용돌이로 흩어진다
+ *   · 화면에 들어오면 흩어진 알갱이가 모여 심볼이 되고, 순환이 한 바퀴 돌 때마다(cyc:lap)
+ *     한 번 풀렸다가 다시 모인다. 누르거나 탭해도 같다
+ *   · 마우스 가까이의 알갱이는 물처럼 밀려났다 돌아온다. 좌우로 끌면 돌아간다
+ *   · 지금 단계(cyc:step) 쪽으로 살짝 고개를 돌린다
+ * three.js 를 못 불러오면 평면 심볼(img)이 그대로 남는다. 움직임 줄이기면 모인 채 멈춘다.
  */
 const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
@@ -19,9 +22,11 @@ if (host && cyc) init().catch(() => {});
 async function init() {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width:900px)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(dpr);
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -29,91 +34,117 @@ async function init() {
   cam.position.set(4.1, 3.2, 4.1);
   cam.lookAt(0, 0.34, 0);
 
-  /* 유리 재질 — 빛을 받는 대신 가장자리가 빛난다(프레넬). 가장자리 색은 하늘색 · 라벤더 · 청록 사이를
-     천천히 오가 무지갯빛이 돌고, 몸은 거의 비친다. 더하기 섞기라 남색 바탕 위에서 스스로 빛나 보인다.
-     정점은 높이에 따라 천천히 비틀리고 숨 쉬듯 부풀어, 단단한 판이 아니라 살아 움직이는 덩어리로 읽힌다 */
-  const U = { uTime: { value: 0 }, uTwist: { value: reduce ? 0 : 0.32 } };
-  function glass(rim, body) {
-    return new THREE.ShaderMaterial({
-      uniforms: { uTime: U.uTime, uTwist: U.uTwist, uRim: { value: new THREE.Color(rim) }, uBody: { value: new THREE.Color(body) } },
-      vertexShader: `
-        uniform float uTime, uTwist;
-        varying vec3 vN, vV; varying float vY;
-        void main() {
-          vec3 p = position, n = normal;
-          float a = uTwist * sin(uTime * .8 + p.y * 2.4) * (p.y - .25);
-          mat2 r = mat2(cos(a), -sin(a), sin(a), cos(a));
-          p.xz = r * p.xz; n.xz = r * n.xz;
-          p += n * .014 * sin(uTime * 1.7 + p.x * 5. + p.y * 4.);
-          vec4 mv = modelViewMatrix * vec4(p, 1.);
-          vN = normalize(normalMatrix * n); vV = normalize(-mv.xyz); vY = p.y;
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: `
-        uniform vec3 uRim, uBody; uniform float uTime;
-        varying vec3 vN, vV; varying float vY;
-        void main() {
-          vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
-          float f = pow(1. - abs(dot(N, vV)), 1.7);
-          float h = dot(N, vec3(.6, .3, .7)) * 1.6 + uTime * .22 + vY * 1.3;
-          vec3 iri = mix(vec3(.57, .76, .88), vec3(.74, .69, .96), .5 + .5 * sin(h * 6.283));
-          iri = mix(iri, vec3(.5, .9, .95), .5 + .5 * cos(h * 4.1 + 1.3));
-          vec3 rim = mix(uRim, iri, .45);
-          vec3 col = uBody * .3 + rim * f * 2.1 + vec3(pow(f, 6.) * .9);
-          float al = .14 + f * .86;
-          gl_FragColor = vec4(col, al);
-        }`,
-      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
-    });
+  /* ── 알갱이 자리 뽑기 ───────────────────────────── */
+  const N = small ? 4200 : 7000;
+  const tgt = new Float32Array(N * 3), seed = new Float32Array(N * 4), col = new Float32Array(N * 3);
+  const C = (h) => new THREE.Color(h);
+  const PAL = {
+    plateA: C('#2C78C8'), plateB: C('#86C8F0'),
+    white: C('#EEF7FF'), whiteB: C('#9FCBEA'),
+    gold: C('#F5D824'), goldB: C('#F2A33A')
+  };
+  const tmp = new THREE.Color();
+  let n = 0;
+  function put(x, y, z, a, b, mix) {
+    if (n >= N) return;
+    tgt.set([x, y, z], n * 3);
+    seed.set([Math.random(), Math.random(), Math.random(), Math.random()], n * 4);
+    tmp.copy(a).lerp(b, mix);
+    col.set([tmp.r, tmp.g, tmp.b], n * 3);
+    n++;
   }
 
-  const sym = new THREE.Group();
-  scene.add(sym);
-
-  /* 바닥 판 — 모서리가 둥근 정사각 판 */
-  const S = 1.2, R = 0.14, T = 0.03;
-  const sq = new THREE.Shape();
-  sq.moveTo(-S / 2 + R, -S / 2);
-  sq.lineTo(S / 2 - R, -S / 2); sq.quadraticCurveTo(S / 2, -S / 2, S / 2, -S / 2 + R);
-  sq.lineTo(S / 2, S / 2 - R); sq.quadraticCurveTo(S / 2, S / 2, S / 2 - R, S / 2);
-  sq.lineTo(-S / 2 + R, S / 2); sq.quadraticCurveTo(-S / 2, S / 2, -S / 2, S / 2 - R);
-  sq.lineTo(-S / 2, -S / 2 + R); sq.quadraticCurveTo(-S / 2, -S / 2, -S / 2 + R, -S / 2);
-  const plateG = new THREE.ExtrudeGeometry(sq, { depth: T, bevelEnabled: true, bevelThickness: .07, bevelSize: .07, bevelSegments: 10, curveSegments: 14 });
-  plateG.rotateX(-Math.PI / 2);
-  plateG.translate(0, -T, 0);
-  plateG.computeVertexNormals();
-  sym.add(new THREE.Mesh(plateG, glass('#4A9BE0', '#0A3A7A')));
-
-  /* 곡선 띠 — 단면이 둥근 관. (u, v) 평면의 호를 따라 세우고 양 끝은 둥글게 오므린다. 판 앞쪽에 올라서 있다 */
-  class Arc extends THREE.Curve {
-    constructor(cx, cy, r, a0, a1) { super(); Object.assign(this, { cx, cy, r, a0, a1 }); }
-    getPoint(t, out = new THREE.Vector3()) {
-      const a = this.a0 + (this.a1 - this.a0) * t;
-      const u = this.cx + this.r * Math.cos(a), v = this.cy + this.r * Math.sin(a);
-      return out.set(0.22, v + 0.5, -u);
-    }
+  // 바닥 판 — 윗면 고르게, 테두리는 진하게
+  const S = 1.2, R = 0.14;
+  function inPlate(x, z) {
+    const qx = Math.max(Math.abs(x) - (S / 2 - R), 0), qz = Math.max(Math.abs(z) - (S / 2 - R), 0);
+    return qx * qx + qz * qz <= R * R;
   }
-  function band(cx, cy, r, w, a0, a1, rim, body) {
-    const c = new Arc(cx, cy, r, a0, a1), TS = 120, RS = 28;
-    const geo = new THREE.TubeGeometry(c, TS, w, RS, false);
-    // 양 끝을 둥글게 오므린다 — 관 끝이 뚫린 고리로 보이지 않게
-    const p = geo.attributes.position, ctr = new THREE.Vector3(), v = new THREE.Vector3();
-    for (let i = 0; i <= TS; i++) {
-      const t = i / TS, e = Math.min(t, 1 - t) / 0.07;
-      const k = e >= 1 ? 1 : Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e)));
-      c.getPoint(t, ctr);
-      for (let j = 0; j <= RS; j++) {
-        const n = i * (RS + 1) + j;
-        v.fromBufferAttribute(p, n).sub(ctr).multiplyScalar(k).add(ctr);
-        p.setXYZ(n, v.x, v.y, v.z);
-      }
+  const NP = Math.round(N * 0.42);
+  for (let i = 0; i < NP; i++) {
+    let x, z;
+    if (i % 3 === 0) {                        // 테두리 — 둘레를 따라
+      const t = Math.random() * 4, s = (t % 1) - 0.5, side = Math.floor(t);
+      x = side === 0 ? s * S : side === 1 ? S / 2 : side === 2 ? -s * S : -S / 2;
+      z = side === 0 ? -S / 2 : side === 1 ? s * S : side === 2 ? S / 2 : -s * S;
+      if (!inPlate(x, z)) { const k = 0.93; x *= k; z *= k; }
+    } else {
+      do { x = (Math.random() - 0.5) * S; z = (Math.random() - 0.5) * S; } while (!inPlate(x, z));
     }
-    geo.computeVertexNormals();
-    return new THREE.Mesh(geo, glass(rim, body));
+    const u = THREE.MathUtils.clamp((x - z) / (S * 2) + 0.5, 0, 1);
+    put(x, -Math.random() * 0.05, z, PAL.plateA, PAL.plateB, u);
+  }
+
+  // 곡선 띠 — 호를 따라 둥근 관 겉면. 양 끝은 오므린다
+  function band(cx, cy, r, w, a0, a1, count, a, b) {
+    const T = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), B = new THREE.Vector3();
+    for (let i = 0; i < count; i++) {
+      const t = Math.random(), ang = a0 + (a1 - a0) * t;
+      const u = cx + r * Math.cos(ang), v = cy + r * Math.sin(ang);
+      T.set(0, Math.cos(ang), Math.sin(ang));      // 접선: d(v)/da = r·cos, d(−u)/da = r·sin
+      B.crossVectors(T, X).normalize();
+      const e = Math.min(t, 1 - t) / 0.07, k = e >= 1 ? 1 : Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e)));
+      const th = Math.random() * Math.PI * 2, rr = w * k * (0.75 + 0.25 * Math.random());
+      put(0.22 + rr * Math.cos(th), v + 0.5 + B.y * rr * Math.sin(th), -u + B.z * rr * Math.sin(th), a, b, Math.random() * 0.6);
+    }
   }
   const d2r = Math.PI / 180;
-  sym.add(band(0.28, 0, 0.49, 0.075, 52 * d2r, 308 * d2r, '#F5D824', '#6B5A10'));     // 노란 C — 가장자리가 금빛
-  sym.add(band(-0.95, -0.02, 0.615, 0.05, -46 * d2r, 46 * d2r, '#FFFFFF', '#5A6E86'));  // 흰 )
+  band(0.28, 0, 0.49, 0.075, 52 * d2r, 308 * d2r, Math.round(N * 0.38), PAL.gold, PAL.goldB);       // 노란 C
+  band(-0.95, -0.02, 0.615, 0.05, -46 * d2r, 46 * d2r, N - n, PAL.white, PAL.whiteB);               // 흰 )
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(tgt, 3));
+  geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
+  geo.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
+
+  /* ── 알갱이 재질 ───────────────────────────────── */
+  const U = {
+    uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.6 : 2.3) * dpr },
+    uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `
+      uniform float uTime, uGather, uSize, uPush; uniform vec2 uMouse;
+      attribute vec4 aSeed; attribute vec3 aCol;
+      varying vec3 vCol; varying float vA;
+      void main() {
+        vec3 p = position;
+        float t = uTime * (.35 + aSeed.w * .35), loose = 1. - uGather;
+        // 물결 — 알갱이마다 다른 위상으로 흐른다. 모이면 잦아든다
+        vec3 flow = vec3(
+          sin(t * 1.3 + aSeed.x * 6.283 + p.y * 3.1),
+          sin(t * 1.1 + aSeed.y * 6.283 + p.z * 2.7),
+          sin(t * 1.5 + aSeed.z * 6.283 + p.x * 2.9));
+        p += flow * (.012 + .32 * loose * loose);
+        // 소용돌이 — 풀릴수록 크게 돌며 퍼진다
+        float sw = loose * (2.2 + aSeed.x * 2.);
+        float c = cos(sw), s = sin(sw);
+        p.xz = mat2(c, -s, s, c) * p.xz;
+        p *= 1. + loose * (.25 + aSeed.y * .45);
+        p.y += loose * (aSeed.z - .5) * .7;
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        // 마우스 — 가까운 알갱이를 물처럼 밀어낸다
+        vec4 cp = projectionMatrix * mv;
+        vec2 d = cp.xy / cp.w - uMouse;
+        float k = exp(-dot(d, d) * 26.) * uPush;
+        mv.xy += normalize(d + 1e-4) * k * .32;
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = uSize * (.55 + aSeed.w * .9) * (6.5 / -mv.z);
+        vCol = aCol;
+        vA = (.55 + .45 * sin(uTime * 2. + aSeed.x * 40.)) * (.5 + .5 * uGather);
+      }`,
+    fragmentShader: `
+      varying vec3 vCol; varying float vA;
+      void main() {
+        float d = length(gl_PointCoord - .5);
+        float a = smoothstep(.5, .0, d);
+        a *= a * vA;
+        gl_FragColor = vec4(vCol * (1. + a * .6), a);
+      }`
+  });
+  const sym = new THREE.Points(geo, mat);
+  scene.add(sym);
 
   /* 크기 */
   function size() {
@@ -124,36 +155,44 @@ async function init() {
   size();
   new ResizeObserver(size).observe(host);
 
-  /* 움직임 상태 */
-  const LEAN = [0.18, 0, -0.18];          // 단계별 고개 — 오른쪽(2) · 앞(3) · 왼쪽(4)
-  let lean = 0, leanT = 0, spin = 0, spinT = 0, hx = 0, hy = 0, hxT = 0, hyT = 0;
-  let drag = null, t0 = performance.now(), live = false, raf = 0;
+  /* ── 움직임 ─────────────────────────────────────── */
+  const FACE = -0.6;                      // 띠가 가장 잘 읽히는 방향 — 여기를 가운데로 흔들린다
+  const LEAN = [0.15, 0, -0.15];             // 단계별 고개 — 오른쪽(2) · 앞(3) · 왼쪽(4)
+  let lean = 0, leanT = 0, spin = 0, spinT = 0, push = 0, pushT = 0;
+  let gather = U.uGather.value, scatterUntil = 0;
+  let drag = null, t0 = performance.now(), live = false, raf = 0, seen = false;
 
+  function scatter() {                     // 한 번 풀렸다가 다시 모인다
+    if (reduce) return;
+    scatterUntil = performance.now() + 700;
+  }
   function frame(now) {
     const t = (now - t0) / 1000;
-    lean += (leanT - lean) * 0.06;
-    spin += (spinT - spin) * 0.055;
-    hx += (hxT - hx) * 0.12; hy += (hyT - hy) * 0.12;
-    U.uTime.value = t;
-    const idle = reduce ? 0 : t * 0.28;               // 쉬지 않고 천천히 돈다
-    sym.rotation.set(hx, spin + lean + idle + hy, 0);
-    sym.position.y = reduce ? 0 : Math.sin(t * 1.3) * 0.03;
+    const goal = now < scatterUntil ? 0.15 : 1;
+    gather += (goal - gather) * (goal < gather ? 0.07 : 0.028);
+    lean += (leanT - lean) * 0.05;
+    spin += (spinT - spin) * 0.06;
+    push += (pushT - push) * 0.1;
+    U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push;
+    const sway = reduce ? 0 : Math.sin(t * 0.45) * 0.22;
+    sym.rotation.y = FACE + spin + lean + sway;
+    sym.position.y = reduce ? 0 : Math.sin(t * 1.1) * 0.025;
     renderer.render(scene, cam);
     if (live && !reduce) raf = requestAnimationFrame(frame);
   }
   function kick() { if (reduce) requestAnimationFrame(frame); }
 
   cyc.addEventListener('cyc:step', (e) => { leanT = LEAN[e.detail] || 0; kick(); });
-  cyc.addEventListener('cyc:lap', () => { if (!reduce) spinT += Math.PI * 2; });
+  cyc.addEventListener('cyc:lap', scatter);
 
   if (!reduce) {
     cyc.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse' || drag) return;
-      const r = host.getBoundingClientRect();
-      hyT = THREE.MathUtils.clamp((e.clientX - (r.left + r.width / 2)) / 280, -1, 1) * 0.32;
-      hxT = THREE.MathUtils.clamp((e.clientY - (r.top + r.height / 2)) / 220, -1, 1) * 0.16;
+      if (e.pointerType !== 'mouse') return;
+      const r = renderer.domElement.getBoundingClientRect();
+      U.uMouse.value.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+      pushT = 1;
     });
-    cyc.addEventListener('pointerleave', () => { hxT = hyT = 0; });
+    cyc.addEventListener('pointerleave', () => { pushT = 0; });
     host.addEventListener('pointerdown', (e) => {
       drag = { x: e.clientX, s: spinT, moved: false };
       host.setPointerCapture(e.pointerId);
@@ -166,7 +205,7 @@ async function init() {
     });
     const end = () => {
       if (!drag) return;
-      if (!drag.moved) spinT += Math.PI * 2;      // 누르기만 하면 한 바퀴
+      if (!drag.moved) scatter();          // 누르기만 하면 한 번 풀렸다 모인다
       drag = null;
     };
     host.addEventListener('pointerup', end);
@@ -175,6 +214,7 @@ async function init() {
 
   new IntersectionObserver((es) => {
     live = es[0].isIntersecting;
+    if (live && !seen) { seen = true; t0 = performance.now(); }     // 처음 보일 때 흩어진 데서 모인다
     cancelAnimationFrame(raf);
     if (live || reduce) raf = requestAnimationFrame(frame);
   }).observe(host);
