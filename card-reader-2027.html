@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=60">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=61">
 </head>
 <body>
 
@@ -287,9 +287,17 @@
   </div>
 </footer>
 
+<!-- 견적신청 모달 — 넓은 화면에서만 견적받기 링크를 여기에 띄운다. 링크 href 는 그대로라 스크립트가 없거나 좁은 화면이면 견적 화면으로 이동한다 -->
+<dialog class="qm" id="quoteModal" aria-label="전자카드 단말기 견적신청">
+  <button type="button" class="qm-x" id="quoteModalClose" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <iframe id="quoteFrame" title="전자카드 단말기 견적신청" src="about:blank"></iframe>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=12" defer></script>
+<script src="assets/card-reader-2027.js?v=13" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=53" defer></script>
 </body>
 </html>
