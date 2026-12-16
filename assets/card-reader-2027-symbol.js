@@ -1,7 +1,7 @@
-/* 순환 섹션 오른쪽 — 김반장 3D(블루 모노톤 광택 클레이)로 그린 단계 오브젝트
+/* 순환 섹션 오른쪽 — 히어로 지도와 같은 분위기의 단계 오브젝트
  *
- * 히어로와 같은 질감 언어: 코발트 파랑 · 푸른 흰 플라스틱 · 하늘색 반투명 유리, 두툼하게 둥근 덩어리,
- * 왼쪽 위 주 조명 하나와 옅고 넓게 번지는 바닥 그림자. (kbz-brand 3d.md 의 재질 · 조명 시작값)
+ * 히어로 부품처럼: 흰색 · 옅은 하늘색 새틴 클레이, 강조만 파랑. 위에서 내려다보는 아이소메트릭(직교 카메라),
+ * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 밝은 하늘빛 바탕 위에 놓인다.
  *   출역 집계: 흰 받침 위 파란 막대 셋이 차례로 차오른다
  *   신고 대행: 파란 종이비행기가 둥실 날고, 흰 바람 줄이 뒤로 스친다
  *   고지서 검증: 유리 서류에 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다
@@ -20,20 +20,22 @@ async function init() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
-  cam.position.set(2.5, 2.1, 4.7);
-  cam.lookAt(0, 0.55, 0);
+  // 히어로 지도와 같은 아이소메트릭 — 45° 돌려 30° 위에서 내려다보는 직교 카메라
+  const VIEW = 1.22;
+  const cam = new THREE.OrthographicCamera(-VIEW, VIEW, VIEW, -VIEW, 0.1, 60);
+  cam.position.set(7, 5.7, 7);
+  cam.lookAt(0, 0.6, 0);
 
   /* 환경광 — 흰 방 안에 밝은 판 몇 개(외부 HDR 없이). 광택 코팅이 반사할 거리 */
   {
     const pm = new THREE.PMREMGenerator(renderer), room = new THREE.Scene();
-    room.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0x8fa7c4, side: THREE.BackSide })));
+    room.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0xc9d9ea, side: THREE.BackSide })));
     [[-3, 4, 2, 4, 1, 3, 3.2], [3.5, 2, 3, 1, 3, 3, 1.6], [0, -4.5, 0, 6, .2, 6, .9], [-4, 0, -3, 1, 3, 3, 1.2]].forEach(([x, y, z, w, h, d, k]) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 1.02) }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
@@ -41,18 +43,21 @@ async function init() {
     scene.environment = pm.fromScene(room, 0.04).texture;
     pm.dispose();
   }
-  const key = new THREE.DirectionalLight(0xffffff, 1.3);       // 주 조명 — 왼쪽 위
-  key.position.set(-2.5, 4, 3);
-  scene.add(key);
+  const key = new THREE.DirectionalLight(0xffffff, 1.1);       // 주 조명 — 왼쪽 위, 부드럽게
+  key.position.set(-3, 6, 2);
+  scene.add(key, new THREE.HemisphereLight(0xffffff, 0xcfe0f2, .55));
 
   /* 재질 */
+  const sat = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .5, metalness: 0, clearcoat: .35, clearcoatRoughness: .35 }, extra));
   const M = {
-    blue: new THREE.MeshPhysicalMaterial({ color: '#1F5FD1', roughness: .25, metalness: 0, clearcoat: 1, clearcoatRoughness: .1 }),
-    dark: new THREE.MeshPhysicalMaterial({ color: '#0B3FA8', roughness: .3, clearcoat: 1, clearcoatRoughness: .12 }),
-    light: new THREE.MeshPhysicalMaterial({ color: '#4F8EEB', roughness: .25, clearcoat: 1, clearcoatRoughness: .1 }),
-    white: new THREE.MeshPhysicalMaterial({ color: '#F4F7FB', roughness: .35, clearcoat: .5 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: '#CFE6FF', transmission: 1, thickness: .5, roughness: .15, ior: 1.4, attenuationColor: '#7FB2F0', attenuationDistance: 1.5 })
+    white: sat('#F6F9FC'),
+    pale: sat('#D7E8F7'),
+    sky: sat('#9EC8EE'),
+    blue: sat('#4C8FE0', { roughness: .4, clearcoat: .6 }),
+    accent: sat('#2565C8', { roughness: .35, clearcoat: .7 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: '#E3F0FB', transmission: .85, thickness: .4, roughness: .25, ior: 1.35, attenuationColor: '#B9D7F3', attenuationDistance: 2 })
   };
+
 
   /* 형태 도우미 — 모서리를 두툼하게 굴린 판 · 기둥 */
   function rrect(w, h, r) {
@@ -86,18 +91,17 @@ async function init() {
     x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   })();
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .35, depthWrite: false, color: 0x000814 }));
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .2, depthWrite: false, color: 0x2a5f9e }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.02; shadow.scale.set(2.1, 1.3, 1);
   scene.add(shadow);
 
-  const FACE = Math.atan2(cam.position.x, cam.position.z) * .55;   // 앞면이 카메라 쪽으로 반쯤 돈다
   const stage = new THREE.Group();                                  // 떠오름 · 흔들림 · 기울기
   scene.add(stage);
 
   // 출역 집계 — 흰 받침 위 파란 막대 셋
   const bars = new THREE.Group(), barM = [];
   bars.add(mesh(pillar(1.7, .78, .16, .1), M.white));
-  [[.62, M.dark], [.95, M.blue], [1.3, M.light]].forEach(([h, m], i) => {
+  [[.62, M.pale], [.95, M.sky], [1.3, M.blue]].forEach(([h, m], i) => {
     const b = mesh(pillar(.36, .36, h, .1), m);
     b.position.set((i - 1) * .48, .16, 0); bars.add(b); barM.push(b);
   });
@@ -109,17 +113,17 @@ async function init() {
     wing.moveTo(.78, 0); wing.lineTo(-.6, .58); wing.lineTo(-.42, 0); wing.lineTo(.78, 0);
     const wg = new THREE.ExtrudeGeometry(wing, { depth: .03, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 4 });
     wg.computeVertexNormals();
-    const L = mesh(wg, M.blue); L.rotation.x = -Math.PI / 2 + .42;           // 왼 날개 — 살짝 위로 접힌 V
-    const R = mesh(wg, M.light); R.scale.y = -1; R.rotation.x = -Math.PI / 2 - .42;
+    const L = mesh(wg, M.pale); L.rotation.x = -Math.PI / 2 + .42;           // 왼 날개 — 살짝 위로 접힌 V
+    const R = mesh(wg, M.sky); R.scale.y = -1; R.rotation.x = -Math.PI / 2 - .42;
     const keel = new THREE.Shape();
     keel.moveTo(.78, 0); keel.lineTo(-.46, 0); keel.lineTo(-.5, -.2); keel.lineTo(.78, 0);
     const kg = new THREE.ExtrudeGeometry(keel, { depth: .02, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3 });
     kg.translate(0, 0, -.01); kg.computeVertexNormals();
-    const body = new THREE.Group(); body.add(L, R, mesh(kg, M.dark));
+    const body = new THREE.Group(); body.add(L, R, mesh(kg, M.blue));
     fly.add(body); fly.userData.body = body;
     for (let i = 0; i < 3; i++) {
       const sg = new THREE.CapsuleGeometry(.035, .5, 4, 10); sg.rotateZ(Math.PI / 2);
-      const s = mesh(sg, M.white); s.userData = { y: [.1, -.06, .18][i], z: [.22, -.18, -.05][i], o: i / 3 };
+      const s = mesh(sg, M.sky); s.userData = { y: [.1, -.06, .18][i], z: [.22, -.18, -.05][i], o: i / 3 };
       fly.add(s); streaks.push(s);
     }
     fly.position.y = .62; fly.scale.setScalar(1.1); plane.add(fly);
@@ -133,16 +137,16 @@ async function init() {
     pg.add(mesh(slab(1.0, 1.24, .14, .14), M.glass));
     const row = (w, y, bullet) => {
       const g = new THREE.Group();
-      if (bullet) { const b = mesh(slab(.11, .11, .07, .03), M.blue); b.position.x = .055; g.add(b); }
+      if (bullet) { const b = mesh(slab(.11, .11, .07, .03), M.sky); b.position.x = .055; g.add(b); }
       const lg = new THREE.CapsuleGeometry(.04, Math.max(.01, w - .08), 4, 10); lg.rotateZ(Math.PI / 2); lg.translate(w / 2, 0, 0);
-      const l = mesh(lg, M.blue); l.position.x = bullet ? .17 : 0; g.add(l);
+      const l = mesh(lg, M.sky); l.position.x = bullet ? .17 : 0; g.add(l);
       g.position.set(-.36, y, .09); pg.add(g); lines.push(l);
     };
     row(.72, .42, false); row(.48, .18, true); row(.48, -.04, true); row(.48, -.26, true);
     badge = new THREE.Group();
     const bp = [new THREE.Vector2(0, -.06), new THREE.Vector2(.2, -.06), new THREE.Vector2(.245, -.03), new THREE.Vector2(.255, 0), new THREE.Vector2(.245, .03), new THREE.Vector2(.2, .06), new THREE.Vector2(0, .06)];
     const disc = new THREE.LatheGeometry(bp, 48); disc.rotateX(Math.PI / 2);
-    badge.add(mesh(disc, M.blue));
+    badge.add(mesh(disc, M.accent));
     const c1 = new THREE.CapsuleGeometry(.032, .09, 4, 10), c2 = new THREE.CapsuleGeometry(.032, .2, 4, 10);
     const k1 = mesh(c1, M.white), k2 = mesh(c2, M.white);
     k1.position.set(-.055, -.005, .075); k1.rotation.z = Math.PI / 4;
@@ -155,7 +159,8 @@ async function init() {
   }
 
   const SHAPES = [bars, plane, doc];
-  SHAPES.forEach((g) => { g.rotation.y = FACE; g.scale.setScalar(0); g.visible = false; stage.add(g); });
+  const FACE = [0, Math.PI / 4, Math.PI / 4 * .7];     // 막대는 지도 축대로, 비행기는 화면 오른쪽으로, 서류는 앞쪽으로 조금 돈다
+  SHAPES.forEach((g, i) => { g.rotation.y = FACE[i]; g.scale.setScalar(0); g.visible = false; stage.add(g); });
 
   /* ── 움직임 ─────────────────────────────────────── */
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -205,7 +210,7 @@ async function init() {
     stage.position.y = lift;
     stage.rotation.set(rx, ry + (reduce ? 0 : Math.sin(t * .35) * .18), 0);
     const k = 1 - lift * 2.5;                           // 떠오르면 그림자가 작고 옅어진다
-    shadow.scale.set(2.1 * k, 1.3 * k, 1); shadow.material.opacity = .32 * k;
+    shadow.scale.set(2.3 * k, 2.3 * k, 1); shadow.material.opacity = .2 * k;
     renderer.render(scene, cam);
   }
   function frame(now) { render(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
@@ -213,7 +218,6 @@ async function init() {
   function size() {
     const w = host.clientWidth || 1;
     renderer.setSize(w, w, false);
-    cam.aspect = 1; cam.updateProjectionMatrix();
     if (!live || reduce) render(performance.now());
   }
 

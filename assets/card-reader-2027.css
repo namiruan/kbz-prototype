@@ -338,9 +338,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    1단계(근로자)는 원 밖 위에 따로 서고, 흐르는 점선을 타고 원 꼭대기로 들어간다.
    원에는 김반장 몫 세 단계가 120° 간격으로 놓이고, 하늘색 점이 시계 방향으로 돌며 지금 단계를 짚는다.
    --k 는 스크립트가 계속 올리는 단계 수라 마지막 다음에도 뒤로 감기지 않고 앞으로 돈다 */
-/* 바탕 — 오른쪽 심볼 뒤로 빛이 고인다 */
-/* 바탕 — 화면이 꺼진 듯 깊은 남색. 오른쪽 심볼 둘레만 아주 옅게 밝다 */
-.cyc-sec{background:radial-gradient(42% 52% at 74% 46%,rgba(40,120,200,.18),transparent 70%),#03163A}
+/* 바탕 — 히어로와 같은 밝은 하늘빛. 오른쪽 오브젝트 뒤로 하늘색이 고인다 */
+.cyc-sec{background:radial-gradient(ellipse 40% 56% at 74% 48%,#D3E8F8 0%,rgba(211,232,248,0) 72%),linear-gradient(180deg,#fff 0%,#F3F9FD 100%)}
 .cyc-sec{position:relative;overflow:hidden;isolation:isolate}
 .cyc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px)}
 
@@ -349,33 +348,33 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-in,.cyc-rb{display:flex;align-items:flex-start;gap:16px;text-align:left}
 .cyc-in{padding-left:16px}             /* 아래 상자 안 번호(상자 안쪽 6 + 줄 안쪽 10)와 세로로 맞춘다 */
 .cyc-in-n,.cyc-rn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
-  border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:15px;font-weight:800;transition:background .35s,border-color .35s,color .35s,box-shadow .35s}
+  border:1.5px solid var(--ice-200);background:#fff;color:var(--royal);font-size:15px;font-weight:800;transition:background .35s,border-color .35s,color .35s,box-shadow .35s}
 .cyc-in-n svg{width:22px;height:22px}
-.cyc-in-n::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
+.cyc-in-n::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--royal);opacity:0;pointer-events:none}
 .cyc-in.is-tap .cyc-in-n{animation:cyc-press .45s ease-out}
 .cyc-in.is-tap .cyc-in-n::after{animation:cyc-ripple .9s ease-out}
-@keyframes cyc-press{40%{transform:scale(.88);background:rgba(255,255,255,.18)}}
+@keyframes cyc-press{40%{transform:scale(.88);background:var(--ice-50)}}
 @keyframes cyc-ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 .cyc-rx{display:flex;flex-direction:column;gap:4px;padding-top:2px}
 .cyc-rt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:clamp(17px,1.6vw,19px);font-weight:800;letter-spacing:-.035em}
-.cyc-rd{font-size:14px;line-height:1.55;color:rgba(255,255,255,.7)}
+.cyc-rd{font-size:14px;line-height:1.55;color:#5B6678}
 .cyc-f{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em}
-.cyc-f.is-me{border:1px solid rgba(255,255,255,.55);color:#fff}
-.cyc-f.is-kb{background:var(--sky-200);color:var(--navy)}
-.cyc-f.is-pr{background:#fff;color:var(--navy)}
+.cyc-f.is-me{border:1px solid var(--ice-200);color:#5B6678;background:#fff}
+.cyc-f.is-kb{background:#E3F0FA;color:var(--royal)}
+.cyc-f.is-pr{background:var(--royal);color:#fff}
 .cyc-feed{display:block;width:2px;height:28px;margin:8px 0 8px 37px;
-  background:repeating-linear-gradient(180deg,rgba(255,255,255,.8) 0 4px,transparent 4px 9px) 0 0/2px 9px;animation:cyc-flow .7s linear infinite}
+  background:repeating-linear-gradient(180deg,var(--sky) 0 4px,transparent 4px 9px) 0 0/2px 9px;animation:cyc-flow .7s linear infinite}
 @keyframes cyc-flow{to{background-position:0 9px}}
-.cyc-rows{list-style:none;margin:0;padding:6px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(146,193,225,.18)}
+.cyc-rows{list-style:none;margin:0;padding:6px;border-radius:20px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px var(--ice-200),0 10px 30px rgba(7,53,122,.06)}
 .cyc-rb{width:100%;padding:12px 10px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;transition:background .35s}
-.cyc-rb:hover{background:rgba(255,255,255,.05)}
-.cyc-rb:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.cyc-row .cyc-rx{opacity:.6;transition:opacity .35s}
-.cyc-row.is-on .cyc-rb{background:rgba(146,193,225,.12)}
+.cyc-rb:hover{background:var(--ice-50)}
+.cyc-rb:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.cyc-row .cyc-rx{opacity:.55;transition:opacity .35s}
+.cyc-row.is-on .cyc-rb{background:#EAF4FB}
 .cyc-row.is-on .cyc-rx{opacity:1}
-.cyc-row.is-on .cyc-rn{background:var(--sky-200);border-color:var(--sky-200);color:var(--navy);box-shadow:0 0 18px rgba(146,193,225,.6)}
-.cyc-row.is-pr .cyc-rn{border-color:#fff}
-.cyc-row.is-pr.is-on .cyc-rn{background:#fff;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.55)}
+.cyc-row.is-on .cyc-rn{background:var(--sky-200);border-color:var(--sky-200);color:var(--navy);box-shadow:0 6px 16px rgba(83,151,205,.35)}
+.cyc-row.is-pr .cyc-rn{border-color:var(--royal)}
+.cyc-row.is-pr.is-on .cyc-rn{background:var(--royal);border-color:var(--royal);color:#fff;box-shadow:0 6px 16px rgba(32,100,185,.35)}
 
 /* 오른쪽 — 김반장 3D 단계 오브젝트(card-reader-2027-symbol.js) */
 .cyc-stage{display:flex;justify-content:center}
@@ -465,11 +464,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 실적 세 가지 ─────────────────────────────────────── */
 .stats{margin-top:clamp(34px,4.4vw,54px);padding-top:clamp(26px,3.2vw,34px);
-  border-top:1px solid rgba(255,255,255,.18);
+  border-top:1px solid var(--ice-200);
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
 .stat b{display:block;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.1;
-  letter-spacing:-.04em;color:#fff}
-.stat span{display:block;margin-top:7px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.7)}
+  letter-spacing:-.04em;color:var(--navy)}
+.stat span{display:block;margin-top:7px;font-size:14px;line-height:1.5;color:#5B6678}
 @media (max-width:720px){.stats{grid-template-columns:1fr;gap:18px}}
 
 /* ── 자주 묻는 것 ─────────────────────────────────────── */
