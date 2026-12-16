@@ -338,11 +338,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    1단계(근로자)는 원 밖 위에 따로 서고, 흐르는 점선을 타고 원 꼭대기로 들어간다.
    원에는 김반장 몫 세 단계가 120° 간격으로 놓이고, 하늘색 점이 시계 방향으로 돌며 지금 단계를 짚는다.
    --k 는 스크립트가 계속 올리는 단계 수라 마지막 다음에도 뒤로 감기지 않고 앞으로 돈다 */
-/* 바탕 — 히어로와 같은 밝은 하늘빛. 오른쪽 오브젝트 뒤로 하늘색이 고인다 */
-.cyc-sec{background:radial-gradient(ellipse 40% 56% at 74% 48%,#D3E8F8 0%,rgba(211,232,248,0) 72%),linear-gradient(180deg,#fff 0%,#F3F9FD 100%)}
+/* 바탕 — 위 단말기 고르기(옅은 하늘색)와 구분되게 한 단계 푸른 그라데이션. 오른쪽 오브젝트 뒤만 밝게 고인다 */
+.cyc-sec{background:radial-gradient(ellipse 38% 52% at 74% 48%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%),linear-gradient(160deg,#E2EEFA 0%,#C6DCF4 100%)}
 .cyc-sec{position:relative;overflow:hidden;isolation:isolate}
-/* 흐르는 물결 바탕(card-reader-2027-symbol.js 가 그린다). 못 그리면 위 그라데이션이 남는다 */
-.cyc-wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .cyc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px)}
 
 /* 왼쪽 — 단계 목록. 1단계(근로자)에서 선을 타고 내려와 김반장의 세 일로 이어진다 */

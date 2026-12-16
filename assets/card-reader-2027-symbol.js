@@ -1,7 +1,7 @@
 /* 순환 섹션 오른쪽 — 히어로 지도와 같은 분위기의 단계 오브젝트
  *
  * 히어로 부품처럼: 흰색 · 옅은 하늘색 새틴 클레이, 강조만 파랑. 위에서 내려다보는 아이소메트릭(직교 카메라),
- * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 하늘빛 물결이 흐르는 바탕(아래 wave) 위에 놓인다.
+ * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 차분한 파란 그라데이션 바탕 위에 놓인다.
  *   출역 집계: 흰 받침 위 파란 막대 셋이 차례로 차오른다
  *   신고 대행: 파란 종이비행기가 둥실 날고, 흰 바람 줄이 뒤로 스친다
  *   고지서 검증: 유리 서류에 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다
@@ -13,101 +13,6 @@ const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
 
-/* 바탕 — 섹션 전체가 맑은 물 — 큰 너울과 잔물결이 흐르고, 비스듬한 수면은 하늘을 비추며 해를 받은 곳은 반짝인다(WebGL 셰이더 한 장).
- * 물 밑엔 옅은 빛무늬가 일렁이고, 색은 얕은 하늘빛에서 깊은 파랑으로 번진다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
- * 화면 크기의 절반 해상도로 그려 늘린다(매끈한 그라데이션이라 티가 나지 않는다). 움직임 줄이기면 멈춘 한 장면 */
-const waveSec = host && host.closest('.cyc-sec');
-if (waveSec) { try { wave(waveSec); } catch (e) { /* CSS 바탕이 남는다 */ } }
-function wave(sec) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cv = document.createElement('canvas');
-  cv.className = 'cyc-wave'; cv.setAttribute('aria-hidden', 'true');
-  const gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
-  if (!gl) return;
-  const sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
-  const p = gl.createProgram();
-  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'));
-  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `
-precision mediump float;
-uniform vec2 uRes; uniform float uT; uniform vec2 uM;
-float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 3; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v / .875; }
-// 흐르는 액체 면의 높이 — 결을 결로 두 번 비틀어(도메인 워핑) 천천히 소용돌이치며 흐른다
-float field(vec2 p, float t){
-  vec2 a = vec2(fbm(p + vec2(0., t)), fbm(p + vec2(5.2, -t * .8)));
-  vec2 b = vec2(fbm(p + 2.6 * a + vec2(1.7, 9.2) + t * .6), fbm(p + 2.6 * a + vec2(8.3, 2.8) - t * .5));
-  return fbm(p + 2.2 * b);
-}
-// 물결 면 — 큰 너울(field) 위에 잔물결 몇 겹이 서로 다른 쪽으로 흐른다
-float water(vec2 p, float t){
-  float h = field(p * .8, t * .6) * .9;
-  h += .05 * sin(dot(p, vec2(5.1, 2.3)) - t * 9.) + .035 * sin(dot(p, vec2(-3.7, 6.2)) - t * 7.3) + .025 * sin(dot(p, vec2(7.9, -4.4)) - t * 11.);
-  return h;
-}
-void main(){
-  vec2 uv = gl_FragCoord.xy / uRes, q = uv; q.x *= uRes.x / uRes.y;
-  float t = uT * .09;
-  vec2 p = q * .9 + uM * .04;
-  float h = water(p, t);
-  float e = .004;
-  vec2 g = vec2(water(p + vec2(e, 0.), t) - h, water(p + vec2(0., e), t) - h) / e;
-  vec3 n = normalize(vec3(-g * .12, 1.));
-  // 물 색 — 맑은 하늘빛에서 깊은 파랑으로. 굴절된 듯 바닥 색이 기울기만큼 밀린다
-  vec2 rp = q + n.xy * .25;
-  float depth = smoothstep(-.2, 1.2, rp.x * .7 + (1. - rp.y) * .3 + field(rp * .6, t * .3) * .5);
-  vec3 col = mix(vec3(.80, .91, .99), vec3(.30, .58, .91), depth);
-  // 물 밑 빛무늬 — 수면이 모은 빛이 바닥에 일렁인다(아주 옅게)
-  float cs = pow(clamp(1. - abs(sin((rp.x * 9. + sin(rp.y * 7. + t * 4.)) ) * sin((rp.y * 8. + sin(rp.x * 6. - t * 3.)))) , 0., 1.), 10.);
-  col += vec3(.85, .96, 1.) * cs * .12;
-  // 수면 — 비스듬한 곳일수록 하늘을 비추고(프레넬), 해를 받은 곳은 반짝인다
-  float fres = pow(1. - clamp(n.z, 0., 1.), 2.) * 18.;
-  col = mix(col, vec3(.93, .97, 1.), clamp(fres, 0., .5));
-  vec3 L = normalize(vec3(-.45, .55, .7));
-  float spec = pow(clamp(dot(reflect(-L, n), vec3(0., 0., 1.)), 0., 1.), 140.);
-  col += vec3(1.) * spec * .9;
-  col += (hash(gl_FragCoord.xy + fract(uT) * 17.) - .5) * .014;             // 아주 옅은 입자(밴딩 방지)
-  // 왼쪽(글 자리)은 옅게
-  float side = smoothstep(.0, .8, uv.x);
-  col = mix(vec3(.91, .95, .99), col, .3 + .7 * side);
-  gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
-}`));
-  gl.bindAttribLocation(p, 0, 'a');
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
-  gl.useProgram(p);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const uRes = gl.getUniformLocation(p, 'uRes'), uT = gl.getUniformLocation(p, 'uT'), uM = gl.getUniformLocation(p, 'uM');
-  sec.prepend(cv);
-  const t0 = performance.now();
-  let live = false, raf = 0, mx = 0, my = 0, mxT = 0, myT = 0;
-  function draw(now) {
-    mx += (mxT - mx) * .03; my += (myT - my) * .03;
-    gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform2f(uRes, cv.width, cv.height);
-    gl.uniform1f(uT, reduce ? 20 : (now - t0) / 1000 + 20);
-    gl.uniform2f(uM, mx, my);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-  function frame(now) { draw(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
-  function size() {
-    cv.width = Math.max(2, Math.round(sec.clientWidth / 2)); cv.height = Math.max(2, Math.round(sec.clientHeight / 2));
-    draw(performance.now());
-  }
-  if (!reduce) sec.addEventListener('pointermove', (e) => {           // 마우스 쪽으로 물결이 살짝 밀린다
-    const r = sec.getBoundingClientRect();
-    mxT = (e.clientX - r.left) / r.width - .5; myT = (e.clientY - r.top) / r.height - .5;
-  });
-  new IntersectionObserver((es) => {
-    live = es[0].isIntersecting; cancelAnimationFrame(raf);
-    if (live && !reduce) raf = requestAnimationFrame(frame);
-  }).observe(sec);
-  size();
-  new ResizeObserver(size).observe(sec);
-}
 
 async function init() {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
