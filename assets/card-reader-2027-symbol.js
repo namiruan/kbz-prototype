@@ -1,12 +1,12 @@
-/* 순환 섹션 오른쪽 — 히어로 지도와 같은 분위기의 단계 오브젝트
+/* 순환 섹션 오른쪽 — 김반장 소개서 3D(광택 클레이)와 같은 말투의 단계 오브젝트
  *
- * 히어로 부품처럼: 흰색 · 옅은 하늘색 새틴 클레이, 강조만 파랑. 위에서 내려다보는 아이소메트릭(직교 카메라),
- * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 모양이 바뀌며 흐르는 파란 메시 그라데이션 바탕 위에 놓인다.
- *   출역 집계: 흰 받침 위 파란 막대 셋이 차례로 차오른다
- *   신고 대행: 파란 종이비행기가 둥실 날고, 흰 바람 줄이 뒤로 스친다
- *   고지서 검증: 유리 서류에 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다
+ * 푸른 흰색 · 옅은 하늘색 클레이에 강조만 브랜드 파랑. 모서리는 모두 두툼하게 굴리고(베벨 압출),
+ * 살짝 위 · 오른쪽에서 보는 좁은 화각 3/4, 왼쪽 위 주 조명, 옅게 번지는 푸른 바닥 그림자.
+ *   출역 집계: 흰 받침 위로 하늘색 → 파랑 막대 셋이 차례로 차오르고, 다 차면 숨 쉬듯 조금씩
+ *   신고 대행: 내역서가 봉투에 쏙 들어가고, 덮개가 닫히고, 파란 보내기 배지가 붙은 뒤 앞으로 둥실
+ *   고지서 검증: 하늘색 서류에 파란 줄이 차례로 튀어나오고, 파란 체크 배지가 톡 붙는다
  * 단계(cyc:step)가 바뀌면 앞 오브젝트가 쏙 들어가고 새 오브젝트가 통통 튀어나온다.
- * 평소엔 천천히 떠오르고(그림자도 따라 옅어진다) 좌우로 조금 흔들리며, 마우스를 따라 살짝 기운다.
+ * 평소엔 5초 주기로 천천히 떠오르고(그림자도 따라 옅어진다) 좌우로 조금 흔들리며, 마우스를 따라 살짝 기운다.
  * three.js 를 못 불러오면 그리지 않는다. 움직임 줄이기면 지금 단계 오브젝트를 멈춘 한 장면으로 그린다.
  */
 const host = document.getElementById('cycSym');
@@ -154,10 +154,9 @@ async function init() {
   function rrect(w, h, r) {                                         // 진짜 원호로 굴린 사각형
     r = Math.min(r, w / 2, h / 2);
     const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
-    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
-    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+    // 원호만 이어 그린다(곧은 변은 원호 사이를 잇는 선) — 길이 0 인 마디가 생기지 않아 옆면 음영이 매끈하다
+    s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
     return s;
   }
   function rpoly(pts, r) {                                          // 꼭짓점마다 r 만큼 굴린 다각형
@@ -247,7 +246,7 @@ async function init() {
     const W = 1.6, H = 1.08, Z0 = -.07, Z1 = .07;
     const back = mesh(slab(W - .05, H - .05, .1, .12, .04), M.pale); back.position.z = Z0;
     paper = new THREE.Group();
-    paper.add(mesh(slab(1.22, 1.0, .06, .08, .025), M.white));
+    paper.add(mesh(slab(1.22, .94, .06, .08, .025), M.white));
     [[-.26, .3, .5], [-.12, .14, .78], [-.12, -.02, .78]].forEach(([x, y, w]) => {
       const l = mesh(slab(w, .085, .04, .042, .018), M.sky); l.position.set(x + w / 2 - .26, y, .035); paper.add(l);
     });
@@ -310,7 +309,7 @@ async function init() {
       barM.forEach((m, k) => { m.scale.y = Math.max(.02, back((t - .25 - k * .22) / .8, 1.3)) * (1 + .03 * Math.sin((t - 1.5) * 1.3 - k * .9) * clamp01(t - 1.5)); });   // 다 차오른 뒤엔 숨 쉬듯 조금씩
     } else if (i === 1) {
       const p = eio((t - .15) / .8);                                 // 내역서가 위에서 봉투 안으로
-      paper.position.set(0, .62 * (1 - p) - .02, 0);
+      paper.position.set(0, .66 * (1 - p) - .09, 0);
       const f = eio((t - 1.0) / .6);                                 // 덮개가 앞으로 넘어와 닫힌다
       flapPivot.rotation.x = Math.PI * (1 - f);
       flapPivot.position.z = -.1 + .17 * f + (f > 0 && f < 1 ? Math.sin(f * Math.PI) * .25 : 0);
@@ -336,7 +335,7 @@ async function init() {
     SHAPES.forEach((g, i) => {
       let s = 0;
       if (i === cur) s = reduce ? 1 : (now < shownAt ? 0 : back((now - shownAt) / 650, 1.4));
-      else if (i === prev) s = 1 - eio((now - hideAt) / 260);
+      else if (i === prev && !reduce) s = 1 - eio((now - hideAt) / 260);
       g.visible = s > .002; g.scale.setScalar(Math.max(.001, s));
     });
     animShape(cur, reduce ? 9 : Math.max(0, (now - shownAt) / 1000));
