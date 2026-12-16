@@ -105,7 +105,7 @@ async function init() {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(0xcfe5f8, 0);   // 가장자리 반투명 픽셀이 검정이 아니라 바탕 하늘색과 섞이게
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -122,11 +122,12 @@ async function init() {
   /* 환경광 — 흰 방 안에 밝은 판 몇 개(외부 HDR 없이). 광택 코팅에 맺히는 하이라이트의 출처 */
   {
     const pm = new THREE.PMREMGenerator(renderer), room = new THREE.Scene();
-    room.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xb9cde3, side: THREE.BackSide })));
+    room.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xdcebf9, side: THREE.BackSide })));
     [[-3.5, 4.5, 3, 5, .3, 4, 4.2], [4, 2.5, 3, .3, 3, 3, 1.8], [0, -5, 0, 8, .2, 8, 1.0], [-4.5, 1, -2, .3, 3, 4, 1.4], [1, 3, 5, 3, 2, .3, 1.6]].forEach(([x, y, z, w, h, d, k]) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 1.03) }));
       m.position.set(x, y, z); room.add(m);
     });
+    // 둘레 벽은 바탕과 같은 밝은 하늘색 — 광택 가장자리가 비추는 색이라, 어두우면 윤곽에 회색 선이 생긴다
     scene.environment = pm.fromScene(room, 0.08).texture;
     pm.dispose();
   }
