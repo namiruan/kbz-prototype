@@ -87,7 +87,25 @@
   if (cyc) {
     var cst = cyc.querySelectorAll('.cyc-st'), N = cst.length;
     var tapEl = document.querySelector('.cyc-in');
-    var chk = cyc.querySelectorAll('.cyc-chk li');
+    // 가운데 3D 로고 — 포인터를 따라 기울고, 아니면 지금 단계 쪽으로 고개를 돌린다. 한 바퀴마다 한 번 돈다
+    var logo = cyc.querySelector('.cyc-logo'), follow = false;
+    var LEAN = [[4, 16], [-12, 0], [4, -16]];          // 단계별 [rotateX, rotateY] — 오른쪽 · 앞 · 왼쪽
+    function lean(x, y) { logo.style.setProperty('--rx', x + 'deg'); logo.style.setProperty('--ry', y + 'deg'); }
+    function spin() {
+      if (reduce) return;
+      logo.classList.remove('is-spin'); void logo.offsetWidth; logo.classList.add('is-spin');
+    }
+    logo.addEventListener('animationend', function () { logo.classList.remove('is-spin'); });
+    logo.addEventListener('click', spin);
+    if (!reduce) {
+      cyc.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = logo.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 260)), dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 200));
+        follow = true; logo.classList.add('is-follow'); lean((-dy * 22).toFixed(1), (dx * 26).toFixed(1));
+      });
+      cyc.addEventListener('pointerleave', function () { follow = false; logo.classList.remove('is-follow'); paint(); });
+    }
     var k = 0, timer = null, hold = 0;
     // 점은 비스듬히 누운 원판의 타원 트랙을 따라간다(SVG 좌표: 중심 200,140 · 반지름 170×90).
     // 각도는 위에서 시계 방향, 단계 n 은 60° + 120°·n 에 있다. 옮길 때만 프레임을 돌린다
@@ -123,13 +141,9 @@
         li.classList.toggle('is-on', i === n);
         li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
       });
-      // 이번 달 체크리스트 — 지금 단계까지 체크, 새 바퀴(n = 0)면 처음부터 다시
-      Array.prototype.forEach.call(chk, function (li, i) {
-        li.classList.toggle('is-done', i <= n);
-        li.classList.toggle('is-now', i === n);
-      });
+      if (!follow && !reduce) lean(LEAN[n][0], LEAN[n][1]);
     }
-    function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) tap(); paint(); }
+    function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) { tap(); spin(); } paint(); }
     function play() { if (!timer && !reduce) { timer = setInterval(tick, 2600); tap(); } }
     function stop() { clearInterval(timer); timer = null; }
     Array.prototype.forEach.call(cst, function (li, i) {
