@@ -285,7 +285,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .h2 .pk-rec{color:var(--cobalt);font-weight:500}
 .pk-rec .pk-dev{font-weight:900}   /* 단말기 이름만 가장 굵게 */
 .pk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:var(--radius);background:var(--ice-50)}
-.pk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:10px;
+.pk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:50px;border:0;border-radius:10px;
   background:transparent;cursor:pointer;font:inherit;font-size:15.5px;font-weight:700;color:var(--gray);transition:background .15s,color .15s}
 .pk-tab:hover{color:var(--cobalt)}
 .pk-tab:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
