@@ -163,13 +163,16 @@ void main(){
 precision highp float;
 uniform sampler2D tC; uniform vec2 uCells; uniform float uCell, uDpr;
 uniform vec3 uRing;          // 가운데 x, y(아래에서, CSS px), 진행 0..1(없으면 −1)
-uniform float uFar;
+uniform float uFar, uSide;
 void main(){
   vec2 px = gl_FragCoord.xy / uDpr;
   vec2 g = px / uCell, id = floor(g) + .5, f = fract(g) - .5;
   vec3 c = texture2D(tC, id / uCells).rgb;
   float dt = smoothstep(.5, .26, length(f));
   vec3 col = c * dt * 1.3 + c * .06;
+  // 꺼진 점 — 섹션 전체에 아주 옅게 깔아, 모양 둘레에서만 격자가 끊기지 않게 한다. 모양 쪽으로 갈수록 조금 밝다
+  float near = exp(-pow(length(id * uCell - uRing.xy) / (uSide * .75), 2.));
+  col += vec3(.22, .42, .7) * dt * (.07 + .16 * near);
   vec2 u = g / uCells, o = 2.5 / uCells;      // 빛 번짐
   vec3 bl = texture2D(tC, u + vec2(o.x, 0.)).rgb + texture2D(tC, u - vec2(o.x, 0.)).rgb + texture2D(tC, u + vec2(0., o.y)).rgb + texture2D(tC, u - vec2(0., o.y)).rgb;
   bl += .6 * (texture2D(tC, u + o * 2.).rgb + texture2D(tC, u - o * 2.).rgb + texture2D(tC, u + vec2(o.x, -o.y) * 2.).rgb + texture2D(tC, u + vec2(-o.x, o.y) * 2.).rgb);
@@ -268,6 +271,7 @@ void main(){
     const rt = (now - ringAt) / 1900;
     gl.uniform3f(d.uRing, sx, sy, rt >= 0 && rt <= 1 ? rt : -1);
     gl.uniform1f(d.uFar, Math.hypot(Math.max(sx, W - sx), Math.max(sy, H - sy)));
+    gl.uniform1f(d.uSide, side);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) { draw(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
