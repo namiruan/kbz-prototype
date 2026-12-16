@@ -225,11 +225,12 @@ async function init() {
   const shTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    // 흰 그러데이션에 재질 색(파랑)을 곱해 푸른 그림자가 된다 — 검정으로 그리면 색을 곱해도 회색 · 검정이 된다
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.55)'); gr.addColorStop(.7, 'rgba(255,255,255,.15)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   })();
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .22, depthWrite: false, color: 0x1f5a9e }));
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .3, depthWrite: false, color: 0x2f6fbf }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.02;
   scene.add(shadow);
 
@@ -353,7 +354,7 @@ async function init() {
     stage.position.y = lift;
     stage.rotation.set(rx, ry + (reduce ? 0 : Math.sin(t * 2 * Math.PI / 9) * .14), 0);
     const k = 1 - lift * 2;                                          // 떠오르면 그림자가 작고 옅어진다
-    shadow.scale.set(2.6 * k, 1.9 * k, 1); shadow.material.opacity = .22 * k;
+    shadow.scale.set(2.0 * k, 1.5 * k, 1); shadow.material.opacity = .3 * k;
     renderer.render(scene, cam);
   }
   function frame() { render(performance.now()); if (live && !reduce) raf = requestAnimationFrame(frame); }
