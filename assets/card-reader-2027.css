@@ -234,7 +234,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 과태료 — 왼쪽: 제목 · 위반 목록, 오른쪽: 위반 횟수만큼 높아지는 계단 ── */
 .fine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:end}
-.fine-k{margin:clamp(22px,2.6vw,30px) 0 0;font-size:15px;font-weight:700;color:var(--sky-200)}
+.fine-k{margin:clamp(22px,2.6vw,30px) 0 0;font-size:16px;font-weight:700;color:var(--sky-200)}
 .viol{margin:12px 0 0;padding:0;list-style:none}
 .viol li{position:relative;padding:14px 0 14px 34px;font-size:clamp(16px,1.6vw,17.5px);line-height:1.5;
   color:rgba(255,255,255,.86);border-top:1px solid rgba(255,255,255,.14)}
@@ -251,12 +251,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .num p{margin:0}
 .num .n{display:flex;align-items:baseline;gap:4px;margin-bottom:12px}
 .num .n b{font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.num .n i{font-style:normal;font-size:15px;font-weight:700;color:var(--sky-200)}
+.num .n i{font-style:normal;font-size:16px;font-weight:700;color:var(--sky-200)}
 .num .bar{display:block;border-radius:12px 12px 4px 4px;background:rgba(255,255,255,.12);transform-origin:50% 100%}
 .num.is-1 .bar{height:24.7%}
 .num.is-2 .bar{height:49.3%;background:rgba(255,255,255,.2)}
 .num.is-3 .bar{height:74%;background:linear-gradient(180deg,var(--sky-200),var(--royal))}
-.num .t{margin-top:12px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
+.num .t{margin-top:12px;font-size:17px;font-weight:600;color:rgba(255,255,255,.84)}
 .num.is-3 .t{color:#fff;font-weight:800}
 
 /* ── 단말기 고르기 — 왼쪽: 제목 · 질문 셋(번호 단계), 오른쪽: 단말기 하나를 크게 보이는 무대와 세 탭.
@@ -269,7 +269,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .q-n{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
   background:#fff;border:1px solid var(--ice-200);font-size:13px;font-weight:800;color:var(--cobalt)}
 .q:has(input:checked) .q-n{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.q .qt{font-size:16px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
+.q .qt{font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
 /* 답 둘을 한 줄 좌우 토글로 */
 .opts{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--ice-200)}
 .opts label{position:relative}
@@ -321,8 +321,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   0%{translate:0 0}30%{translate:0 -22px}55%{translate:0 0}72%{translate:0 -6px}86%,100%{translate:0 0}}
 .dv-spec{margin:0;border-top:1px solid var(--ice-200)}
 .dv-spec div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ice-200)}
-.dv-spec dt{font-size:13.5px;font-weight:700;color:var(--gray)}
-.dv-spec dd{margin:0;font-size:15px;line-height:1.5}
+.dv-spec dt{font-size:15px;font-weight:700;color:var(--gray)}
+.dv-spec dd{margin:0;font-size:17px;line-height:1.5}
 .dv-btn{margin-top:16px;width:100%}
 @media (max-width:980px){
   .pk{grid-template-columns:1fr}
@@ -368,9 +368,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @keyframes cyc-ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
 .cyc-rx{display:flex;flex-direction:column;gap:3px;padding-top:5px}
 .cyc-rt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:clamp(17px,1.6vw,19px);font-weight:800;letter-spacing:-.035em;color:var(--ink)}
-.cyc-rd{font-size:14px;line-height:1.55;color:#5B6678}
+.cyc-rd{font-size:16px;line-height:1.55;color:#5B6678}
 /* 누가 하는 일인지 — 글자만, 프리미엄은 파란 글자 */
-.cyc-f{padding:0;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:#7A8597}
+.cyc-f{padding:0;font-size:14px;font-weight:700;letter-spacing:-.01em;color:#7A8597}
 .cyc-f::before{content:"·";margin-right:6px;color:#B7C2D2}
 .cyc-f.is-me{color:#7A8597}
 .cyc-f.is-kb{color:#7A8597}
@@ -436,8 +436,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .nums{gap:8px;height:230px}
   .num .n{flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:8px}
   .num .n b{font-size:28px}
-  .num .n i{font-size:12.5px}
-  .num .t{font-size:13.5px;margin-top:8px}
+  .num .n i{font-size:14px}
+  .num .t{font-size:15px;margin-top:8px}
   .btn,.cta-row .btn{width:100%}
   /* 히어로 버튼은 좁은 폭에서도 한 줄에 나란히 — 두 버튼 모두 글자만큼만 */
   .hero .cta-row{flex-wrap:nowrap;gap:8px}
@@ -483,7 +483,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
 .stat b{display:block;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.1;
   letter-spacing:-.04em;color:var(--navy)}
-.stat span{display:block;margin-top:7px;font-size:14px;line-height:1.5;color:#5B6678}
+.stat span{display:block;margin-top:7px;font-size:16px;line-height:1.5;color:#5B6678}
 @media (max-width:720px){.stats{grid-template-columns:1fr;gap:18px}}
 
 /* ── 자주 묻는 것 ─────────────────────────────────────── */
@@ -497,11 +497,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .qa-i[open] summary::after{content:"\2013"}
 .qa-i summary:hover{color:var(--cobalt)}
 .qa-i summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
-.qa-i p{margin:0 0 22px;padding-right:40px;font-size:15.5px;line-height:1.7;color:var(--gray)}
+.qa-i p{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--gray)}
 
 /* ── 엔딩 ─────────────────────────────────────────────── */
 .end{text-align:center}
 .end .body{margin-left:auto;margin-right:auto;max-width:34em}
 .end .cta-row{justify-content:center;margin-top:clamp(24px,3vw,32px)}
-.end-note{margin:clamp(20px,2.4vw,28px) 0 0;font-size:14px;color:var(--gray)}
+.end-note{margin:clamp(20px,2.4vw,28px) 0 0;font-size:16px;color:var(--gray)}
 .end-note a{color:var(--cobalt);font-weight:700}
