@@ -338,13 +338,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    --k 는 스크립트가 계속 올리는 단계 수(0,1,2,3,4,…)라 4 다음에도 뒤로 감기지 않고 앞으로 돈다 */
 .cyc-head{text-align:center}
 .cyc-head .h2{margin-inline:auto}
-.cyc{--ring:clamp(320px,36vw,460px);position:relative;width:var(--ring);height:var(--ring);margin:clamp(40px,5vw,64px) auto 76px}
+.cyc{--ring:clamp(320px,36vw,460px);position:relative;width:var(--ring);height:var(--ring);margin:clamp(40px,5vw,64px) auto clamp(28px,3.4vw,40px)}
 .cyc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cyc-track{fill:none;stroke:rgba(146,193,225,.28);stroke-width:2;stroke-dasharray:4 7}
 .cyc-orbit{transform-origin:200px 200px;transform:rotate(calc(45deg + var(--k) * 90deg));transition:transform 1s cubic-bezier(.55,0,.25,1)}
-.cyc-kbz{fill:none;stroke:var(--sky-200);stroke-width:10;stroke-linecap:round;opacity:.38}
-.cyc-kbz-l{position:absolute;left:50%;top:calc(100% + 14px);translate:-50% 0;white-space:nowrap;padding:5px 14px;border-radius:999px;
-  background:var(--sky-200);color:var(--navy);font-size:13.5px;font-weight:800}
+/* 누가 하는 일인지로 나눈 원 — 근로자는 흰 실선, 김반장은 하늘색, 프리미엄은 빛나는 굵은 띠 */
+.cyc-seg{fill:none;stroke-linecap:round}
+.cyc-seg.is-me{stroke:rgba(255,255,255,.55);stroke-width:3}
+.cyc-seg.is-kb{stroke:var(--sky-200);stroke-width:5}
+.cyc-seg.is-pr{stroke:url(#cycPr);stroke-width:9;filter:drop-shadow(0 0 6px rgba(146,193,225,.55))}
 .cyc-tail{fill:none;stroke:var(--sky-200);stroke-width:3;stroke-linecap:round;opacity:.9}
 .cyc-dot{fill:#fff;filter:drop-shadow(0 0 8px rgba(146,193,225,.9))}
 .cyc-mid{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -367,8 +369,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 누가 하는 일인지 — 근로자는 빈 테, 김반장은 하늘색으로 채운다(바깥 띠와 같은 색) */
 .cyc-f.is-me{border:1px solid rgba(255,255,255,.6);color:#fff}
 .cyc-f.is-kb{background:var(--sky-200);color:var(--navy)}
+.cyc-f.is-pr{background:linear-gradient(90deg,#fff,var(--sky-200));color:var(--navy);box-shadow:0 0 10px rgba(146,193,225,.5)}
 .cyc-st[data-k="0"] .cyc-n{border-color:rgba(255,255,255,.7);color:#fff}
 .cyc-st[data-k="0"].is-on .cyc-n{background:#fff;border-color:#fff;color:var(--navy)}
+.cyc-st.is-pr .cyc-n{border-color:#fff;border-width:3px}
+.cyc-st.is-pr.is-on .cyc-n{background:linear-gradient(180deg,#fff,var(--sky-200));box-shadow:0 0 18px rgba(146,193,225,.7)}
+/* 원 아래 범례 */
+.cyc-key{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:0;padding:0}
+.cyc-key li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.85)}
+.cyc-key li::before{content:"";width:22px;height:0;border-radius:4px}
+.cyc-key .is-me::before{border-top:3px solid rgba(255,255,255,.55)}
+.cyc-key .is-kb::before{border-top:5px solid var(--sky-200)}
+.cyc-key .is-pr::before{height:9px;background:linear-gradient(90deg,var(--sky-200),#fff);box-shadow:0 0 6px rgba(146,193,225,.6)}
 .cyc-t{margin-top:6px;font-size:clamp(17px,1.8vw,20px);font-weight:800;letter-spacing:-.035em}
 .cyc-d{margin-top:4px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.75)}
 .cyc-b:hover .cyc-tx{opacity:.85}

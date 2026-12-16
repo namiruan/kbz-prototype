@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=91">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=92">
 </head>
 <body>
 
@@ -158,9 +158,12 @@
     <!-- 네 단계가 원을 따라 돈다. 스크립트가 --k(지금 단계, 계속 늘어남)를 올리고 .is-on 을 옮긴다 -->
     <div class="cyc" id="cycle" style="--k:0">
       <svg class="cyc-svg" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><linearGradient id="cycPr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#92C1E1"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>
         <circle class="cyc-track" cx="200" cy="200" r="160"/>
-        <!-- 2~4단계(김반장 몫)를 감싸는 바깥 띠 — 1단계(근로자 몫)는 비워 둔다 -->
-        <path class="cyc-kbz" d="M321.2 270 A140 140 0 1 1 130 78.8"/>
+        <!-- 원을 누가 하는 일인지로 나눈다 — 1 근로자, 2 김반장, 3·4 김반장 프리미엄 -->
+        <path class="cyc-seg is-me" d="M213.9 40.6 A160 160 0 0 1 359.4 186.1"/>
+        <path class="cyc-seg is-kb" d="M359.4 213.9 A160 160 0 0 1 213.9 359.4"/>
+        <path class="cyc-seg is-pr" d="M186.1 359.4 A160 160 0 0 1 186.1 40.6"/>
         <g class="cyc-orbit"><path class="cyc-tail" d="M200 40 A160 160 0 0 0 86.9 86.9"/><circle class="cyc-dot" cx="200" cy="40" r="7"/></g>
       </svg>
       <div class="cyc-mid">
@@ -168,14 +171,16 @@
         <p class="cyc-mid-t" aria-live="polite">착공부터 준공까지</p>
         <p class="cyc-mid-d">공사가 끝날 때까지 한 달에 한 바퀴씩 돌아요</p>
       </div>
-      <span class="cyc-kbz-l" aria-hidden="true">김반장이 맡는 일</span>
       <ol class="cyc-steps">
-        <li class="cyc-st" data-k="0"><button type="button" class="cyc-b" aria-pressed="true"><span class="cyc-n">1</span><span class="cyc-tx"><span class="cyc-f is-me">근로자 · 매일</span><span class="cyc-t">전자카드 태그</span><span class="cyc-d">근로자가 출퇴근 때 단말기에 카드를 찍어요.</span></span></button></li>
-        <li class="cyc-st" data-k="1"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">2</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">출역 집계</span><span class="cyc-d">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
-        <li class="cyc-st" data-k="2"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">3</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">신고 대행</span><span class="cyc-d">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
-        <li class="cyc-st" data-k="3"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">4</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">고지서 검증</span><span class="cyc-d">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
+        <li class="cyc-st" data-k="0"><button type="button" class="cyc-b" aria-pressed="true"><span class="cyc-n">1</span><span class="cyc-tx"><span class="cyc-f is-me">근로자</span><span class="cyc-t">전자카드 태그</span><span class="cyc-d">근로자가 출퇴근 때 단말기에 카드를 찍어요.</span></span></button></li>
+        <li class="cyc-st" data-k="1"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">2</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장</span><span class="cyc-t">출역 집계</span><span class="cyc-d">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
+        <li class="cyc-st is-pr" data-k="2"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">3</span><span class="cyc-tx"><span class="cyc-f is-pr">김반장 프리미엄</span><span class="cyc-t">신고 대행</span><span class="cyc-d">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
+        <li class="cyc-st is-pr" data-k="3"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">4</span><span class="cyc-tx"><span class="cyc-f is-pr">김반장 프리미엄</span><span class="cyc-t">고지서 검증</span><span class="cyc-d">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
       </ol>
     </div>
+    <ul class="cyc-key" aria-label="누가 하는 일인지">
+      <li class="is-me">근로자</li><li class="is-kb">김반장</li><li class="is-pr">김반장 프리미엄</li>
+    </ul>
 
     <div class="stats">
       <div class="stat"><b>+10,000개</b><span>김반장 프리미엄을 선택한 건설사</span></div>
