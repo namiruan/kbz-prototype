@@ -39,6 +39,23 @@
     });
   }
 
+  /* ── 적용 대상 카드 — 조건 줄이 차례로 떠오르며 숫자가 굴러 올라간다 ──
+     줄마다 체크가 먼저 찍히고 숫자가 따라온다. 끝 값은 HTML 에 있어 실패해도 그대로 선다 */
+  if (hasGsap && !reduce && document.querySelector('.gate-list')) {
+    ScrollTrigger.create({
+      trigger: '.gate-card', start: 'top 82%', once: true,
+      onEnter: function () {
+        gsap.utils.toArray('.gate-list li').forEach(function (li, i) {
+          var d = .15 + i * .35, n = li.querySelector('[data-to]');
+          if (n) n.textContent = '0';           // 떠오르는 동안 끝 값이 먼저 보였다가 0 으로 튀지 않게
+          gsap.from(li, { opacity: 0, y: 14, duration: .5, ease: 'power3.out', delay: d });
+          gsap.from(li, { '--chk': 0, duration: .35, ease: 'back.out(2.4)', delay: d + .1 });
+          if (n) gsap.delayedCall(d + .15, function () { roll(n, parseInt(n.getAttribute('data-to'), 10), .9); });
+        });
+      }
+    });
+  }
+
   /* ── 단계 흐름이 순서대로 채워진다 ───────────────────
      from 을 ScrollTrigger 와 같이 걸면 만들어지는 즉시 opacity 0 을 먹인다.
      방아쇠가 안 당겨지면 그대로 숨은 채 남아 「끝 모습이 기본값」이 깨진다.

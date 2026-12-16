@@ -208,14 +208,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);align-items:center}
 .gate-card{background:#fff;border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow);
   padding:clamp(22px,2.6vw,32px) clamp(22px,2.8vw,36px)}
-.gate-tag{display:inline-block;margin:0 0 6px;padding:6px 12px;border-radius:999px;background:var(--cobalt);
-  color:#fff;font-size:14px;font-weight:700;letter-spacing:-.02em}
 .gate-list{margin:0;padding:0;list-style:none}
-.gate-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;
+.gate-list li{--chk:1;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:clamp(16px,1.8vw,22px) 0 clamp(16px,1.8vw,22px) 40px;position:relative}
 .gate-list li + li{border-top:1px solid var(--ice-200)}
 /* 줄머리의 체크 — 두 조건을 다 채워야 한다는 체크리스트 */
-.gate-list li::before{content:"";position:absolute;left:0;top:50%;width:26px;height:26px;margin-top:-13px;
+.gate-list li::before{content:"";position:absolute;left:0;top:50%;width:26px;height:26px;margin-top:-13px;transform:scale(var(--chk));
   border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004299' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
 .gate-k{font-size:clamp(16px,1.6vw,18px);font-weight:700;color:var(--ink);letter-spacing:-.02em}
 .gate-v{margin:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
