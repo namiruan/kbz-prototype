@@ -109,149 +109,192 @@ async function init() {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  // 히어로 지도와 같은 아이소메트릭 — 45° 돌려 30° 위에서 내려다보는 직교 카메라
-  const VIEW = 1.22;
-  const cam = new THREE.OrthographicCamera(-VIEW, VIEW, VIEW, -VIEW, 0.1, 60);
-  cam.position.set(7, 5.7, 7);
-  cam.lookAt(0, 0.6, 0);
+  // 살짝 위 · 오른쪽에서 내려다보는 3/4 — 좁은 화각이라 일그러지지 않는다
+  const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 60);
+  cam.position.set(1.8, 2.2, 6.3);
+  cam.lookAt(0, .78, 0);
 
-  /* 환경광 — 흰 방 안에 밝은 판 몇 개(외부 HDR 없이). 광택 코팅이 반사할 거리 */
+  /* 환경광 — 흰 방 안에 밝은 판 몇 개(외부 HDR 없이). 광택 코팅에 맺히는 하이라이트의 출처 */
   {
     const pm = new THREE.PMREMGenerator(renderer), room = new THREE.Scene();
-    room.add(new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), new THREE.MeshBasicMaterial({ color: 0xc9d9ea, side: THREE.BackSide })));
-    [[-3, 4, 2, 4, 1, 3, 3.2], [3.5, 2, 3, 1, 3, 3, 1.6], [0, -4.5, 0, 6, .2, 6, .9], [-4, 0, -3, 1, 3, 3, 1.2]].forEach(([x, y, z, w, h, d, k]) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 1.02) }));
-      m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
+    room.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xb9cde3, side: THREE.BackSide })));
+    [[-3.5, 4.5, 3, 5, .3, 4, 4.2], [4, 2.5, 3, .3, 3, 3, 1.8], [0, -5, 0, 8, .2, 8, 1.0], [-4.5, 1, -2, .3, 3, 4, 1.4], [1, 3, 5, 3, 2, .3, 1.6]].forEach(([x, y, z, w, h, d, k]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k * 1.03) }));
+      m.position.set(x, y, z); room.add(m);
     });
-    scene.environment = pm.fromScene(room, 0.04).texture;
+    scene.environment = pm.fromScene(room, 0.08).texture;
     pm.dispose();
   }
-  const key = new THREE.DirectionalLight(0xffffff, 1.1);       // 주 조명 — 왼쪽 위, 부드럽게
-  key.position.set(-3, 6, 2);
-  scene.add(key, new THREE.HemisphereLight(0xffffff, 0xcfe0f2, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.5);        // 주 조명 — 왼쪽 위
+  key.position.set(-3.2, 6, 3.4);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.radius = 6;
+  key.shadow.bias = -.0006;
+  key.shadow.normalBias = .02;
+  Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: 1, far: 16 });
+  scene.add(key, new THREE.HemisphereLight(0xffffff, 0xc4dbf2, .7));
 
-  /* 재질 */
-  const sat = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .5, metalness: 0, clearcoat: .35, clearcoatRoughness: .35 }, extra));
+  /* 재질 — 푸른 흰색 · 옅은 하늘색 · 브랜드 파랑. 모두 코팅된 광택 클레이 */
+  const clay = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .14 }, extra));
   const M = {
-    white: sat('#F6F9FC'),
-    pale: sat('#D7E8F7'),
-    sky: sat('#9EC8EE'),
-    blue: sat('#4C8FE0', { roughness: .4, clearcoat: .6 }),
-    accent: sat('#2565C8', { roughness: .35, clearcoat: .7 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: '#E3F0FB', transmission: .85, thickness: .4, roughness: .25, ior: 1.35, attenuationColor: '#B9D7F3', attenuationDistance: 2 })
+    white: clay('#F3F7FC'),
+    pale: clay('#D3E6F8', { roughness: .28, clearcoat: .9, clearcoatRoughness: .1 }),
+    sky: clay('#7DB6EC', { roughness: .26, clearcoat: 1, clearcoatRoughness: .1 }),
+    blue: clay('#2B6FD6', { roughness: .24, clearcoat: 1, clearcoatRoughness: .08 }),
+    deep: clay('#1D58B8', { roughness: .26, clearcoat: 1, clearcoatRoughness: .1 })
   };
 
-
-  /* 형태 도우미 — 모서리를 두툼하게 굴린 판 · 기둥 */
-  function rrect(w, h, r) {
+  /* 형태 도우미 */
+  function rrect(w, h, r) {                                         // 진짜 원호로 굴린 사각형
+    r = Math.min(r, w / 2, h / 2);
     const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-    s.moveTo(x + r, y);
-    s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-    s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-    s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0);
+    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
     return s;
   }
-  // 가로 w · 세로 h · 두께 d 의 둥근 판(앞면이 +z). 가운데가 원점
-  function slab(w, h, d, r) {
-    const b = Math.min(d * .4, r * .9);
-    const g = new THREE.ExtrudeGeometry(rrect(w - 2 * b, h - 2 * b, Math.max(.01, r - b)), { depth: Math.max(.001, d - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 8, curveSegments: 12 });
-    g.translate(0, 0, -(d - 2 * b) / 2); g.computeVertexNormals();
+  function rpoly(pts, r) {                                          // 꼭짓점마다 r 만큼 굴린 다각형
+    const s = new THREE.Shape(), n = pts.length, V = (p) => new THREE.Vector2(p[0], p[1]);
+    for (let i = 0; i < n; i++) {
+      const p = V(pts[i]), a = V(pts[(i + n - 1) % n]), b = V(pts[(i + 1) % n]);
+      const da = a.clone().sub(p), db = b.clone().sub(p);
+      const k = Math.min(r, da.length() * .45, db.length() * .45);
+      const p1 = p.clone().add(da.normalize().multiplyScalar(k)), p2 = p.clone().add(db.normalize().multiplyScalar(k));
+      if (i === 0) s.moveTo(p1.x, p1.y); else s.lineTo(p1.x, p1.y);
+      s.quadraticCurveTo(p.x, p.y, p2.x, p2.y);
+    }
+    s.closePath();
+    return s;
+  }
+  // 모양 s 를 두께 d 로 뽑고 테두리를 b 만큼 두툼하게 굴린다(앞면이 +z, 두께 가운데가 z=0)
+  // (s 는 이미 b 만큼 안으로 줄인 모양 — 굴린 뒤 원래 크기가 된다)
+  function puff(s, d, b) {
+    const g = new THREE.ExtrudeGeometry(s, { depth: Math.max(.001, d - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 10, curveSegments: 28 });
+    g.translate(0, 0, -(d - 2 * b) / 2);
+    return smooth(g);
+  }
+  // 같은 자리의 꼭짓점 법선을 평균 — 곧은 면과 원호가 만나는 곳에 줄이 서지 않게
+  function smooth(g) {
+    const p = g.attributes.position, n = g.attributes.normal, acc = new Map(), key = (i) => `${Math.round(p.getX(i) * 1e4)},${Math.round(p.getY(i) * 1e4)},${Math.round(p.getZ(i) * 1e4)}`;
+    for (let i = 0; i < p.count; i++) { const k = key(i), a = acc.get(k) || [0, 0, 0]; a[0] += n.getX(i); a[1] += n.getY(i); a[2] += n.getZ(i); acc.set(k, a); }
+    for (let i = 0; i < p.count; i++) { const a = acc.get(key(i)), L = Math.hypot(a[0], a[1], a[2]) || 1; n.setXYZ(i, a[0] / L, a[1] / L, a[2] / L); }
     return g;
   }
-  // 바닥이 y=0 인 둥근 기둥(가로 w · 깊이 d · 높이 h)
-  function pillar(w, d, h, r) {
-    const g = slab(w, d, h, r); g.rotateX(-Math.PI / 2); g.translate(0, h / 2, 0);
+  function slab(w, h, d, r, b) { b = b == null ? Math.min(d * .45, r * .9) : b; return puff(rrect(w - 2 * b, h - 2 * b, Math.max(.005, r - b)), d, b); }
+  // 꼭짓점을 b 만큼 안으로 당긴 다각형을 뽑아 굴린다(볼록한 모양 전용)
+  function ppoly(pts, r, d, b) {
+    const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+    const q = pts.map(([x, y]) => { const dx = x - c[0], dy = y - c[1], L = Math.hypot(dx, dy) || 1; return [x - dx / L * b * 1.4, y - dy / L * b * 1.4]; });
+    return puff(rpoly(q, Math.max(.005, r - b)), d, b);
+  }
+  // 바닥이 y=0 인 둥근 기둥(가로 w · 깊이 dp · 높이 h)
+  function pillar(w, dp, h, r, b) { const g = slab(w, dp, h, r, b); g.rotateX(-Math.PI / 2); g.translate(0, h / 2, 0); return g; }
+  function mesh(g, m) { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; }
+  // 둥근 두툼한 원판(앞면이 +z) — 배지
+  function disc(r, d) {
+    const e = d / 2, pts = [new THREE.Vector2(0, -e)];
+    for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + Math.PI * i / 12; pts.push(new THREE.Vector2(r - e + Math.cos(a) * e, Math.sin(a) * e)); }
+    pts.push(new THREE.Vector2(0, e));
+    const g = new THREE.LatheGeometry(pts, 64); g.rotateX(Math.PI / 2);
     return g;
   }
-  const mesh = (g, m) => new THREE.Mesh(g, m);
+  // 굵은 관을 꺾은선으로 이어 만든 기호(체크 · 화살표). 끝과 꺾인 곳은 구로 메운다
+  function stroke(pts, r, m) {
+    const g = new THREE.Group(), V = pts.map(([x, y]) => new THREE.Vector3(x, y, 0));
+    for (let i = 0; i < V.length - 1; i++) g.add(mesh(new THREE.TubeGeometry(new THREE.LineCurve3(V[i], V[i + 1]), 2, r, 20, false), m));
+    V.forEach((v) => { const s = mesh(new THREE.SphereGeometry(r, 20, 14), m); s.position.copy(v); g.add(s); });
+    return g;
+  }
 
-  /* 바닥 그림자 — 옅고 넓게 번지는 원 */
+  /* 바닥 그림자 — 옅고 넓게 번지는 푸른 원 */
   const shTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.55, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.4)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   })();
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .2, depthWrite: false, color: 0x2a5f9e }));
-  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.02; shadow.scale.set(2.1, 1.3, 1);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, opacity: .22, depthWrite: false, color: 0x1f5a9e }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.02;
   scene.add(shadow);
 
   const stage = new THREE.Group();                                  // 떠오름 · 흔들림 · 기울기
   scene.add(stage);
 
-  // 출역 집계 — 흰 받침 위 파란 막대 셋
+  /* 출역 집계 — 두툼한 흰 받침 위로 하늘색 → 파랑 막대 셋이 차례로 차오른다 */
   const bars = new THREE.Group(), barM = [];
-  bars.add(mesh(pillar(1.7, .78, .16, .1), M.white));
-  [[.62, M.pale], [.95, M.sky], [1.3, M.blue]].forEach(([h, m], i) => {
-    const b = mesh(pillar(.36, .36, h, .1), m);
-    b.position.set((i - 1) * .48, .16, 0); bars.add(b); barM.push(b);
-  });
-
-  // 신고 대행 — 두툼한 파란 종이비행기와 흰 바람 줄
-  const plane = new THREE.Group(), fly = new THREE.Group(), streaks = [];
   {
-    const wing = new THREE.Shape();
-    wing.moveTo(.78, 0); wing.lineTo(-.6, .58); wing.lineTo(-.42, 0); wing.lineTo(.78, 0);
-    const wg = new THREE.ExtrudeGeometry(wing, { depth: .03, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 4 });
-    wg.computeVertexNormals();
-    const L = mesh(wg, M.pale); L.rotation.x = -Math.PI / 2 + .42;           // 왼 날개 — 살짝 위로 접힌 V
-    const R = mesh(wg, M.sky); R.scale.y = -1; R.rotation.x = -Math.PI / 2 - .42;
-    const keel = new THREE.Shape();
-    keel.moveTo(.78, 0); keel.lineTo(-.46, 0); keel.lineTo(-.5, -.2); keel.lineTo(.78, 0);
-    const kg = new THREE.ExtrudeGeometry(keel, { depth: .02, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3 });
-    kg.translate(0, 0, -.01); kg.computeVertexNormals();
-    const body = new THREE.Group(); body.add(L, R, mesh(kg, M.blue));
-    fly.add(body); fly.userData.body = body;
-    for (let i = 0; i < 3; i++) {
-      const sg = new THREE.CapsuleGeometry(.035, .5, 4, 10); sg.rotateZ(Math.PI / 2);
-      const s = mesh(sg, M.sky); s.userData = { y: [.1, -.06, .18][i], z: [.22, -.18, -.05][i], o: i / 3 };
-      fly.add(s); streaks.push(s);
-    }
-    fly.position.y = .62; fly.scale.setScalar(1.1); plane.add(fly);
+    const base = mesh(pillar(1.86, 1.0, .26, .3, .1), M.white);
+    bars.add(base);
+    [[.62, M.pale], [.98, M.sky], [1.36, M.blue]].forEach(([h, m], i) => {
+      const b = mesh(pillar(.44, .44, h, .19, .13), m);
+      b.position.set((i - 1) * .56, .26, 0); bars.add(b); barM.push(b);
+    });
+    bars.position.y = .12;
   }
 
-  // 고지서 검증 — 유리 서류 · 써지는 줄 · 파란 체크 배지
-  const doc = new THREE.Group(), lines = [];
+  /* 신고 대행 — 내역서가 봉투에 쏙 들어가고, 덮개가 닫히고, 파란 보내기 배지가 붙은 뒤 앞으로 둥실 떠나간다 */
+  const env = new THREE.Group(), envFly = new THREE.Group();
+  let paper, flapPivot, seal;
+  {
+    const W = 1.6, H = 1.08, Z0 = -.07, Z1 = .07;
+    const back = mesh(slab(W - .05, H - .05, .1, .12, .04), M.pale); back.position.z = Z0;
+    paper = new THREE.Group();
+    paper.add(mesh(slab(1.22, 1.0, .06, .08, .025), M.white));
+    [[-.26, .3, .5], [-.12, .14, .78], [-.12, -.02, .78]].forEach(([x, y, w]) => {
+      const l = mesh(slab(w, .085, .04, .042, .018), M.sky); l.position.set(x + w / 2 - .26, y, .035); paper.add(l);
+    });
+    const pb = .04, pocket = mesh(puff(rpoly([[-W / 2 + pb, -H / 2 + pb], [W / 2 - pb, -H / 2 + pb], [W / 2 - pb, H / 2 - .02 - pb], [0, -.02 - pb * 1.4], [-W / 2 + pb, H / 2 - .02 - pb]], .1), .1, pb), M.white);
+    pocket.position.z = Z1;
+    flapPivot = new THREE.Group(); flapPivot.position.set(0, H / 2 - .03, Z1);
+    const flap = mesh(ppoly([[-W / 2, 0], [W / 2, 0], [0, -.66]], .14, .08, .035), M.white);
+    flapPivot.add(flap);
+    seal = new THREE.Group();
+    seal.add(mesh(disc(.22, .13), M.blue));
+    const arr = mesh(puff(rpoly([[-.1, -.105], [.135, 0], [-.1, .105], [-.025, 0]], .022), .06, .016), M.white);   // 종이비행기 기호
+    arr.position.set(.012, -.004, .075); arr.rotation.z = .5; seal.add(arr);
+    seal.position.set(0, -.08, Z1 + .1);
+    envFly.add(back, paper, pocket, flapPivot, seal);
+    envFly.position.y = .82;
+    env.add(envFly);
+  }
+
+  /* 고지서 검증 — 옅은 하늘색 서류에 파란 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다(doc 아이콘의 짜임) */
+  const doc = new THREE.Group(), rows = [];
   let badge;
   {
     const pg = new THREE.Group();
-    pg.add(mesh(slab(1.0, 1.24, .14, .14), M.glass));
-    const row = (w, y, bullet) => {
-      const g = new THREE.Group();
-      if (bullet) { const b = mesh(slab(.11, .11, .07, .03), M.sky); b.position.x = .055; g.add(b); }
-      const lg = new THREE.CapsuleGeometry(.04, Math.max(.01, w - .08), 4, 10); lg.rotateZ(Math.PI / 2); lg.translate(w / 2, 0, 0);
-      const l = mesh(lg, M.sky); l.position.x = bullet ? .17 : 0; g.add(l);
-      g.position.set(-.36, y, .09); pg.add(g); lines.push(l);
-    };
-    row(.72, .42, false); row(.48, .18, true); row(.48, -.04, true); row(.48, -.26, true);
+    pg.add(mesh(slab(1.18, 1.46, .2, .17, .07), M.pale));
+    const line = (x, y, w) => { const g = slab(w, .13, .08, .065, .03); g.translate(w / 2, 0, 0); const o = mesh(g, M.blue); o.position.set(x, y, .12); pg.add(o); return o; };
+    const dot = (x, y) => { const o = mesh(slab(.15, .15, .08, .06, .03), M.blue); o.position.set(x + .075, y, .12); pg.add(o); return o; };
+    rows.push([null, line(-.42, .46, .84)]);
+    [.2, -.03, -.26].forEach((y, i) => rows.push([dot(-.42, y), line(-.18, y, [.5, .4, .32][i])]));
     badge = new THREE.Group();
-    const bp = [new THREE.Vector2(0, -.06), new THREE.Vector2(.2, -.06), new THREE.Vector2(.245, -.03), new THREE.Vector2(.255, 0), new THREE.Vector2(.245, .03), new THREE.Vector2(.2, .06), new THREE.Vector2(0, .06)];
-    const disc = new THREE.LatheGeometry(bp, 48); disc.rotateX(Math.PI / 2);
-    badge.add(mesh(disc, M.accent));
-    const c1 = new THREE.CapsuleGeometry(.032, .09, 4, 10), c2 = new THREE.CapsuleGeometry(.032, .2, 4, 10);
-    const k1 = mesh(c1, M.white), k2 = mesh(c2, M.white);
-    k1.position.set(-.055, -.005, .075); k1.rotation.z = Math.PI / 4;
-    k2.position.set(.045, .035, .075); k2.rotation.z = -Math.PI / 5.2;
-    badge.add(k1, k2);
-    badge.position.set(.34, -.5, .14);
+    badge.add(mesh(disc(.3, .17), M.blue));
+    const ck = stroke([[-.12, .0], [-.035, -.085], [.13, .085]], .036, M.white);
+    ck.position.z = .085; ck.scale.z = .7; badge.add(ck);
+    badge.position.set(.4, -.56, .2);
     pg.add(badge);
-    pg.position.y = .7;
+    pg.position.y = .86;
     doc.add(pg);
   }
 
-  const SHAPES = [bars, plane, doc];
-  const FACE = [0, Math.PI / 4, Math.PI / 4 * .7];     // 막대는 지도 축대로, 비행기는 화면 오른쪽으로, 서류는 앞쪽으로 조금 돈다
-  SHAPES.forEach((g, i) => { g.rotation.y = FACE[i]; g.scale.setScalar(0); g.visible = false; stage.add(g); });
+  const SHAPES = [bars, env, doc];
+  const FACE = [-.32, -.12, -.16];
+  SHAPES.forEach((g, i) => { g.rotation.y = FACE[i]; g.scale.setScalar(.001); g.visible = false; stage.add(g); });
 
   /* ── 움직임 ─────────────────────────────────────── */
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
+  const eio = (x) => { x = clamp01(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   const eout = (x) => 1 - Math.pow(1 - clamp01(x), 3);
-  const back = (x) => { x = clamp01(x); const c = 1.9, q = x - 1; return 1 + (c + 1) * q * q * q + c * q * q; };
+  const back = (x, c = 1.7) => { x = clamp01(x); const q = x - 1; return 1 + (c + 1) * q * q * q + c * q * q; };
   const onRow = () => Math.max(0, [...document.querySelectorAll('.cyc-row')].findIndex((r) => r.classList.contains('is-on')));
   let cur = onRow(), prev = -1, shownAt = performance.now(), hideAt = 0;
   let live = false, raf = 0, seen = false;
@@ -260,25 +303,31 @@ async function init() {
 
   function show(i) {
     if (i === cur) return;
-    prev = cur; hideAt = performance.now(); cur = i; shownAt = hideAt + 220;
+    prev = cur; hideAt = performance.now(); cur = i; shownAt = hideAt + 260;
   }
   function animShape(i, t) {
     if (i === 0) {
-      barM.forEach((m, k) => { m.scale.y = Math.max(.03, back((t - .2 - k * .2) / .7)); });
+      barM.forEach((m, k) => { m.scale.y = Math.max(.02, back((t - .25 - k * .22) / .8, 1.3)); });
     } else if (i === 1) {
-      const body = fly.userData.body;
-      fly.position.set(.16 + Math.sin(t * 1.1) * .1, .62 + Math.sin(t * 2.2) * .06, 0);
-      body.rotation.set(.62 + Math.cos(t * 1.1) * .16, 0, Math.sin(t * 2.2) * .07 + .12);   // 윗면이 보이게 화면 쪽으로 기울여 난다
-      streaks.forEach((s) => {
-        const u = s.userData, ph = (t * .9 + u.o) % 1;
-        s.position.set(-.42 - ph * .7, u.y, u.z);
-        s.scale.set(Math.max(.01, Math.sin(ph * Math.PI)), 1, 1);
-      });
+      const p = eio((t - .15) / .8);                                 // 내역서가 위에서 봉투 안으로
+      paper.position.set(0, .62 * (1 - p) - .02, 0);
+      const f = eio((t - 1.0) / .6);                                 // 덮개가 앞으로 넘어와 닫힌다
+      flapPivot.rotation.x = Math.PI * (1 - f);
+      flapPivot.position.z = -.1 + .17 * f + (f > 0 && f < 1 ? Math.sin(f * Math.PI) * .25 : 0);
+      const s = back((t - 1.55) / .5, 2);                            // 보내기 배지
+      seal.scale.setScalar(Math.max(.001, s)); seal.visible = s > .002;
+      const go = eio((t - 2.1) / 1.1);                               // 앞으로 둥실 — 보낸다
+      envFly.position.set(.1 * go, .82 + .1 * go, .12 * go);
+      envFly.rotation.set(-.06 * go, 0, .1 * Math.sin(go * Math.PI) * .6 + .05 * go);
     } else {
-      lines.forEach((l, k) => { l.scale.x = Math.max(.01, eout((t - .25 - k * .28) / .45)); });
-      const b = back((t - 1.45) / .6);
+      rows.forEach(([d, l], k) => {
+        const s = t - .2 - k * .26;
+        if (d) d.scale.setScalar(Math.max(.001, back(s / .4)));
+        l.scale.set(Math.max(.02, eout((s - .08) / .45)), 1, 1);
+      });
+      const b = back((t - 1.4) / .6, 2);
       badge.scale.setScalar(Math.max(.001, b));
-      badge.rotation.y = (1 - eout((t - 1.45) / .6)) * Math.PI * 1.5;
+      badge.rotation.y = (1 - eout((t - 1.4) / .7)) * -1.2;
     }
   }
 
@@ -286,17 +335,17 @@ async function init() {
     const t = (now - t0) / 1000;
     SHAPES.forEach((g, i) => {
       let s = 0;
-      if (i === cur) { s = reduce ? 1 : (now < shownAt ? 0 : back((now - shownAt) / 600)); }
-      else if (i === prev) { s = 1 - eout((now - hideAt) / 220); }
+      if (i === cur) s = reduce ? 1 : (now < shownAt ? 0 : back((now - shownAt) / 650, 1.4));
+      else if (i === prev) s = 1 - eio((now - hideAt) / 260);
       g.visible = s > .002; g.scale.setScalar(Math.max(.001, s));
     });
     animShape(cur, reduce ? 9 : Math.max(0, (now - shownAt) / 1000));
     rx += (rxT - rx) * .08; ry += (ryT - ry) * .08;
-    const lift = reduce ? 0 : Math.sin(t * 2 * Math.PI / 5) * .04;
+    const lift = reduce ? 0 : Math.sin(t * 2 * Math.PI / 5) * .05;   // 5초에 한 번 둥실
     stage.position.y = lift;
-    stage.rotation.set(rx, ry + (reduce ? 0 : Math.sin(t * .35) * .18), 0);
-    const k = 1 - lift * 2.5;                           // 떠오르면 그림자가 작고 옅어진다
-    shadow.scale.set(2.3 * k, 2.3 * k, 1); shadow.material.opacity = .2 * k;
+    stage.rotation.set(rx, ry + (reduce ? 0 : Math.sin(t * 2 * Math.PI / 9) * .14), 0);
+    const k = 1 - lift * 2;                                          // 떠오르면 그림자가 작고 옅어진다
+    shadow.scale.set(2.6 * k, 1.9 * k, 1); shadow.material.opacity = .22 * k;
     renderer.render(scene, cam);
   }
   function frame(now) { render(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
