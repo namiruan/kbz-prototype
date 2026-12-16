@@ -10,7 +10,7 @@
  *   · 알갱이는 저마다 물결을 타고 흐른다(유동). 모일수록 물결이 잦아들어 심볼이 또렷해지고,
  *     풀릴수록 커다란 소용돌이로 흩어진다
  *   · 화면에 들어오면 흩어진 알갱이가 모여 심볼이 된다. 그 뒤로는 순환의 지금 단계(cyc:step)마다
- *     그 일의 모양 — 막대그래프(출역 집계) · 종이비행기(신고 대행) · 체크한 문서(고지서 검증) — 으로
+ *     그 일의 입체 모양 — 막대 셋(출역 집계) · 종이비행기(신고 대행) · 체크 동전 붙은 문서(고지서 검증) — 으로
  *     다시 모이고, 한 바퀴를 새로 돌 때(cyc:lap)마다 먼저 심볼로 돌아온다
  *   · 마우스 가까이의 알갱이는 물처럼 밀려났다 돌아온다. 좌우로 끌면 돌아가고, 누르면 살짝 풀렸다 모인다
  * three.js 를 못 불러오면 평면 심볼(img)이 그대로 남는다. 움직임 줄이기면 모인 채 멈춘다.
@@ -92,46 +92,100 @@ async function init() {
   band(0.28, 0, 0.49, 0.075, 52 * d2r, 308 * d2r, Math.round(N * 0.38), PAL.gold, PAL.goldB);       // 노란 C
   band(-0.95, -0.02, 0.615, 0.05, -46 * d2r, 46 * d2r, N - n, PAL.white, PAL.whiteB);               // 흰 )
 
-  /* ── 단계 모양 — 2D 캔버스에 그린 아이콘을 알갱이 자리로 뽑는다 ─────────────
-     심볼이 가장 잘 읽히는 방향(FACE)에서 카메라를 정면으로 보도록 세우고, 앞뒤로 얇은 두께를 준다 */
+  /* ── 단계 모양 — 입체 도형의 겉면에서 알갱이 자리를 뽑는다 ─────────────────
+     도형은 아이콘 좌표(x 오른쪽 · y 위 · z 앞)로 짓고, 비스듬히 돌려 옆면이 보이게 한 뒤,
+     심볼이 가장 잘 읽히는 방향(FACE)에서 카메라를 마주 보도록 세운다 */
   const FACE = -0.6;                      // 심볼이 가장 잘 읽히는 방향 — 여기를 가운데로 흔들린다
   const camDir = cam.position.clone().sub(new THREE.Vector3(0, 0.34, 0)).normalize()
     .applyAxisAngle(new THREE.Vector3(0, 1, 0), -FACE);
   const axR = new THREE.Vector3(0, 1, 0).cross(camDir).normalize(), axU = camDir.clone().cross(axR).normalize();
-  function icon(draw) {
-    const W = 200, cv = document.createElement('canvas'); cv.width = cv.height = W;
-    const g = cv.getContext('2d'); g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round';
-    draw(g);
-    const px = g.getImageData(0, 0, W, W).data, on = [];
-    for (let y = 0; y < W; y += 1) for (let x = 0; x < W; x += 1) if (px[(y * W + x) * 4 + 3] > 128) on.push(x, y);
-    const out = new Float32Array(N * 3), v = new THREE.Vector3();
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  // 도형 조각 — 넓이(a)와 겉면 한 점 뽑기(at)
+  function box(cx, cy, cz, w, h, d) {
+    const F = [[w * h, 'z', d], [w * h, 'z', -d], [w * d, 'y', h], [w * d, 'y', -h], [h * d, 'x', w], [h * d, 'x', -w]];
+    const a = 2 * (w * h + w * d + h * d);
+    return { a, el: 4 * (w + h + d), edge(o) {                 // 열두 모서리
+      const r = Math.random() * (w + h + d), sx = Math.random() < 0.5 ? -0.5 : 0.5, sy = Math.random() < 0.5 ? -0.5 : 0.5, u = Math.random() - 0.5;
+      if (r < w) o.set(cx + u * w, cy + sx * h, cz + sy * d);
+      else if (r < w + h) o.set(cx + sx * w, cy + u * h, cz + sy * d);
+      else o.set(cx + sx * w, cy + sy * h, cz + u * d);
+    }, at(o) {
+      let r = Math.random() * a / 2, f = F[0];
+      for (const q of F) { if ((r -= q[0]) <= 0) { f = q; break; } }
+      if (Math.random() < 0.5) f = F[F.indexOf(f) ^ 1] || f;
+      const u = Math.random() - 0.5, v = Math.random() - 0.5;
+      if (f[1] === 'z') o.set(cx + u * w, cy + v * h, cz + f[2] / 2);
+      else if (f[1] === 'y') o.set(cx + u * w, cy + f[2] / 2, cz + v * d);
+      else o.set(cx + f[2] / 2, cy + u * h, cz + v * d);
+    } };
+  }
+  function tri(A, B, C) {
+    const a = B.clone().sub(A).cross(C.clone().sub(A)).length() / 2;
+    const E = [[A, B], [B, C], [C, A]], L = E.map(([p, q]) => p.distanceTo(q));
+    return { a, el: L[0] + L[1] + L[2], edge(o) {
+      let r = Math.random() * (L[0] + L[1] + L[2]), k = 0;
+      while (k < 2 && (r -= L[k]) > 0) k++;
+      o.copy(E[k][0]).lerp(E[k][1], Math.random());
+    }, at(o) {
+      let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+      o.copy(A).addScaledVector(B.clone().sub(A), u).addScaledVector(C.clone().sub(A), v);
+    } };
+  }
+  function coin(cx, cy, cz, r, t) {               // z 축 원기둥 — 앞뒤 면과 옆면
+    const fa = Math.PI * r * r, sa = 2 * Math.PI * r * t;
+    return { a: 2 * fa + sa, el: 4 * Math.PI * r, edge(o) {
+      const th = Math.random() * Math.PI * 2;
+      o.set(cx + r * Math.cos(th), cy + r * Math.sin(th), cz + (Math.random() < 0.5 ? t / 2 : -t / 2));
+    }, at(o) {
+      const th = Math.random() * Math.PI * 2;
+      if (Math.random() * (2 * fa + sa) < 2 * fa) {
+        const rr = r * Math.sqrt(Math.random());
+        o.set(cx + rr * Math.cos(th), cy + rr * Math.sin(th), cz + (Math.random() < 0.5 ? t / 2 : -t / 2));
+      } else o.set(cx + r * Math.cos(th), cy + r * Math.sin(th), cz + (Math.random() - 0.5) * t);
+    } };
+  }
+  function rod(A, B, r) {                          // 두 점을 잇는 둥근 막대
+    const L = A.distanceTo(B), D = B.clone().sub(A).normalize();
+    const n1 = Math.abs(D.z) < 0.9 ? V(0, 0, 1).cross(D).normalize() : V(1, 0, 0).cross(D).normalize(), n2 = D.clone().cross(n1);
+    const S = { a: 2 * Math.PI * r * L, el: L * 2, at(o) {
+      const th = Math.random() * Math.PI * 2;
+      o.copy(A).addScaledVector(D, Math.random() * L).addScaledVector(n1, r * Math.cos(th)).addScaledVector(n2, r * Math.sin(th));
+    } };
+    S.edge = S.at; return S;
+  }
+  function solid(parts, yaw, pitch, ep = 0.55) {
+    // 알갱이 절반은 모서리에 — 입체의 윤곽이 빛나는 선으로 또렷해진다. 나머지는 면에 옅게
+    const tot = parts.reduce((t, q) => t + q.a, 0), etot = parts.reduce((t, q) => t + q.el, 0);
+    const out = new Float32Array(N * 3), o = new THREE.Vector3(), w = new THREE.Vector3();
+    const rot = new THREE.Euler(pitch, yaw, 0, 'YXZ');
     for (let i = 0; i < N; i++) {
-      const j = (Math.random() * (on.length / 2) | 0) * 2;
-      const x = ((on[j] + Math.random()) / W - 0.5) * 1.35, y = (0.5 - (on[j + 1] + Math.random()) / W) * 1.35;
-      v.set(0, 0.34, 0).addScaledVector(axR, x).addScaledVector(axU, y).addScaledVector(camDir, (Math.random() - 0.5) * 0.1);
-      out.set([v.x, v.y, v.z], i * 3);
+      const onEdge = Math.random() < ep;
+      let r = Math.random() * (onEdge ? etot : tot), q = parts[0];
+      for (const p of parts) { if ((r -= onEdge ? p.el : p.a) <= 0) { q = p; break; } }
+      if (onEdge) q.edge(o); else q.at(o);
+      o.applyEuler(rot);
+      w.set(0, 0.34, 0).addScaledVector(axR, o.x).addScaledVector(axU, o.y).addScaledVector(camDir, o.z);
+      out.set([w.x, w.y, w.z], i * 3);
     }
     return out;
   }
-  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   const SHAPES = [
     tgt,                                                   // 0 김반장 심볼
-    icon((g) => {                                          // 1 출역 집계 — 막대그래프
-      rr(g, 30, 112, 34, 60, 8); g.fill(); rr(g, 83, 78, 34, 94, 8); g.fill(); rr(g, 136, 40, 34, 132, 8); g.fill();
-      rr(g, 18, 180, 164, 9, 4.5); g.fill();
-    }),
-    icon((g) => {                                          // 2 신고 대행 — 종이비행기
-      g.beginPath(); g.moveTo(18, 100); g.lineTo(184, 28); g.lineTo(128, 176); g.lineTo(98, 120); g.closePath(); g.fill();
-      g.globalCompositeOperation = 'destination-out'; g.lineWidth = 7;
-      g.beginPath(); g.moveTo(98, 120); g.lineTo(184, 28); g.stroke();
-    }),
-    icon((g) => {                                          // 3 고지서 검증 — 문서와 체크
-      g.lineWidth = 11; rr(g, 34, 16, 108, 150, 14); g.stroke();
-      g.lineWidth = 9; [52, 78, 104].forEach((y, i) => { g.beginPath(); g.moveTo(58, y); g.lineTo(i === 2 ? 98 : 118, y); g.stroke(); });
-      g.beginPath(); g.arc(138, 146, 40, 0, Math.PI * 2); g.fill();
-      g.globalCompositeOperation = 'destination-out'; g.lineWidth = 11;
-      g.beginPath(); g.moveTo(119, 147); g.lineTo(133, 161); g.lineTo(158, 132); g.stroke();
-    })
+    solid([                                                // 1 출역 집계 — 받침 위에 선 막대 셋
+      box(0, -0.43, 0, 1.08, 0.06, 0.46),
+      box(-0.36, -0.2, 0, 0.24, 0.4, 0.24), box(0, -0.1, 0, 0.24, 0.6, 0.24), box(0.36, 0.025, 0, 0.24, 0.85, 0.24)
+    ], 0.55, 0.32),
+    solid([                                                // 2 신고 대행 — 접힌 날개와 용골이 있는 종이비행기
+      tri(V(0.62, 0.12, 0), V(-0.48, 0.26, 0.52), V(-0.38, -0.02, 0)),
+      tri(V(0.62, 0.12, 0), V(-0.48, 0.26, -0.52), V(-0.38, -0.02, 0)),
+      tri(V(0.62, 0.12, 0), V(-0.38, -0.02, 0), V(-0.44, -0.3, 0))
+    ], 0.55, 0.42, 0.32),                                 // 세 조각이 접는 선을 나눠 가져 모서리 몫을 줄인다
+    solid([                                                // 3 고지서 검증 — 두께 있는 문서와 앞에 붙은 체크 동전
+      box(-0.06, 0.06, 0, 0.74, 0.96, 0.08),
+      box(-0.12, 0.34, 0.05, 0.44, 0.045, 0.02), box(-0.12, 0.2, 0.05, 0.44, 0.045, 0.02), box(-0.2, 0.06, 0.05, 0.28, 0.045, 0.02),
+      coin(0.26, -0.3, 0.12, 0.24, 0.08),
+      rod(V(0.15, -0.3, 0.17), V(0.23, -0.38, 0.17), 0.028), rod(V(0.23, -0.38, 0.17), V(0.38, -0.2, 0.17), 0.028)
+    ], 0.5, 0.18)
   ];
 
   const geo = new THREE.BufferGeometry();
