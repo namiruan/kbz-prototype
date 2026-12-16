@@ -119,7 +119,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    글 오른쪽(좁은 폭에서는 글 아래)에 선다. 무대 폭을 1000u 로 보고 자리를
    cqw(무대 폭의 1%)로 잡는다 — 1u = .1cqw. 현장 · 작업자 · 단말기 · 돋보기는
    card-reader-2027-hero.js 가 지어 움직인다. 스크립트가 없으면 정지 그림이 선다.
-   돋보기 구멍 중심은 --lx · --ly (u) */
+   확대 창 자리 · 크기 · 배율은 스크립트가 그 요소에 바로 쓴다 */
 .hx-stage{position:absolute;z-index:-1;pointer-events:none;container-type:inline-size;
   width:min(40vw,640px);aspect-ratio:1000/720;right:max(16px,calc(50% - 700px));top:50%;transform:translateY(-52%)}
 .hx-stage img{max-width:none}
@@ -167,16 +167,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-stage .g-shd{fill:#3F6491;opacity:.22}
 .hx-world .car-shd{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(50,85,135,.32),rgba(50,85,135,0))}
 /* 조명 — 빛은 왼쪽 위에서. 면의 밝고 어두움은 그림과 바닥 판이 맡고, 부품 발치에는 짧고 부드러운 접지 그늘 */
+/* 바깥 지도는 따로 합성해 두어, 매 프레임 옮겨도 다시 그리지 않는다(확대 창 안은 배율이 바뀌어 선명하게 다시 그린다) */
+.hx-stage > .hx-scene .hx-world{will-change:transform}
 .hx-world .prop{position:absolute;height:auto}
 .hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
-   옮겨 가는 동안은 확대를 풀고(--lz 작게), 도착하면 당긴다 */
+   옮겨 가는 동안은 확대를 풀고, 도착하면 당긴다(자리 · 배율은 스크립트) */
 .hx-zoom{position:absolute;inset:0;z-index:50;background:#F7FBFE;
-  clip-path:circle(calc(var(--lr,64) * .1cqw) at calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw))}
-.hx-zoom > .hx-scene{transform:scale(var(--lz,1.6));transform-origin:calc(var(--lx,500) * .1cqw) calc(var(--ly,400) * .1cqw)}
+  clip-path:circle(0 at 50% 50%)}
 .hx-loupe{position:absolute;z-index:60;border-radius:50%;
-  left:calc((var(--lx,500) - var(--lr,64)) * .1cqw);top:calc((var(--ly,400) - var(--lr,64)) * .1cqw);
-  width:calc(var(--lr,64) * .2cqw);height:calc(var(--lr,64) * .2cqw);
   border:.75cqw solid #fff;box-sizing:border-box;
   /* 바깥 파란 테 · 짙은 그림자로 확대 창이 또렷하게 떠 보이게.
      (둘레를 누르던 큰 번짐 그림자는 뺐다 — 원 가장자리가 글 쪽에 회색 원으로 드러났다) */

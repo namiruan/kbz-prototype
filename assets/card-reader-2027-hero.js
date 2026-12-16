@@ -127,6 +127,8 @@
   }
   var SHDEF = '<filter id="hxShd" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>';
   function place(e, x, y, w) { e.style.left = cq(x); e.style.top = cq(y); if (w) e.style.width = cq(w); }
+  // 매 프레임 움직이는 것(차 · 작업자)은 left/top 대신 transform 으로 — 자리를 다시 재지(layout) 않게
+  function move(e, x, y, tail) { e.style.transform = 'translate(' + cq(x) + ',' + cq(y) + ')' + (tail || ''); }
   function hash(a, b, c) { var x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); }
   function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function inout(x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -410,6 +412,19 @@
     return s;
   }
 
+  // 지도 바닥은 요소 수천 개(블록 · 보도 · 횡단보도 · 그림자)라, 한 장의 그림(<img>)으로 묶어 넣는다 — 폰에서 매 프레임
+  // 스타일 · 그리기에 드는 몫이 크게 준다. 그림 안에는 바깥 CSS 가 닿지 않아 색을 그림 안에 적는다
+  var MAPCSS = '.g-road{fill:#E4EBF2}.g-walk{fill:#F3F6F9}.g-zebra{fill:#fff}.g-block{fill:#FBFCFE}' +
+    '.g-dash{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 16}.g-shd{fill:#3F6491;opacity:.22}';
+  function mapImg(html) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + BOUND.join(' ') + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"><style>' + MAPCSS + '</style>' + html + '</svg>';
+    var e = document.createElement('img');
+    e.className = 'g-map'; e.alt = ''; e.decoding = 'async';
+    e.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    place(e, BOUND[0], BOUND[1], BOUND[2]); e.style.height = cq(BOUND[3]);
+    return e;
+  }
+
   // ── 무대 짓기 ─────────────────────────────────────────
   // 바닥용 · 확대용 두 벌. 지도 전체(.hx-world)를 옮겨 현장을 확대 창 아래로 데려온다
   stage.textContent = '';
@@ -419,7 +434,7 @@
     SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
-    world.appendChild(svgEl('g-map', MAP + SHMAP));
+    world.appendChild(mapImg(MAP + SHMAP));
     PROPS.forEach(function (pr) {
       var C = CITY[pr.id], s = pr;
       if (layer === zscene && !nearTerm(s)) return;   // 확대 창에는 현장 둘레만 보인다
@@ -457,6 +472,7 @@
       }
       for (var i = 0; i < 3; i++) {
         var w = man('', ['wf1', 'wf2', 'wf3', 'wf4', 'wb1', 'wb2', 'wb3', 'wb4']);
+        place(w, 0, 0, MW);
         box.appendChild(w); parts.walkers.push(w);
       }
       var wc = S.items[S.wall], wsp = spot(wc[0], wc[1], wc[2], wc[3]), wz = Math.round(wsp.base + 3000);
@@ -525,19 +541,22 @@
     stage.classList.toggle('is-alert', alert);
     var ox = LX - cx * MZ, oy = LY - cy * MZ;      // 지도 → 무대 옮김(확대 창 자리를 중심으로 MZ 배)
     worlds.forEach(function (W) { W.style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')'; });
-    stage.style.setProperty('--lx', lx.toFixed(1));
-    stage.style.setProperty('--ly', ly.toFixed(1));
-    stage.style.setProperty('--lr', (LOUPE * (.86 + .14 * zin)).toFixed(1));
-    stage.style.setProperty('--lz', (1.6 + 2.1 * zin).toFixed(3));
+    // 확대 창 자리 · 크기 · 배율은 그 요소에만 바로 쓴다. 무대(--lx 같은 변수)에 걸면 물려받는 수천 개 요소의
+    // 스타일을 매 프레임 다시 계산해서, 폰에서 프레임이 끊겼다
+    var lr = LOUPE * (.86 + .14 * zin), at = cq(lx) + ' ' + cq(ly);
+    zoom.style.clipPath = 'circle(' + cq(lr) + ' at ' + at + ')';
+    zscene.style.transformOrigin = at;
+    zscene.style.transform = 'scale(' + (1.6 + 2.1 * zin).toFixed(3) + ')';
+    lens.style.left = cq(lx - lr); lens.style.top = cq(ly - lr); lens.style.width = lens.style.height = cq(lr * 2);
 
     ROUTES.forEach(function (R, ri) {
       var f = mod(traw * CARSPD / Math.abs(R.b - R.a) + R.ph, 1), along = R.a + (R.b - R.a) * f;
       var p = R.alongV ? iso(R.fix, along) : iso(along, R.fix), C = CARIMG[R.img], hgt = C[2] * C[1] / C[0];
       var op = Math.min(1, f / .06, (1 - f) / .06).toFixed(3), z = String(Math.round(p[1] + 3000));
       carEls.forEach(function (L) {
-        var e = L[ri][0], sh = L[ri][1], x = cq(p[0] - C[2] / 2), y = cq(p[1] - hgt * .78);
-        e.style.left = x; e.style.top = y; e.style.zIndex = z; e.style.opacity = op;
-        sh.style.left = cq(p[0] - C[2] * .42); sh.style.top = cq(p[1] - C[2] * .3); sh.style.opacity = op;
+        var e = L[ri][0], sh = L[ri][1];
+        move(e, p[0] - C[2] / 2, p[1] - hgt * .78, e.classList.contains('is-flip') ? ' scaleX(-1)' : ''); e.style.zIndex = z; e.style.opacity = op;
+        move(sh, p[0] - C[2] * .42, p[1] - C[2] * .3); sh.style.opacity = op;
       });
     });
     for (var i = 0; i < N; i++) {
@@ -568,7 +587,7 @@
           if (!moving) back = up ? !fwd : fwd;                      // 서 있을 땐 다음에 갈 쪽을 본다
           var fi = moving ? Math.floor(along * WALKV * GRID / 5.5) % 4 : 1;
           w.className = 'hx-man is-' + (back ? 'wb' : 'wf') + (fi + 1);
-          place(w, p[0] - MW * .52, p[1] - MH + KS, MW);
+          move(w, p[0] - MW * .52, p[1] - MH + KS);
           w.style.zIndex = String(Math.round(p[1] + 3000));
         });
         if (parts.term) {
