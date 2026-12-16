@@ -529,7 +529,7 @@
     var A = SITES[prev].term, B = SITES[k].term, dx = B[0] - A[0], dy = B[1] - A[1], dl = Math.hypot(dx, dy) || 1;
     var sd = k % 2 ? 1 : -1, px = -dy / dl * 60 * sd, py = dx / dl * 34 * sd;
     var m = inout(ti / MOVE), arc = ti < MOVE ? Math.sin(m * Math.PI) : 0;
-    var zin = ti < MOVE ? 1 - arc * .9 : 1;                                          // 옮기는 동안 확대를 풀었다가 도착하면 다시 당긴다
+    var zin = ti < MOVE ? 1 - arc * .9 : 1;                                          // 옮기는 동안 확대 창을 조금 줄였다가 도착하면 다시 키운다
     var cx = A[0] + dx * m + px * arc, cy = A[1] + dy * m + py * arc;
     var lx = LX - px * .8 * arc, ly = LY - py * .5 * arc;
     if (ti > MOVE && ti < MOVE + SCAN) {
@@ -543,10 +543,11 @@
     worlds.forEach(function (W) { W.style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')'; });
     // 확대 창 자리 · 크기 · 배율은 그 요소에만 바로 쓴다. 무대(--lx 같은 변수)에 걸면 물려받는 수천 개 요소의
     // 스타일을 매 프레임 다시 계산해서, 폰에서 프레임이 끊겼다
-    var lr = LOUPE * (.86 + .14 * zin), at = cq(lx) + ' ' + cq(ly);
+    var lr = LOUPE * (.8 + .2 * zin), at = cq(lx) + ' ' + cq(ly);
     zoom.style.clipPath = 'circle(' + cq(lr) + ' at ' + at + ')';
     zscene.style.transformOrigin = at;
-    zscene.style.transform = 'scale(' + (1.6 + 2.1 * zin).toFixed(3) + ')';
+    // 배율은 늘 같게 둔다 — 배율을 매 프레임 바꾸면 폰(특히 iOS)이 확대 창 안을 낮은 해상도로 그려 둔 채 늘려서 깨져 보였다
+    zscene.style.transform = 'scale(3.7)';
     lens.style.left = cq(lx - lr); lens.style.top = cq(ly - lr); lens.style.width = lens.style.height = cq(lr * 2);
 
     ROUTES.forEach(function (R, ri) {
