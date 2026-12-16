@@ -103,7 +103,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 수상 띠 ──────────────────────────────────────────── */
 .award{background:var(--navy);color:#fff}
-.award p{margin-block:0;padding-block:11px;font-size:14px;font-weight:600;letter-spacing:-.02em;text-align:left}   /* 히어로 글과 같은 왼쪽 선에서 시작 */
+.award p{display:flex;align-items:center;gap:8px;margin-block:0;padding-block:11px;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:left}
+.award p::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h4l2 5-3 2z' fill='%235397CD'/%3E%3Cpath d='M17 2h-4l-2 5 3 2z' fill='%2392C1E1'/%3E%3Ccircle cx='12' cy='15' r='7' fill='%23F5C443'/%3E%3Ccircle cx='12' cy='15' r='4.6' fill='none' stroke='%23FFF3C4' stroke-width='1.4'/%3E%3Cpath d='M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z' fill='%23FFF3C4'/%3E%3C/svg%3E") center/contain no-repeat}   /* 메달 */   /* 히어로 글과 같은 왼쪽 선에서 시작 */
 
 /* ── 히어로 ───────────────────────────────────────────── */
 .hero{position:relative;overflow:hidden;isolation:isolate;
@@ -487,7 +488,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @media (max-width:720px){.stats{grid-template-columns:1fr;gap:18px}}
 
 /* ── 자주 묻는 것 ─────────────────────────────────────── */
-.qa{max-width:820px;margin-top:clamp(28px,3.6vw,42px);border-top:1px solid var(--ice-200)}
+.faq-sec .eyebrow,.faq-sec .h2{text-align:center}   /* 제목과 목록을 가운데로 */
+.qa{max-width:820px;margin:clamp(28px,3.6vw,42px) auto 0;border-top:1px solid var(--ice-200)}
 .qa-i{border-bottom:1px solid var(--ice-200)}
 .qa-i summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;
   font-size:clamp(16.5px,1.8vw,19px);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
