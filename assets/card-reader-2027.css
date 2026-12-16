@@ -289,7 +289,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .pk-main[data-view="W400"] .pk-tab[data-id="W400"],.pk-main[data-view="T900"] .pk-tab[data-id="T900"],.pk-main[data-view="M400"] .pk-tab[data-id="M400"]{
   background:#fff;color:var(--cobalt);box-shadow:0 2px 8px rgba(7,53,122,.1)}
 /* 진단으로 맞는 탭에 작은 점 */
-.pk-main[data-pick="W400"] .pk-tab[data-id="W400"]::after,.pk-main[data-pick="T900"] .pk-tab[data-id="T900"]::after,.pk-main[data-pick="M400"] .pk-tab[data-id="M400"]::after{
+.pk-main[data-pick~="W400"] .pk-tab[data-id="W400"]::after,.pk-main[data-pick~="T900"] .pk-tab[data-id="T900"]::after,.pk-main[data-pick~="M400"] .pk-tab[data-id="M400"]::after{
   content:"";position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--alert)}
 .dv{display:none;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.4vw,30px);align-items:center;
   padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,24px) 0}
@@ -297,7 +297,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .dv-pic{display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,260px);border-radius:var(--radius);background:var(--ice-50)}
 .dv-pic img{height:78%;width:auto}
 .dv-fit{display:none;margin:0 0 8px;width:max-content;padding:4px 12px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:700}
-.pk-main[data-pick="W400"] .dv[data-id="W400"] .dv-fit,.pk-main[data-pick="T900"] .dv[data-id="T900"] .dv-fit,.pk-main[data-pick="M400"] .dv[data-id="M400"] .dv-fit{display:block}
+.pk-main[data-pick~="W400"] .dv[data-id="W400"] .dv-fit,.pk-main[data-pick~="T900"] .dv[data-id="T900"] .dv-fit,.pk-main[data-pick~="M400"] .dv[data-id="M400"] .dv-fit{display:block}
 .dv-nm{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:900;letter-spacing:-.045em;color:var(--cobalt)}
 .dv-ds{margin:4px 0 0;font-size:15px;color:var(--gray)}
 .dv-spec{margin:14px 0 0;border-top:1px solid var(--ice-200)}

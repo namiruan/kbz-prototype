@@ -97,11 +97,14 @@
 
   /* ── 자가진단 ─────────────────────────────────────────
      출입구가 없거나 공구가 나뉘면 들고 다녀야 하니 휴대형, 그게 아니고
-     현장을 자주 옮기면 이동형, 둘 다 아니면 벽부형이다. 식별자(W400·
+     현장을 자주 옮기면 이동형, 둘 다 아니면 벽부형이다. 휴대형 조건이면서
+     현장도 자주 옮기면 이동형도 맞으니 둘을 함께 추천한다. 식별자(W400·
      M400·T900)는 견적 화면이 읽는 내부 값이다 */
   // 보이는 단말기(data-view)와 진단 결과(data-pick)만 붙인다 — 보이고 숨기는 것은 CSS 몫이다
   var form = document.getElementById('diag');
   var res = document.getElementById('diagRes');
+  var title = document.getElementById('pkTitle');
+  var NAME = { W400: '벽부형', T900: '휴대형', M400: '이동형' };
   if (form && res) {
     var tabs = res.querySelectorAll('.pk-tab');
     function view(id) {
@@ -126,9 +129,12 @@
       var d = new FormData(form);
       var gate = d.get('gate'), split = d.get('split'), move = d.get('move');
       if (!gate || !split || !move) return;
-      var id = (gate === 'no' || split === 'yes') ? 'T900' : (move === 'yes' ? 'M400' : 'W400');
-      res.setAttribute('data-pick', id);
-      view(id);
+      var ids = (gate === 'no' || split === 'yes') ? (move === 'yes' ? ['T900', 'M400'] : ['T900'])
+              : [move === 'yes' ? 'M400' : 'W400'];
+      res.setAttribute('data-pick', ids.join(' '));
+      view(ids[0]);
+      // 제목도 결과로 바꾼다 — 둘이면 「휴대형 또는 이동형」
+      if (title) title.innerHTML = '현장 상황에 따라<br><b>' + ids.map(function (k) { return NAME[k]; }).join(' 또는 ') + ' 단말기를 추천해 드려요!</b>';
       // 좁은 폭에서는 결과가 질문 아래에 있으니 거기까지 내려 보여 준다
       if (window.innerWidth <= 980) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
