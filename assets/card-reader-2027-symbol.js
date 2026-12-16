@@ -153,63 +153,106 @@ async function init() {
     } };
     S.edge = S.at; return S;
   }
+  // 조각마다 움직임 표시를 달 수 있다 — anim(o, 겉면 점) 이 { k: 종류, d: 늦춤, c: 모이는 자리 | v: 방향 } 을 준다
+  //   k 1 자라기(그래프 막대 · 문서 줄 · 체크 획 — c 에서 제자리로 뻗는다)  k 2 동전 튀어나오기(c 에서 부풀며 넘친다)
+  //   k 3 비행기 몸(v 방향으로 앞뒤로 내달린다)  k 4 비행기 꼬리 물결(v 반대로 흘러가며 사라진다)
   function solid(parts, yaw, pitch, ep = 0.55) {
     // 알갱이 절반은 모서리에 — 입체의 윤곽이 빛나는 선으로 또렷해진다. 나머지는 면에 옅게
     const tot = parts.reduce((t, q) => t + q.a, 0), etot = parts.reduce((t, q) => t + q.el, 0);
-    const out = new Float32Array(N * 3), o = new THREE.Vector3(), w = new THREE.Vector3();
+    const out = new Float32Array(N * 3), meta = new Float32Array(N * 4), off = new Float32Array(N * 3);
+    const o = new THREE.Vector3(), w = new THREE.Vector3(), c = new THREE.Vector3();
     const rot = new THREE.Euler(pitch, yaw, 0, 'YXZ');
+    const toW = (v, out3) => out3.set(0, 0.34, 0).addScaledVector(axR, v.x).addScaledVector(axU, v.y).addScaledVector(camDir, v.z);
+    const dirW = (v) => new THREE.Vector3().addScaledVector(axR, v.x).addScaledVector(axU, v.y).addScaledVector(camDir, v.z);
     for (let i = 0; i < N; i++) {
       const onEdge = Math.random() < ep;
       let r = Math.random() * (onEdge ? etot : tot), q = parts[0];
       for (const p of parts) { if ((r -= onEdge ? p.el : p.a) <= 0) { q = p; break; } }
-      if (onEdge) q.edge(o); else q.at(o);
-      o.applyEuler(rot);
-      w.set(0, 0.34, 0).addScaledVector(axR, o.x).addScaledVector(axU, o.y).addScaledVector(camDir, o.z);
+      if (onEdge && q.el) q.edge(o); else q.at(o);
+      const an = q.anim ? q.anim(o) : null;
+      const ow = o.clone().applyEuler(rot); toW(ow, w);
       out.set([w.x, w.y, w.z], i * 3);
+      if (an) {
+        meta.set([an.k, an.d || 0, 0, 0], i * 4);
+        if (an.c) { toW(an.c.clone().applyEuler(rot), c); off.set([c.x - w.x, c.y - w.y, c.z - w.z], i * 3); }
+        if (an.v) { const d = dirW(an.v.clone().applyEuler(rot)).normalize(); off.set([d.x, d.y, d.z], i * 3); }
+      }
     }
-    return out;
+    return { pos: out, meta, off };
   }
-  const SHAPES = [
-    tgt,                                                   // 0 김반장 심볼
-    solid([                                                // 1 출역 집계 — 받침 위에 선 막대 셋
+  const tag = (part, anim) => Object.assign(part, { anim });
+  const grow = (d, f) => (o) => ({ k: 1, d, c: f(o) });
+  function trail(pts, a, v) {               // 꼬리 물결 — 날개 끝과 꼬리에서 흘러나가는 알갱이(모서리 몫은 없다)
+    return { a, el: 0, at(o) { o.copy(pts[(Math.random() * pts.length) | 0]).add(V((Math.random() - .5) * .04, (Math.random() - .5) * .04, (Math.random() - .5) * .04)); },
+      anim: () => ({ k: 4, v }) };
+  }
+  const FLY = V(1, -0.13, 0);                      // 종이비행기가 나아가는 쪽(코 방향)
+  const bar = (x, h, d) => tag(box(x, -0.4 + h / 2, 0, 0.24, h, 0.24), grow(d, (o) => V(o.x, -0.4, o.z)));
+  const line = (x, y, w, d) => tag(box(x, y, 0.05, w, 0.045, 0.02), grow(d, (o) => V(x - w / 2, o.y, o.z)));
+  const SOL = [
+    null,                                                  // 0 김반장 심볼
+    solid([                                                // 1 출역 집계 — 받침 위에 선 막대 셋이 차례로 차오른다
       box(0, -0.43, 0, 1.08, 0.06, 0.46),
-      box(-0.36, -0.2, 0, 0.24, 0.4, 0.24), box(0, -0.1, 0, 0.24, 0.6, 0.24), box(0.36, 0.025, 0, 0.24, 0.85, 0.24)
+      bar(-0.36, 0.4, 0), bar(0, 0.6, 0.18), bar(0.36, 0.85, 0.36)
     ], 0.55, 0.32),
-    solid([                                                // 2 신고 대행 — 접힌 날개와 용골이 있는 종이비행기
-      tri(V(0.62, 0.12, 0), V(-0.48, 0.26, 0.52), V(-0.38, -0.02, 0)),
-      tri(V(0.62, 0.12, 0), V(-0.48, 0.26, -0.52), V(-0.38, -0.02, 0)),
-      tri(V(0.62, 0.12, 0), V(-0.38, -0.02, 0), V(-0.44, -0.3, 0))
+    solid([                                                // 2 신고 대행 — 접힌 종이비행기가 내달리고 꼬리로 바람이 흐른다
+      tag(tri(V(0.62, 0.12, 0), V(-0.48, 0.26, 0.52), V(-0.38, -0.02, 0)), () => ({ k: 3, v: FLY })),
+      tag(tri(V(0.62, 0.12, 0), V(-0.48, 0.26, -0.52), V(-0.38, -0.02, 0)), () => ({ k: 3, v: FLY })),
+      tag(tri(V(0.62, 0.12, 0), V(-0.38, -0.02, 0), V(-0.44, -0.3, 0)), () => ({ k: 3, v: FLY })),
+      trail([V(-0.48, 0.26, 0.52), V(-0.48, 0.26, -0.52), V(-0.44, -0.3, 0), V(-0.38, -0.02, 0)], 0.09, FLY)
     ], 0.55, 0.42, 0.32),                                 // 세 조각이 접는 선을 나눠 가져 모서리 몫을 줄인다
-    solid([                                                // 3 고지서 검증 — 두께 있는 문서와 앞에 붙은 체크 동전
+    solid([                                                // 3 고지서 검증 — 문서 줄이 써지고, 동전이 튀어나와 체크가 그어진다
       box(-0.06, 0.06, 0, 0.74, 0.96, 0.08),
-      box(-0.12, 0.34, 0.05, 0.44, 0.045, 0.02), box(-0.12, 0.2, 0.05, 0.44, 0.045, 0.02), box(-0.2, 0.06, 0.05, 0.28, 0.045, 0.02),
-      coin(0.26, -0.3, 0.12, 0.24, 0.08),
-      rod(V(0.15, -0.3, 0.17), V(0.23, -0.38, 0.17), 0.028), rod(V(0.23, -0.38, 0.17), V(0.38, -0.2, 0.17), 0.028)
+      line(-0.12, 0.34, 0.44, 0), line(-0.12, 0.2, 0.44, 0.15), line(-0.2, 0.06, 0.28, 0.3),
+      tag(coin(0.26, -0.3, 0.12, 0.24, 0.08), () => ({ k: 2, d: 0.5, c: V(0.26, -0.3, 0.12) })),
+      tag(rod(V(0.15, -0.3, 0.17), V(0.23, -0.38, 0.17), 0.028), grow(0.85, () => V(0.15, -0.3, 0.17))),
+      tag(rod(V(0.23, -0.38, 0.17), V(0.38, -0.2, 0.17), 0.028), grow(1.05, () => V(0.23, -0.38, 0.17)))
     ], 0.5, 0.18)
   ];
+  const ZM = new Float32Array(N * 4), ZO = new Float32Array(N * 3);
+  const SHAPES = SOL.map((x) => (x ? x.pos : tgt)), META = SOL.map((x) => (x ? x.meta : ZM)), OFF = SOL.map((x) => (x ? x.off : ZO));
 
   const geo = new THREE.BufferGeometry();
   const from = new THREE.BufferAttribute(tgt.slice(), 3), to = new THREE.BufferAttribute(tgt.slice(), 3);
   geo.setAttribute('position', from);
   geo.setAttribute('aTo', to);
+  const toMeta = new THREE.BufferAttribute(ZM.slice(), 4), toOff = new THREE.BufferAttribute(ZO.slice(), 3);
+  geo.setAttribute('aMeta', toMeta);
+  geo.setAttribute('aOff', toOff);
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
   geo.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
 
   /* ── 알갱이 재질 ───────────────────────────────── */
   const U = {
     uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.4 : 2.5) * dpr },
-    uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }, uMorph: { value: 1 }, uIcon: { value: 0 }
+    uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }, uMorph: { value: 1 }, uIcon: { value: 0 }, uAnim: { value: 0 }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
-      uniform float uTime, uGather, uSize, uPush, uMorph, uIcon; uniform vec2 uMouse;
-      attribute vec4 aSeed; attribute vec3 aCol; attribute vec3 aTo;
+      uniform float uTime, uGather, uSize, uPush, uMorph, uIcon, uAnim; uniform vec2 uMouse;
+      attribute vec4 aSeed; attribute vec3 aCol; attribute vec3 aTo; attribute vec4 aMeta; attribute vec3 aOff;
       varying vec3 vCol; varying float vA;
       void main() {
         // 모양 바꾸기 — 앞 모양에서 다음 모양으로, 가운데쯤에서 살짝 풀렸다 모인다
         float m = smoothstep(0., 1., clamp(uMorph * 1.15 - aSeed.w * .15, 0., 1.));
         vec3 p = mix(position, aTo, m);
+        // 모양 안의 움직임 — 모인 모양(aTo)에만, 모이는 만큼(m) 건다
+        float kind = aMeta.x, fade = 1.;
+        if (kind > .5 && kind < 2.5) {
+          float g = clamp((uAnim - aMeta.y) / .75, 0., 1.);
+          float q = g - 1.;                                                     // pow 는 음수 밑을 못 받는다 — 곱으로 쓴다
+          g = kind < 1.5 ? 1. + q * q * q : 1. + 2.7 * q * q * q + 1.7 * q * q;   // 자라기 · 넘치며 튀기
+          p += aOff * (1. - g) * m;
+        } else if (kind > 2.5 && kind < 3.5) {
+          p += aOff * (sin(uAnim * 3.) * .05 + .03) * m;                          // 앞으로 내달렸다 물러서기
+          p.y += sin(uAnim * 3. + 1.2) * .018 * m;
+        } else if (kind > 3.5) {
+          float s = fract(aSeed.x + uAnim * 1.5);                                  // 꼬리 바람 — 뒤로 흘러가며 옅어진다
+          p -= aOff * s * .85 * m;
+          p += vec3(sin(aSeed.y * 40.), cos(aSeed.z * 40.), sin(aSeed.w * 40.)) * s * .05;
+          fade = (1. - s) * .9;
+        }
         float t = uTime * (.2 + aSeed.w * .15), loose = 1. - uGather + sin(3.1416 * m) * .32;
         // 물결 — 알갱이마다 다른 위상으로 흐른다. 모이면 잦아든다
         vec3 flow = vec3(
@@ -232,7 +275,7 @@ async function init() {
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * (.7 + aSeed.w * .5) * (6.5 / -mv.z);
         vCol = mix(aCol, vec3(.78, .9, .99), uIcon * .55);   // 일 모양일 때는 하늘빛으로 고르게
-        vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather);
+        vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather) * mix(1., fade, m);
       }`,
     fragmentShader: `
       varying vec3 vCol; varying float vA;
@@ -260,13 +303,13 @@ async function init() {
   let gather = U.uGather.value, scatterUntil = 0, morph = 1, last = performance.now();
   let drag = null, t0 = performance.now(), live = false, raf = 0, seen = false;
   // 모양 차례 — 0 심볼, 1·2·3 은 단계 2·3·4. want 를 at 이 되면 옮겨 간다
-  let cur = 0, want = 0, at = 0, step = 0;
+  let cur = 0, want = 0, at = 0, step = 0, animAt = 0;
 
   function morphTo(i) {
     if (i === cur) return;
-    from.array.set(SHAPES[cur]); to.array.set(SHAPES[i]);
-    from.needsUpdate = to.needsUpdate = true;
-    cur = i; morph = reduce ? 1 : 0;
+    from.array.set(SHAPES[cur]); to.array.set(SHAPES[i]); toMeta.array.set(META[i]); toOff.array.set(OFF[i]);
+    from.needsUpdate = to.needsUpdate = toMeta.needsUpdate = toOff.needsUpdate = true;
+    cur = i; morph = reduce ? 1 : 0; animAt = performance.now() + (reduce ? -9e3 : 700);   // 다 모일 즈음부터 움직인다
   }
   function scatter() {                     // 누르면 한 번 풀렸다가 다시 모인다
     if (reduce) return;
@@ -281,7 +324,7 @@ async function init() {
     gather += (goal - gather) * (goal < gather ? 0.05 : 0.022);
     spin += (spinT - spin) * 0.06;
     push += (pushT - push) * 0.1;
-    U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push; U.uMorph.value = morph; U.uIcon.value = icn;
+    U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push; U.uMorph.value = morph; U.uIcon.value = icn; U.uAnim.value = (now - animAt) / 1000;
     const sway = reduce ? 0 : Math.sin(t * 0.3) * 0.16;
     sym.rotation.y = FACE + spin + sway;
     sym.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.015;
