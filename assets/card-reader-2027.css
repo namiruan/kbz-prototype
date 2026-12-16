@@ -500,29 +500,28 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .qa-i p{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--gray)}
 
 /* ── 엔딩 ─────────────────────────────────────────────── */
-/* 마무리 — 왼쪽 글과 견적받기, 오른쪽 큰 전화번호 카드(누르면 전화), 맨 아래 회사 한 줄 */
-.call-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(28px,5vw,72px);align-items:center}
-.call .body{color:rgba(255,255,255,.82)}
+/* 마무리 — 맨 위 이벤트 띠(가로로 흐름), 왼쪽 글·버튼, 오른쪽 큰 전화번호(누르면 전화), 맨 아래 회사 한 줄 */
+.call{background:var(--navy);color:#fff}
+.mq{overflow:hidden;background:#FFD966;color:var(--navy)}
+.mq-track{display:flex;width:max-content;animation:mq-run 26s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-run{display:flex;flex:none}
+.mq-i{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;white-space:nowrap;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.mq-i b{font-weight:900}
+.mq-i::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%232064B9'/%3E%3Crect x='2' y='6.5' width='20' height='4.5' rx='1.5' fill='%2307357A'/%3E%3Crect x='10.6' y='6.5' width='2.8' height='14.5' fill='%23FFFFFF'/%3E%3Cpath d='M12 6.5C10 3 6.5 3.2 7 5.4 7.3 6.6 9.5 6.5 12 6.5zM12 6.5c2-3.5 5.5-3.3 5-1.1-.3 1.2-2.5 1.1-5 1.1z' fill='none' stroke='%2307357A' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes mq-run{to{transform:translateX(-50%)}}
+.call-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
 .call .cta-row{margin-top:clamp(24px,3vw,32px)}
 .btn-white{background:#fff;color:var(--navy)}
 .btn-white:hover{background:var(--ice)}
-.call-card{display:flex;flex-direction:column;gap:10px;padding:clamp(26px,3.2vw,38px);border-radius:24px;text-decoration:none;color:#fff;
-  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
-  transition:background .25s,transform .25s}
-.call-card:hover{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.08));transform:translateY(-2px)}
-.call-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
-/* 커피쿠폰 이벤트 — 카드 맨 위 띠, 점선으로 번호와 나뉜다 */
-.call-ev{display:flex;align-items:center;gap:8px;margin:calc(-1 * clamp(26px,3.2vw,38px)) calc(-1 * clamp(26px,3.2vw,38px)) 8px;
-  padding:14px clamp(26px,3.2vw,38px);border-radius:24px 24px 0 0;background:rgba(255,255,255,.1);
-  border-bottom:1px dashed rgba(255,255,255,.3);font-size:14px;line-height:1.45;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:-.02em}
-.call-ev b{font-weight:800;color:#FFD966}
-.call-ev::before{content:"";flex:none;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%23F5C443'/%3E%3Crect x='2' y='6.5' width='20' height='4.5' rx='1.5' fill='%23FFD966'/%3E%3Crect x='10.6' y='6.5' width='2.8' height='14.5' fill='%232064B9'/%3E%3Cpath d='M12 6.5C10 3 6.5 3.2 7 5.4 7.3 6.6 9.5 6.5 12 6.5zM12 6.5c2-3.5 5.5-3.3 5-1.1-.3 1.2-2.5 1.1-5 1.1z' fill='none' stroke='%232064B9' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
-.call-k{font-size:16px;font-weight:700;color:var(--sky-200)}
-.call-n{white-space:nowrap;font-size:clamp(42px,4.4vw,60px);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.call-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:16px;font-weight:700}
-.call-go::after{content:"→";transition:transform .25s}
-.call-card:hover .call-go::after{transform:translateX(4px)}
+.call-n{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,18px);white-space:nowrap;text-decoration:none;color:#fff;
+  font-size:clamp(44px,6vw,80px);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.call-n::before{content:"";flex:none;width:.72em;height:.72em;border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z' fill='%2307357A'/%3E%3C/svg%3E") center/52% no-repeat}
+.call-n:hover{color:#FFD966}
+.call-n:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:8px}
 .call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .call-foot p{margin:0}
 @media (max-width:860px){.call-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}

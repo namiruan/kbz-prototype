@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=132">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=133">
 </head>
 <body>
 
@@ -210,27 +210,31 @@
 </section>
 
 <!-- ===== 마무리 — 전화 상담(엔딩과 하단 연락처를 하나로) ===== -->
-<footer class="sec on-navy call">
-  <div class="wrap">
-    <div class="call-grid">
-      <div class="call-copy">
-        <p class="eyebrow">어려울 땐</p>
-        <h2 class="h2"><b>전화 상담</b>으로<br>도와드릴게요</h2>
-        <div class="cta-row">
-          <a class="btn btn-white" href="quote.html">견적받기</a>
-          <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
-        </div>
-      </div>
-      <a class="call-card" href="tel:1588-3818">
-        <span class="call-ev"><span>단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></span>
-        <span class="call-k">단말기 상담</span>
-        <b class="call-n">1588-3818</b>
-        <span class="call-go">전화 걸기</span>
-      </a>
+<footer class="on-navy call">
+  <!-- 커피쿠폰 이벤트 — 섹션 맨 위를 가로로 흐르는 띠. 같은 문구를 이어 붙여 끊김 없이 돈다 -->
+  <div class="mq" role="note" aria-label="단말기 임대 계약 시 커피쿠폰 증정 이벤트 진행 중">
+    <div class="mq-track" aria-hidden="true">
+      <div class="mq-run"><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></div>
+      <div class="mq-run"><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></div>
     </div>
-    <div class="call-foot">
-      <p class="foot-tag">4대보험 · 퇴직공제 해결사 &nbsp;|&nbsp; <b>김반장</b> 프리미엄</p>
-      <p class="foot-url">www.kbz.co.kr</p>
+  </div>
+  <div class="sec call-body">
+    <div class="wrap">
+      <div class="call-grid">
+        <div class="call-copy">
+          <p class="eyebrow">어려울 땐</p>
+          <h2 class="h2"><b>전화 상담</b>으로<br>도와드릴게요</h2>
+          <div class="cta-row">
+            <a class="btn btn-white" href="quote.html">견적받기</a>
+            <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
+          </div>
+        </div>
+        <a class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
+      </div>
+      <div class="call-foot">
+        <p class="foot-tag">4대보험 · 퇴직공제 해결사 &nbsp;|&nbsp; <b>김반장</b> 프리미엄</p>
+        <p class="foot-url">www.kbz.co.kr</p>
+      </div>
     </div>
   </div>
 </footer>
