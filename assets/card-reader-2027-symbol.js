@@ -257,9 +257,9 @@ async function init() {
     const flap = mesh(ppoly([[-W / 2, 0], [W / 2, 0], [0, -.66]], .14, .08, .035), M.white);
     flapPivot.add(flap);
     seal = new THREE.Group();
-    seal.add(mesh(disc(.22, .13), M.blue));
+    seal.add(mesh(disc(.26, .14), M.blue));
     const arr = mesh(puff(rpoly([[-.1, -.105], [.135, 0], [-.1, .105], [-.025, 0]], .022), .06, .016), M.white);   // 종이비행기 기호
-    arr.position.set(.012, -.004, .075); arr.rotation.z = .5; seal.add(arr);
+    arr.position.set(.014, -.004, .08); arr.rotation.z = .5; arr.scale.set(1.25, 1.25, 1); seal.add(arr);
     seal.position.set(0, -.08, Z1 + .1);
     envFly.add(back, paper, pocket, flapPivot, seal);
     envFly.position.y = .82;
@@ -307,7 +307,7 @@ async function init() {
   }
   function animShape(i, t) {
     if (i === 0) {
-      barM.forEach((m, k) => { m.scale.y = Math.max(.02, back((t - .25 - k * .22) / .8, 1.3)); });
+      barM.forEach((m, k) => { m.scale.y = Math.max(.02, back((t - .25 - k * .22) / .8, 1.3)) * (1 + .03 * Math.sin((t - 1.5) * 1.3 - k * .9) * clamp01(t - 1.5)); });   // 다 차오른 뒤엔 숨 쉬듯 조금씩
     } else if (i === 1) {
       const p = eio((t - .15) / .8);                                 // 내역서가 위에서 봉투 안으로
       paper.position.set(0, .62 * (1 - p) - .02, 0);
@@ -323,7 +323,7 @@ async function init() {
       rows.forEach(([d, l], k) => {
         const s = t - .2 - k * .26;
         if (d) d.scale.setScalar(Math.max(.001, back(s / .4)));
-        l.scale.set(Math.max(.02, eout((s - .08) / .45)), 1, 1);
+        l.scale.setScalar(Math.max(.001, back((s - .08) / .45, 1.2)));
       });
       const b = back((t - 1.4) / .6, 2);
       badge.scale.setScalar(Math.max(.001, b));
