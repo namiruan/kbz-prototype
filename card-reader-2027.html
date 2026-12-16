@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=90">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=91">
 </head>
 <body>
 
@@ -159,6 +159,8 @@
     <div class="cyc" id="cycle" style="--k:0">
       <svg class="cyc-svg" viewBox="0 0 400 400" aria-hidden="true">
         <circle class="cyc-track" cx="200" cy="200" r="160"/>
+        <!-- 2~4단계(김반장 몫)를 감싸는 바깥 띠 — 1단계(근로자 몫)는 비워 둔다 -->
+        <path class="cyc-kbz" d="M321.2 270 A140 140 0 1 1 130 78.8"/>
         <g class="cyc-orbit"><path class="cyc-tail" d="M200 40 A160 160 0 0 0 86.9 86.9"/><circle class="cyc-dot" cx="200" cy="40" r="7"/></g>
       </svg>
       <div class="cyc-mid">
@@ -166,11 +168,12 @@
         <p class="cyc-mid-t" aria-live="polite">착공부터 준공까지</p>
         <p class="cyc-mid-d">공사가 끝날 때까지 한 달에 한 바퀴씩 돌아요</p>
       </div>
+      <span class="cyc-kbz-l" aria-hidden="true">김반장이 맡는 일</span>
       <ol class="cyc-steps">
-        <li class="cyc-st" data-k="0"><button type="button" class="cyc-b" aria-pressed="true"><span class="cyc-n">1</span><span class="cyc-tx"><span class="cyc-f">매일</span><span class="cyc-t">전자카드 태그</span><span class="cyc-d">근로자가 출퇴근 때 단말기에 카드를 찍어요.</span></span></button></li>
-        <li class="cyc-st" data-k="1"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">2</span><span class="cyc-tx"><span class="cyc-f">매달</span><span class="cyc-t">출역 집계</span><span class="cyc-d">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
-        <li class="cyc-st" data-k="2"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">3</span><span class="cyc-tx"><span class="cyc-f">매달</span><span class="cyc-t">신고 대행</span><span class="cyc-d">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
-        <li class="cyc-st" data-k="3"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">4</span><span class="cyc-tx"><span class="cyc-f">매달</span><span class="cyc-t">고지서 검증</span><span class="cyc-d">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
+        <li class="cyc-st" data-k="0"><button type="button" class="cyc-b" aria-pressed="true"><span class="cyc-n">1</span><span class="cyc-tx"><span class="cyc-f is-me">근로자 · 매일</span><span class="cyc-t">전자카드 태그</span><span class="cyc-d">근로자가 출퇴근 때 단말기에 카드를 찍어요.</span></span></button></li>
+        <li class="cyc-st" data-k="1"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">2</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">출역 집계</span><span class="cyc-d">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
+        <li class="cyc-st" data-k="2"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">3</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">신고 대행</span><span class="cyc-d">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
+        <li class="cyc-st" data-k="3"><button type="button" class="cyc-b" aria-pressed="false"><span class="cyc-n">4</span><span class="cyc-tx"><span class="cyc-f is-kb">김반장 · 매달</span><span class="cyc-t">고지서 검증</span><span class="cyc-d">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
       </ol>
     </div>
 
@@ -243,7 +246,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=24" defer></script>
+<script src="assets/card-reader-2027.js?v=25" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=57" defer></script>
 </body>
 </html>

@@ -85,8 +85,8 @@
   var cyc = document.getElementById('cycle');
   if (cyc) {
     var cst = cyc.querySelectorAll('.cyc-st');
-    var midT = cyc.querySelector('.cyc-mid-t'), midD = cyc.querySelector('.cyc-mid-d');
-    var base = { t: midT.textContent, d: midD.textContent };
+    var midT = cyc.querySelector('.cyc-mid-t'), midD = cyc.querySelector('.cyc-mid-d'), tag = cyc.querySelector('.cyc-tag');
+    var base = { t: midT.textContent, d: midD.textContent, g: tag.textContent };
     var narrow = window.matchMedia('(max-width:900px)');
     var k = 0, timer = null, hold = 0;
     function paint() {
@@ -99,7 +99,8 @@
       if (narrow.matches) {
         midT.textContent = cst[n].querySelector('.cyc-t').textContent;
         midD.textContent = cst[n].querySelector('.cyc-d').textContent;
-      } else { midT.textContent = base.t; midD.textContent = base.d; }
+        tag.textContent = cst[n].querySelector('.cyc-f').textContent;    // 근로자 · 매일 / 김반장 · 매달
+      } else { midT.textContent = base.t; midD.textContent = base.d; tag.textContent = base.g; }
     }
     function tick() { if (hold > Date.now()) return; k++; paint(); }
     function play() { if (!timer && !reduce) timer = setInterval(tick, 2600); }
