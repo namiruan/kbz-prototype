@@ -125,6 +125,7 @@
         li.classList.toggle('is-on', i === n);
         li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
       });
+      cyc.querySelector('.cyc-mid').classList.toggle('is-step', narrow.matches);
       if (narrow.matches) {
         midT.textContent = cst[n].querySelector('.cyc-t').textContent;
         midD.textContent = cst[n].querySelector('.cyc-d').textContent;
@@ -146,9 +147,9 @@
     paint();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); });
+        es.forEach(function (e) { if (e.isIntersecting) { cyc.classList.add('is-seen'); play(); } else stop(); });
       }, { threshold: .35 }).observe(cyc);
-    } else play();
+    } else { cyc.classList.add('is-seen'); play(); }
   }
 
   /* ── 자가진단 ─────────────────────────────────────────
