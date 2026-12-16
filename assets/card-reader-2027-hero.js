@@ -531,6 +531,12 @@
     marks.appendChild(m);
     return m;
   });
+  // 확대 창 안 그림은 비동기 해독(decoding=async)을 끈다 — 폰(iOS)이 확대된 크기로 다시 해독하는 동안 작은 그림을
+  // 늘려 보여 줘서, 몇 프레임마다 계단처럼 깨져 보였다(사용자 녹화). 미리 한 번 해독해 두기도 한다
+  Array.prototype.forEach.call(zscene.querySelectorAll('img'), function (e) {
+    e.decoding = 'sync';
+    if (e.decode) e.decode().catch(function () {});
+  });
   stage.appendChild(scene); stage.appendChild(zoom); stage.appendChild(lens); stage.appendChild(marks);
 
   // ── 한 순간 ───────────────────────────────────────────
