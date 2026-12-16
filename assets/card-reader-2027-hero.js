@@ -437,6 +437,8 @@
   stage.textContent = '';
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
+  var ZM = 3.7, ZS = ZM * MZ;                    // 확대 창 배율(바깥 지도 대비)과, 지도 그림 기준의 전체 배율
+  zscene.style.transformOrigin = '0 0'; zscene.style.transform = 'scale(' + ZS + ')';
   var MAP = mapSVG(), ZMAP, PROPS = cityProps(),
     SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   ZMAP = mapSVG(nearUV) + '<defs>' + SHDEF.replace('hxShd', 'hxShdZ') + '</defs><g class="g-shd" filter="url(#hxShdZ)">' +
@@ -558,14 +560,17 @@
     if (alert && sj < SHAKE) lx += Math.sin(sj / SHAKE * Math.PI * 7) * (1 - sj / SHAKE) * 9;
     stage.classList.toggle('is-alert', alert);
     var ox = LX - cx * MZ, oy = LY - cy * MZ;      // 지도 → 무대 옮김(확대 창 자리를 중심으로 MZ 배)
-    worlds.forEach(function (W) { W.style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')'; });
+    worlds[0].style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')';
     // 확대 창 자리 · 크기 · 배율은 그 요소에만 바로 쓴다. 무대(--lx 같은 변수)에 걸면 물려받는 수천 개 요소의
     // 스타일을 매 프레임 다시 계산해서, 폰에서 프레임이 끊겼다
     var lr = LOUPE * (.8 + .2 * zin), at = cq(lx) + ' ' + cq(ly);
     zoom.style.clipPath = 'circle(' + cq(lr) + ' at ' + at + ')';
-    zscene.style.transformOrigin = at;
-    // 배율은 늘 같게 둔다 — 배율을 매 프레임 바꾸면 폰(특히 iOS)이 확대 창 안을 낮은 해상도로 그려 둔 채 늘려서 깨져 보였다
-    zscene.style.transform = 'scale(3.7)';
+    // 확대 장면의 배율 · 기준점은 처음 한 번 정해 두고 다시 건드리지 않는다(아래 ZS). 기준점(확대 창 자리)을 매 프레임 바꾸면
+    // iOS 사파리가 그 층을 「움직이는 중」으로 보고 낮은 해상도로 그려 늘려 써서, 확대 창 안만 간헐적으로 픽셀처럼 깨졌다.
+    // 대신 확대 창 자리만큼의 차이를 안쪽 지도의 옮김(translate)에 접어 넣는다 — 바깥 지도의 L + 3.7 × (점 - L) 과 같은 자리
+    // (지도는 .hx-ground 안에 있어 -1000u · -600u 만큼 밀려 있다 — 그 몫은 배율 밖에서 되돌린다)
+    var zx = (lx - ZM * lx + ZM * ox) / ZS + 1000, zy = (ly - ZM * ly + ZM * oy) / ZS + 600;
+    worlds[1].style.transform = 'translate(' + cq(zx) + ',' + cq(zy) + ')';
     // 옮겨 가는 동안은 확대 장면을 걷어 렌즈 너머 바깥 지도가 비치게 — 현장 둘레 밖은 확대 장면에 담지 않아 비어 보이므로
     zoom.style.opacity = clamp((zin - .35) / .6).toFixed(3);
     lens.style.left = cq(lx - lr); lens.style.top = cq(ly - lr); lens.style.width = lens.style.height = cq(lr * 2);

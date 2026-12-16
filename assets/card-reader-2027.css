@@ -205,13 +205,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 히어로의 연장이라 제목이 없다. 위아래 여백만으로 한 덩어리를 만든다 */
 /* 적용 대상 — 왼쪽에 결론 제목, 오른쪽에 그 현장의 조건 카드 */
 .gate-band{background:var(--ice);padding:clamp(48px,6vw,84px) 0}
-.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'head card' 'else card';
-  column-gap:clamp(28px,5vw,72px);align-items:center}
-.gate-head{grid-area:head;align-self:end}
-.gate-card{grid-area:card}
-.gate-else{grid-area:else;align-self:start;margin:clamp(18px,2vw,24px) 0 0;max-width:30em;font-size:clamp(15px,1.5vw,16.5px);
-  line-height:1.65;color:var(--gray)}
-.gate-else b{font-weight:700;color:var(--cobalt)}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);align-items:center}
 .gate-card{background:#fff;border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow);
   padding:clamp(22px,2.6vw,32px) clamp(22px,2.8vw,36px)}
 .gate-tag{display:inline-block;margin:0 0 6px;padding:6px 12px;border-radius:999px;background:var(--cobalt);
@@ -229,7 +223,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   color:var(--cobalt);font-variant-numeric:tabular-nums}
 .gate-v i{font-style:normal;font-size:clamp(15px,1.5vw,18px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 @media (max-width:860px){
-  .gate{grid-template-columns:1fr;grid-template-areas:'head' 'card' 'else';row-gap:0}
+  .gate{grid-template-columns:1fr}
   .gate-card{margin-top:24px}
 }
 
