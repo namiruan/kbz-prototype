@@ -373,7 +373,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-mid{pointer-events:none}
 .cyc-sym{--d:clamp(160px,15vw,210px);pointer-events:auto;position:relative;width:var(--d);height:var(--d);cursor:grab;touch-action:pan-y}
 .cyc-sym:active{cursor:grabbing}
-.cyc-sym canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.cyc-sym canvas{position:absolute;inset:-12%;width:124%!important;height:124%!important;filter:drop-shadow(0 0 14px rgba(120,196,240,.45))}
 .cyc-sym-fb{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;transition:opacity .4s}
 .cyc-sym.is-3d .cyc-sym-fb{opacity:0}
 .cyc-steps{list-style:none;margin:0;padding:0}
