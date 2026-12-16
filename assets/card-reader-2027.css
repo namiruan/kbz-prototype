@@ -280,9 +280,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .opts input:checked + span{background:var(--cobalt);color:#fff;box-shadow:0 2px 6px rgba(0,66,153,.25)}
 .opts input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:2px}
 
-/* 사진은 카드 바깥 위로 크게 — 카드 윗변에 걸쳐 놓이고, 탭은 그 아래에서 시작한다 */
-.pk-main{--pic:clamp(240px,22vw,320px);--lift:calc(var(--pic) * .55);position:relative;margin-top:var(--lift);
-  padding:calc(var(--pic) - var(--lift) + 14px) 10px clamp(22px,2.6vw,30px);
+/* 사진은 카드 바깥 위로 크게 — 카드 윗변 위에 올라서고, 카드 안 위 여백은 좌우와 같다 */
+.pk-main{--pic:clamp(240px,22vw,320px);--lift:calc(var(--pic) + 6px);position:relative;margin-top:var(--lift);
+  padding:10px 10px clamp(22px,2.6vw,30px);
   background:#fff;border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);scroll-margin-top:calc(var(--lift) + 16px)}
 /* 진단을 마치면 바뀌는 추천 문구 */
 .h2 .pk-rec{color:var(--cobalt);font-weight:500}
