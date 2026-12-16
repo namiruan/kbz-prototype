@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 수상 띠 ──────────────────────────────────────────── */
 .award{background:var(--navy);color:#fff}
-.award p{margin:0;padding:11px 0;font-size:14px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.award p{margin-block:0;padding-block:11px;font-size:14px;font-weight:600;letter-spacing:-.02em;text-align:left}   /* 히어로 글과 같은 왼쪽 선에서 시작 */
 
 /* ── 히어로 ───────────────────────────────────────────── */
 .hero{position:relative;overflow:hidden;isolation:isolate;
