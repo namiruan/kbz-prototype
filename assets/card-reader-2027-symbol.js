@@ -104,7 +104,7 @@ async function init() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3));   // 폰(3배 화면)에서도 제 해상도로 — 2배로 그려 늘리면 윤곽이 깨져 보인다
   renderer.setClearColor(0xcfe5f8, 0);   // 가장자리 반투명 픽셀이 검정이 아니라 바탕 하늘색과 섞이게
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -142,7 +142,15 @@ async function init() {
   scene.add(key, new THREE.HemisphereLight(0xffffff, 0xc4dbf2, .7));
 
   /* 재질 — 푸른 흰색 · 옅은 하늘색 · 브랜드 파랑. 모두 코팅된 광택 클레이 */
-  const clay = (color, extra) => new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .14 }, extra));
+  // 윤곽에서 옆으로 누운 면은 법선이 화면 반대쪽으로 넘어가 까맣게 칠해진다(윤곽의 회색 · 들쭉날쭉한 선).
+  // 법선이 늘 화면 쪽을 조금은 보도록 세워 둔다 — 코팅 법선도 같이.
+  const faceViewer = (sh) => {
+    const fix = (n) => `{ vec3 vd = normalize(vViewPosition); float nv = dot(${n}, vd); if (nv < .25) ${n} = normalize(${n} + vd * (.25 - nv)); }`;
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + fix('normal'))
+      .replace('#include <clearcoat_normal_fragment_maps>', '#include <clearcoat_normal_fragment_maps>\n' + fix('clearcoatNormal'));
+  };
+  const clay = (color, extra) => { const m = new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: .34, metalness: 0, clearcoat: .7, clearcoatRoughness: .14 }, extra)); m.onBeforeCompile = faceViewer; return m; };
   const M = {
     white: clay('#F3F7FC'),
     pale: clay('#D3E6F8', { roughness: .28, clearcoat: .9, clearcoatRoughness: .1 }),
