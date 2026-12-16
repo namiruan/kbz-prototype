@@ -9,10 +9,10 @@
  * 움직임
  *   · 알갱이는 저마다 물결을 타고 흐른다(유동). 모일수록 물결이 잦아들어 심볼이 또렷해지고,
  *     풀릴수록 커다란 소용돌이로 흩어진다
- *   · 화면에 들어오면 흩어진 알갱이가 모여 심볼이 되고, 순환이 한 바퀴 돌 때마다(cyc:lap)
- *     살짝 풀렸다가 다시 모인다. 누르거나 탭해도 같다. 번잡하지 않게 알갱이는 작고 느리다
- *   · 마우스 가까이의 알갱이는 물처럼 밀려났다 돌아온다. 좌우로 끌면 돌아간다
- *   · 지금 단계(cyc:step) 쪽으로 살짝 고개를 돌린다
+ *   · 화면에 들어오면 흩어진 알갱이가 모여 심볼이 된다. 그 뒤로는 순환의 지금 단계(cyc:step)마다
+ *     그 일의 모양 — 막대그래프(출역 집계) · 종이비행기(신고 대행) · 체크한 문서(고지서 검증) — 으로
+ *     다시 모이고, 한 바퀴를 새로 돌 때(cyc:lap)마다 먼저 심볼로 돌아온다
+ *   · 마우스 가까이의 알갱이는 물처럼 밀려났다 돌아온다. 좌우로 끌면 돌아가고, 누르면 살짝 풀렸다 모인다
  * three.js 를 못 불러오면 평면 심볼(img)이 그대로 남는다. 움직임 줄이기면 모인 채 멈춘다.
  */
 const host = document.getElementById('cycSym');
@@ -92,25 +92,71 @@ async function init() {
   band(0.28, 0, 0.49, 0.075, 52 * d2r, 308 * d2r, Math.round(N * 0.38), PAL.gold, PAL.goldB);       // 노란 C
   band(-0.95, -0.02, 0.615, 0.05, -46 * d2r, 46 * d2r, N - n, PAL.white, PAL.whiteB);               // 흰 )
 
+  /* ── 단계 모양 — 2D 캔버스에 그린 아이콘을 알갱이 자리로 뽑는다 ─────────────
+     심볼이 가장 잘 읽히는 방향(FACE)에서 카메라를 정면으로 보도록 세우고, 앞뒤로 얇은 두께를 준다 */
+  const FACE = -0.6;                      // 심볼이 가장 잘 읽히는 방향 — 여기를 가운데로 흔들린다
+  const camDir = cam.position.clone().sub(new THREE.Vector3(0, 0.34, 0)).normalize()
+    .applyAxisAngle(new THREE.Vector3(0, 1, 0), -FACE);
+  const axR = new THREE.Vector3(0, 1, 0).cross(camDir).normalize(), axU = camDir.clone().cross(axR).normalize();
+  function icon(draw) {
+    const W = 200, cv = document.createElement('canvas'); cv.width = cv.height = W;
+    const g = cv.getContext('2d'); g.fillStyle = g.strokeStyle = '#fff'; g.lineCap = g.lineJoin = 'round';
+    draw(g);
+    const px = g.getImageData(0, 0, W, W).data, on = [];
+    for (let y = 0; y < W; y += 1) for (let x = 0; x < W; x += 1) if (px[(y * W + x) * 4 + 3] > 128) on.push(x, y);
+    const out = new Float32Array(N * 3), v = new THREE.Vector3();
+    for (let i = 0; i < N; i++) {
+      const j = (Math.random() * (on.length / 2) | 0) * 2;
+      const x = ((on[j] + Math.random()) / W - 0.5) * 1.35, y = (0.5 - (on[j + 1] + Math.random()) / W) * 1.35;
+      v.set(0, 0.34, 0).addScaledVector(axR, x).addScaledVector(axU, y).addScaledVector(camDir, (Math.random() - 0.5) * 0.1);
+      out.set([v.x, v.y, v.z], i * 3);
+    }
+    return out;
+  }
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  const SHAPES = [
+    tgt,                                                   // 0 김반장 심볼
+    icon((g) => {                                          // 1 출역 집계 — 막대그래프
+      rr(g, 30, 112, 34, 60, 8); g.fill(); rr(g, 83, 78, 34, 94, 8); g.fill(); rr(g, 136, 40, 34, 132, 8); g.fill();
+      rr(g, 18, 180, 164, 9, 4.5); g.fill();
+    }),
+    icon((g) => {                                          // 2 신고 대행 — 종이비행기
+      g.beginPath(); g.moveTo(18, 100); g.lineTo(184, 28); g.lineTo(128, 176); g.lineTo(98, 120); g.closePath(); g.fill();
+      g.globalCompositeOperation = 'destination-out'; g.lineWidth = 7;
+      g.beginPath(); g.moveTo(98, 120); g.lineTo(184, 28); g.stroke();
+    }),
+    icon((g) => {                                          // 3 고지서 검증 — 문서와 체크
+      g.lineWidth = 11; rr(g, 34, 16, 108, 150, 14); g.stroke();
+      g.lineWidth = 9; [52, 78, 104].forEach((y, i) => { g.beginPath(); g.moveTo(58, y); g.lineTo(i === 2 ? 98 : 118, y); g.stroke(); });
+      g.beginPath(); g.arc(138, 146, 40, 0, Math.PI * 2); g.fill();
+      g.globalCompositeOperation = 'destination-out'; g.lineWidth = 11;
+      g.beginPath(); g.moveTo(119, 147); g.lineTo(133, 161); g.lineTo(158, 132); g.stroke();
+    })
+  ];
+
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(tgt, 3));
+  const from = new THREE.BufferAttribute(tgt.slice(), 3), to = new THREE.BufferAttribute(tgt.slice(), 3);
+  geo.setAttribute('position', from);
+  geo.setAttribute('aTo', to);
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
   geo.setAttribute('aCol', new THREE.BufferAttribute(col, 3));
 
   /* ── 알갱이 재질 ───────────────────────────────── */
   const U = {
     uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.4 : 2.5) * dpr },
-    uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }
+    uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }, uMorph: { value: 1 }, uIcon: { value: 0 }
   };
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: `
-      uniform float uTime, uGather, uSize, uPush; uniform vec2 uMouse;
-      attribute vec4 aSeed; attribute vec3 aCol;
+      uniform float uTime, uGather, uSize, uPush, uMorph, uIcon; uniform vec2 uMouse;
+      attribute vec4 aSeed; attribute vec3 aCol; attribute vec3 aTo;
       varying vec3 vCol; varying float vA;
       void main() {
-        vec3 p = position;
-        float t = uTime * (.2 + aSeed.w * .15), loose = 1. - uGather;
+        // 모양 바꾸기 — 앞 모양에서 다음 모양으로, 가운데쯤에서 살짝 풀렸다 모인다
+        float m = smoothstep(0., 1., clamp(uMorph * 1.15 - aSeed.w * .15, 0., 1.));
+        vec3 p = mix(position, aTo, m);
+        float t = uTime * (.2 + aSeed.w * .15), loose = 1. - uGather + sin(3.1416 * m) * .32;
         // 물결 — 알갱이마다 다른 위상으로 흐른다. 모이면 잦아든다
         vec3 flow = vec3(
           sin(t * 1.3 + aSeed.x * 6.283 + p.y * 3.1),
@@ -131,7 +177,7 @@ async function init() {
         mv.xy += normalize(d + 1e-4) * k * .18;
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * (.7 + aSeed.w * .5) * (6.5 / -mv.z);
-        vCol = aCol;
+        vCol = mix(aCol, vec3(.78, .9, .99), uIcon * .55);   // 일 모양일 때는 하늘빛으로 고르게
         vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather);
       }`,
     fragmentShader: `
@@ -156,34 +202,49 @@ async function init() {
   new ResizeObserver(size).observe(host);
 
   /* ── 움직임 ─────────────────────────────────────── */
-  const FACE = -0.6;                      // 띠가 가장 잘 읽히는 방향 — 여기를 가운데로 흔들린다
-  const LEAN = [0.15, 0, -0.15];             // 단계별 고개 — 오른쪽(2) · 앞(3) · 왼쪽(4)
-  let lean = 0, leanT = 0, spin = 0, spinT = 0, push = 0, pushT = 0;
-  let gather = U.uGather.value, scatterUntil = 0;
+  let spin = 0, spinT = 0, push = 0, pushT = 0, icn = 0;
+  let gather = U.uGather.value, scatterUntil = 0, morph = 1, last = performance.now();
   let drag = null, t0 = performance.now(), live = false, raf = 0, seen = false;
+  // 모양 차례 — 0 심볼, 1·2·3 은 단계 2·3·4. want 를 at 이 되면 옮겨 간다
+  let cur = 0, want = 0, at = 0, step = 0;
 
-  function scatter() {                     // 한 번 풀렸다가 다시 모인다
+  function morphTo(i) {
+    if (i === cur) return;
+    from.array.set(SHAPES[cur]); to.array.set(SHAPES[i]);
+    from.needsUpdate = to.needsUpdate = true;
+    cur = i; morph = reduce ? 1 : 0;
+  }
+  function scatter() {                     // 누르면 한 번 풀렸다가 다시 모인다
     if (reduce) return;
     scatterUntil = performance.now() + 450;
   }
   function frame(now) {
-    const t = (now - t0) / 1000;
-    const goal = now < scatterUntil ? 0.55 : 1;      // 한 바퀴마다는 살짝만 풀린다
+    const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (now >= at && want !== cur) morphTo(want);
+    morph = Math.min(1, morph + dt / 1.2);
+    icn += ((cur ? 1 : 0) - icn) * 0.05;
+    const goal = now < scatterUntil ? 0.55 : 1;
     gather += (goal - gather) * (goal < gather ? 0.05 : 0.022);
-    lean += (leanT - lean) * 0.05;
     spin += (spinT - spin) * 0.06;
     push += (pushT - push) * 0.1;
-    U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push;
+    U.uTime.value = t; U.uGather.value = gather; U.uPush.value = push; U.uMorph.value = morph; U.uIcon.value = icn;
     const sway = reduce ? 0 : Math.sin(t * 0.3) * 0.16;
-    sym.rotation.y = FACE + spin + lean + sway;
+    sym.rotation.y = FACE + spin + sway;
     sym.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.015;
     renderer.render(scene, cam);
-    if (live && !reduce) raf = requestAnimationFrame(frame);
+    if ((live && !reduce) || (reduce && want !== cur)) raf = requestAnimationFrame(frame);
   }
   function kick() { if (reduce) requestAnimationFrame(frame); }
 
-  cyc.addEventListener('cyc:step', (e) => { leanT = LEAN[e.detail] || 0; kick(); });
-  cyc.addEventListener('cyc:lap', scatter);
+  // 한 바퀴를 새로 돌면 먼저 심볼로 모였다가, 잠시 뒤 그 단계 모양으로. 처음 보일 때도 심볼부터
+  cyc.addEventListener('cyc:lap', () => { want = 0; at = 0; step = 0; lapHold = performance.now() + 1700; });
+  let lapHold = 0;
+  cyc.addEventListener('cyc:step', (e) => {
+    step = e.detail;
+    const now = performance.now();
+    want = step + 1; at = Math.max(now, lapHold);
+    kick();
+  });
 
   if (!reduce) {
     cyc.addEventListener('pointermove', (e) => {
@@ -214,7 +275,9 @@ async function init() {
 
   new IntersectionObserver((es) => {
     live = es[0].isIntersecting;
-    if (live && !seen) { seen = true; t0 = performance.now(); }     // 처음 보일 때 흩어진 데서 모인다
+    if (live && !seen) {                   // 처음 보일 때 흩어진 데서 심볼로 모이고, 잠시 뒤 지금 단계 모양으로
+      seen = true; t0 = performance.now(); want = 0; morphTo(0); lapHold = t0 + 2400; want = step + 1; at = lapHold;
+    }
     cancelAnimationFrame(raf);
     if (live || reduce) raf = requestAnimationFrame(frame);
   }).observe(host);
