@@ -13,8 +13,8 @@ const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
 
-/* 바탕 — 섹션 전체에 큼직한 파란 빛 덩어리가 물속처럼 천천히 흘러 섞인다(메시 그라데이션, WebGL 셰이더 한 장).
- * 선이나 무늬 없이 색만 흐르고, 가끔 빛이 비스듬히 쓸고 지나간다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
+/* 바탕 — 섹션 전체가 맑은 물 — 큰 너울과 잔물결이 흐르고, 비스듬한 수면은 하늘을 비추며 해를 받은 곳은 반짝인다(WebGL 셰이더 한 장).
+ * 물 밑엔 옅은 빛무늬가 일렁이고, 색은 얕은 하늘빛에서 깊은 파랑으로 번진다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
  * 화면 크기의 절반 해상도로 그려 늘린다(매끈한 그라데이션이라 티가 나지 않는다). 움직임 줄이기면 멈춘 한 장면 */
 const waveSec = host && host.closest('.cyc-sec');
 if (waveSec) { try { wave(waveSec); } catch (e) { /* CSS 바탕이 남는다 */ } }
@@ -33,25 +33,41 @@ uniform vec2 uRes; uniform float uT; uniform vec2 uM;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
-float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
+float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 3; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v / .875; }
+// 흐르는 액체 면의 높이 — 결을 결로 두 번 비틀어(도메인 워핑) 천천히 소용돌이치며 흐른다
+float field(vec2 p, float t){
+  vec2 a = vec2(fbm(p + vec2(0., t)), fbm(p + vec2(5.2, -t * .8)));
+  vec2 b = vec2(fbm(p + 2.6 * a + vec2(1.7, 9.2) + t * .6), fbm(p + 2.6 * a + vec2(8.3, 2.8) - t * .5));
+  return fbm(p + 2.2 * b);
+}
+// 물결 면 — 큰 너울(field) 위에 잔물결 몇 겹이 서로 다른 쪽으로 흐른다
+float water(vec2 p, float t){
+  float h = field(p * .8, t * .6) * .9;
+  h += .05 * sin(dot(p, vec2(5.1, 2.3)) - t * 9.) + .035 * sin(dot(p, vec2(-3.7, 6.2)) - t * 7.3) + .025 * sin(dot(p, vec2(7.9, -4.4)) - t * 11.);
+  return h;
+}
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes, q = uv; q.x *= uRes.x / uRes.y;
-  float t = uT * .05;
-  // 메시 그라데이션 — 큼직한 파란 빛 덩어리 넷이 물속처럼 천천히 흘러 섞인다. 선이나 무늬는 없다
-  vec2 d = q + .18 * vec2(fbm(q * 1.4 + t), fbm(q * 1.4 - t + 7.)) + uM * .04;
-  vec3 col = vec3(.86, .92, .98);
-  vec2 c1 = vec2(.95 + .25 * sin(t * 1.3), .30 + .15 * cos(t * 1.1));
-  vec2 c2 = vec2(1.45 + .2 * cos(t * .9), .85 + .12 * sin(t * 1.4));
-  vec2 c3 = vec2(.55 + .2 * sin(t * .7 + 2.), .95 + .1 * cos(t * 1.2));
-  vec2 c4 = vec2(1.75 + .15 * sin(t * 1.1 + 1.), .20 + .15 * cos(t * .8));
-  col = mix(col, vec3(.60, .77, .94), smoothstep(.75, 0., length(d - c1)));   // 하늘
-  col = mix(col, vec3(.25, .51, .86), smoothstep(.70, 0., length(d - c2)));   // 파랑
-  col = mix(col, vec3(.78, .87, .97), smoothstep(.60, 0., length(d - c3)));   // 옅은 하늘
-  col = mix(col, vec3(.13, .36, .74), smoothstep(.55, 0., length(d - c4)));   // 짙은 파랑
-  // 빛이 천천히 비스듬히 쓸고 지나간다
-  float sweep = exp(-pow((q.x - q.y * .6) - mod(uT * .08, 3.2) + .8, 2.) * 6.);
-  col += vec3(.9, .97, 1.) * sweep * .08;
-  col += (hash(gl_FragCoord.xy + fract(uT) * 17.) - .5) * .018;             // 아주 옅은 입자(밴딩 방지)
+  float t = uT * .09;
+  vec2 p = q * .9 + uM * .04;
+  float h = water(p, t);
+  float e = .004;
+  vec2 g = vec2(water(p + vec2(e, 0.), t) - h, water(p + vec2(0., e), t) - h) / e;
+  vec3 n = normalize(vec3(-g * .12, 1.));
+  // 물 색 — 맑은 하늘빛에서 깊은 파랑으로. 굴절된 듯 바닥 색이 기울기만큼 밀린다
+  vec2 rp = q + n.xy * .25;
+  float depth = smoothstep(-.2, 1.2, rp.x * .7 + (1. - rp.y) * .3 + field(rp * .6, t * .3) * .5);
+  vec3 col = mix(vec3(.80, .91, .99), vec3(.30, .58, .91), depth);
+  // 물 밑 빛무늬 — 수면이 모은 빛이 바닥에 일렁인다(아주 옅게)
+  float cs = pow(clamp(1. - abs(sin((rp.x * 9. + sin(rp.y * 7. + t * 4.)) ) * sin((rp.y * 8. + sin(rp.x * 6. - t * 3.)))) , 0., 1.), 10.);
+  col += vec3(.85, .96, 1.) * cs * .12;
+  // 수면 — 비스듬한 곳일수록 하늘을 비추고(프레넬), 해를 받은 곳은 반짝인다
+  float fres = pow(1. - clamp(n.z, 0., 1.), 2.) * 18.;
+  col = mix(col, vec3(.93, .97, 1.), clamp(fres, 0., .5));
+  vec3 L = normalize(vec3(-.45, .55, .7));
+  float spec = pow(clamp(dot(reflect(-L, n), vec3(0., 0., 1.)), 0., 1.), 140.);
+  col += vec3(1.) * spec * .9;
+  col += (hash(gl_FragCoord.xy + fract(uT) * 17.) - .5) * .014;             // 아주 옅은 입자(밴딩 방지)
   // 왼쪽(글 자리)은 옅게
   float side = smoothstep(.0, .8, uv.x);
   col = mix(vec3(.91, .95, .99), col, .3 + .7 * side);
