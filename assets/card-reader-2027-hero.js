@@ -260,12 +260,14 @@
     // 칸 좌표 상자 기준: v0 쪽 모서리(왼쪽 앞) t∈[0,.5], u1 쪽 모서리(오른쪽 앞) t∈[.5,1]
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + lit + '"/><stop offset=".47" stop-color="' + lit + '"/><stop offset=".53" stop-color="' + shade + '"/><stop offset="1" stop-color="' + shade + '"/></linearGradient>';
   }
-  function mapSVG() {
+  function mapSVG(keep) {                     // keep(u, v): 그 자리 블록 · 횡단보도를 넣을지(확대 창은 현장 둘레만)
+    keep = keep || function () { return true; };
     var h = '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
     var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', top = '', zebra = '';
     for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
       var u0 = eu[i][0] + HALF[eu[i][1]], u1 = eu[i + 1][0] - HALF[eu[i + 1][1]];
       var v0 = ev[j][0] + HALF[ev[j][1]], v1 = ev[j + 1][0] - HALF[ev[j + 1][1]];
+      if (!keep((u0 + u1) / 2, (v0 + v1) / 2)) continue;
       walk += rr('', u0, v0, u1, v1, .1);
       top += rr('', u0 + .06, v0 + .06, u1 - .06, v1 - .06, .08);
     }
@@ -273,6 +275,7 @@
     eu.forEach(function (a) { ev.forEach(function (b) {
       if (a[1] !== 'main' || b[1] !== 'main') return;
       var U = a[0], V = b[0], hu = HALF.main, n, q;
+      if (!keep(U, V)) return;
       for (n = 0; n < 5; n++) {
         q = -hu + .012 + n * (2 * hu - .02) / 5;
         zebra += rr('', U + q, V + hu + .03, U + q + .018, V + hu + .1, 0) + rr('', U + q, V - hu - .1, U + q + .018, V - hu - .03, 0);
@@ -315,6 +318,11 @@
     return [Math.min.apply(0, xs) - 720, Math.max.apply(0, xs) + 580, Math.min.apply(0, ys) - 1060, Math.max.apply(0, ys) + 640];
   })();
   function seen(u, v) { var p = iso(u, v); return p[0] > VIEW[0] && p[0] < VIEW[1] && p[1] > VIEW[2] && p[1] < VIEW[3]; }
+  function nearUV(u, v) {                      // 칸 좌표 (u, v) 가 어느 현장 가까이인지 — 확대 창 지도 바닥용
+    var p = iso(u, v);
+    for (var i = 0; i < N; i++) if (Math.abs(p[0] - SITES[i].term[0]) < 420 && Math.abs(p[1] - SITES[i].term[1]) < 380) return true;
+    return false;
+  }
   function nearTerm(sp) {
     for (var i = 0; i < N; i++) if (Math.abs(sp.x + sp.w / 2 - SITES[i].term[0]) < 260 && Math.abs(sp.base - SITES[i].term[1]) < 300) return true;
     return false;
@@ -430,11 +438,16 @@
   stage.textContent = '';
   var scene = div('hx-scene'), zoom = div('hx-zoom'), zscene = div('hx-scene'), marks = div('hx-marks'), lens = div('hx-loupe');
   zoom.appendChild(zscene);
-  var MAP = mapSVG(), PROPS = cityProps(),
+  var MAP = mapSVG(), ZMAP, PROPS = cityProps(),
     SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
+  ZMAP = mapSVG(nearUV) + '<defs>' + SHDEF.replace('hxShd', 'hxShdZ') + '</defs><g class="g-shd" filter="url(#hxShdZ)">' +
+    PROPS.filter(nearTerm).map(function (pr) { return pr.shd; }).join('') + '</g>';
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
-    world.appendChild(mapImg(MAP + SHMAP));
+    // 바깥 지도는 한 장 그림으로. 확대 창은 3.7배라 같은 그림이면 폰(iOS)이 감당 못 할 만큼 커져 비거나 깨졌다 —
+    // 현장 둘레 바닥만 담은 벡터(SVG)로 넣어 보이는 자리만 그리게 한다
+    if (layer === scene) world.appendChild(mapImg(MAP + SHMAP));
+    else world.appendChild(svgEl('g-map', ZMAP));
     PROPS.forEach(function (pr) {
       var C = CITY[pr.id], s = pr;
       if (layer === zscene && !nearTerm(s)) return;   // 확대 창에는 현장 둘레만 보인다
@@ -548,6 +561,8 @@
     zscene.style.transformOrigin = at;
     // 배율은 늘 같게 둔다 — 배율을 매 프레임 바꾸면 폰(특히 iOS)이 확대 창 안을 낮은 해상도로 그려 둔 채 늘려서 깨져 보였다
     zscene.style.transform = 'scale(3.7)';
+    // 옮겨 가는 동안은 확대 장면을 걷어 렌즈 너머 바깥 지도가 비치게 — 현장 둘레 밖은 확대 장면에 담지 않아 비어 보이므로
+    zoom.style.opacity = clamp((zin - .35) / .6).toFixed(3);
     lens.style.left = cq(lx - lr); lens.style.top = cq(ly - lr); lens.style.width = lens.style.height = cq(lr * 2);
 
     ROUTES.forEach(function (R, ri) {
