@@ -303,11 +303,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .dv{display:none;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2vw,24px);align-items:stretch;
   padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,24px) 0}
 .pk-main[data-view="W400"] .dv[data-id="W400"],.pk-main[data-view="T900"] .dv[data-id="T900"],.pk-main[data-view="M400"] .dv[data-id="M400"]{display:grid}
-.dv-pic{position:absolute;left:0;right:0;top:calc(var(--lift) * -1);height:var(--pic);display:flex;align-items:flex-end;justify-content:center;pointer-events:none;
-  filter:drop-shadow(0 18px 22px rgba(7,53,122,.22))}
-/* 그림자는 사진이 아니라 바깥 칸에 건다 — 사진은 object-fit 으로 좌우를 잘라 쓰는데,
-   iOS 사파리는 그런 사진에 건 그림자를 사진 상자 안에서 잘라 네모로 끊어 보인다 */
-.dv-pic img{height:100%;width:auto;max-width:80%}
+.dv-pic{position:absolute;left:0;right:0;top:calc(var(--lift) * -1);height:var(--pic);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+/* 그림자는 필터가 아니라 발밑의 흐린 타원으로 — iOS 사파리는 사진(또는 그 칸)에 건 drop-shadow 를
+   사진 상자 모양 네모로 잘라 그린다. 사진도 잘라 쓰지 않고(object-fit:cover 해제) 정사각형 원본을 통째로 담는다 */
+.dv-pic::before{content:"";position:absolute;left:50%;bottom:-6px;width:min(62%,300px);height:22px;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(7,53,122,.32),rgba(7,53,122,0))}
+.dv-pic img{position:relative;height:100%;width:auto;max-width:90%;aspect-ratio:1;object-fit:contain}
 /* 탭을 바꾸면 새 단말기가 위에서 내려와 카드 윗변에 내려앉는다(보이기 시작할 때마다 다시 돈다).
    추천이 나오면 한 번 더 통 튄다 — 스크립트가 .is-pick 을 잠깐 붙인다 */
 .dv-pic img{animation:pk-land .5s cubic-bezier(.3,.7,.4,1) both}
