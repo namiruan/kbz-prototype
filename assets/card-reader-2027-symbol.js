@@ -1,7 +1,7 @@
 /* 순환 섹션 오른쪽 — 히어로 지도와 같은 분위기의 단계 오브젝트
  *
  * 히어로 부품처럼: 흰색 · 옅은 하늘색 새틴 클레이, 강조만 파랑. 위에서 내려다보는 아이소메트릭(직교 카메라),
- * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 밝은 하늘빛 바탕 위에 놓인다.
+ * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 하늘빛 물결이 흐르는 바탕(아래 wave) 위에 놓인다.
  *   출역 집계: 흰 받침 위 파란 막대 셋이 차례로 차오른다
  *   신고 대행: 파란 종이비행기가 둥실 날고, 흰 바람 줄이 뒤로 스친다
  *   고지서 검증: 유리 서류에 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다
@@ -12,6 +12,82 @@
 const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
+
+/* 바탕 — 섹션 전체에 하늘빛 물결이 천천히 흐른다(WebGL 셰이더 한 장, three.js 와 따로).
+ * 겹친 물결이 서로 밀어 비단처럼 휘어진 결을 만든다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
+ * 화면 크기의 절반 해상도로 그려 늘린다(매끈한 그라데이션이라 티가 나지 않는다). 움직임 줄이기면 멈춘 한 장면 */
+const waveSec = host && host.closest('.cyc-sec');
+if (waveSec) { try { wave(waveSec); } catch (e) { /* CSS 바탕이 남는다 */ } }
+function wave(sec) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.createElement('canvas');
+  cv.className = 'cyc-wave'; cv.setAttribute('aria-hidden', 'true');
+  const gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
+  if (!gl) return;
+  const sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'));
+  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `
+precision mediump float;
+uniform vec2 uRes; uniform float uT; uniform vec2 uM;
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes, q = uv; q.x *= uRes.x / uRes.y;
+  float t = uT * .06;
+  // 물결을 물결로 민다 — 겹친 사인 결이 서로를 휘게 해 비단처럼 흐른다
+  vec2 w = q;
+  for (int i = 1; i < 5; i++) {
+    float k = float(i);
+    w.x += .32 / k * sin(k * 2.1 * w.y + t * (1.3 + k * .4) + k * 1.7 + uM.x * .6);
+    w.y += .26 / k * cos(k * 1.7 * w.x - t * (1.1 + k * .3) + k * .9 + uM.y * .6);
+  }
+  float band = .5 + .5 * sin(w.x * 2.4 + w.y * 1.3);
+  float fine = .5 + .5 * sin(w.x * 6.1 - w.y * 3.7 + t * 2.);
+  vec3 base = vec3(.953, .976, .992);           // #F3F9FD
+  vec3 sky = vec3(.827, .910, .973);            // #D3E8F8
+  vec3 deep = vec3(.725, .843, .953);           // #B9D7F3
+  vec3 col = mix(base, sky, smoothstep(.2, .95, band));
+  col = mix(col, deep, smoothstep(.72, 1., band) * .55);
+  col += vec3(1.) * smoothstep(.86, 1., fine) * .25 * band;   // 결 위의 은은한 빛
+  // 왼쪽(글 자리)과 위쪽은 옅게, 오른쪽 오브젝트 쪽은 진하게
+  float side = smoothstep(.05, .75, uv.x) * (.55 + .45 * smoothstep(1., .25, uv.y));
+  col = mix(base * 1.01, col, .25 + .75 * side);
+  gl_FragColor = vec4(min(col, vec3(1.)), 1.);
+}`));
+  gl.bindAttribLocation(p, 0, 'a');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return;
+  gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(p, 'uRes'), uT = gl.getUniformLocation(p, 'uT'), uM = gl.getUniformLocation(p, 'uM');
+  sec.prepend(cv);
+  const t0 = performance.now();
+  let live = false, raf = 0, mx = 0, my = 0, mxT = 0, myT = 0;
+  function draw(now) {
+    mx += (mxT - mx) * .03; my += (myT - my) * .03;
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(uRes, cv.width, cv.height);
+    gl.uniform1f(uT, reduce ? 20 : (now - t0) / 1000 + 20);
+    gl.uniform2f(uM, mx, my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function frame(now) { draw(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
+  function size() {
+    cv.width = Math.max(2, Math.round(sec.clientWidth / 2)); cv.height = Math.max(2, Math.round(sec.clientHeight / 2));
+    draw(performance.now());
+  }
+  if (!reduce) sec.addEventListener('pointermove', (e) => {           // 마우스 쪽으로 물결이 살짝 밀린다
+    const r = sec.getBoundingClientRect();
+    mxT = (e.clientX - r.left) / r.width - .5; myT = (e.clientY - r.top) / r.height - .5;
+  });
+  new IntersectionObserver((es) => {
+    live = es[0].isIntersecting; cancelAnimationFrame(raf);
+    if (live && !reduce) raf = requestAnimationFrame(frame);
+  }).observe(sec);
+  size();
+  new ResizeObserver(size).observe(sec);
+}
 
 async function init() {
   const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
