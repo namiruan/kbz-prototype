@@ -408,20 +408,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* ── 숫자 띠 ─────────────────────────────────────────── */
 
 /* ── 하단 연락처 띠 — 대표전화를 가장 크게 ──────────── */
-.foot{background:var(--navy);color:#fff;padding:clamp(40px,5vw,62px) 0}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(22px,4vw,48px);align-items:center}
-.tel{display:inline-flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff}
-.tel b{font-size:clamp(38px,5.4vw,66px);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.tel:hover b{text-decoration:underline}
-.tel span{font-size:15px;font-weight:600;color:var(--sky-200)}
 .foot-tag{margin:16px 0 0;font-size:15.5px;font-weight:500;color:rgba(255,255,255,.82)}
 .foot-tag b{font-weight:800;color:#fff}
 .foot-url{margin:5px 0 0;font-size:15px;color:rgba(255,255,255,.7)}
-.foot .cta-row{margin-top:0}
 
 /* ── 좁은 폭 ──────────────────────────────────────────── */
 @media (max-width:980px){
-  .foot-grid,.fine{grid-template-columns:1fr}
+  .fine{grid-template-columns:1fr}
 }
 @media (max-width:860px){
   /* 글이 위, 점검 장면이 아래다. 장면 몫으로 아래를 비워 둔다 */
@@ -507,8 +500,23 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .qa-i p{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--gray)}
 
 /* ── 엔딩 ─────────────────────────────────────────────── */
-.end{text-align:center}
-.end .body{margin-left:auto;margin-right:auto;max-width:34em}
-.end .cta-row{justify-content:center;margin-top:clamp(24px,3vw,32px)}
-.end-note{margin:clamp(20px,2.4vw,28px) 0 0;font-size:16px;color:var(--gray)}
-.end-note a{color:var(--cobalt);font-weight:700}
+/* 마무리 — 왼쪽 글과 견적받기, 오른쪽 큰 전화번호 카드(누르면 전화), 맨 아래 회사 한 줄 */
+.call-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,5vw,72px);align-items:center}
+.call .body{color:rgba(255,255,255,.82)}
+.call .cta-row{margin-top:clamp(24px,3vw,32px)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:var(--ice)}
+.call-card{display:flex;flex-direction:column;gap:10px;padding:clamp(26px,3.2vw,38px);border-radius:24px;text-decoration:none;color:#fff;
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);
+  transition:background .25s,transform .25s}
+.call-card:hover{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.08));transform:translateY(-2px)}
+.call-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.call-k{font-size:16px;font-weight:700;color:var(--sky-200)}
+.call-n{white-space:nowrap;font-size:clamp(42px,4.4vw,60px);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.call-go{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:16px;font-weight:700}
+.call-go::after{content:"→";transition:transform .25s}
+.call-card:hover .call-go::after{transform:translateX(4px)}
+.call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.call-foot p{margin:0}
+@media (max-width:860px){.call-grid{grid-template-columns:1fr}}
