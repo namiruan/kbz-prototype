@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=133">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=134">
 </head>
 <body>
 
@@ -210,14 +210,7 @@
 </section>
 
 <!-- ===== 마무리 — 전화 상담(엔딩과 하단 연락처를 하나로) ===== -->
-<footer class="on-navy call">
-  <!-- 커피쿠폰 이벤트 — 섹션 맨 위를 가로로 흐르는 띠. 같은 문구를 이어 붙여 끊김 없이 돈다 -->
-  <div class="mq" role="note" aria-label="단말기 임대 계약 시 커피쿠폰 증정 이벤트 진행 중">
-    <div class="mq-track" aria-hidden="true">
-      <div class="mq-run"><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></div>
-      <div class="mq-run"><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span class="mq-i">단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></div>
-    </div>
-  </div>
+<footer class="on-navy call" id="call">
   <div class="sec call-body">
     <div class="wrap">
       <div class="call-grid">
@@ -239,6 +232,17 @@
   </div>
 </footer>
 
+<!-- 커피쿠폰 이벤트 — 화면 오른쪽 아래에 떠 있는 작은 알약. 안에서 문구가 흐르고, 누르면 전화 상담 섹션으로 간다. ×로 닫는다 -->
+<div class="evf" id="evFloat">
+  <a class="evf-a" href="#call" aria-label="단말기 임대 계약 시 커피쿠폰 증정 이벤트 진행 중 — 전화 상담 보기">
+    <span class="evf-ic" aria-hidden="true"></span>
+    <span class="evf-mq" aria-hidden="true"><span class="evf-tr"><span>단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span><span>단말기 임대 계약 시 <b>‘커피쿠폰’ 증정</b> 이벤트 진행 중!</span></span></span>
+  </a>
+  <button type="button" class="evf-x" id="evFloatX" aria-label="이벤트 안내 닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+  </button>
+</div>
+
 <!-- 견적신청 모달 — 넓은 화면에서만 견적받기 링크를 여기에 띄운다. 링크 href 는 그대로라 스크립트가 없거나 좁은 화면이면 견적 화면으로 이동한다 -->
 <dialog class="qm" id="quoteModal" aria-label="전자카드 단말기 견적신청">
   <button type="button" class="qm-x" id="quoteModalClose" aria-label="닫기">
@@ -249,7 +253,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=39" defer></script>
+<script src="assets/card-reader-2027.js?v=40" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=57" defer></script>
 <script type="module" src="assets/card-reader-2027-symbol.js?v=48"></script>
 </body>

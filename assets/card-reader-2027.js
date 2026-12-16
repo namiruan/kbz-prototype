@@ -221,4 +221,15 @@
       } catch (err) {}
     });
   })();
+
+  /* 커피쿠폰 이벤트 알약 — ×로 닫으면 이번 방문 동안은 다시 띄우지 않는다 */
+  (function () {
+    var ev = document.getElementById('evFloat'), x = document.getElementById('evFloatX');
+    if (!ev || !x) return;
+    try { if (sessionStorage.getItem('evFloatOff')) ev.classList.add('is-off'); } catch (e) {}
+    x.addEventListener('click', function () {
+      ev.classList.add('is-off');
+      try { sessionStorage.setItem('evFloatOff', '1'); } catch (e) {}
+    });
+  })();
 })();
