@@ -87,9 +87,7 @@
   if (cyc) {
     var cst = cyc.querySelectorAll('.cyc-st'), N = cst.length;
     var tapEl = document.querySelector('.cyc-in');
-    var midT = cyc.querySelector('.cyc-mid-t'), midD = cyc.querySelector('.cyc-mid-d'), tag = cyc.querySelector('.cyc-tag');
-    var base = { t: midT.textContent, d: midD.textContent, g: tag.textContent };
-    var narrow = window.matchMedia('(max-width:900px)');
+    var chk = cyc.querySelectorAll('.cyc-chk li');
     var k = 0, timer = null, hold = 0;
     // 점은 비스듬히 누운 원판의 타원 트랙을 따라간다(SVG 좌표: 중심 200,140 · 반지름 170×90).
     // 각도는 위에서 시계 방향, 단계 n 은 60° + 120°·n 에 있다. 옮길 때만 프레임을 돌린다
@@ -125,12 +123,11 @@
         li.classList.toggle('is-on', i === n);
         li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
       });
-      cyc.querySelector('.cyc-mid').classList.toggle('is-step', narrow.matches);
-      if (narrow.matches) {
-        midT.textContent = cst[n].querySelector('.cyc-t').textContent;
-        midD.textContent = cst[n].querySelector('.cyc-d').textContent;
-        tag.textContent = cst[n].querySelector('.cyc-f').textContent;
-      } else { midT.textContent = base.t; midD.textContent = base.d; tag.textContent = base.g; }
+      // 이번 달 체크리스트 — 지금 단계까지 체크, 새 바퀴(n = 0)면 처음부터 다시
+      Array.prototype.forEach.call(chk, function (li, i) {
+        li.classList.toggle('is-done', i <= n);
+        li.classList.toggle('is-now', i === n);
+      });
     }
     function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) tap(); paint(); }
     function play() { if (!timer && !reduce) { timer = setInterval(tick, 2600); tap(); } }
@@ -143,7 +140,6 @@
     });
     cyc.addEventListener('mouseenter', function () { hold = Date.now() + 1e9; });
     cyc.addEventListener('mouseleave', function () { hold = Date.now() + 1200; });
-    if (narrow.addEventListener) narrow.addEventListener('change', paint);
     paint();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
