@@ -338,91 +338,75 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
    1단계(근로자)는 원 밖 위에 따로 서고, 흐르는 점선을 타고 원 꼭대기로 들어간다.
    원에는 김반장 몫 세 단계가 120° 간격으로 놓이고, 하늘색 점이 시계 방향으로 돌며 지금 단계를 짚는다.
    --k 는 스크립트가 계속 올리는 단계 수라 마지막 다음에도 뒤로 감기지 않고 앞으로 돈다 */
-.cyc-head{text-align:center}
-.cyc-head .h2{margin-inline:auto}
-.cyc-flow{display:flex;flex-direction:column;align-items:center;margin-top:clamp(36px,4.4vw,56px)}
-.cyc-in{display:flex;flex-direction:column;align-items:center;text-align:center}
-.cyc-in-n{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff}
-.cyc-in-n svg{width:26px;height:26px}
-/* 한 바퀴를 시작할 때마다 카드가 한 번 찍힌다 — 물결이 퍼진다 */
+/* 바탕 — 오른쪽 심볼 뒤로 빛이 고인다 */
+.cyc-sec{background:radial-gradient(60% 70% at 74% 42%,rgba(64,150,230,.32),transparent 70%),linear-gradient(180deg,#05285F,var(--navy) 60%)}
+.cyc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px)}
+
+/* 왼쪽 — 단계 목록. 1단계(근로자)에서 선을 타고 내려와 김반장의 세 일로 이어진다 */
+.cyc-list{margin-top:clamp(28px,3.4vw,44px)}
+.cyc-in,.cyc-rb{display:flex;align-items:flex-start;gap:16px;text-align:left}
+.cyc-in-n,.cyc-rn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.55);color:#fff;font-size:15px;font-weight:800;transition:background .35s,border-color .35s,color .35s,box-shadow .35s}
+.cyc-in-n svg{width:22px;height:22px}
 .cyc-in-n::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none}
 .cyc-in.is-tap .cyc-in-n{animation:cyc-press .45s ease-out}
 .cyc-in.is-tap .cyc-in-n::after{animation:cyc-ripple .9s ease-out}
 @keyframes cyc-press{40%{transform:scale(.88);background:rgba(255,255,255,.18)}}
 @keyframes cyc-ripple{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
-.cyc-in .cyc-f{margin-top:12px}
-.cyc-in-t{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:clamp(17px,1.8vw,20px);font-weight:800;letter-spacing:-.035em}
-.cyc-in-k{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.6);font-size:12px;font-weight:800}
-.cyc-in-d{margin:4px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
-/* 기록이 흘러 내려가는 점선 */
-.cyc-feed{position:relative;z-index:1;width:2px;height:clamp(36px,4vw,52px);margin:12px 0 -2px;
-  background:repeating-linear-gradient(180deg,#fff 0 5px,transparent 5px 11px) 0 0/2px 11px;opacity:.75;animation:cyc-flow .7s linear infinite}
-@keyframes cyc-flow{to{background-position:0 11px}}
-/* 원은 비스듬히 누운 원판 — 지름 대비 높이 3:4. 점선이 판 뒤쪽 트랙에 닿게 위로 당긴다 */
-.cyc{--ring:clamp(340px,40vw,560px);position:relative;width:var(--ring);height:calc(var(--ring) * .75);margin-top:calc(var(--ring) * -.125)}
+.cyc-rx{display:flex;flex-direction:column;gap:4px;padding-top:2px}
+.cyc-rt{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:clamp(17px,1.6vw,19px);font-weight:800;letter-spacing:-.035em}
+.cyc-rd{font-size:14px;line-height:1.55;color:rgba(255,255,255,.7)}
+.cyc-f{padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.cyc-f.is-me{border:1px solid rgba(255,255,255,.55);color:#fff}
+.cyc-f.is-kb{background:var(--sky-200);color:var(--navy)}
+.cyc-f.is-pr{background:#fff;color:var(--navy)}
+.cyc-feed{display:block;width:2px;height:28px;margin:8px 0 8px 21px;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.8) 0 4px,transparent 4px 9px) 0 0/2px 9px;animation:cyc-flow .7s linear infinite}
+@keyframes cyc-flow{to{background-position:0 9px}}
+.cyc-rows{list-style:none;margin:0;padding:6px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(146,193,225,.18)}
+.cyc-rb{width:100%;padding:12px 10px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;cursor:pointer;transition:background .35s}
+.cyc-rb:hover{background:rgba(255,255,255,.05)}
+.cyc-rb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cyc-row .cyc-rx{opacity:.6;transition:opacity .35s}
+.cyc-row.is-on .cyc-rb{background:rgba(146,193,225,.12)}
+.cyc-row.is-on .cyc-rx{opacity:1}
+.cyc-row.is-on .cyc-rn{background:var(--sky-200);border-color:var(--sky-200);color:var(--navy);box-shadow:0 0 18px rgba(146,193,225,.6)}
+.cyc-row.is-pr .cyc-rn{border-color:#fff}
+.cyc-row.is-pr.is-on .cyc-rn{background:#fff;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.55)}
+
+/* 오른쪽 — 빛 알갱이 심볼과 그 둘레를 도는 궤도 */
+.cyc-stage{display:flex;justify-content:center}
+.cyc{--ring:min(100%,560px);position:relative;width:var(--ring);aspect-ratio:4/3}
 .cyc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cyc-track{fill:none;stroke:rgba(146,193,225,.22);stroke-width:2;stroke-dasharray:4 7}
+.cyc-track{fill:none;stroke:rgba(146,193,225,.35);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 6}
 .cyc-seg{fill:none;stroke-linecap:round}
-.cyc-seg.is-kb{stroke:var(--sky-200);stroke-width:3}
-.cyc-seg.is-pr{stroke:#fff;stroke-width:5}
-.cyc-tail{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.7}
-.cyc-dot{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
-.cyc-mid{position:absolute;inset:20% 20% 26.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.cyc-tag{padding:4px 12px;border-radius:999px;background:rgba(146,193,225,.16);color:var(--sky-200);font-size:13px;font-weight:800}
-/* 가운데 김반장 심볼 — three.js 로 세운 3D. 불러오기 전과 실패했을 때는 평면 심볼(img)이 그 자리를 지킨다 */
-.cyc-mid{pointer-events:none}
-.cyc-sym{--d:clamp(160px,15vw,210px);pointer-events:auto;position:relative;width:var(--d);height:var(--d);cursor:grab;touch-action:pan-y}
+.cyc-seg.is-kb{stroke:rgba(146,193,225,.7);stroke-width:1.5}
+.cyc-seg.is-pr{stroke:rgba(255,255,255,.75);stroke-width:2}
+.cyc-tail{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.65}
+.cyc-dot{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.95))}
+.cyc-mid{position:absolute;inset:20% 20% 26.6%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cyc-sym{--d:clamp(220px,24vw,320px);pointer-events:auto;position:relative;flex:none;width:var(--d);height:var(--d);cursor:grab;touch-action:pan-y}
 .cyc-sym:active{cursor:grabbing}
-.cyc-sym canvas{position:absolute;inset:-12%;width:124%!important;height:124%!important;filter:drop-shadow(0 0 14px rgba(120,196,240,.45))}
-.cyc-sym-fb{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;transition:opacity .4s}
+.cyc-sym canvas{position:absolute;inset:-12%;width:124%!important;height:124%!important}
+.cyc-sym-fb{position:absolute;inset:18%;width:64%;height:64%;object-fit:contain;transition:opacity .4s}
 .cyc-sym.is-3d .cyc-sym-fb{opacity:0}
 .cyc-steps{list-style:none;margin:0;padding:0}
 .cyc-st{position:absolute;width:0;height:0}
 .cyc-st[data-k="0"]{left:86.8%;top:31.7%}
 .cyc-st[data-k="1"]{left:50%;top:76.7%}
 .cyc-st[data-k="2"]{left:13.2%;top:31.7%}
-.cyc-b{position:absolute;left:-23px;top:-23px;display:flex;align-items:flex-start;gap:28px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.cyc-st[data-k="2"] .cyc-b{left:auto;right:-23px;flex-direction:row-reverse;text-align:right}
-.cyc-st[data-k="1"] .cyc-b{left:50%;translate:-50% 0;flex-direction:column;align-items:center;gap:10px;text-align:center}
-/* 단계 배지 — 평평한 원. 원근감은 크기로만 낸다(뒤쪽 둘은 작고 옅게, 앞쪽은 크게).
-   지금 단계는 살짝 떠오르고 바닥에 옅은 타원 그림자가 남는다 */
-.cyc-n{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(146,193,225,.6);background:var(--navy);
-  color:var(--sky-200);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;
-  transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s,border-color .3s}
-.cyc-n::after{content:"";position:absolute;left:18%;right:18%;bottom:-10px;height:5px;border-radius:50%;background:rgba(0,10,30,.5);opacity:0;transition:opacity .3s,transform .35s}
-.cyc-st[data-k="0"] .cyc-n,.cyc-st[data-k="2"] .cyc-n{scale:.86}
-.cyc-st[data-k="1"] .cyc-n{scale:1.14}
-.cyc-tx{display:flex;flex-direction:column;width:clamp(170px,17vw,220px);padding-top:1px;opacity:.55;transition:opacity .3s}
-.cyc-st[data-k="1"] .cyc-tx{align-items:center}
-.cyc-f{align-self:flex-start;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800}
-.cyc-st[data-k="2"] .cyc-f{align-self:flex-end}
-.cyc-st[data-k="1"] .cyc-f,.cyc-in .cyc-f{align-self:center}
-/* 누가 하는 일인지 — 근로자는 빈 테, 김반장은 하늘색, 프리미엄은 흰색→하늘색으로 빛난다 */
-.cyc-f.is-me{border:1px solid rgba(255,255,255,.6);color:#fff}
-.cyc-f.is-kb{background:var(--sky-200);color:var(--navy)}
-.cyc-f.is-pr{background:#fff;color:var(--navy)}
-.cyc-t{margin-top:6px;font-size:clamp(17px,1.8vw,20px);font-weight:800;letter-spacing:-.035em}
-.cyc-d{margin-top:4px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.75)}
-.cyc-b:hover .cyc-tx{opacity:.85}
-.cyc-b:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}
-.cyc-st.is-on .cyc-n{transform:translateY(-6px);background:var(--sky-200);border-color:var(--sky-200);color:var(--navy)}
-.cyc-st.is-on .cyc-n::after{transform:translateY(6px);opacity:1}
-.cyc-st.is-on .cyc-tx{opacity:1}
-.cyc-st.is-pr .cyc-n{border-color:#fff;color:#fff}
-.cyc-st.is-pr.is-on .cyc-n{background:#fff;border-color:#fff;color:var(--navy)}
-/* 원 아래 범례 — 아래 단계 글과 겹치지 않게 띄운다 */
-.cyc-key{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:clamp(96px,9vw,120px) 0 0;padding:0}
-.cyc-key li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.85)}
-.cyc-key li::before{content:"";width:22px;height:0;border-radius:4px}
-.cyc-key .is-me::before{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
-.cyc-key .is-kb::before{border-top:3px solid var(--sky-200)}
-.cyc-key .is-pr::before{border-top:5px solid #fff}
-/* 좁은 폭 — 원 옆 · 아래 글은 숨기고, 가운데가 지금 단계를 보여 준다(스크립트가 바꿔 쓴다) */
+.cyc-n{position:absolute;left:-15px;top:-15px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--navy);border:1.5px solid rgba(146,193,225,.7);color:var(--sky-200);font-size:12px;font-weight:800;transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+.cyc-st.is-pr .cyc-n{border-color:rgba(255,255,255,.8);color:#fff}
+.cyc-st.is-on .cyc-n{transform:scale(1.18);background:var(--sky-200);border-color:var(--sky-200);color:var(--navy);box-shadow:0 0 16px rgba(146,193,225,.75)}
+.cyc-st.is-pr.is-on .cyc-n{background:#fff;border-color:#fff;box-shadow:0 0 16px rgba(255,255,255,.7)}
+
 @media (max-width:900px){
-  .cyc{--ring:min(360px,92vw)}
-  .cyc-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .cyc-sym{--d:112px}
-  .cyc-key{margin-top:36px}
+  .cyc-grid{grid-template-columns:1fr}
+  .cyc-stage{order:-1;margin:-8px 0 -12px}
+  .cyc{--ring:min(400px,100%)}
+  .cyc-sym{--d:min(52vw,200px)}
+  .cyc-copy{text-align:left}
 }
 
 /* ── 숫자 띠 ─────────────────────────────────────────── */
@@ -493,7 +477,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   html{scroll-behavior:auto}
   .btn,.opts span,.pk-tab{transition:none}
   .pk-tab::after,.dv-pic img,.pk-main.is-pick .dv-pic img{animation:none}
-  .cyc-n,.cyc-n::after,.cyc-tx{transition:none}
+  .cyc-n,.cyc-rn,.cyc-rb,.cyc-row .cyc-rx{transition:none}
   .cyc-feed,.cyc-in.is-tap .cyc-in-n,.cyc-in.is-tap .cyc-in-n::after{animation:none}
 }
 

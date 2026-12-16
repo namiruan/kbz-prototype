@@ -99,7 +99,7 @@ async function init() {
 
   /* ── 알갱이 재질 ───────────────────────────────── */
   const U = {
-    uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.2 : 2.0) * dpr },
+    uTime: { value: 0 }, uGather: { value: reduce ? 1 : 0 }, uSize: { value: (small ? 2.4 : 2.5) * dpr },
     uMouse: { value: new THREE.Vector2(9, 9) }, uPush: { value: 0 }
   };
   const mat = new THREE.ShaderMaterial({
@@ -132,7 +132,7 @@ async function init() {
         gl_Position = projectionMatrix * mv;
         gl_PointSize = uSize * (.7 + aSeed.w * .5) * (6.5 / -mv.z);
         vCol = aCol;
-        vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather) * .85;
+        vA = (.8 + .2 * sin(uTime * .8 + aSeed.x * 40.)) * (.45 + .55 * uGather);
       }`,
     fragmentShader: `
       varying vec3 vCol; varying float vA;

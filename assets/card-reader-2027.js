@@ -86,6 +86,7 @@
   var cyc = document.getElementById('cycle');
   if (cyc) {
     var cst = cyc.querySelectorAll('.cyc-st'), N = cst.length;
+    var rows = document.querySelectorAll('.cyc-row'), rowBox = document.querySelector('.cyc-rows');   // 왼쪽 목록 — 궤도와 함께 움직인다
     var tapEl = document.querySelector('.cyc-in');
     // 가운데 3D 심볼(card-reader-2027-symbol.js)에 단계와 한 바퀴를 알린다
     function tell(type, n) { cyc.dispatchEvent(new CustomEvent(type, { detail: n })); }
@@ -120,23 +121,26 @@
     function paint() {
       var n = ((k % N) + N) % N;
       glide(60 + k * 120);
-      Array.prototype.forEach.call(cst, function (li, i) {
+      Array.prototype.forEach.call(cst, function (li, i) { li.classList.toggle('is-on', i === n); });
+      Array.prototype.forEach.call(rows, function (li, i) {
         li.classList.toggle('is-on', i === n);
-        li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
+        li.querySelector('.cyc-rb').setAttribute('aria-pressed', i === n ? 'true' : 'false');
       });
       tell('cyc:step', n);
     }
     function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) { tap(); tell('cyc:lap', 0); } paint(); }
     function play() { if (!timer && !reduce) { timer = setInterval(tick, 2600); tap(); } }
     function stop() { clearInterval(timer); timer = null; }
-    Array.prototype.forEach.call(cst, function (li, i) {
-      li.querySelector('.cyc-b').addEventListener('click', function () {
+    Array.prototype.forEach.call(rows, function (li, i) {
+      li.querySelector('.cyc-rb').addEventListener('click', function () {
         k += (i - (k % N) + N) % N;      // 언제나 앞으로 돈다
         hold = Date.now() + 6000; paint();
       });
     });
-    cyc.addEventListener('mouseenter', function () { hold = Date.now() + 1e9; });
-    cyc.addEventListener('mouseleave', function () { hold = Date.now() + 1200; });
+    if (rowBox) {
+      rowBox.addEventListener('mouseenter', function () { hold = Date.now() + 1e9; });
+      rowBox.addEventListener('mouseleave', function () { hold = Date.now() + 1200; });
+    }
     paint();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
