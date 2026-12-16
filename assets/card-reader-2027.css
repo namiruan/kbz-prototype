@@ -485,7 +485,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .stat b{display:block;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.1;
   letter-spacing:-.04em;color:var(--navy)}
 .stat span{display:block;margin-top:7px;font-size:16px;line-height:1.5;color:#5B6678}
-@media (max-width:720px){.stats{grid-template-columns:1fr;gap:18px}}
+/* 세 숫자는 칸마다 가운데로, 칸 사이에 옅은 세로선 — 한쪽으로 쏠려 보이지 않게 */
+.stat{text-align:center}
+.stat + .stat{border-left:1px solid rgba(32,100,185,.16)}
+@media (max-width:720px){.stats{grid-template-columns:1fr;gap:18px}
+  .stat{text-align:left}
+  .stat + .stat{border-left:0}}
 
 /* ── 자주 묻는 것 ─────────────────────────────────────── */
 .faq-sec .eyebrow,.faq-sec .h2{text-align:center}   /* 제목과 목록을 가운데로 */
