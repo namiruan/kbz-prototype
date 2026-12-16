@@ -1,7 +1,7 @@
 /* 순환 섹션 오른쪽 — 히어로 지도와 같은 분위기의 단계 오브젝트
  *
  * 히어로 부품처럼: 흰색 · 옅은 하늘색 새틴 클레이, 강조만 파랑. 위에서 내려다보는 아이소메트릭(직교 카메라),
- * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 차분한 파란 그라데이션 바탕 위에 놓인다.
+ * 밝고 부드러운 빛과 옅게 번지는 푸른 바닥 그림자. 모양이 바뀌며 흐르는 파란 메시 그라데이션 바탕 위에 놓인다.
  *   출역 집계: 흰 받침 위 파란 막대 셋이 차례로 차오른다
  *   신고 대행: 파란 종이비행기가 둥실 날고, 흰 바람 줄이 뒤로 스친다
  *   고지서 검증: 유리 서류에 줄이 차례로 써지고, 파란 체크 배지가 톡 튀어나온다
@@ -12,6 +12,91 @@
 const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
+
+/* 바탕 — 메시 그라데이션. 파란 색 덩어리 다섯이 천천히 떠돌며 서로 밀고 섞이고,
+   공간 자체가 크고 느리게 휘어서 색 경계의 모양이 계속 바뀐다. 왼쪽 위(글 자리)는 옅게 덮고,
+   위에서 비스듬히 빛이 스친다. 섹션이 보일 때만 그린다. 셰이더를 못 쓰면 CSS 그라데이션이 그대로 보인다. */
+const sec = document.querySelector('.cyc-sec');
+if (sec) try { mesh(sec); } catch (e) {}
+
+function mesh(sec) {
+  const cv = document.createElement('canvas');
+  cv.className = 'cyc-mesh';
+  cv.setAttribute('aria-hidden', 'true');
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
+  if (!gl) return;
+  const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  const fs = `precision mediump float;
+uniform vec2 uRes; uniform float uT; uniform vec2 uM;
+vec3 W0 = vec3(1.), W1 = vec3(.945,.976,.996),
+     S1 = vec3(.835,.925,.988), S2 = vec3(.706,.859,.973), S3 = vec3(.561,.792,.953), S4 = vec3(.459,.733,.937);
+float w(vec2 p, vec2 c, float k){ vec2 d = p - c; return exp(-dot(d, d) * k); }
+float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2(uv.x * asp, uv.y);
+  float t = uT * .16;
+  // 크고 느린 휘어짐 두 겹 — 색 덩어리 경계의 모양이 계속 바뀐다
+  p += .30 * vec2(sin(p.y * 1.6 + t * 1.7 + uM.y), cos(p.x * 1.3 - t * 1.3 + uM.x));
+  p += .14 * vec2(sin(p.y * 2.7 - t * 2.1), cos(p.x * 2.3 + t * 1.9));
+  vec2 a0 = vec2(asp * (.14 + .12 * sin(t * 1.1)),       .80 + .12 * cos(t * .9));
+  vec2 a1 = vec2(asp * (.40 + .20 * sin(t * .8 + 1.)),   .45 + .25 * sin(t * 1.3));
+  vec2 b1 = vec2(asp * (.62 + .18 * cos(t * .9 + 2.)),   .85 + .12 * sin(t * 1.1));
+  vec2 b2 = vec2(asp * (.86 + .12 * cos(t * .7)),        .62 + .20 * sin(t * 1.0 + 2.));
+  vec2 b3 = vec2(asp * (.70 + .20 * sin(t * .9 + 3.)),   .22 + .18 * cos(t * .8));
+  vec2 b4 = vec2(asp * (.95 + .08 * cos(t * 1.2 + 1.)),  .08 + .14 * sin(t * .7 + 1.));
+  float k = 3.4 / (asp * .55 + .45);
+  float w0 = w(p, a0, k) * 1.3, w1 = w(p, a1, k), w2 = w(p, b1, k), w3 = w(p, b2, k), w4 = w(p, b3, k * 1.1), w5 = w(p, b4, k * 1.3);
+  float ws = w0 + w1 + w2 + w3 + w4 + w5 + .03;
+  vec3 col = (W0 * (w0 + .03) + W1 * w1 + S1 * w2 + S2 * w3 + S3 * w4 + S4 * w5) / ws;
+  // 빛받은 느낌 — 휘어진 공간을 따라 넓은 흰 빛 띠가 천천히 지나간다
+  float band = sin((p.x * .55 + p.y) * 2.2 - t * 2.4);
+  col = mix(col, vec3(1.), smoothstep(.6, 1., band) * .35);
+  // 글 자리(왼쪽 위)는 더 희게
+  float txt = smoothstep(.6, .08, uv.x) * smoothstep(.05, .55, uv.y);
+  col = mix(col, vec3(.97, .985, 1.), txt * .45);
+  col += (h(gl_FragCoord.xy + fract(uT)) - .5) / 255.;
+  gl_FragColor = vec4(col, 1.);
+}`;
+  function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(pr, 'uRes'), uT = gl.getUniformLocation(pr, 'uT'), uM = gl.getUniformLocation(pr, 'uM');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.prepend(cv);
+  sec.classList.add('has-mesh');
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  sec.addEventListener('pointermove', (e) => { const r = sec.getBoundingClientRect(); m.tx = ((e.clientX - r.left) / r.width - .5) * .6; m.ty = ((e.clientY - r.top) / r.height - .5) * .6; });
+  function size() {
+    const r = sec.getBoundingClientRect(), q = .5;
+    cv.width = Math.max(2, Math.round(r.width * q)); cv.height = Math.max(2, Math.round(r.height * q));
+    gl.viewport(0, 0, cv.width, cv.height);
+    draw(performance.now());
+  }
+  const t0 = performance.now() - 20000;
+  function draw(now) {
+    m.x += (m.tx - m.x) * .04; m.y += (m.ty - m.y) * .04;
+    gl.uniform2f(uRes, cv.width, cv.height);
+    gl.uniform1f(uT, reduce ? 20 : (now - t0) / 1000);
+    gl.uniform2f(uM, m.x, m.y);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  let live = false, raf = 0;
+  function loop(now) { draw(now); if (live) raf = requestAnimationFrame(loop); }
+  new IntersectionObserver((es) => {
+    live = es[0].isIntersecting && !reduce;
+    cancelAnimationFrame(raf);
+    if (live) raf = requestAnimationFrame(loop); else draw(performance.now());
+  }).observe(sec);
+  new ResizeObserver(size).observe(sec);
+  size();
+}
 
 
 async function init() {
