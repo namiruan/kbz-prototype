@@ -133,6 +133,9 @@
               : [move === 'yes' ? 'M400' : 'W400'];
       res.setAttribute('data-pick', ids.join(' '));
       view(ids[0]);
+      // 추천 단말기가 한 번 통 튄다 — 클래스를 다시 붙여야 답을 바꿀 때마다 다시 돈다
+      res.classList.remove('is-pick'); void res.offsetWidth; res.classList.add('is-pick');
+      clearTimeout(res._pk); res._pk = setTimeout(function () { res.classList.remove('is-pick'); }, 1000);
       // 제목도 결과로 바꾼다 — 둘이면 「휴대형 또는 이동형」
       if (title) title.innerHTML = '현장 상황에 따라<br><b class="pk-rec">' + ids.map(function (k) { return '<span class="pk-dev">' + NAME[k] + '</span>'; }).join(' 또는 ') + ' 단말기를 추천합니다!</b>';
       // 좁은 폭에서는 결과가 질문 아래에 있으니 거기까지 내려 보여 준다
