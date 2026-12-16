@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=136">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=137">
 </head>
 <body>
 
@@ -232,14 +232,11 @@
   </div>
 </footer>
 
-<!-- 커피쿠폰 이벤트 — 화면 오른쪽 아래에 떠 있는 동그란 배지. 가운데 아이스 아메리카노, 둘레를 문구가 천천히 돈다. 누르면 전화 상담 섹션, ×로 닫는다 -->
+<!-- 커피쿠폰 이벤트 — 화면 오른쪽 아래에 떠 있는 동그란 배지. 아이스 아메리카노를 크게, 아래에 짧은 문구. 누르면 전화 상담 섹션, ×로 닫는다 -->
 <div class="evf" id="evFloat">
-  <a class="evf-a" href="#call" aria-label="단말기 계약 시 커피쿠폰을 드립니다 — 전화 상담 보기">
-    <svg class="evf-ring" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><path id="evfPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-      <text><textPath href="#evfPath" textLength="486" lengthAdjust="spacing">단말기 계약 시 커피쿠폰을 드립니다 · 단말기 계약 시 커피쿠폰을 드립니다 ·</textPath></text>
-    </svg>
-    <span class="evf-core"><img src="images/card-reader/iced-americano.webp" alt="" width="186" height="360"></span>
+  <a class="evf-a" href="#call" aria-label="계약 시 커피 쿠폰 증정 — 전화 상담 보기">
+    <img class="evf-img" src="images/card-reader/iced-americano.webp" alt="" width="186" height="360">
+    <span class="evf-t">계약 시 커피 쿠폰 증정!</span>
   </a>
   <button type="button" class="evf-x" id="evFloatX" aria-label="이벤트 안내 닫기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>

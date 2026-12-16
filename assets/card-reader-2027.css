@@ -502,25 +502,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* ── 엔딩 ─────────────────────────────────────────────── */
 /* 마무리 — 맨 위 이벤트 띠(가로로 흐름), 왼쪽 글·버튼, 오른쪽 큰 전화번호(누르면 전화), 맨 아래 회사 한 줄 */
 .call{background:var(--navy);color:#fff}
-/* 커피쿠폰 이벤트 — 오른쪽 아래 떠 있는 동그란 배지. 남색 원, 둘레를 흰 문구가 천천히 돌고, 가운데 흰 원에 아이스 아메리카노 */
-.evf{--d:136px;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:50;
+/* 커피쿠폰 이벤트 — 오른쪽 아래 떠 있는 동그란 배지. 옅은 하늘 원 안에 아이스 아메리카노를 크게(위로 살짝 솟음), 아래에 남색 문구 알약 */
+.evf{--d:128px;position:fixed;right:max(36px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));z-index:50;
   width:var(--d);height:var(--d);animation:evf-in .55s .8s both cubic-bezier(.2,.9,.3,1.15)}
 .evf.is-off{display:none}
-.evf-a{position:absolute;inset:0;display:block;border-radius:50%;background:var(--navy);box-shadow:0 14px 34px rgba(7,53,122,.3);transition:transform .3s}
-.evf-a:hover{transform:scale(1.05)}
-.evf-ring{position:absolute;inset:0;width:100%;height:100%;animation:evf-spin 18s linear infinite}
-.evf-ring text{fill:#fff;font-size:15px;font-weight:700;letter-spacing:.02em}
-.evf-core{position:absolute;inset:27%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,var(--ice) 85%);overflow:hidden}
-.evf-core img{position:absolute;left:50%;top:52%;height:80%;width:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 6px rgba(7,53,122,.2))}
-.evf-x{position:absolute;right:0;top:0;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;
-  background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 3px 10px rgba(7,53,122,.25)}
+.evf-a{position:absolute;inset:0;display:block;border-radius:50%;text-decoration:none;
+  background:radial-gradient(circle at 50% 35%,#fff 0%,#EAF4FC 60%,#D3E8F8 100%);box-shadow:0 14px 34px rgba(7,53,122,.24);transition:transform .3s}
+.evf-a:hover{transform:translateY(-3px)}
+.evf-img{position:absolute;left:50%;bottom:16%;height:112%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(7,53,122,.28));pointer-events:none}
+.evf-t{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;
+  white-space:nowrap;font-size:13px;font-weight:800;letter-spacing:-.02em;box-shadow:0 6px 14px rgba(7,53,122,.3)}
+.evf-x{position:absolute;right:-2px;top:-2px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;
+  background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 3px 10px rgba(7,53,122,.25);z-index:1}
 .evf-x:hover{background:var(--ice)}
 .evf-x svg{width:13px;height:13px}
 .evf-a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 .evf-x:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 @keyframes evf-in{from{opacity:0;transform:translateY(20px) scale(.9)}}
-@keyframes evf-spin{to{transform:rotate(360deg)}}
-@media (max-width:620px){.evf{--d:108px;right:14px;bottom:14px}}
+@media (max-width:620px){.evf{--d:100px;right:34px;bottom:24px}.evf-t{font-size:12px;padding:6px 10px}}
 .call-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
 .call .cta-row{margin-top:clamp(24px,3vw,32px)}
 .btn-white{background:#fff;color:var(--navy)}
@@ -535,4 +534,4 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .call-foot p{margin:0}
 @media (max-width:860px){.call-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.evf,.evf-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){.evf{animation:none}}
