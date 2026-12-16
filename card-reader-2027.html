@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=66">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=68">
 </head>
 <body>
 
@@ -59,37 +59,30 @@
   </div>
 </section>
 
-<!-- ===== 과태료 — 어떤 경우에, 얼마나 ===== -->
+<!-- ===== 과태료 — 무엇을 어기면(왼쪽), 얼마나 커지는지(오른쪽 계단) ===== -->
 <section class="sec on-navy">
   <div class="wrap">
-    <p class="eyebrow">설치·운영하지 않으면</p>
-    <h2 class="h2">위반할수록 <b>최대 300만 원까지</b></h2>
-    <p class="lead">아래 중 하나만 해당해도 과태료 대상이에요.</p>
-
-    <ul class="viol">
-      <li>착공일 전날까지 <b>설치</b>하지 않음</li>
-      <li>준공일까지 <b>운영</b>하지 않음</li>
-      <li>예외 현장이 <b>앱</b>도 쓰지 않음</li>
-    </ul>
-
-    <div class="nums">
-      <div class="num">
-        <p class="n"><b data-to="100">100</b><i>만 원</i></p>
-        <p class="t">1차 위반</p>
+    <div class="fine">
+      <div class="fine-head">
+        <p class="eyebrow">설치·운영하지 않으면</p>
+        <h2 class="h2">위반할수록<br><b>최대 300만 원까지</b></h2>
+        <p class="fine-k">이 중 하나만 해당해도 과태료예요</p>
+        <ul class="viol">
+          <li>착공일 전날까지 <b>설치</b>하지 않음</li>
+          <li>준공일까지 <b>운영</b>하지 않음</li>
+          <li>예외 현장이 <b>앱</b>도 쓰지 않음</li>
+        </ul>
       </div>
-      <div class="num">
-        <p class="n"><b data-to="200">200</b><i>만 원</i></p>
-        <p class="t">2차 위반</p>
-      </div>
-      <div class="num">
-        <p class="n"><b data-to="300">300</b><i>만 원</i></p>
-        <p class="t">3차 이상</p>
-      </div>
+      <ol class="nums" aria-label="위반 횟수별 과태료">
+        <li class="num is-1"><p class="n"><b data-to="100">100</b><i>만 원</i></p><span class="bar" aria-hidden="true"></span><p class="t">1차 위반</p></li>
+        <li class="num is-2"><p class="n"><b data-to="200">200</b><i>만 원</i></p><span class="bar" aria-hidden="true"></span><p class="t">2차 위반</p></li>
+        <li class="num is-3"><p class="n"><b data-to="300">300</b><i>만 원</i></p><span class="bar" aria-hidden="true"></span><p class="t">3차 이상</p></li>
+      </ol>
     </div>
     <p class="nums-note">금액과 설치·운영 기한은 입법예고안 기준이라 확정 전까지 바뀔 수 있어요.</p>
 
     <div class="fix">
-      <p>미리 설치하고 준공일까지 운영하면 피할 수 있는 과태료예요.</p>
+      <p>미리 설치하고 준공일까지 운영하면 피할 수 있어요.</p>
       <div class="cta-row"><a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a></div>
     </div>
 
@@ -293,7 +286,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=15" defer></script>
+<script src="assets/card-reader-2027.js?v=17" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=57" defer></script>
 </body>
 </html>

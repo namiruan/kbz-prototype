@@ -219,6 +219,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .gate-v{margin:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .gate-v b{font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1;letter-spacing:-.05em;
   color:var(--cobalt);font-variant-numeric:tabular-nums}
+/* 숫자 슬롯(스크립트) — 보이지 않는 원래 숫자가 자리 · 기준선을 잡고, 그 위에 숫자 띠를 겹쳐 위로 굴린다.
+   overflow 로 자르면 기준선이 바닥으로 내려가서 clip-path 로 자른다 */
+.reel{position:relative;display:inline-block;clip-path:inset(0 -.1em)}
+.reel-g{visibility:hidden}
+.reel-c{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column}
+.reel-d{display:block;height:1.6em;line-height:1;text-align:center}   /* 숫자 아래로 틈을 둬 이웃 숫자가 칸 위아래로 비치지 않게 */
 .gate-v i{font-style:normal;font-size:clamp(15px,1.5vw,18px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 @media (max-width:860px){
   .gate{grid-template-columns:1fr}
@@ -226,18 +232,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 }
 
 /* 금액에는 확정 전임을 늘 붙인다 — 접는 칸에 넣지 않는다 */
-.nums-note{margin:14px 0 0;font-size:13.5px;color:rgba(255,255,255,.62)}
+.nums-note{font-size:13.5px;color:rgba(255,255,255,.62)}
 
-/* ── 위반 세 가지 — 한 줄씩 ────────────────────────── */
-.viol{margin:clamp(24px,3vw,34px) 0 0;padding:0;list-style:none;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
-.viol li{position:relative;padding:15px 18px 15px 20px;border-radius:0 12px 12px 0;
-  background:rgba(255,255,255,.07);font-size:clamp(15px,1.6vw,16.5px);line-height:1.5;
-  color:rgba(255,255,255,.86)}
-.viol li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  border-radius:3px 0 0 3px;background:var(--sky-200)}
+/* ── 과태료 — 왼쪽: 제목 · 위반 목록, 오른쪽: 위반 횟수만큼 높아지는 계단 ── */
+.fine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:end}
+.fine-k{margin:clamp(22px,2.6vw,30px) 0 0;font-size:15px;font-weight:700;color:var(--sky-200)}
+.viol{margin:12px 0 0;padding:0;list-style:none}
+.viol li{position:relative;padding:14px 0 14px 34px;font-size:clamp(16px,1.6vw,17.5px);line-height:1.5;
+  color:rgba(255,255,255,.86);border-top:1px solid rgba(255,255,255,.14)}
+.viol li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+/* 줄머리 ✕ — 하지 않은 일 */
+.viol li::before{content:"";position:absolute;left:0;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;
+  background:var(--alert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center/13px no-repeat}
 .viol b{font-weight:800;color:#fff}
-@media (max-width:720px){.viol{grid-template-columns:1fr}}
 
 /* ── 법령 근거는 접어 둔다 — 필요한 사람만 편다 ───── */
 .law{margin-top:clamp(22px,2.6vw,30px);border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
@@ -248,17 +255,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .law[open] summary::after{content:"–"}
 .law summary:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .law p{margin:12px 0 0;font-size:13px;line-height:1.65;color:rgba(255,255,255,.62);max-width:46em}
-/* ── 과태료 숫자 띠 ───────────────────────────────────── */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin-top:clamp(32px,4vw,46px)}
-.num{background:rgba(255,255,255,.07);border-radius:var(--radius);padding:26px 22px 24px}
+/* ── 과태료 계단 — 막대 높이가 금액에 비례한다(100 · 200 · 300) ── */
+.nums{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.6vw,18px);align-items:end;height:clamp(260px,26vw,340px)}
+.num{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .num p{margin:0}
-.num .n{display:flex;align-items:baseline;gap:4px}
-.num .n b{font-size:clamp(34px,4.4vw,54px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
-.num .n i{font-style:normal;font-size:16px;font-weight:700;color:var(--sky-200)}
-.num .t{margin-top:10px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
+.num .n{display:flex;align-items:baseline;gap:4px;margin-bottom:12px}
+.num .n b{font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.num .n i{font-style:normal;font-size:15px;font-weight:700;color:var(--sky-200)}
+.num .bar{display:block;border-radius:12px 12px 4px 4px;background:rgba(255,255,255,.12);transform-origin:50% 100%}
+.num.is-1 .bar{height:24.7%}
+.num.is-2 .bar{height:49.3%;background:rgba(255,255,255,.2)}
+.num.is-3 .bar{height:74%;background:linear-gradient(180deg,var(--sky-200),var(--royal))}
+.num .t{margin-top:12px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
+.num.is-3 .t{color:#fff;font-weight:800}
+.nums-note{margin:clamp(20px,2.4vw,28px) 0 0}
 /* 겁주고 끝내지 않는다 — 해결책을 바로 다음 줄에 붙인다 */
-.fix{margin-top:clamp(26px,3.4vw,38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;
-  background:rgba(255,255,255,.07);border-radius:var(--radius);padding:24px clamp(22px,2.6vw,30px)}
+.fix{margin-top:clamp(28px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:20px;align-items:center;
+  background:rgba(255,255,255,.07);border-radius:var(--radius);padding:22px clamp(22px,2.6vw,30px)}
 .fix p{margin:0;font-size:clamp(17px,1.9vw,21px);font-weight:700;letter-spacing:-.03em}
 .fix .cta-row{margin-top:0}
 
@@ -346,7 +360,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 좁은 폭 ──────────────────────────────────────────── */
 @media (max-width:980px){
-  .fix,.diag,.foot-grid{grid-template-columns:1fr}
+  .fix,.diag,.foot-grid,.fine{grid-template-columns:1fr}
   .res{position:static}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .flow::before,.flow-line{display:none}
@@ -362,14 +376,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @media (max-width:620px){
   :root{--pad:20px}
   body{font-size:16px}
-  .nums{gap:8px}
-  .num{padding:17px 11px 15px}
-  .num .n{gap:3px}
-  .num .n b{font-size:clamp(22px,6.2vw,34px)}
-  .num .n i{font-size:11.5px;white-space:nowrap}
-  .num .t{font-size:12.5px}
-  .num{padding:20px 20px 18px}
-  .num .n b{font-size:38px}
+  .nums{gap:8px;height:230px}
+  .num .n{flex-direction:column;align-items:flex-start;gap:2px;margin-bottom:8px}
+  .num .n b{font-size:28px}
+  .num .n i{font-size:12.5px}
+  .num .t{font-size:13.5px;margin-top:8px}
   .flow{grid-template-columns:1fr;row-gap:24px}
   .btn,.cta-row .btn{width:100%}
   /* 히어로 버튼은 좁은 폭에서도 한 줄에 나란히 — 두 버튼 모두 글자만큼만 */

@@ -17,10 +17,10 @@
 
   /* 숫자가 굴러 올라간다. 끝 값은 이미 들어가 있으니 실패해도 손해가 없다 */
   function roll(el, to, dur, from) {
-    var o = { v: from || 0 }, fine = to < 10;   // 작은 수(3억)는 정수로 세면 0·1·2·3 네 번만 바뀌어 뚝뚝 끊긴다 — 소수 한 자리로 굴린다
+    var o = { v: from || 0 };
     gsap.to(o, {
       v: to, duration: dur, ease: 'power2.out',
-      onUpdate: function () { el.textContent = fine ? o.v.toFixed(1) : Math.round(o.v); },
+      onUpdate: function () { el.textContent = Math.round(o.v); },
       onComplete: function () { el.textContent = to; }
     });
   }
@@ -30,27 +30,49 @@
     ScrollTrigger.create({
       trigger: '.nums', start: 'top 82%', once: true,
       onEnter: function () {
-        gsap.from('.num', { opacity: 0, y: 18, duration: .6, ease: 'power3.out', stagger: .12 });
+        // 막대가 차례로 솟고, 그 위 금액이 따라 오르며 굴러 올라간다 — 위반할수록 커진다는 계단
+        gsap.from('.num .bar', { scaleY: 0, duration: .7, ease: 'power3.out', stagger: .15 });
+        gsap.from('.num .n, .num .t', { opacity: 0, duration: .4, ease: 'power2.out', stagger: .075 });
         gsap.utils.toArray('.num .n b').forEach(function (b, i) {
           var to = parseInt(b.getAttribute('data-to'), 10);
-          if (!isNaN(to)) gsap.delayedCall(i * .12, function () { roll(b, to, .8); });
+          if (!isNaN(to)) { b.textContent = '0'; gsap.delayedCall(i * .15, function () { roll(b, to, .8); }); }
         });
       }
     });
   }
 
-  /* ── 적용 대상 카드 — 조건 줄이 차례로 떠오르며 숫자가 굴러 올라간다 ──
-     줄마다 체크가 먼저 찍히고 숫자가 따라온다. 끝 값은 HTML 에 있어 실패해도 그대로 선다 */
+  /* ── 적용 대상 카드 — 조건 줄이 차례로 떠오르고, 숫자는 슬롯처럼 돌다 멈춘다 ──
+     자리마다 0~9 숫자 띠를 세로로 세워 위로 굴린다. 3 처럼 작은 수를 세면 0·1·2·3 네 번만 바뀌어
+     뚝뚝 끊기고, 소수로 세면 3.0 같은 없는 값이 보여서 — 띠는 늘 정수만 지나간다.
+     끝 값은 HTML 에 있다. 띠는 다 돌면 걷어 내 원래 글자로 돌려놓는다 */
+  function reel(el, delay) {
+    var to = el.textContent, cells = [];
+    el.setAttribute('aria-label', to);
+    el.textContent = '';
+    to.split('').forEach(function (ch, k) {
+      var cell = document.createElement('span'), ghost = document.createElement('span'), col = document.createElement('span');
+      cell.className = 'reel'; ghost.className = 'reel-g'; col.className = 'reel-c';
+      ghost.textContent = ch; ghost.setAttribute('aria-hidden', 'true'); col.setAttribute('aria-hidden', 'true');
+      var d = parseInt(ch, 10), list = [], turns = 1 + k;   // 뒤 자리일수록 한 바퀴 더 돌고 늦게 멈춘다
+      for (var r = 0; r < turns; r++) for (var x = 0; x < 10; x++) list.push(x);
+      for (var y = 0; y <= d; y++) list.push(y);
+      col.innerHTML = list.map(function (v) { return '<span class="reel-d">' + v + '</span>'; }).join('');   // i 는 .gate-v i(단위 글자) 꼴을 물려받는다
+      cell.appendChild(ghost); cell.appendChild(col); el.appendChild(cell);
+      cells.push(cell);
+      gsap.fromTo(col, { yPercent: 0 }, { yPercent: -100 * (list.length - 1) / list.length, duration: .7 + k * .15,
+        ease: 'power3.out', delay: delay + k * .05 });
+    });
+    gsap.delayedCall(delay + 1.2, function () { el.textContent = to; el.removeAttribute('aria-label'); });
+  }
   if (hasGsap && !reduce && document.querySelector('.gate-list')) {
     ScrollTrigger.create({
       trigger: '.gate-card', start: 'top 82%', once: true,
       onEnter: function () {
         gsap.utils.toArray('.gate-list li').forEach(function (li, i) {
-          var d = .15 + i * .35, n = li.querySelector('[data-to]');
-          if (n) n.textContent = '0';           // 떠오르는 동안 끝 값이 먼저 보였다가 0 으로 튀지 않게
+          var d = .15 + i * .3, n = li.querySelector('[data-to]');
           gsap.from(li, { opacity: 0, y: 14, duration: .5, ease: 'power3.out', delay: d });
           gsap.from(li, { '--chk': 0, duration: .35, ease: 'back.out(2.4)', delay: d + .1 });
-          if (n) gsap.delayedCall(d + .15, function () { roll(n, parseInt(n.getAttribute('data-to'), 10), .6); });
+          if (n) reel(n, d);
         });
       }
     });
