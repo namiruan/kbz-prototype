@@ -13,8 +13,8 @@ const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 if (host && cyc) init().catch(() => {});
 
-/* 바탕 — 섹션 전체에 푸른 물결이 흐르고, 물결 결을 따라 전류 같은 빛줄이 지나간다(WebGL 셰이더 한 장, three.js 와 따로).
- * 겹친 물결이 서로 밀어 휘어진 결을 만든다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
+/* 바탕 — 섹션 전체에 큼직한 파란 빛 덩어리가 물속처럼 천천히 흘러 섞인다(메시 그라데이션, WebGL 셰이더 한 장).
+ * 선이나 무늬 없이 색만 흐르고, 가끔 빛이 비스듬히 쓸고 지나간다. 왼쪽 글이 읽히도록 왼쪽은 더 옅다.
  * 화면 크기의 절반 해상도로 그려 늘린다(매끈한 그라데이션이라 티가 나지 않는다). 움직임 줄이기면 멈춘 한 장면 */
 const waveSec = host && host.closest('.cyc-sec');
 if (waveSec) { try { wave(waveSec); } catch (e) { /* CSS 바탕이 남는다 */ } }
@@ -29,63 +29,32 @@ function wave(sec) {
   gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }'));
   gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `
 precision mediump float;
-uniform vec2 uRes; uniform float uT; uniform vec2 uM; uniform float uS;
+uniform vec2 uRes; uniform float uT; uniform vec2 uM;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
 float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return v; }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes, q = uv; q.x *= uRes.x / uRes.y;
-  float t = uT * .06;
-  vec2 w = q;
-  for (int i = 1; i < 5; i++) {
-    float k = float(i);
-    w.x += .32 / k * sin(k * 2.1 * w.y + t * (1.3 + k * .4) + k * 1.7 + uM.x * .6);
-    w.y += .26 / k * cos(k * 1.7 * w.x - t * (1.1 + k * .3) + k * .9 + uM.y * .6);
-  }
-  vec3 col;
-  if (uS < 1.5) {
-    // 1 물속 빛무늬 — 짙은 파랑 물 밑으로 일렁이는 빛 그물(코스틱)이 흐른다
-    vec2 p = mod(q * 3.8 + uM * .3, 6.2831853) - 250.;
-    vec2 i = p; float c = 1., inten = .005, T = uT * .35 + 23.;
-    for (int n = 0; n < 5; n++) {
-      float tt = T * (1. - (3.5 / float(n + 1)));
-      i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
-      c += 1. / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));
-    }
-    c /= 5.; c = 1.17 - pow(c, 1.4);
-    float lit = clamp(pow(abs(c), 8.), 0., 1.);
-    vec3 a = mix(vec3(.20, .43, .80), vec3(.36, .62, .93), uv.y * .5 + fbm(q * 1.5 + t) * .5);
-    col = a + vec3(.78, .94, 1.) * lit * .8;
-  } else if (uS < 2.5) {
-    // 2 빛의 결 — 짙은 파랑 위로 가는 빛 실 다발이 물결처럼 휘며 흐르고, 실을 따라 신호가 지나간다
-    vec3 a = mix(vec3(.10, .26, .62), vec3(.22, .48, .86), smoothstep(0., 1., uv.x * .7 + uv.y * .4));
-    float y = q.y + .18 * sin(q.x * 2.2 + t * 2.) + .1 * sin(q.x * 4.7 - t * 3.1) + uM.y * .05;
-    float lines = 0.;
-    for (int i = 0; i < 14; i++) {
-      float k = float(i), off = (k - 7.) * .045 + .07 * sin(k * 1.7 + t);
-      float d = abs(y - .55 - off - .06 * sin(q.x * (3. + k * .2) + t * 2.5 + k));
-      float g = exp(-d * d * 22000.) * .7 + exp(-d * d * 900.) * .12;
-      float sig = pow(.5 + .5 * sin(q.x * 6. - t * (14. + k) + k * 3.), 30.);
-      lines += g * (.45 + 2.2 * sig);
-    }
-    col = a + vec3(.70, .92, 1.) * lines;
-  } else {
-    // 3 오로라 리본 — 넓고 투명한 파란 띠 몇 겹이 천천히 흐르고, 띠 가장자리만 밝게 빛난다
-    col = mix(vec3(.62, .78, .95), vec3(.30, .55, .90), smoothstep(.1, 1., uv.x));
-    for (int i = 0; i < 4; i++) {
-      float k = float(i);
-      float c0 = .25 + k * .17 + .12 * sin(q.x * (1.6 + k * .3) + t * (2. + k * .5) + k * 2.) + .05 * fbm(q * 3. + k + t);
-      float d = q.y - c0;
-      float body = smoothstep(.09, 0., abs(d));
-      float edge = exp(-pow((abs(d) - .09) * 60., 2.));
-      col = mix(col, mix(vec3(.55, .76, .97), vec3(.20, .45, .88), k / 3.), body * .35);
-      col += vec3(.80, .95, 1.) * edge * (.35 + .4 * sin(q.x * 3. - t * 6. + k));
-    }
-  }
-  // 왼쪽(글 자리)은 옅게 덮어 글이 읽히게
-  float side = smoothstep(.0, .85, uv.x);
-  col = mix(vec3(.890, .941, .988), col, .22 + .78 * side);
+  float t = uT * .05;
+  // 메시 그라데이션 — 큼직한 파란 빛 덩어리 넷이 물속처럼 천천히 흘러 섞인다. 선이나 무늬는 없다
+  vec2 d = q + .18 * vec2(fbm(q * 1.4 + t), fbm(q * 1.4 - t + 7.)) + uM * .04;
+  vec3 col = vec3(.86, .92, .98);
+  vec2 c1 = vec2(.95 + .25 * sin(t * 1.3), .30 + .15 * cos(t * 1.1));
+  vec2 c2 = vec2(1.45 + .2 * cos(t * .9), .85 + .12 * sin(t * 1.4));
+  vec2 c3 = vec2(.55 + .2 * sin(t * .7 + 2.), .95 + .1 * cos(t * 1.2));
+  vec2 c4 = vec2(1.75 + .15 * sin(t * 1.1 + 1.), .20 + .15 * cos(t * .8));
+  col = mix(col, vec3(.60, .77, .94), smoothstep(.75, 0., length(d - c1)));   // 하늘
+  col = mix(col, vec3(.25, .51, .86), smoothstep(.70, 0., length(d - c2)));   // 파랑
+  col = mix(col, vec3(.78, .87, .97), smoothstep(.60, 0., length(d - c3)));   // 옅은 하늘
+  col = mix(col, vec3(.13, .36, .74), smoothstep(.55, 0., length(d - c4)));   // 짙은 파랑
+  // 빛이 천천히 비스듬히 쓸고 지나간다
+  float sweep = exp(-pow((q.x - q.y * .6) - mod(uT * .08, 3.2) + .8, 2.) * 6.);
+  col += vec3(.9, .97, 1.) * sweep * .08;
+  col += (hash(gl_FragCoord.xy + fract(uT) * 17.) - .5) * .018;             // 아주 옅은 입자(밴딩 방지)
+  // 왼쪽(글 자리)은 옅게
+  float side = smoothstep(.0, .8, uv.x);
+  col = mix(vec3(.91, .95, .99), col, .3 + .7 * side);
   gl_FragColor = vec4(clamp(col, 0., 1.), 1.);
 }`));
   gl.bindAttribLocation(p, 0, 'a');
@@ -96,8 +65,6 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const uRes = gl.getUniformLocation(p, 'uRes'), uT = gl.getUniformLocation(p, 'uT'), uM = gl.getUniformLocation(p, 'uM');
-  const STYLE = +(new URLSearchParams(location.search).get('wave') || 2);   // 바탕 시안 고르기(임시): ?wave=1 · 2 · 3
-  gl.uniform1f(gl.getUniformLocation(p, 'uS'), STYLE);
   sec.prepend(cv);
   const t0 = performance.now();
   let live = false, raf = 0, mx = 0, my = 0, mxT = 0, myT = 0;
