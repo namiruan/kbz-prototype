@@ -385,8 +385,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-mid{display:contents}
 .cyc-sym{--d:min(100%,460px);position:relative;width:var(--d);aspect-ratio:1;cursor:grab;touch-action:pan-y}
 .cyc-sym:active{cursor:grabbing}
-.cyc-sym-fb{position:absolute;inset:22%;width:56%;height:56%;object-fit:contain;transition:opacity .4s}
-.cyc-sym.is-3d .cyc-sym-fb{opacity:0}
 
 @media (max-width:900px){
   .cyc-grid{grid-template-columns:1fr}

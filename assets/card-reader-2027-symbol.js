@@ -1,8 +1,7 @@
 /* 순환 섹션 — 디지털 점 화면 속 액체 유리
  *
  * three.js 없이 WebGL 셰이더 하나로 그린다. 모양은 메시가 아니라 거리장(SDF)이라,
- * 한 모양에서 다음 모양으로 바뀔 때 두 거리장을 섞어 녹아내리듯 이어진다.
- *   한 바퀴 시작: 김반장 심볼(바닥 판 · 흰 「)」 · 노란 「C」 — images/card-reader/kbz-symbol.svg 와 같은 구성)
+ * 한 모양에서 다음 모양으로 바뀔 때 두 거리장을 섞어 녹아내리듯 이어진다. 단계(cyc:step)마다
  *   출역 집계: 받침 위 막대 셋이 차례로 차오른다
  *   신고 대행: 종이비행기가 흔들리며 날고 바람 줄이 뒤로 스친다
  *   고지서 검증: 문서에 줄이 차례로 써지고 체크 동전이 튀어나온다
@@ -11,14 +10,14 @@
  *   1) 칸 화면 — 점 하나 크기(3.2 CSS px)의 칸마다 광선을 하나 쏘아 액체 유리를 찾는다.
  *      몸은 비치고 가장자리만 하늘색 · 청록 · 라벤더로 빛난다(프레넬)
  *   2) 점 화면 — 칸마다 둥근 점 하나로 다시 찍고, 흐린 사본으로 빛 번짐을 얹는다.
- *      한 바퀴마다 · 처음 보일 때 · 누를 때 심볼 자리에서 점 빛 고리가 섹션 끝까지 퍼진다.
+ *      한 바퀴마다 · 처음 보일 때 · 누를 때 모양 자리에서 점 빛 고리가 섹션 끝까지 퍼진다.
  * 캔버스는 섹션 전체를 덮는 바탕(.cyc-gl)이고, 모양은 #cycSym 자리에 맞춰 그린다.
- * WebGL 이 없으면 평면 심볼(img)이 남는다. 움직임 줄이기면 심볼 한 장면만 그린다.
+ * WebGL 이 없으면 그리지 않는다. 움직임 줄이기면 지금 단계 모양을 멈춘 한 장면으로 그린다.
  */
 const host = document.getElementById('cycSym');
 const cyc = document.getElementById('cycle');
 const sec = host && host.closest('.cyc-sec');
-if (host && cyc && sec) { try { init(); } catch (e) { /* 평면 심볼이 남는다 */ } }
+if (host && cyc && sec) { try { init(); } catch (e) { /* 그리지 않는다 */ } }
 
 function init() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,26 +52,7 @@ float udTri(vec3 p, vec3 a, vec3 b, vec3 c){
 float back(float x){ x = clamp(x, 0., 1.); float c = 2.2, q = x - 1.; return 1. + (c + 1.) * q * q * q + c * q * q; }
 float eout(float x){ x = clamp(x, 0., 1.); float q = 1. - x; return 1. - q * q * q; }
 
-// 원호 관 — (−z, y) 면에 그린 호. x = .22 에 선다. 반지름 r, 굵기 w, 각 a0..a1
-float arc(vec3 p, float cx, float cy, float r, float w, float a0, float a1){
-  vec2 q = vec2(-p.z - cx, p.y - .5 - cy);
-  float am = .5 * (a0 + a1), hw = .5 * (a1 - a0);
-  float da = mod(atan(q.y, q.x) - am + PI, 2. * PI) - PI;
-  if (abs(da) <= hw) return length(vec2(length(q) - r, p.x - .22)) - w;
-  float ae = da > 0. ? a1 : a0;
-  return length(p - vec3(.22, cy + r * sin(ae) + .5, -(cx + r * cos(ae)))) - w;
-}
-
 // 모양마다 거리와 재질(0 하늘 · 1 흰 · 2 금)
-vec2 symbol(vec3 p){
-  p.xz = rot(.6) * p.xz;
-  vec2 r = vec2(sdRBox(p - vec3(0., -.02, 0.), vec3(.6, .07, .6), .12), 0.);
-  float y = arc(p, .28, 0., .49, .095, 52. * PI / 180., 308. * PI / 180.);
-  if (y < r.x) r = vec2(y, 2.);
-  float w = arc(p, -.95, -.02, .615, .065, -46. * PI / 180., 46. * PI / 180.);
-  if (w < r.x) r = vec2(w, 1.);
-  return r;
-}
 vec2 bars(vec3 p, float t){
   p.xz = rot(-PI / 4.) * p.xz;          // 막대가 화면 가로로 늘어선다
   vec2 r = vec2(sdRBox(p - vec3(0., .05, 0.), vec3(.75, .05, .31), .05), 0.);
@@ -124,7 +104,6 @@ vec2 docu(vec3 p, float t){
   return r;
 }
 vec2 shape(vec3 p, float id, float t){
-  if (id < .5) return symbol(p);
   if (id < 1.5) return bars(p, t);
   if (id < 2.5) return plane(p, t);
   return docu(p, t);
@@ -219,7 +198,7 @@ void main(){
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); }
     return { p, u };
   }
-  const PM = prog(MARCH), PD = prog(DOTS);       // 실패하면 init 이 멈추고 평면 심볼이 남는다
+  const PM = prog(MARCH), PD = prog(DOTS);       // 실패하면 init 이 멈춘다
   sec.prepend(cv);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -234,7 +213,8 @@ void main(){
 
   /* ── 움직임 ─────────────────────────────────────── */
   let live = false, raf = 0, t0 = performance.now(), ringAt = -9e9, pulse = 0;
-  let A = 0, B = 0, aAt = t0, bAt = t0, mixAt = -9e9, want = 0, wantAt = 0, lapUntil = 0;
+  const onRow = () => Math.max(0, [...document.querySelectorAll('.cyc-row')].findIndex((r) => r.classList.contains('is-on')));
+  let A = 1 + onRow(), B = A, aAt = t0, bAt = t0, mixAt = -9e9, want = A, wantAt = 0;
   let rx = 0, ry = 0, rxT = 0, ryT = 0, spin = 0, spinT = 0, drag = null;
   const MIX = 900;
   function go(i, delay) { want = i; wantAt = performance.now() + (delay || 0); }
@@ -292,15 +272,11 @@ void main(){
   }
   function frame(now) { draw(now); if (live && !reduce) raf = requestAnimationFrame(frame); }
 
-  // 단계 n(0 출역 집계 · 1 신고 대행 · 2 고지서 검증) → 모양 n+1. 한 바퀴를 새로 돌면 심볼로 돌아와 잠시 머문다
-  let pend = 0;
-  cyc.addEventListener('cyc:lap', () => { ring(); if (reduce) return; go(0); lapUntil = performance.now() + 1700; });
+  // 단계 n(0 출역 집계 · 1 신고 대행 · 2 고지서 검증) → 모양 n+1. 한 바퀴를 새로 돌 때 빛 고리가 퍼진다
+  cyc.addEventListener('cyc:lap', ring);
   cyc.addEventListener('cyc:step', (e) => {
-    if (reduce) return;
-    const now = performance.now(), n = e.detail;
-    clearTimeout(pend);
-    if (now < lapUntil) pend = setTimeout(() => go(n + 1), lapUntil - now);
-    else go(n + 1);
+    if (reduce) { A = B = want = e.detail + 1; if (!live || reduce) draw(performance.now()); return; }
+    go(e.detail + 1);
   });
 
   if (!reduce) {
@@ -326,15 +302,7 @@ void main(){
   let seen = false;
   new IntersectionObserver((es) => {
     live = es[0].isIntersecting;
-    if (live && !seen) {                     // 처음엔 심볼로 시작해, 지금 단계의 모양으로 넘어간다
-      seen = true; ring();
-      if (!reduce) {
-        const rows = [...document.querySelectorAll('.cyc-row')];
-        const k = Math.max(0, rows.findIndex((r) => r.classList.contains('is-on')));
-        lapUntil = performance.now() + 2200;
-        clearTimeout(pend); pend = setTimeout(() => go(k + 1), 2200);
-      }
-    }
+    if (live && !seen) { seen = true; ring(); aAt = performance.now(); }   // 처음 보일 때 빛 고리, 모양 움직임은 여기서부터
     cancelAnimationFrame(raf);
     if (live && !reduce) raf = requestAnimationFrame(frame);
   }, { threshold: 0.05 }).observe(sec);
