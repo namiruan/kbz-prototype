@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=71">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=73">
 </head>
 <body>
 
@@ -84,63 +84,77 @@
   </div>
 </section>
 
-<!-- ===== 단말기 고르기 — 세 가지를 고르면 세 종류 가운데 맞는 카드가 켜진다 ===== -->
+<!-- ===== 단말기 고르기 — 왼쪽 질문 셋에 답하면 오른쪽에서 맞는 단말기가 켜진다. 탭으로 셋을 넘겨 볼 수도 있다 ===== -->
 <section class="sec sec-ice" id="diagnose">
-  <div class="wrap">
-    <p class="eyebrow">과태료를 피하려면</p>
-    <h2 class="h2">현장 생김새에 맞는<br><b>단말기를 미리</b></h2>
-    <p class="body">착공 전에 설치하고 준공일까지 운영하면 과태료는 피할 수 있어요. 공제회가 지정한 단말기는 세 종류예요. 아래 세 가지를 고르면 우리 현장에 맞는 것을 짚어 드려요.</p>
-
-    <form class="qs" id="diag">
-        <div class="q">
-          <span class="qt">드나드는 길이 하나로 모이고, 그곳을 상시 통제하나요?</span>
-          <div class="opts">
-            <label><input type="radio" name="gate" value="yes"><span>네, 있습니다</span></label>
-            <label><input type="radio" name="gate" value="no"><span>아니요, 없습니다</span></label>
+  <div class="wrap pk">
+    <div class="pk-side">
+      <p class="eyebrow">과태료를 피하려면</p>
+      <h2 class="h2">현장 생김새에 맞는<br><b>단말기를 미리</b></h2>
+      <p class="body">착공 전에 설치하고 준공일까지 운영하면 과태료는 피할 수 있어요. 세 가지만 고르면 맞는 단말기를 짚어 드려요.</p>
+      <form class="qs" id="diag">
+          <div class="q">
+            <span class="q-n" aria-hidden="true">1</span>
+            <span class="qt" id="qt-gate">출입구를 두고 상시 통제하나요?</span>
+            <div class="opts" role="radiogroup" aria-labelledby="qt-gate">
+              <label><input type="radio" name="gate" value="yes"><span>네</span></label>
+              <label><input type="radio" name="gate" value="no"><span>아니요</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <span class="q-n" aria-hidden="true">2</span>
+            <span class="qt" id="qt-split">작업 구역이 나뉘어 있나요?</span>
+            <div class="opts" role="radiogroup" aria-labelledby="qt-split">
+              <label><input type="radio" name="split" value="no"><span>한 곳</span></label>
+              <label><input type="radio" name="split" value="yes"><span>여러 곳</span></label>
+            </div>
+          </div>
+          <div class="q">
+            <span class="q-n" aria-hidden="true">3</span>
+            <span class="qt" id="qt-move">공사 중에 현장을 옮기나요?</span>
+            <div class="opts" role="radiogroup" aria-labelledby="qt-move">
+              <label><input type="radio" name="move" value="no"><span>한자리</span></label>
+              <label><input type="radio" name="move" value="yes"><span>자주 옮김</span></label>
+            </div>
+          </div>
+      </form>
+    </div>
+    <div class="pk-main" id="diagRes" data-view="W400" aria-live="polite">
+      <div class="pk-tabs" role="tablist" aria-label="단말기 세 종류">
+          <button type="button" class="pk-tab" role="tab" id="tab-W400" aria-controls="dv-W400" data-id="W400"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="" width="700" height="700" loading="lazy"><span>벽부형</span></button>
+          <button type="button" class="pk-tab" role="tab" id="tab-T900" aria-controls="dv-T900" data-id="T900"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="" width="700" height="700" loading="lazy"><span>휴대형</span></button>
+          <button type="button" class="pk-tab" role="tab" id="tab-M400" aria-controls="dv-M400" data-id="M400"><img class="dev dev-case" src="images/card-reader/portable.png" alt="" width="700" height="700" loading="lazy"><span>이동형</span></button>
+      </div>
+        <div class="dv" role="tabpanel" id="dv-W400" aria-labelledby="tab-W400" data-id="W400">
+          <span class="dv-pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
+          <div class="dv-body">
+            <p class="dv-fit">우리 현장에 맞아요</p>
+            <p class="dv-nm">벽부형</p>
+            <p class="dv-ds">출입구에 고정해 두고 찍어요.</p>
+            <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>출입구가 하나로 모이는 현장</dd></div><div><dt>설치 공사</dt><dd>필요합니다</dd></div><div><dt>공급 방식</dt><dd>임대로만 드립니다</dd></div><div><dt>통신 요금제</dt><dd>포함하지 않습니다</dd></div></dl>
+            <a class="btn btn-fill dv-btn" href="quote.html?dev=W400">벽부형으로 견적받기</a>
           </div>
         </div>
-        <div class="q">
-          <span class="qt">작업 구역이 여러 곳으로 나뉘어 있나요?</span>
-          <div class="opts">
-            <label><input type="radio" name="split" value="no"><span>한 곳입니다</span></label>
-            <label><input type="radio" name="split" value="yes"><span>나뉘어 있습니다</span></label>
+        <div class="dv" role="tabpanel" id="dv-T900" aria-labelledby="tab-T900" data-id="T900">
+          <span class="dv-pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700" loading="lazy"></span>
+          <div class="dv-body">
+            <p class="dv-fit">우리 현장에 맞아요</p>
+            <p class="dv-nm">휴대형</p>
+            <p class="dv-ds">들고 다니며 그 자리에서 찍어요.</p>
+            <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>출입구가 없거나 작업 구역이 나뉜 현장</dd></div><div><dt>설치 공사</dt><dd>없어요. 받는 날 바로 씁니다</dd></div><div><dt>공급 방식</dt><dd>임대도, 구매도 됩니다</dd></div><div><dt>통신 요금제</dt><dd>포함하지 않습니다</dd></div></dl>
+            <a class="btn btn-fill dv-btn" href="quote.html?dev=T900">휴대형으로 견적받기</a>
           </div>
         </div>
-        <div class="q">
-          <span class="qt">공사 중에 현장을 자주 옮기나요?</span>
-          <div class="opts">
-            <label><input type="radio" name="move" value="no"><span>한자리입니다</span></label>
-            <label><input type="radio" name="move" value="yes"><span>자주 옮깁니다</span></label>
+        <div class="dv" role="tabpanel" id="dv-M400" aria-labelledby="tab-M400" data-id="M400">
+          <span class="dv-pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
+          <div class="dv-body">
+            <p class="dv-fit">우리 현장에 맞아요</p>
+            <p class="dv-nm">이동형</p>
+            <p class="dv-ds">케이스에 담아 옮기며 찍어요.</p>
+            <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>현장을 자주 바꾸는 공사</dd></div><div><dt>설치 공사</dt><dd>없습니다</dd></div><div><dt>공급 방식</dt><dd>임대로만 드립니다</dd></div><div><dt>통신 요금제</dt><dd>함께 드립니다</dd></div></dl>
+            <a class="btn btn-fill dv-btn" href="quote.html?dev=M400">이동형으로 견적받기</a>
           </div>
         </div>
-    </form>
-
-    <ul class="dvs" id="diagRes" data-state="wait" aria-live="polite">
-      <li class="dv" data-id="W400">
-        <span class="dv-fit">우리 현장에 맞아요</span>
-        <span class="dv-pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
-        <p class="dv-nm">벽부형</p>
-        <p class="dv-ds">출입구에 고정합니다.</p>
-        <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>출입구가 하나로 모이는 현장</dd></div><div><dt>설치 공사</dt><dd>필요합니다</dd></div><div><dt>공급 방식</dt><dd>임대로만 드립니다</dd></div><div><dt>통신 요금제</dt><dd>포함하지 않습니다</dd></div></dl>
-        <a class="btn btn-fill dv-btn" href="quote.html?dev=W400">벽부형으로 견적받기</a>
-      </li>
-      <li class="dv" data-id="T900">
-        <span class="dv-fit">우리 현장에 맞아요</span>
-        <span class="dv-pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700" loading="lazy"></span>
-        <p class="dv-nm">휴대형</p>
-        <p class="dv-ds">들고 다니며 그 자리에서 찍습니다.</p>
-        <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>출입구가 없거나 작업 구역이 나뉜 현장</dd></div><div><dt>설치 공사</dt><dd>없어요. 받는 날 바로 씁니다</dd></div><div><dt>공급 방식</dt><dd>임대도, 구매도 됩니다</dd></div><div><dt>통신 요금제</dt><dd>포함하지 않습니다</dd></div></dl>
-        <a class="btn btn-fill dv-btn" href="quote.html?dev=T900">휴대형으로 견적받기</a>
-      </li>
-      <li class="dv" data-id="M400">
-        <span class="dv-fit">우리 현장에 맞아요</span>
-        <span class="dv-pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
-        <p class="dv-nm">이동형</p>
-        <p class="dv-ds">케이스에 담아 옮깁니다.</p>
-        <dl class="dv-spec"><div><dt>맞는 현장</dt><dd>현장을 자주 바꾸는 공사</dd></div><div><dt>설치 공사</dt><dd>없습니다</dd></div><div><dt>공급 방식</dt><dd>임대로만 드립니다</dd></div><div><dt>통신 요금제</dt><dd>함께 드립니다</dd></div></dl>
-        <a class="btn btn-fill dv-btn" href="quote.html?dev=M400">이동형으로 견적받기</a>
-      </li>
-    </ul>
+    </div>
   </div>
 </section>
 
@@ -227,7 +241,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=18" defer></script>
+<script src="assets/card-reader-2027.js?v=19" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=57" defer></script>
 </body>
 </html>

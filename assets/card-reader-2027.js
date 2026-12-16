@@ -99,22 +99,38 @@
      출입구가 없거나 공구가 나뉘면 들고 다녀야 하니 휴대형, 그게 아니고
      현장을 자주 옮기면 이동형, 둘 다 아니면 벽부형이다. 식별자(W400·
      M400·T900)는 견적 화면이 읽는 내부 값이다 */
-  // 맞는 카드를 켜는 것은 CSS 몫이다(#diagRes[data-pick]). 카드마다 견적 버튼이 이미 있다
+  // 보이는 단말기(data-view)와 진단 결과(data-pick)만 붙인다 — 보이고 숨기는 것은 CSS 몫이다
   var form = document.getElementById('diag');
   var res = document.getElementById('diagRes');
   if (form && res) {
+    var tabs = res.querySelectorAll('.pk-tab');
+    function view(id) {
+      res.setAttribute('data-view', id);
+      Array.prototype.forEach.call(tabs, function (t) {
+        var on = t.getAttribute('data-id') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+    }
+    view(res.getAttribute('data-view') || 'W400');
+    Array.prototype.forEach.call(tabs, function (t, i) {
+      t.addEventListener('click', function () { view(t.getAttribute('data-id')); });
+      t.addEventListener('keydown', function (e) {    // 탭 목록은 좌우 화살표로 옮긴다
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        var n = tabs[(i + d + tabs.length) % tabs.length];
+        view(n.getAttribute('data-id')); n.focus(); e.preventDefault();
+      });
+    });
     form.addEventListener('change', function () {
       var d = new FormData(form);
       var gate = d.get('gate'), split = d.get('split'), move = d.get('move');
       if (!gate || !split || !move) return;
       var id = (gate === 'no' || split === 'yes') ? 'T900' : (move === 'yes' ? 'M400' : 'W400');
-      res.setAttribute('data-state', 'done');
       res.setAttribute('data-pick', id);
-      // 좁은 폭에서는 맞는 카드가 맨 위로 오므로, 거기까지 내려 보여 준다
-      if (window.innerWidth <= 860) {
-        var card = res.querySelector('[data-id="' + id + '"]');
-        if (card) card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      }
+      view(id);
+      // 좁은 폭에서는 결과가 질문 아래에 있으니 거기까지 내려 보여 준다
+      if (window.innerWidth <= 980) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   }
 

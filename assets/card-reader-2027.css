@@ -259,52 +259,62 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .num .t{margin-top:12px;font-size:15.5px;font-weight:600;color:rgba(255,255,255,.84)}
 .num.is-3 .t{color:#fff;font-weight:800}
 
-/* ── 단말기 고르기 — 위: 질문 세 개(한 줄), 아래: 단말기 카드 세 장.
-   셋을 다 고르면 맞는 카드만 또렷해지고 그 카드에 견적 버튼이 선다(스크립트가 data-pick 을 붙인다) ── */
-.qs{margin:clamp(28px,3.6vw,40px) 0 0;padding:clamp(20px,2.4vw,28px) clamp(20px,2.6vw,32px);border:0;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);
-  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
-.q .qt{display:block;font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.45;margin-bottom:12px;min-height:2.9em}
-.opts{display:flex;gap:8px;flex-wrap:wrap}
+/* ── 단말기 고르기 — 왼쪽: 제목 · 질문 셋(번호 단계), 오른쪽: 단말기 하나를 크게 보이는 무대와 세 탭.
+   스크립트가 #diagRes 에 data-view(보이는 단말기) · data-pick(진단 결과)를 붙인다 ── */
+.pk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.qs{margin:clamp(24px,3vw,34px) 0 0;padding:0;border:0}
+.q{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(150px,190px);align-items:center;gap:12px;
+  padding:14px 0;border-top:1px solid var(--ice-200)}
+.q:last-child{border-bottom:1px solid var(--ice-200)}
+.q-n{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:#fff;border:1px solid var(--ice-200);font-size:13px;font-weight:800;color:var(--cobalt)}
+.q:has(input:checked) .q-n{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.q .qt{font-size:16px;font-weight:700;letter-spacing:-.025em;line-height:1.4}
+/* 답 둘을 한 줄 좌우 토글로 */
+.opts{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;background:#fff;border:1px solid var(--ice-200)}
 .opts label{position:relative}
 .opts input{position:absolute;opacity:0;width:0;height:0}
-.opts span{
-  display:inline-flex;align-items:center;min-height:48px;padding:0 20px;cursor:pointer;
-  border:1.5px solid var(--ice-200);border-radius:999px;background:#fff;
-  font-size:15.5px;font-weight:600;letter-spacing:-.02em;touch-action:manipulation;
-  transition:border-color .15s,background .15s,color .15s}
-.opts span:hover{border-color:var(--sky)}
-.opts input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.opts input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:3px}
+.opts span{display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 10px;cursor:pointer;border-radius:999px;
+  font-size:14.5px;font-weight:600;letter-spacing:-.02em;color:var(--gray);white-space:nowrap;touch-action:manipulation;transition:background .15s,color .15s}
+.opts span:hover{color:var(--cobalt)}
+.opts input:checked + span{background:var(--cobalt);color:#fff;box-shadow:0 2px 6px rgba(0,66,153,.25)}
+.opts input:focus-visible + span{outline:2px solid var(--cobalt);outline-offset:2px}
 
-.dvs{margin:clamp(16px,2vw,22px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
-.dv{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:30px clamp(18px,2vw,26px) 24px;border:2px solid transparent;transition:opacity .25s,border-color .25s,transform .25s}
-.dv-pic{display:flex;align-items:flex-end;justify-content:center;height:130px;margin:0 0 16px}
-.dv-pic img{height:100%;width:auto}
-.dv-nm{margin:0;text-align:center;font-size:22px;font-weight:800;letter-spacing:-.04em}
-.dv-ds{margin:6px 0 0;text-align:center;font-size:14.5px;color:var(--gray)}
-.dv-spec{margin:18px 0 0;border-top:1px solid var(--ice-200)}
-.dv-spec div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--ice-200)}
+.pk-main{background:#fff;border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);padding:10px 10px clamp(22px,2.6vw,30px)}
+.pk-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:var(--radius);background:var(--ice-50)}
+.pk-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:10px;
+  background:transparent;cursor:pointer;font:inherit;font-size:15.5px;font-weight:700;color:var(--gray);transition:background .15s,color .15s}
+.pk-tab img{height:30px;width:auto}
+.pk-tab:hover{color:var(--cobalt)}
+.pk-tab:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.pk-main[data-view="W400"] .pk-tab[data-id="W400"],.pk-main[data-view="T900"] .pk-tab[data-id="T900"],.pk-main[data-view="M400"] .pk-tab[data-id="M400"]{
+  background:#fff;color:var(--cobalt);box-shadow:0 2px 8px rgba(7,53,122,.1)}
+/* 진단으로 맞는 탭에 작은 점 */
+.pk-main[data-pick="W400"] .pk-tab[data-id="W400"]::after,.pk-main[data-pick="T900"] .pk-tab[data-id="T900"]::after,.pk-main[data-pick="M400"] .pk-tab[data-id="M400"]::after{
+  content:"";position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--alert)}
+.dv{display:none;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,2.4vw,30px);align-items:center;
+  padding:clamp(20px,2.6vw,30px) clamp(14px,2vw,24px) 0}
+.pk-main[data-view="W400"] .dv[data-id="W400"],.pk-main[data-view="T900"] .dv[data-id="T900"],.pk-main[data-view="M400"] .dv[data-id="M400"]{display:grid}
+.dv-pic{display:flex;align-items:center;justify-content:center;height:clamp(200px,20vw,260px);border-radius:var(--radius);background:var(--ice-50)}
+.dv-pic img{height:78%;width:auto}
+.dv-fit{display:none;margin:0 0 8px;width:max-content;padding:4px 12px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:700}
+.pk-main[data-pick="W400"] .dv[data-id="W400"] .dv-fit,.pk-main[data-pick="T900"] .dv[data-id="T900"] .dv-fit,.pk-main[data-pick="M400"] .dv[data-id="M400"] .dv-fit{display:block}
+.dv-nm{margin:0;font-size:clamp(24px,2.6vw,30px);font-weight:900;letter-spacing:-.045em;color:var(--cobalt)}
+.dv-ds{margin:4px 0 0;font-size:15px;color:var(--gray)}
+.dv-spec{margin:14px 0 0;border-top:1px solid var(--ice-200)}
+.dv-spec div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ice-200)}
 .dv-spec dt{font-size:13.5px;font-weight:700;color:var(--gray)}
 .dv-spec dd{margin:0;font-size:15px;line-height:1.5}
-.dv-fit{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;white-space:nowrap;
-  background:var(--cobalt);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.02em;display:none}
-.dv-btn{margin-top:20px;width:100%;display:none}
-/* 고른 뒤 — 맞는 카드는 파란 테두리 · 표시 · 버튼, 나머지는 물러난다 */
-.dvs[data-state="done"] .dv{opacity:.45}
-.dvs[data-pick="W400"] .dv[data-id="W400"],.dvs[data-pick="T900"] .dv[data-id="T900"],.dvs[data-pick="M400"] .dv[data-id="M400"]{
-  opacity:1;border-color:var(--cobalt);transform:translateY(-4px)}
-.dvs[data-pick="W400"] .dv[data-id="W400"] :is(.dv-fit,.dv-btn),.dvs[data-pick="T900"] .dv[data-id="T900"] :is(.dv-fit,.dv-btn),
-.dvs[data-pick="M400"] .dv[data-id="M400"] :is(.dv-fit,.dv-btn){display:block}
-.dvs[data-pick="W400"] .dv[data-id="W400"] .dv-btn,.dvs[data-pick="T900"] .dv[data-id="T900"] .dv-btn,.dvs[data-pick="M400"] .dv[data-id="M400"] .dv-btn{display:inline-flex}
-.dvs[data-pick="W400"] .dv[data-id="W400"] .dv-nm,.dvs[data-pick="T900"] .dv[data-id="T900"] .dv-nm,.dvs[data-pick="M400"] .dv[data-id="M400"] .dv-nm{color:var(--cobalt)}
-@media (max-width:860px){
-  .qs,.dvs{grid-template-columns:1fr}
-  .q .qt{min-height:0}
-  /* 좁은 폭에서는 맞는 카드를 맨 위로 */
-  .dvs[data-pick="W400"] .dv[data-id="W400"],.dvs[data-pick="T900"] .dv[data-id="T900"],.dvs[data-pick="M400"] .dv[data-id="M400"]{order:-1}
-  .dvs[data-state="done"]{row-gap:22px}
+.dv-btn{margin-top:16px;width:100%}
+@media (max-width:980px){
+  .pk{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .q{grid-template-columns:26px minmax(0,1fr);row-gap:10px}
+  .q .opts{grid-column:2}
+  .dv{grid-template-columns:1fr}
+  .dv-pic{height:180px}
+  .pk-tab{flex-direction:column;gap:4px;min-height:64px;font-size:14px}
 }
 
 /* ── 1 → 2 → 3 → 4 단계 흐름 ────────────────────────── */
@@ -388,7 +398,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 모든 연출의 끝 모습이 기본값이라, 꺼도 내용이 그대로 선다 */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.opts span,.dv{transition:none}
+  .btn,.opts span,.pk-tab{transition:none}
 }
 
 /* ── 실적 세 가지 ─────────────────────────────────────── */
