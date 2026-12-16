@@ -60,8 +60,7 @@
   // 단말기가 벽에 붙어 있는 컨테이너 — 화면 자리(그림 비율)
   var TERMAT = { 'site-1t': [.623, .545], 'site-3t': [.628, .535], 'gate-t': [.68, .585], 'portable': [.538, .33], 'hand': [.25, .28] };
   // 단말기 화면의 네 모서리 중 셋(왼쪽 위 · 오른쪽 위 · 왼쪽 아래, 그림 비율) — 켜지는 화면을 그 면 그대로 비스듬히 얹는다
-  var TERMQ = { 'site-1t': [[.619, .5287], [.6572, .5132], [.6076, .6357]], 'site-3t': [[.6213, .524], [.6596, .507], [.6113, .6295]],
-    'gate-t': [[.6667, .5742], [.6885, .5837], [.6667, .6292]], 'portable': [[.5047, .2983], [.5836, .3149], [.4132, .3757]] };
+  var TERMON = { 'site-3t': 1, 'gate-t': 1, 'portable': 1 };   // 켜진 화면 그림이 있는 단말기
   var TWF = { 'gate-t': .035, 'portable': .196, 'hand': .16 };       // 화면 폭(그림 폭 대비)
   // 작업자 그림(걷기 8장 · 카드 대기 2장 · 휴대형 들기 2장)은 모두 같은 캔버스 155×269, 발끝이 맨 아래
   var MW = 41.5 * KS, MH = MW * 269 / 155;
@@ -475,7 +474,8 @@
       S.items.forEach(function (it) {
         if (it[0] === 'hand') return;
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
-        place(e, sp.x, sp.y, sp.w); e.style.zIndex = String(Math.round(sp.base + 3000));
+        place(e, sp.x, sp.y, sp.w);
+        e.style.zIndex = String(Math.round(sp.base + 3000));
         box.appendChild(e);
       });
       function man(cls, names) {
@@ -496,12 +496,11 @@
       }
       if (S.ok) {
         // 단말기는 그림에 그려져 있다(컨테이너 벽 · 출입구 기둥 · 이동형 가방 · 관리자 손). 카드를 대면 그 화면만 켜진다
-        var term = div('hx-term'), Q = TERMQ[wc[0]];
-        if (Q) {                                // 화면 면을 따라: 왼쪽 위 모서리에 10u 정사각형을 놓고 두 변 벡터로 비튼다
-          var P = Q.map(function (q) { return [wsp.x + wsp.w * q[0], wsp.y + wsp.h * q[1]]; });
-          place(term, P[0][0], P[0][1], 10); term.style.height = cq(10);
-          term.style.transform = 'matrix(' + [(P[1][0] - P[0][0]) / 10, (P[1][1] - P[0][1]) / 10, (P[2][0] - P[0][0]) / 10, (P[2][1] - P[0][1]) / 10, 0, 0].map(function (v) { return v.toFixed(4); }).join(',') + ')';
-        } else term.style.display = 'none';     // 관리자 손 단말기는 화면이 이쪽을 보지 않는다 — 배지만
+        // 켜진 화면은 단말기 그림에서 화면 자리만 오려 만든 같은 크기 그림 — 단말기 그림과 똑같이 놓아 어느 기기에서도 화면에 붙는다
+        // (화면 사각형을 계산으로 비틀어 얹으면 확대 창 3.7배에서 반올림 차이가 커져 어긋났다)
+        var term = TERMON[wc[0]] ? img(wc[0] + '-on.webp', SPR[wc[0]][0], SPR[wc[0]][1], 'hx-term') : div('hx-term');
+        if (TERMON[wc[0]]) place(term, wsp.x, wsp.y, wsp.w);
+        else term.style.display = 'none';       // 관리자 손 단말기는 화면이 이쪽을 보지 않는다 — 배지만
         term.style.zIndex = String(wz + 1);
         var tap;
         if (S.kind === 'cont') {                // 컨테이너 벽(오른쪽 앞을 본다) — 왼쪽 위를 보고 카드를 드는 그림

@@ -135,10 +135,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-site .it{position:absolute;height:auto}
 .hx-man{filter:drop-shadow(.15cqw .1cqw .1cqw rgba(30,60,110,.35))}
 .hx-man,.hx-term{position:absolute}
-/* 단말기는 컨테이너 그림에 벽째로 그려져 있다. 카드를 대면 그 화면만 켜진다 */
-.hx-term{border-radius:.12cqw;opacity:0;transition:opacity .15s;transform-origin:0 0;
-  background:#9FD0F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 7.2l1.7 1.7 3.2-3.6'/%3E%3C/svg%3E") center/contain no-repeat;
-  box-shadow:0 0 .5cqw .1cqw rgba(146,193,225,.9)}
+/* 켜진 화면 — 단말기 그림과 같은 크기의 그림을 겹친다. 카드를 대면 나타난다 */
+.hx-term{height:auto;opacity:0;transition:opacity .15s;pointer-events:none}
 .hx-term.is-on{opacity:1}
 .hx-man img{display:none;width:100%;height:auto}
 .hx-man.is-wf1 .wf1,.hx-man.is-wf2 .wf2,.hx-man.is-wf3 .wf3,.hx-man.is-wf4 .wf4,.hx-man.is-wb1 .wb1,.hx-man.is-wb2 .wb2,.hx-man.is-wb3 .wb3,.hx-man.is-wb4 .wb4,.hx-man.is-tap1 .tap1,.hx-man.is-tap2 .tap2,.hx-man.is-hold1 .hold1,.hx-man.is-hold2 .hold2,.hx-man.is-card .card{display:block}
