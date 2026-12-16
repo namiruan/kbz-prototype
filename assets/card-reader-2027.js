@@ -87,7 +87,7 @@
   if (cyc) {
     var rows = document.querySelectorAll('.cyc-row'), N = rows.length, rowBox = document.querySelector('.cyc-rows');
     var tapEl = document.querySelector('.cyc-in');
-    // 오른쪽 빛 알갱이(card-reader-2027-symbol.js)에 단계와 한 바퀴를 알린다
+    // 오른쪽 3D 심볼(card-reader-2027-symbol.js)에 단계와 한 바퀴를 알린다
     function tell(type, n) { cyc.dispatchEvent(new CustomEvent(type, { detail: n })); }
     var k = 0, timer = null, hold = 0;
     function tap() {
@@ -103,12 +103,7 @@
       tell('cyc:step', n);
     }
     function tick() { if (hold > Date.now()) return; k++; if (k % N === 0) { tap(); tell('cyc:lap', 0); } paint(); }
-    // 처음 보일 때는 오른쪽 알갱이가 심볼로 모였다가 첫 단계 모양이 되는 동안 조금 더 머문다
-    function play() {
-      if (timer || reduce) return;
-      tap();
-      timer = setTimeout(function () { tick(); timer = setInterval(tick, 3600); }, 5200);
-    }
+    function play() { if (!timer && !reduce) { timer = setInterval(tick, 3200); tap(); } }
     function stop() { clearTimeout(timer); clearInterval(timer); timer = null; }
     Array.prototype.forEach.call(rows, function (li, i) {
       li.querySelector('.cyc-rb').addEventListener('click', function () {
@@ -126,59 +121,6 @@
         es.forEach(function (e) { if (e.isIntersecting) { cyc.classList.add('is-seen'); play(); } else stop(); });
       }, { threshold: .35 }).observe(cyc);
     } else { cyc.classList.add('is-seen'); play(); }
-  }
-
-  /* ── 우주 먼지 — 순환 섹션 바탕 ─────────────────────────
-     깊이가 셋인 알갱이: 먼 것은 작고 흐리고 느리며, 가까운 것은 크고 밝고 빠르다. 모두 천천히 위로 떠오르고
-     저마다 은은하게 반짝인다. 마우스를 움직이면 깊이만큼 어긋나(시차) 공간이 느껴진다. 화면에 보일 때만 그린다 */
-  var sky = document.querySelector('.cyc-space');
-  if (sky && sky.getContext) {
-    var sx = sky.getContext('2d'), stars = [], SW = 0, SH = 0, sdpr = Math.min(window.devicePixelRatio || 1, 2);
-    var mx = 0, my = 0, tmx = 0, tmy = 0, sraf = 0, son = false, st0 = performance.now();
-    function seed() {
-      var r = sky.getBoundingClientRect(); SW = r.width; SH = r.height;
-      sky.width = Math.round(SW * sdpr); sky.height = Math.round(SH * sdpr);
-      var n = Math.round(SW * SH / 5200); stars = [];
-      for (var i = 0; i < n; i++) {
-        var z = Math.random(), d = z < .6 ? 0 : z < .9 ? 1 : 2;          // 먼 것이 많고 가까운 것은 드물다
-        stars.push({ x: Math.random() * SW, y: Math.random() * SH, d: d, r: [.5, .9, 1.5][d] * (.7 + Math.random() * .6),
-          v: [3, 7, 14][d] * (.7 + Math.random() * .6), a: [.35, .55, .8][d], ph: Math.random() * 6.28, sky: Math.random() < .35 });
-      }
-    }
-    function draw(now) {
-      var t = (now - st0) / 1000;
-      mx += (tmx - mx) * .05; my += (tmy - my) * .05;
-      sx.setTransform(sdpr, 0, 0, sdpr, 0, 0); sx.clearRect(0, 0, SW, SH);
-      for (var i = 0; i < stars.length; i++) {
-        var s = stars[i], k = [6, 16, 34][s.d];
-        var y = ((s.y - (reduce ? 0 : t * s.v)) % SH + SH) % SH, x = s.x;
-        x += mx * k; y += my * k;
-        var a = s.a * (.65 + .35 * Math.sin(t * (.6 + s.d * .4) + s.ph));
-        sx.globalAlpha = a; sx.fillStyle = s.sky ? '#9CD0F2' : '#FFFFFF';
-        if (s.d === 2) {                                                  // 가까운 것은 빛 번짐을 두른다
-          var g = sx.createRadialGradient(x, y, 0, x, y, s.r * 4);
-          g.addColorStop(0, s.sky ? 'rgba(156,208,242,.9)' : 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-          sx.fillStyle = g; sx.beginPath(); sx.arc(x, y, s.r * 4, 0, 6.283); sx.fill();
-        } else { sx.beginPath(); sx.arc(x, y, s.r, 0, 6.283); sx.fill(); }
-      }
-      sx.globalAlpha = 1;
-      if (son && !reduce) sraf = requestAnimationFrame(draw);
-    }
-    seed();
-    window.addEventListener('resize', function () { seed(); if (!son || reduce) draw(performance.now()); });
-    var sec = sky.parentElement;
-    sec.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = sec.getBoundingClientRect();
-      tmx = (e.clientX - r.left) / r.width - .5; tmy = (e.clientY - r.top) / r.height - .5;
-    });
-    sec.addEventListener('pointerleave', function () { tmx = tmy = 0; });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        son = es[0].isIntersecting; cancelAnimationFrame(sraf);
-        if (son) sraf = requestAnimationFrame(draw);
-      }).observe(sec);
-    } else draw(performance.now());
   }
 
   /* ── 자가진단 ─────────────────────────────────────────
