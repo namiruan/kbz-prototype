@@ -91,13 +91,35 @@
     var base = { t: midT.textContent, d: midD.textContent, g: tag.textContent };
     var narrow = window.matchMedia('(max-width:900px)');
     var k = 0, timer = null, hold = 0;
+    // 점은 비스듬히 누운 원판의 타원 트랙을 따라간다(SVG 좌표: 중심 200,140 · 반지름 170×90).
+    // 각도는 위에서 시계 방향, 단계 n 은 60° + 120°·n 에 있다. 옮길 때만 프레임을 돌린다
+    var dot = cyc.querySelector('.cyc-dot'), tail = cyc.querySelector('.cyc-tail');
+    var ang = 60, raf = 0;
+    function P(a) { var t = a * Math.PI / 180; return [200 + 170 * Math.sin(t), 140 - 90 * Math.cos(t)]; }
+    function place(a) {
+      var p = P(a), q = P(a - 40);
+      dot.setAttribute('cx', p[0].toFixed(1)); dot.setAttribute('cy', p[1].toFixed(1));
+      tail.setAttribute('d', 'M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' A170 90 0 0 1 ' + p[0].toFixed(1) + ' ' + p[1].toFixed(1));
+    }
+    function glide(to) {
+      cancelAnimationFrame(raf);
+      var from = ang, t0 = 0, dur = reduce ? 1 : 1100;
+      function f(ts) {
+        if (!t0) t0 = ts;
+        var u = Math.min(1, (ts - t0) / dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        ang = from + (to - from) * e; place(ang);
+        if (u < 1) raf = requestAnimationFrame(f);
+      }
+      raf = requestAnimationFrame(f);
+    }
+    place(ang);
     function tap() {
       if (!tapEl || reduce) return;
       tapEl.classList.remove('is-tap'); void tapEl.offsetWidth; tapEl.classList.add('is-tap');
     }
     function paint() {
       var n = ((k % N) + N) % N;
-      cyc.style.setProperty('--k', k);
+      glide(60 + k * 120);
       Array.prototype.forEach.call(cst, function (li, i) {
         li.classList.toggle('is-on', i === n);
         li.querySelector('.cyc-b').setAttribute('aria-pressed', i === n ? 'true' : 'false');
