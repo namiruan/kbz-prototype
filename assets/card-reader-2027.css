@@ -369,7 +369,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-dot{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
 .cyc-mid{position:absolute;inset:27% 24% 30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cyc-tag{padding:4px 12px;border-radius:999px;background:rgba(146,193,225,.16);color:var(--sky-200);font-size:13px;font-weight:800}
-.cyc-mid-t{margin:8px 0 0;font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.cyc-mid-t{margin:8px 0 0;white-space:nowrap;font-size:clamp(18px,1.9vw,24px);font-weight:800;letter-spacing:-.04em;line-height:1.3}
 .cyc-mid-d{margin:6px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.7)}
 .cyc-steps{list-style:none;margin:0;padding:0}
 .cyc-st{position:absolute;width:0;height:0}
