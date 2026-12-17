@@ -259,9 +259,9 @@
     // 칸 좌표 상자 기준: v0 쪽 모서리(왼쪽 앞) t∈[0,.5], u1 쪽 모서리(오른쪽 앞) t∈[.5,1]
     return '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + lit + '"/><stop offset=".47" stop-color="' + lit + '"/><stop offset=".53" stop-color="' + shade + '"/><stop offset="1" stop-color="' + shade + '"/></linearGradient>';
   }
-  function mapSVG(keep) {                     // keep(u, v): 그 자리 블록 · 횡단보도를 넣을지(확대 창은 현장 둘레만)
-    keep = keep || function () { return true; };
-    var h = '<rect class="g-road" x="' + BOUND[0] + '" y="' + BOUND[1] + '" width="' + BOUND[2] + '" height="' + BOUND[3] + '"/>';
+  function mapSVG(keep, bx) {                 // keep(u, v): 그 자리 블록 · 횡단보도를 넣을지(확대 창은 현장 둘레만) · bx: 길 바닥 영역
+    keep = keep || function () { return true; }; bx = bx || BOUND;
+    var h = '<rect class="g-road" x="' + bx[0] + '" y="' + bx[1] + '" width="' + bx[2] + '" height="' + bx[3] + '"/>';
     var eu = edges(ROADU, B0 - 1, B1), ev = edges(ROADV, B0 - 1, B1), walk = '', top = '', zebra = '';
     for (var i = 0; i + 1 < eu.length; i++) for (var j = 0; j + 1 < ev.length; j++) {
       var u0 = eu[i][0] + HALF[eu[i][1]], u1 = eu[i + 1][0] - HALF[eu[i + 1][1]];
@@ -317,15 +317,6 @@
     return [Math.min.apply(0, xs) - 720, Math.max.apply(0, xs) + 580, Math.min.apply(0, ys) - 1060, Math.max.apply(0, ys) + 640];
   })();
   function seen(u, v) { var p = iso(u, v); return p[0] > VIEW[0] && p[0] < VIEW[1] && p[1] > VIEW[2] && p[1] < VIEW[3]; }
-  function nearUV(u, v) {                      // 칸 좌표 (u, v) 가 어느 현장 가까이인지 — 확대 창 지도 바닥용
-    var p = iso(u, v);
-    for (var i = 0; i < N; i++) if (Math.abs(p[0] - SITES[i].term[0]) < 420 && Math.abs(p[1] - SITES[i].term[1]) < 380) return true;
-    return false;
-  }
-  function nearTerm(sp) {
-    for (var i = 0; i < N; i++) if (Math.abs(sp.x + sp.w / 2 - SITES[i].term[0]) < 260 && Math.abs(sp.base - SITES[i].term[1]) < 300) return true;
-    return false;
-  }
   function pick(a, h) { return a[Math.floor(h * a.length) % a.length]; }
   // 블록마다 부품을 세운다. 건물은 바닥 크기(그림에서 앞 모서리 자리 FX 로 잰 u · v 길이)가 블록 안쪽(보도 안)에
   // 들어갈 때만 쓴다 — 그래야 도로 위로 삐져나가지 않는다. 들어갈 건물이 없으면 작은 건물 둘 · 나무 광장 · 빈 블록
@@ -411,13 +402,19 @@
     });
     return '<g class="p-ring" transform="' + ISO + '">' + ring + '</g><g class="p-top" transform="' + ISO + '">' + fill + '</g>';
   }
-  function svgEl(cls, html) {
+  function svgEl(cls, html, bx) {             // bx: [x, y, w, h] 그릴 영역. 없으면 지도 전체
+    bx = bx || BOUND;
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('class', cls); s.setAttribute('viewBox', BOUND.join(' '));
+    s.setAttribute('class', cls); s.setAttribute('viewBox', bx.join(' '));
     s.innerHTML = html;
-    place(s, BOUND[0], BOUND[1], BOUND[2]); s.style.height = cq(BOUND[3]);
+    place(s, bx[0], bx[1], bx[2]); s.style.height = cq(bx[3]);
     return s;
   }
+  // 확대 창은 현장 하나 둘레만 그린다 — 지도 전체 크기 그림을 3.7배로 들고 있으면 폰이 매 프레임 큰 판을 다시 붙여 끊겼다
+  var ZR = [430, 390];
+  function zbox(i) { var T = SITES[i].term; return [T[0] - ZR[0], T[1] - ZR[1], ZR[0] * 2, ZR[1] * 2]; }
+  function nearSite(i) { return function (u, v) { var p = iso(u, v), T = SITES[i].term; return Math.abs(p[0] - T[0]) < 420 && Math.abs(p[1] - T[1]) < 380; }; }
+  function nearTermI(i, sp) { var T = SITES[i].term; return Math.abs(sp.x + sp.w / 2 - T[0]) < 260 && Math.abs(sp.base - T[1]) < 300; }
 
   // 지도 바닥은 요소 수천 개(블록 · 보도 · 횡단보도 · 그림자)라, 한 장의 그림(<img>)으로 묶어 넣는다 — 폰에서 매 프레임
   // 스타일 · 그리기에 드는 몫이 크게 준다. 그림 안에는 바깥 CSS 가 닿지 않아 색을 그림 안에 적는다
@@ -443,23 +440,26 @@
   // scale 로 키우면 iOS 사파리가 안쪽 지도가 움직이는 동안 작은 해상도로 그린 그림을 늘려 써서, 확대 창 안만 간헐적으로 픽셀처럼 깨졌다
   zscene.style.right = zscene.style.bottom = 'auto'; zscene.style.width = (100 * ZS).toFixed(3) + 'cqw';
   zscene.style.height = (100 * ZS).toFixed(3) + '%'; zscene.style.containerType = 'inline-size';
-  var MAP = mapSVG(), ZMAP, PROPS = cityProps(),
-    SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], carEls = [], sitesEls = SITES.map(function () { return []; });
-  ZMAP = mapSVG(nearUV) + '<defs>' + SHDEF.replace('hxShd', 'hxShdZ') + '</defs><g class="g-shd" filter="url(#hxShdZ)">' +
-    PROPS.filter(nearTerm).map(function (pr) { return pr.shd; }).join('') + '</g>';
+  var MAP = mapSVG(), PROPS = cityProps(),
+    SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], zgroups = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
     var wrap = div('hx-ground'), world = div('hx-world');
     // 바깥 지도는 한 장 그림으로. 확대 창은 3.7배라 같은 그림이면 폰(iOS)이 감당 못 할 만큼 커져 비거나 깨졌다 —
     // 현장 둘레 바닥만 담은 벡터(SVG)로 넣어 보이는 자리만 그리게 한다
-    if (layer === scene) world.appendChild(mapImg(MAP + SHMAP));
-    else world.appendChild(svgEl('g-map', ZMAP));
-    PROPS.forEach(function (pr) {
-      var C = CITY[pr.id], s = pr;
-      if (layer === zscene && !nearTerm(s)) return;   // 확대 창에는 현장 둘레만 보인다
-      var e = img('city-' + pr.id + '.webp', C[0], C[1], 'prop');
-      place(e, s.x, s.y, s.w);
-      e.style.zIndex = String(Math.round(s.base + 3000));
-      world.appendChild(e);
+    function prop(pr, to) {
+      var C = CITY[pr.id], e = img('city-' + pr.id + '.webp', C[0], C[1], 'prop');
+      place(e, pr.x, pr.y, pr.w);
+      e.style.zIndex = String(Math.round(pr.base + 3000));
+      to.appendChild(e);
+    }
+    if (layer === scene) { world.appendChild(mapImg(MAP + SHMAP)); PROPS.forEach(function (pr) { prop(pr, world); }); }
+    else SITES.forEach(function (S, si) {
+      // 확대 창 — 현장마다 한 묶음(바닥 · 그림자 · 둘레 건물 · 현장). 지금 현장(과 떠나는 현장)만 켠다
+      var g = div('hx-zs'), bx = zbox(si), near = PROPS.filter(function (pr) { return nearTermI(si, pr); });
+      g.appendChild(svgEl('g-map', mapSVG(nearSite(si), bx) + '<defs>' + SHDEF.replace('hxShd', 'hxShdZ' + si) + '</defs><g class="g-shd" filter="url(#hxShdZ' + si + ')">' +
+        near.map(function (pr) { return pr.shd; }).join('') + '</g>', bx));
+      near.forEach(function (pr) { prop(pr, g); });
+      world.appendChild(g); zgroups.push(g);
     });
     var cl = ROUTES.map(function (R) {
       var C = CARIMG[R.img], e = img('car-' + (R.img + 1) + '.webp', C[0], C[1], 'car' + (R.alongV ? '' : ' is-flip'));
@@ -471,12 +471,12 @@
     });
     carEls.push(cl);
     SITES.forEach(function (S, si) {
-      var box = div('hx-site'), parts = { box: box, walkers: [] };
+      var box = div('hx-site'), parts = { box: box, walkers: [] }, zb = layer === zscene ? zbox(si) : null;
       // 바닥 판(판정 때 빛이 번진다)과 부품 그림자(배경 부품과 똑같이 기울어진 상자 그림자)를 따로 둔다
-      box.appendChild(svgEl('plate', plateSVG(S)));
+      box.appendChild(svgEl('plate', plateSVG(S), zb));
       box.appendChild(svgEl('plate is-shd', '<defs>' + SHDEF.replace('hxShd', 'hxShdS' + si) + '</defs><g class="g-shd" filter="url(#hxShdS' + si + ')">' + S.items.filter(function (it) { return it[0] !== 'hand'; }).map(function (it) {
         return boxShadow(spot(it[0], it[1], it[2], it[3]), SFOOT[it[0]] || .62);
-      }).join('') + '</g>'));
+      }).join('') + '</g>', zb));
       S.items.forEach(function (it) {
         if (it[0] === 'hand') return;
         var sp = spot(it[0], it[1], it[2], it[3]), e = img(it[0] + '.webp', SPR[it[0]][0], SPR[it[0]][1], 'it');
@@ -523,7 +523,7 @@
         box.appendChild(term); box.appendChild(tap);
         parts.term = term; parts.tapper = tap;
       }
-      world.appendChild(box);
+      (zb ? zgroups[si] : world).appendChild(box);
       sitesEls[si].push(parts);
     });
     wrap.appendChild(world); layer.appendChild(wrap);
@@ -563,6 +563,10 @@
     var sj = ti - MOVE - SCAN, alert = !SITES[k].ok && sj >= 0;
     if (alert && sj < SHAKE) lx += Math.sin(sj / SHAKE * Math.PI * 7) * (1 - sj / SHAKE) * 9;
     stage.classList.toggle('is-alert', alert);
+    for (var zi = 0; zi < N; zi++) {
+      var zon = zi === k || (zi === prev && ti < MOVE * .5);
+      if (zgroups[zi].hidden === zon) zgroups[zi].hidden = !zon;
+    }
     var ox = LX - cx * MZ, oy = LY - cy * MZ;      // 지도 → 무대 옮김(확대 창 자리를 중심으로 MZ 배)
     worlds[0].style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')';
     // 확대 창 자리 · 크기 · 배율은 그 요소에만 바로 쓴다. 무대(--lx 같은 변수)에 걸면 물려받는 수천 개 요소의
@@ -583,8 +587,11 @@
       var f = mod(traw * CARSPD / Math.abs(R.b - R.a) + R.ph, 1), along = R.a + (R.b - R.a) * f;
       var p = R.alongV ? iso(R.fix, along) : iso(along, R.fix), C = CARIMG[R.img], hgt = C[2] * C[1] / C[0];
       var op = Math.min(1, f / .06, (1 - f) / .06).toFixed(3), z = String(Math.round(p[1] + 3000));
-      carEls.forEach(function (L) {
+      // 확대 창의 차는 지금 현장 둘레에 있을 때만 — 멀리 있는 차까지 들고 있으면 확대 층이 지도 전체 크기로 커진다
+      var T = SITES[k].term, zfar = Math.abs(p[0] - T[0]) > ZR[0] + 40 || Math.abs(p[1] - T[1]) > ZR[1] + 40;
+      carEls.forEach(function (L, li) {
         var e = L[ri][0], sh = L[ri][1];
+        if (li === 1) { var hd = zfar; if (e.hidden !== hd) { e.hidden = sh.hidden = hd; } if (hd) return; }
         move(e, p[0] - C[2] / 2, p[1] - hgt * .78, e.classList.contains('is-flip') ? ' scaleX(-1)' : ''); e.style.zIndex = z; e.style.opacity = op;
         move(sh, p[0] - C[2] * .42, p[1] - C[2] * .3); sh.style.opacity = op;
       });

@@ -173,6 +173,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 조명 — 빛은 왼쪽 위에서. 면의 밝고 어두움은 그림과 바닥 판이 맡고, 부품 발치에는 짧고 부드러운 접지 그늘 */
 /* 바깥 지도는 따로 합성해 두어, 매 프레임 옮겨도 다시 그리지 않는다(확대 창 안은 배율이 바뀌어 선명하게 다시 그린다) */
 .hx-stage > .hx-scene .hx-world{will-change:transform}
+/* 확대 창 지도도 따로 합성한다 — 이제 배율 없이 진짜 크기로 배치돼서(스크립트), 합성해 두어도 늘려 쓴 그림이 아니라 제 해상도로 남는다.
+   합성하지 않으면 큰 그림을 매 프레임 다시 그려 폰에서 끊겼다 */
+.hx-zoom .hx-world{will-change:transform}
+/* 확대 창 안에서 움직이는 것(차 · 작업자)은 제 층으로 — 지도 층에 같이 그리면 움직일 때마다 3.7배 큰 지도를 다시 칠해 폰에서 끊겼다 */
+.hx-zoom .car,.hx-zoom .car-shd,.hx-zoom .hx-man{will-change:transform}
+/* 현장 묶음 — 안 보이는 현장은 통째로 끈다(스크립트) */
+.hx-zs{position:absolute;left:0;top:0}
 .hx-world .prop{position:absolute;height:auto}
 .hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
