@@ -11,6 +11,9 @@ Claude Code 가 이 레포를 열면 쓸 수 있는 서브에이전트. 세션�
 
 세 에이전트 모두 계정 스킬 `kbz-brand` 를 먼저 읽는다.
 
+3D 부품 그림을 코드로 조립해 움직이는 장면(card-reader-2027 히어로 같은 것)은 에이전트를 따로 두지 않고
+[`docs/visual/iso-scene-guide.md`](../../docs/visual/iso-scene-guide.md) 를 기준으로 만든다. `kbz-visual-director` 도 그 경우 이 문서를 따른다.
+
 ## 레퍼런스 두는 곳
 
 - `images/ref/style/` — 스타일 참고 이미지

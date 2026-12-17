@@ -91,5 +91,7 @@ python3 /path/to/kbz_3.0_ui_stytem/validate-prototype.py estimate-prototype.html
 ## 그 밖
 
 - 스타일은 모두 `assets/` 에. HTML 에는 마크업만 둔다.
+- 3D 부품 그림을 코드로 움직이는 장면(히어로 지도 · 확대 창 등)을 만들거나 고치기 전에
+  `docs/visual/iso-scene-guide.md` 를 연다. 특히 8장(폰에서 끊기거나 깨지지 않게)은 고칠 때마다 본다.
 - 브랜치에서 작업한 뒤 `main` 으로 fast-forward 해 함께 민다 —
   GitHub Pages 는 `main` 만 본다.
