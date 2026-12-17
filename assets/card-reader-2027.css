@@ -158,6 +158,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-ground{position:absolute;left:-100cqw;top:-60cqw;width:300cqw;height:200cqw;z-index:0;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%);
           mask-image:linear-gradient(90deg,transparent 0,transparent 27%,#000 40%)}
+/* 확대 창 지도에는 가장자리 흐림을 걸지 않는다 — 3.7배로 커진 흐림 띠가 확대 창 자리에 걸려, 안의 그림이 반투명해져 바탕색에 묻혀 흐리게 보였다 */
+.hx-zoom .hx-ground{-webkit-mask-image:none;mask-image:none}
 .hx-world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 .hx-world .g-map{position:absolute}
 .hx-world .g-road{fill:#E4EBF2}
