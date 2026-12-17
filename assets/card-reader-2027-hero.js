@@ -439,7 +439,10 @@
   // 안쪽의 모든 자리 · 크기가 cqw 라서 이 상자 너비를 따라 ZS 배로 커진다 — 진짜 크기로 배치되니 그 크기로 그려진다.
   // scale 로 키우면 iOS 사파리가 안쪽 지도가 움직이는 동안 작은 해상도로 그린 그림을 늘려 써서, 확대 창 안만 간헐적으로 픽셀처럼 깨졌다
   zscene.style.right = zscene.style.bottom = 'auto'; zscene.style.width = (100 * ZS).toFixed(3) + 'cqw';
-  zscene.style.height = (100 * ZS).toFixed(3) + '%'; zscene.style.containerType = 'inline-size';
+  zscene.style.height = '0'; zscene.style.containerType = 'inline-size';
+  // 확대 창 · 테는 크기를 한 번 정해 두고 매 프레임 transform 으로만 옮기고 줄인다 — 자리를 다시 재거나 칠하지 않게
+  zoom.style.width = zoom.style.height = cq(LOUPE * 2);
+  lens.style.left = lens.style.top = '0'; lens.style.width = lens.style.height = cq(LOUPE * 2);
   var MAP = mapSVG(), PROPS = cityProps(),
     SHMAP = '<defs>' + SHDEF + '</defs><g class="g-shd" filter="url(#hxShd)">' + PROPS.map(function (pr) { return pr.shd; }).join('') + '</g>', worlds = [], zgroups = [], carEls = [], sitesEls = SITES.map(function () { return []; });
   [scene, zscene].forEach(function (layer) {
@@ -563,25 +566,27 @@
     var sj = ti - MOVE - SCAN, alert = !SITES[k].ok && sj >= 0;
     if (alert && sj < SHAKE) lx += Math.sin(sj / SHAKE * Math.PI * 7) * (1 - sj / SHAKE) * 9;
     stage.classList.toggle('is-alert', alert);
+    // 현장 묶음은 하나만 켠다. 바꾸는 건 확대 창이 다 사라진 옮김 한가운데에서
     for (var zi = 0; zi < N; zi++) {
-      var zon = zi === k || (zi === prev && ti < MOVE * .5);
+      var zon = zi === (ti < MOVE * .5 ? prev : k);
       if (zgroups[zi].hidden === zon) zgroups[zi].hidden = !zon;
     }
     var ox = LX - cx * MZ, oy = LY - cy * MZ;      // 지도 → 무대 옮김(확대 창 자리를 중심으로 MZ 배)
     worlds[0].style.transform = 'translate(' + cq(ox + 1000) + ',' + cq(oy + 600) + ') scale(' + MZ + ')';
     // 확대 창 자리 · 크기 · 배율은 그 요소에만 바로 쓴다. 무대(--lx 같은 변수)에 걸면 물려받는 수천 개 요소의
     // 스타일을 매 프레임 다시 계산해서, 폰에서 프레임이 끊겼다
-    var lr = LOUPE * (.8 + .2 * zin), at = cq(lx) + ' ' + cq(ly);
-    zoom.style.clipPath = 'circle(' + cq(lr) + ' at ' + at + ')';
+    var lr = LOUPE * (.8 + .2 * zin), lt = 'translate(' + cq(lx - LOUPE) + ',' + cq(ly - LOUPE) + ') scale(' + (lr / LOUPE).toFixed(4) + ')';
     // 확대 장면의 배율 · 기준점은 처음 한 번 정해 두고 다시 건드리지 않는다(아래 ZS). 기준점(확대 창 자리)을 매 프레임 바꾸면
     // iOS 사파리가 그 층을 「움직이는 중」으로 보고 낮은 해상도로 그려 늘려 써서, 확대 창 안만 간헐적으로 픽셀처럼 깨졌다.
     // 대신 확대 창 자리만큼의 차이를 안쪽 지도의 옮김(translate)에 접어 넣는다 — 바깥 지도의 L + 3.7 × (점 - L) 과 같은 자리
     // (지도는 .hx-ground 안에 있어 -1000u · -600u 만큼 밀려 있다 — 그 몫은 배율 밖에서 되돌린다)
-    var zx = (lx - ZM * lx + ZM * ox) / ZS + 1000, zy = (ly - ZM * ly + ZM * oy) / ZS + 600;
+    // 확대 창 상자가 (lx - LOUPE, ly - LOUPE) 에 놓이므로 그만큼 안쪽 지도를 되돌린다
+    var zx = (LOUPE - ZM * lx + ZM * ox) / ZS + 1000, zy = (LOUPE - ZM * ly + ZM * oy) / ZS + 600;
     worlds[1].style.transform = 'translate(' + cq(zx) + ',' + cq(zy) + ')';
     // 옮겨 가는 동안은 확대 장면을 걷어 렌즈 너머 바깥 지도가 비치게 — 현장 둘레 밖은 확대 장면에 담지 않아 비어 보이므로
-    zoom.style.opacity = clamp((zin - .35) / .6).toFixed(3);
-    lens.style.left = cq(lx - lr); lens.style.top = cq(ly - lr); lens.style.width = lens.style.height = cq(lr * 2);
+    var zo = clamp((zin - .35) / .6);
+    zoom.style.opacity = zo.toFixed(3); zoom.style.visibility = zo > 0 ? '' : 'hidden'; zoom.style.transform = lt;
+    lens.style.transform = lt;
 
     ROUTES.forEach(function (R, ri) {
       var f = mod(traw * CARSPD / Math.abs(R.b - R.a) + R.ph, 1), along = R.a + (R.b - R.a) * f;

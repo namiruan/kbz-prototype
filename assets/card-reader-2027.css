@@ -184,9 +184,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .hx-world .prop.is-flip{transform:scaleX(-1)}
 /* 확대 창 — 지도 앱의 확대 보기처럼 흰 테 원 안에 현장을 크게 보여 준다.
    옮겨 가는 동안은 확대를 풀고, 도착하면 당긴다(자리 · 배율은 스크립트) */
-.hx-zoom{position:absolute;inset:0;z-index:50;background:#F7FBFE;
-  clip-path:circle(0 at 50% 50%)}
-.hx-loupe{position:absolute;z-index:60;border-radius:50%;
+.hx-zoom{position:absolute;left:0;top:0;z-index:50;background:#F7FBFE;
+  /* 원 모양은 둥근 모서리로 오린다 — 크기는 그대로 두고 자리 · 크기 변화는 transform 으로만(스크립트).
+     clip-path 를 매 프레임 바꾸면 폰이 확대 지도를 통째로 다시 칠해, 다른 현장으로 옮겨 갈 때 끊겼다 */
+  border-radius:50%;overflow:hidden;transform-origin:50% 50%;will-change:transform,opacity}
+.hx-loupe{position:absolute;z-index:60;border-radius:50%;transform-origin:50% 50%;will-change:transform;
   border:.75cqw solid #fff;box-sizing:border-box;
   /* 바깥 파란 테 · 짙은 그림자로 확대 창이 또렷하게 떠 보이게.
      (둘레를 누르던 큰 번짐 그림자는 뺐다 — 원 가장자리가 글 쪽에 회색 원으로 드러났다) */
@@ -433,7 +435,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .hero{display:block;min-height:0;padding:40px 0 calc(min(92vw,520px) * .72 + 40px);
     --hx-glow:radial-gradient(ellipse 70% 26% at 50% 80%,#D3E8F8 0%,rgba(211,232,248,0) 72%)}
   .hx-stage{width:min(92vw,520px);right:auto;left:50%;top:auto;bottom:24px;transform:translateX(-50%)}
-  .hx-ground{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 26%,#000 33%);
+  /* 바깥 지도만 위쪽을 흐린다. 확대 창 지도까지 가리면 3.7배 큰 판에 가림막을 매 프레임 다시 씌워 폰에서 끊겼다 */
+  .hx-stage > .hx-scene > .hx-ground{-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 26%,#000 33%);
                      mask-image:linear-gradient(180deg,transparent 0,transparent 26%,#000 33%)}
 }
 @media (max-width:620px){
