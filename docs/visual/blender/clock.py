@@ -1,5 +1,5 @@
 # 김반장 3D 파일럿 — 둥근 시계 (Blender Cycles)
-import bpy, math, sys
+import bpy, math, sys, os
 from mathutils import Vector
 
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '/tmp/clock.png'
