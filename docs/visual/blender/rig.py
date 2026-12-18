@@ -7,6 +7,7 @@
 #   반사광 반사에만 보이는 길쭉한 판 — 광택 · 유리에 하이라이트 한 줄
 # 글자는 따로 요청이 없으면 평면(두께·베벨 없음, 무광)으로 얹는다.
 # 기본은 airy(밝은 스튜디오) — 레퍼런스 images/ref/style/diorama-site.jpg 처럼 밝고 맑게, 그림자는 짧고 옅게.
+# 빛은 순백(#FFFFFF) — 흰 재질이 흰색으로 보이게. 블루 기운은 배경 위쪽 그라데이션에만.
 # 배경은 흰빛에 가까운 옅은 블루 — 블루는 오브젝트가 맡고, 배경·주변광은 회색·검정으로도 짙은 블루로도 가지 않게.
 # 색 변환은 Khronos PBR Neutral — 밝은 곳에서 채널이 따로 잘려 색조가 하늘색·보라로 갈라지는 것(화이트 밸런스 어긋남)을 막는다.
 #   Standard 는 밝은 곳이 청록으로 틀어지고, AgX 는 뿌옇게 보여 쓰지 않는다.
@@ -39,7 +40,7 @@ def backdrop(sc):
     me.materials.append(m)
     return fl
 
-LIGHT = '#EEF4FC'  # 모든 빛이 같은 색온도 — 따뜻함·차가움을 섞지 않는다
+LIGHT = '#FFFFFF'  # 모든 빛이 같은 색온도 — 따뜻함·차가움을 섞지 않는다
 
 def _spot(sc, name, loc, w, angle, blend, col, target, radius=.3):
     l = bpy.data.lights.new(name, 'SPOT'); l.energy = w; l.spot_size = math.radians(angle); l.spot_blend = blend; l.shadow_soft_size = radius; l.color = hexc(col)[:3]
@@ -93,7 +94,7 @@ def p_window(sc, t):     # 창문빛 — 블라인드 사이로 들어온 햇빛
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
     return -1.40
 
-def _gradient_backdrop(floor='#F3F6FA', top='#8DAFD6', z0=.2, z1=5.5, glow=.55):
+def _gradient_backdrop(floor='#F7F8FA', top='#9DB8DA', z0=.2, z1=5.5, glow=.55):
     # 레퍼런스(diorama-site)처럼 바닥은 거의 흰 하늘빛, 위로 갈수록 블루. 빛을 받아 그림자는 그대로 진다
     m = bpy.data.materials['backdrop']; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange')
@@ -122,7 +123,7 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     exp = PRESETS[preset](sc, target)
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes['Background']
-    if preset == 'airy': bg.inputs['Color'].default_value = hexc('#DCE5F0'); bg.inputs['Strength'].default_value = .8
+    if preset == 'airy': bg.inputs['Color'].default_value = hexc('#EEF1F5'); bg.inputs['Strength'].default_value = .8
     else: bg.inputs['Color'].default_value = hexc('#4F8BE8'); bg.inputs['Strength'].default_value = .85  # 그림자를 회색이 아니라 블루로 채운다
     cam = bpy.data.cameras.new('cam'); cam.lens = lens
     cam.dof.use_dof = True; cam.dof.aperture_fstop = 5.6; cam.dof.focus_distance = (Vector(cam_loc) - Vector(target)).length

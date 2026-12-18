@@ -52,7 +52,7 @@ M = {
     'shell': tex(mat('shell', '#1E5BD6', .62, 0, .5, sss=.06), 'grain'),        # 몸통 — 무광 소프트터치
     'lacquer': mat('lacquer', '#1A55D2', .16, 1, .03),                          # 종 — 광택 래커
     'rim': mat('rim', '#8DBDF0', .22, 1, .05),                                  # 테 — 광택
-    'face': mat('face', '#E6EEF8', .34, .35, .2, sss=.2),                       # 문자판 — 반광 세라믹
+    'face': mat('face', '#F8F8F8', .34, .35, .2, sss=.2),                       # 문자판 — 반광 세라믹
     'deep': mat('deep', '#0D42B4', .2, 1, .04),                                 # 바늘 — 광택
     'tick': tex(mat('tick', '#1E5BD6', .58, 0, .5), 'grain'),                   # 눈금 — 무광
     'dot': mat('dot', '#8DBDF0', .5, 0, .5),
@@ -60,7 +60,7 @@ M = {
     'rubber': tex(mat('rubber', '#0D3A9E', .85, 0, .5), 'grain'),               # 다리 — 고무
     'chip': tex(mat('chip', '#1E5BD6', .6, 0, .5), 'grain'),                    # 칩 — 무광
     'ink': mat('ink', '#FFFFFF', .7, 0, .3),                                    # 칩 글자 — 평면 무광(입체·광택 없음)
-    'glass': glass('glass', '#F2F8FF', .06),                                    # 문자판 덮개 — 맑은 유리
+    'glass': glass('glass', '#FFFFFF', .06),                                    # 문자판 덮개 — 맑은 유리
 }
 
 def smooth(o, bevel=.06, seg=6, sub=0):
