@@ -8,7 +8,8 @@
 # 글자는 따로 요청이 없으면 평면(두께·베벨 없음, 무광)으로 얹는다.
 # 주변광(world)은 아주 낮게 — 대비가 살아 있게.
 # 색 변환은 Standard + Medium Contrast — AgX 는 채도와 검정을 들어 올려 뿌옇게 보인다.
-import bpy, math, bmesh
+# 조명 방식은 KBZ_LIGHT 로 고른다: three(3점) · side(측광) · top(무대 스포트) · window(블라인드 창문빛)
+import bpy, math, bmesh, os
 from mathutils import Vector
 
 def hexc(h, a=1):
@@ -38,13 +39,64 @@ def backdrop(sc):
 
 LIGHT = '#EEF4FC'  # 모든 빛이 같은 색온도 — 따뜻함·차가움을 섞지 않는다
 
+def _spot(sc, name, loc, w, angle, blend, col, target, radius=.3):
+    l = bpy.data.lights.new(name, 'SPOT'); l.energy = w; l.spot_size = math.radians(angle); l.spot_blend = blend; l.shadow_soft_size = radius; l.color = hexc(col)[:3]
+    o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); return o
+
+def _gobo(sc, loc, target, size=5, slats=7, fill=.45):
+    # 블라인드 — 빛 앞에 가로 살을 세워 그림자 줄무늬를 만든다. 카메라 · 반사에는 보이지 않는다
+    from mathutils import Matrix
+    d = (Vector(target) - Vector(loc)).normalized()
+    r = d.cross(Vector((0, 0, 1))).normalized(); u = r.cross(d).normalized()
+    rot = Matrix((r, d, u)).transposed().to_4x4()   # 살의 x=가로(r), y=빛 방향(d), z=세로(u)
+    for i in range(slats):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object
+        o.matrix_world = Matrix.Translation(Vector(loc) + u * ((i - (slats - 1) / 2) * size / slats)) @ rot
+        o.scale = (size * 1.6, .02, size / slats * fill)
+        o.visible_camera = False; o.visible_glossy = False; o.visible_transmission = False
+
+def p_three(sc, t):      # 3점 조명 — 주광·보조광·테두리광
+    _area(sc, 'key', (-4.2, -4.6, 6.2), 2.4, 1150, LIGHT, target=t)
+    _area(sc, 'fill', (6, -4.5, 1.6), 6, 170, LIGHT, target=t)
+    _area(sc, 'rim', (3.4, 4.2, 4.4), 1.4, 1100, LIGHT, sy=3.5, target=t)
+    _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 300, LIGHT, target=(0, 6, 3.5))
+    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 700, LIGHT, sy=4, target=t, diffuse=False)
+    return -1.2
+
+def p_side(sc, t):       # 측광 — 옆에서 낮게 들어오는 빛 하나, 바닥에 긴 그림자. 보조광 없음
+    _area(sc, 'key', (-7.5, -1.5, 2.6), 1.6, 1900, LIGHT, target=t)
+    _area(sc, 'rim', (4.0, 4.5, 3.6), 1.2, 1300, LIGHT, sy=3, target=t)
+    _area(sc, 'bounce', (3, -6, .4), 5, 120, LIGHT, target=t)
+    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
+    return -1.0
+
+def p_top(sc, t):        # 무대 스포트 — 위에서 좁게 떨어지는 빛, 바닥에 빛 웅덩이, 가장자리는 어둡게
+    _spot(sc, 'spot', (-.6, -1.2, 9), 9000, 30, .5, LIGHT, (0, 0, 0), radius=.5)
+    _area(sc, 'rim', (3.0, 4.5, 3.8), 1.2, 1000, LIGHT, sy=3, target=t)
+    _area(sc, 'fill', (0, -8, 2), 6, 60, LIGHT, target=t)
+    _area(sc, 'bgpool', (0, 1.6, 3.0), 4, 160, LIGHT, target=(0, 6, 3.5))
+    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
+    return -1.1
+
+def p_window(sc, t):     # 창문빛 — 블라인드 사이로 들어온 햇빛이 물체와 바닥에 줄무늬를 긋는다
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 9; sun.angle = math.radians(2.5); sun.color = hexc(LIGHT)[:3]
+    so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
+    d = Vector((-1, -.55, .9)).normalized()          # 빛이 오는 쪽
+    so.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    _gobo(sc, tuple(Vector(t) + d * 4.0), t, size=6, slats=14, fill=.4)
+    _area(sc, 'fill', (6, -4.5, 1.6), 6, 220, LIGHT, target=t)
+    _area(sc, 'rim', (3.4, 4.2, 4.4), 1.4, 900, LIGHT, sy=3.5, target=t)
+    _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 200, LIGHT, target=(0, 6, 3.5))
+    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
+    return -1.3
+
+PRESETS = {'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
+
 def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5, 4.6), lens=85):
     backdrop(sc)
-    _area(sc, 'key', (-4.2, -4.6, 6.2), 2.4, 1150, LIGHT, target=target)                # 주광
-    _area(sc, 'fill', (6, -4.5, 1.6), 6, 170, LIGHT, target=target)                  # 보조광 — 약하게
-    _area(sc, 'rim', (3.4, 4.2, 4.4), 1.4, 1100, LIGHT, sy=3.5, target=target)        # 테두리광
-    _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 300, LIGHT, target=(0, 6, 3.5))            # 뒤 판의 빛 웅덩이
-    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 700, LIGHT, sy=4, target=target, diffuse=False)
+    preset = os.environ.get('KBZ_LIGHT', 'three')
+    exp = PRESETS[preset](sc, target)
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
     bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#BFD3EC'); bg.inputs['Strength'].default_value = .12
     cam = bpy.data.cameras.new('cam'); cam.lens = lens
@@ -54,6 +106,6 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.max_bounces = 8
     sc.render.resolution_x = sc.render.resolution_y = res
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Contrast'; sc.view_settings.exposure = -1.2
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Contrast'; sc.view_settings.exposure = exp
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.render.filepath = out
