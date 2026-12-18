@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=2">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=3">
 </head>
 <body>
 
@@ -25,7 +25,11 @@
         <a class="btn btn-line" href="#ways">출퇴근 방식 보기</a>
       </div>
     </div>
-    <div class="hero-pic ph" role="img" aria-label="이미지 자리">히어로 3D — 안면인식 단말기 앞에서 출근하는 작업자들</div>
+    <!-- 근로자가 큰 휴대폰 앞에서 얼굴 인증을 받고 손을 흔든다. face-attendance-2027-hero.js 가
+         자세 그림을 시간에 맞춰 갈아 끼운다. 아래 그림은 스크립트가 없을 때 서는 정지 장면이다. -->
+    <div class="hero-pic fh-stage" aria-hidden="true">
+      <img class="fh-still" src="images/face-attendance/hero/still.webp" alt="" width="1000" height="800">
+    </div>
   </div>
 </section>
 
@@ -420,5 +424,6 @@
   </div>
 </footer>
 
+<script src="assets/face-attendance-2027-hero.js?v=1" defer></script>
 </body>
 </html>
