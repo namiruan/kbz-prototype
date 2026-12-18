@@ -94,7 +94,7 @@ def p_window(sc, t):     # 창문빛 — 블라인드 사이로 들어온 햇빛
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
     return -1.40
 
-def _gradient_backdrop(floor='#F7F8FA', top='#9DB8DA', z0=.2, z1=5.5, glow=.55):
+def _gradient_backdrop(floor='#E2E7EE', top='#86A6CF', z0=.2, z1=5.5, glow=.3):
     # 레퍼런스(diorama-site)처럼 바닥은 거의 흰 하늘빛, 위로 갈수록 블루. 빛을 받아 그림자는 그대로 진다
     m = bpy.data.materials['backdrop']; nt = m.node_tree; b = nt.nodes['Principled BSDF']
     tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange')
@@ -113,7 +113,7 @@ def p_airy(sc, t):       # 밝은 스튜디오 — 위에서 큰 소프트박스
     _area(sc, 'front', (1, -10, 3.5), 8, 380, LIGHT, sy=4, target=t)
     _area(sc, 'rim', (3.4, 4.2, 4.4), 2.5, 500, LIGHT, sy=4, target=t)
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 500, LIGHT, sy=4, target=t, diffuse=False)
-    return -.8
+    return -1.15
 
 PRESETS = {'airy': p_airy, 'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
 
