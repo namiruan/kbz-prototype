@@ -326,6 +326,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
 /* ── 히어로 장면: 근로자 · 큰 휴대폰 (face-attendance-2027-hero.js) ── 단위 u = 무대 폭의 1/1000 */
 .fh-stage{position:relative;aspect-ratio:5/4;container-type:inline-size;--u:.1cqw}
+/* 카메라가 당겨 들어가면 무대 밖으로 넘치는 것을 자르되, 가장자리는 흐리게 녹인다 */
+.fh-on{overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 93%,transparent);
+  mask-composite:intersect}
 .fh-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .fh-on .fh-still{display:none}
 .fh-stage>.fh-l{position:absolute;left:0;top:0;transform-origin:0 0}
