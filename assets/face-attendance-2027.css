@@ -339,8 +339,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-shadow{width:calc(var(--u)*230);height:calc(var(--u)*46);
   background:radial-gradient(closest-side,rgba(30,60,120,.28),rgba(30,60,120,0))}
 .fh-man{width:calc(var(--u)*342);height:calc(var(--u)*565)}
-.fh-man img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
-.fh-man img.on{visibility:visible}
+.fh-mb{position:absolute;inset:0;transform-origin:42.5% 97.6%}   /* 발 중심(85, 322 / 200×330) */
+.fh-man img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.fh-l{will-change:transform}
 /* 화면 — 375×812 판을 휴대폰 화면 네 모서리에 맞춰 비튼다(matrix3d) */
 .fh-scr{width:375px;height:812px;overflow:hidden;border-radius:40px;
   background:linear-gradient(180deg,#F4F8FE 0%,#E3EDFA 55%,#D6E4F6 100%)}

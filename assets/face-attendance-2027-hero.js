@@ -20,15 +20,16 @@
 
   // 한 바퀴(초) — 돌아보며 웃음 → 휴대폰 바라봄 → 올려다봄(스캔) → 인증 · 끄덕 → 손 흔들기 → 바라봄
   var LOOP = 8;
-  var POSE = [[0, 'turn'], [1.1, 'look'], [1.5, 'up'], [3.5, 'nod'], [4.0, 'wave1'], [4.2, 'wave2'], [4.4, 'wave3'],
-    [4.6, 'wave4'], [4.8, 'wave1'], [5.0, 'wave2'], [5.2, 'wave3'], [5.4, 'wave4'], [5.6, 'wave1'], [5.8, 'look'], [7.1, 'turn']];
+  var POSE = [[0, 'turn'], [1.1, 'look'], [1.5, 'up'], [3.5, 'nod'], [4.0, 'wave1'], [4.3, 'wave2'], [4.6, 'wave3'],
+    [4.9, 'wave2'], [5.2, 'wave1'], [5.5, 'wave2'], [5.8, 'wave3'], [6.1, 'look'], [7.1, 'turn']];
+  var XF = .16;   // 자세 사이를 겹쳐 바꾸는 시간(초) — 그림이 뚝 바뀌지 않게
   var SCAN0 = 1.8, SCAN1 = 3.3, OK0 = 3.4, OK1 = 7.6;
 
   // 카메라 — 광고 촬영처럼 짐벌로 움직인다. [시각, 화면 가운데에 올 무대 자리 x, y, 배율]
   // 넓게 열고 천천히 흐르다 → 스캔 동안 화면으로 밀고 들어가 → 인증 순간 살짝 더 당기고 →
   // 손 흔드는 근로자 쪽으로 빠르게 돌아 나와 → 다시 넓게. 마지막 값이 처음 값과 같아 이음매가 없다.
   var CAM = [[0, 520, 420, 1], [1.4, 548, 410, 1.05], [3.0, 700, 300, 1.5], [3.55, 704, 292, 1.58],
-    [4.35, 548, 430, 1.16], [6.2, 512, 440, 1.1], [8, 520, 420, 1]];
+    [4.7, 548, 430, 1.16], [6.2, 512, 440, 1.1], [8, 520, 420, 1]];
   // 층마다 깊이 — 앞에 있는 근로자가 더 많이 움직여 입체감(시차)이 난다
   var DEPTH = { man: 1.14, phone: 1 };
 
@@ -52,11 +53,12 @@
   at(scr, PH.x, PH.y, DEPTH.phone);
   var scan = scr.querySelector('.fh-scan'), pill = scr.querySelector('.fh-pill'), badge = scr.querySelector('.fh-badge');
 
-  var man = div('fh-l fh-man'), imgs = {};
+  var man = div('fh-l fh-man'), body = div('fh-mb'), imgs = {};
+  man.appendChild(body);
   POSE.forEach(function (p) {
     if (imgs[p[1]]) return;
     var im = document.createElement('img'); im.src = DIR + 'man-' + p[1] + '.webp'; im.alt = '';
-    imgs[p[1]] = im; man.appendChild(im);
+    imgs[p[1]] = im; body.appendChild(im);
   });
   at(man, MX - 85 * MK, MY - 322 * MK, DEPTH.man);
 
@@ -101,9 +103,19 @@
   function frame(t) {
     last = t;
     t = ((t % LOOP) + LOOP) % LOOP;
-    var name = POSE[0][1];
-    for (var i = 0; i < POSE.length; i++) if (t >= POSE[i][0]) name = POSE[i][1];
-    if (name !== cur) { if (cur) imgs[cur].classList.remove('on'); imgs[name].classList.add('on'); cur = name; }
+    // 지금 자세와 다음 자세 — 바뀌기 XF 초 전부터 다음 자세를 위에 겹쳐 서서히 드러낸다
+    var i = 0;
+    for (var j = 0; j < POSE.length; j++) if (t >= POSE[j][0]) i = j;
+    var nx = (i + 1) % POSE.length, tn = i + 1 < POSE.length ? POSE[i + 1][0] : LOOP;
+    var a = POSE[i][1], b = POSE[nx][1], k = ease((t - (tn - XF)) / XF);
+    for (var n in imgs) {
+      var o = n === a ? 1 : 0, z = 1;
+      if (n === b && b !== a) { o = k; z = 2; }
+      imgs[n].style.opacity = o; imgs[n].style.zIndex = z;
+    }
+    // 숨쉬기 · 무게 옮기기 — 그림이 바뀌지 않는 동안에도 몸이 살아 있게(발끝을 축으로)
+    body.style.transform = 'rotate(' + (.6 * Math.sin(t / LOOP * Math.PI * 4)).toFixed(3) + 'deg) scaleY(' +
+      (1 + .008 * Math.sin(t / LOOP * Math.PI * 6)).toFixed(4) + ')';
     // 스캔선: 위아래로 한 번 오간다
     var sOn = t >= SCAN0 && t < SCAN1, sp = (t - SCAN0) / (SCAN1 - SCAN0);
     scan.style.opacity = sOn ? 1 : 0;
@@ -125,6 +137,7 @@
   }
 
   stage.classList.add('fh-on');
+  stage.fhFrame = frame;   // 검수 · 녹화용: 원하는 시각을 그대로 그린다
   fit(); window.addEventListener('resize', function () { fit(); frame(last); });
   var q = /[?&]t=([\d.]+)/.exec(location.search);
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
