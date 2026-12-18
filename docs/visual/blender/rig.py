@@ -6,6 +6,7 @@
 #   배경광 뒤 판에 빛 웅덩이 하나 — 가운데가 밝고 가장자리로 갈수록 어두워진다(자연 비네팅)
 #   반사광 반사에만 보이는 길쭉한 판 — 광택 · 유리에 하이라이트 한 줄
 # 주변광(world)은 아주 낮게 — 대비가 살아 있게.
+# 색 변환은 Standard + Medium Contrast — AgX 는 채도와 검정을 들어 올려 뿌옇게 보인다.
 import bpy, math, bmesh
 from mathutils import Vector
 
@@ -30,7 +31,7 @@ def backdrop(sc):
     bm.to_mesh(me); bm.free()
     for p in me.polygons: p.use_smooth = True
     m = bpy.data.materials.new('backdrop'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = hexc('#9FBFE3'); b.inputs['Roughness'].default_value = .95; b.inputs['Specular IOR Level'].default_value = .05
+    b.inputs['Base Color'].default_value = hexc('#A3C1E8'); b.inputs['Roughness'].default_value = .95; b.inputs['Specular IOR Level'].default_value = .05
     me.materials.append(m)
     return fl
 
@@ -42,7 +43,7 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 300, '#EAF3FF', target=(0, 6, 3.5))            # 뒤 판의 빛 웅덩이
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 700, '#FFFFFF', sy=4, target=target, diffuse=False)
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#AFCBEB'); bg.inputs['Strength'].default_value = .12
+    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#B2CAE8'); bg.inputs['Strength'].default_value = .12
     cam = bpy.data.cameras.new('cam'); cam.lens = lens
     cam.dof.use_dof = True; cam.dof.aperture_fstop = 5.6; cam.dof.focus_distance = (Vector(cam_loc) - Vector(target)).length
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
@@ -50,6 +51,6 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.max_bounces = 8
     sc.render.resolution_x = sc.render.resolution_y = res
-    sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .1
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Contrast'; sc.view_settings.exposure = -1.15
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.render.filepath = out
