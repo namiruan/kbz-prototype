@@ -7,7 +7,7 @@
 #   반사광 반사에만 보이는 길쭉한 판 — 광택 · 유리에 하이라이트 한 줄
 # 글자는 따로 요청이 없으면 평면(두께·베벨 없음, 무광)으로 얹는다.
 # 주변광(world)은 블루 — 그림자가 회색·검정으로 죽지 않고 블루로 남게.
-# 색 변환은 Standard + Medium Contrast — AgX 는 채도와 검정을 들어 올려 뿌옇게 보인다.
+# 색 변환은 Standard + Medium Low Contrast — 대비는 낮게, AgX 는 뿌옇게 보여 쓰지 않는다.
 # 조명 방식은 KBZ_LIGHT 로 고른다: three(3점) · side(측광) · top(무대 스포트) · window(블라인드 창문빛)
 import bpy, math, bmesh, os
 from mathutils import Vector
@@ -58,38 +58,38 @@ def _gobo(sc, loc, target, size=5, slats=7, fill=.45):
 
 def p_three(sc, t):      # 3점 조명 — 주광·보조광·테두리광
     _area(sc, 'key', (-4.2, -4.6, 6.2), 2.4, 1150, LIGHT, target=t)
-    _area(sc, 'fill', (6, -4.5, 1.6), 6, 170, LIGHT, target=t)
+    _area(sc, 'fill', (6, -4.5, 1.6), 6, 320, LIGHT, target=t)
     _area(sc, 'rim', (3.4, 4.2, 4.4), 1.4, 1100, LIGHT, sy=3.5, target=t)
     _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 300, LIGHT, target=(0, 6, 3.5))
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 700, LIGHT, sy=4, target=t, diffuse=False)
-    return -1.10
+    return -1.30
 
 def p_side(sc, t):       # 측광 — 옆에서 낮게 들어오는 빛 하나, 바닥에 긴 그림자. 보조광 없음
     _area(sc, 'key', (-7.5, -1.5, 2.6), 1.6, 1900, LIGHT, target=t)
     _area(sc, 'rim', (4.0, 4.5, 3.6), 1.2, 1300, LIGHT, sy=3, target=t)
-    _area(sc, 'bounce', (3, -6, .4), 5, 120, LIGHT, target=t)
+    _area(sc, 'bounce', (3, -6, .4), 5, 260, LIGHT, target=t)
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
-    return -0.90
+    return -1.10
 
 def p_top(sc, t):        # 무대 스포트 — 위에서 좁게 떨어지는 빛, 바닥에 빛 웅덩이, 가장자리는 어둡게
     _spot(sc, 'spot', (-.6, -1.2, 9), 9000, 30, .5, LIGHT, (0, 0, 0), radius=.5)
     _area(sc, 'rim', (3.0, 4.5, 3.8), 1.2, 1000, LIGHT, sy=3, target=t)
-    _area(sc, 'fill', (0, -8, 2), 6, 60, LIGHT, target=t)
+    _area(sc, 'fill', (0, -8, 2), 6, 160, LIGHT, target=t)
     _area(sc, 'bgpool', (0, 1.6, 3.0), 4, 160, LIGHT, target=(0, 6, 3.5))
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
-    return -1.00
+    return -1.20
 
 def p_window(sc, t):     # 창문빛 — 블라인드 사이로 들어온 햇빛이 물체와 바닥에 줄무늬를 긋는다
-    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 9; sun.angle = math.radians(2.5); sun.color = hexc(LIGHT)[:3]
+    sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 9; sun.angle = math.radians(5); sun.color = hexc(LIGHT)[:3]
     so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
     d = Vector((-1, -.55, .9)).normalized()          # 빛이 오는 쪽
     so.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
     _gobo(sc, tuple(Vector(t) + d * 4.0), t, size=6, slats=14, fill=.4)
-    _area(sc, 'fill', (6, -4.5, 1.6), 6, 220, LIGHT, target=t)
+    _area(sc, 'fill', (6, -4.5, 1.6), 6, 380, LIGHT, target=t)
     _area(sc, 'rim', (3.4, 4.2, 4.4), 1.4, 900, LIGHT, sy=3.5, target=t)
     _area(sc, 'bgpool', (0, 1.6, 3.0), 3.5, 200, LIGHT, target=(0, 6, 3.5))
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
-    return -1.20
+    return -1.40
 
 PRESETS = {'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
 
@@ -98,7 +98,7 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     preset = os.environ.get('KBZ_LIGHT', 'three')
     exp = PRESETS[preset](sc, target)
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#4F8BE8'); bg.inputs['Strength'].default_value = .55  # 그림자를 회색이 아니라 블루로 채운다
+    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#4F8BE8'); bg.inputs['Strength'].default_value = .85  # 그림자를 회색이 아니라 블루로 채운다
     cam = bpy.data.cameras.new('cam'); cam.lens = lens
     cam.dof.use_dof = True; cam.dof.aperture_fstop = 5.6; cam.dof.focus_distance = (Vector(cam_loc) - Vector(target)).length
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
@@ -106,6 +106,6 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.max_bounces = 8
     sc.render.resolution_x = sc.render.resolution_y = res
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Contrast'; sc.view_settings.exposure = exp
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Low Contrast'; sc.view_settings.exposure = exp
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.render.filepath = out
