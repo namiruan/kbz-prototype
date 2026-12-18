@@ -6,9 +6,10 @@
 #   배경광 뒤 판에 빛 웅덩이 하나 — 가운데가 밝고 가장자리로 갈수록 어두워진다(자연 비네팅)
 #   반사광 반사에만 보이는 길쭉한 판 — 광택 · 유리에 하이라이트 한 줄
 # 글자는 따로 요청이 없으면 평면(두께·베벨 없음, 무광)으로 얹는다.
-# 주변광(world)은 블루 — 그림자가 회색·검정으로 죽지 않고 블루로 남게.
-# 색 변환은 Standard + Medium Low Contrast — 대비는 낮게, AgX 는 뿌옇게 보여 쓰지 않는다.
-# 조명 방식은 KBZ_LIGHT 로 고른다: three(3점) · side(측광) · top(무대 스포트) · window(블라인드 창문빛)
+# 기본은 airy(밝은 스튜디오) — 레퍼런스 images/ref/style/diorama-site.jpg 처럼 밝고 맑게, 그림자는 짧고 옅게.
+# 그림자와 배경이 회색·검정으로 죽지 않게 주변광과 배경은 늘 블루 쪽으로.
+# 색 변환은 Standard + Medium Low Contrast — AgX 는 뿌옇게 보여 쓰지 않는다.
+# 다른 조명은 KBZ_LIGHT 로 고른다: three(3점) · side(측광) · top(무대 스포트) · window(블라인드 창문빛)
 import bpy, math, bmesh, os
 from mathutils import Vector
 
@@ -91,14 +92,37 @@ def p_window(sc, t):     # 창문빛 — 블라인드 사이로 들어온 햇빛
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 600, LIGHT, sy=4, target=t, diffuse=False)
     return -1.40
 
-PRESETS = {'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
+def _gradient_backdrop(floor='#E3F2FD', top='#3A82D6', z0=.2, z1=5.5, glow=.55):
+    # 레퍼런스(diorama-site)처럼 바닥은 거의 흰 하늘빛, 위로 갈수록 블루. 빛을 받아 그림자는 그대로 진다
+    m = bpy.data.materials['backdrop']; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange')
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    mr.inputs['From Min'].default_value = z0; mr.inputs['From Max'].default_value = z1
+    ramp.color_ramp.interpolation = 'EASE'
+    ramp.color_ramp.elements[0].color = hexc(floor); ramp.color_ramp.elements[1].color = hexc(top)
+    nt.links.new(tc.outputs['Object'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], ramp.inputs['Fac']); nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    # 배경색이 조명에 따라 회색으로 죽지 않게 — 같은 그라데이션을 약하게 스스로 빛나게 한다(그림자는 그대로 진다)
+    nt.links.new(ramp.outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = glow
+
+def p_airy(sc, t):       # 밝은 스튜디오 — 위에서 큰 소프트박스 하나, 앞에서 부드러운 보조. 그림자는 짧고 옅게
+    _gradient_backdrop()
+    _area(sc, 'top', (-1.5, -2.5, 9), 9, 1400, LIGHT, sy=7, target=t)
+    _area(sc, 'front', (1, -10, 3.5), 8, 380, LIGHT, sy=4, target=t)
+    _area(sc, 'rim', (3.4, 4.2, 4.4), 2.5, 500, LIGHT, sy=4, target=t)
+    _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 500, LIGHT, sy=4, target=t, diffuse=False)
+    return -1.15
+
+PRESETS = {'airy': p_airy, 'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
 
 def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5, 4.6), lens=85):
     backdrop(sc)
-    preset = os.environ.get('KBZ_LIGHT', 'three')
+    preset = os.environ.get('KBZ_LIGHT', 'airy')
     exp = PRESETS[preset](sc, target)
     w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-    bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#4F8BE8'); bg.inputs['Strength'].default_value = .85  # 그림자를 회색이 아니라 블루로 채운다
+    bg = w.node_tree.nodes['Background']
+    if preset == 'airy': bg.inputs['Color'].default_value = hexc('#9CC6F2'); bg.inputs['Strength'].default_value = .8
+    else: bg.inputs['Color'].default_value = hexc('#4F8BE8'); bg.inputs['Strength'].default_value = .85  # 그림자를 회색이 아니라 블루로 채운다
     cam = bpy.data.cameras.new('cam'); cam.lens = lens
     cam.dof.use_dof = True; cam.dof.aperture_fstop = 5.6; cam.dof.focus_distance = (Vector(cam_loc) - Vector(target)).length
     co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
