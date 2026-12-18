@@ -1,0 +1,136 @@
+# 승인된 오브젝트(시계 · 세 방식 · 블록 · 방패 · 계약서 · 급여봉투)를 그 모델 · 재질 · 공용 조명(rig.py airy) 그대로 움직여 렌더한다.
+# 쓰는 법: OBJ=clock python anim_obj.py -- 출력폴더/ 샘플수   (STILL=프레임 이면 한 장만)
+import bpy, math, os, sys, types
+from mathutils import Vector
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import kit, rig
+OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
+FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
+TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
+          'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0)}[OBJ]
+def s(t): return round(t * FPS)
+def key(o, f, **kw):
+    for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
+def ease_all(o, kind='EASE_IN_OUT'):
+    ad = o.animation_data
+    if not ad or not ad.action: return
+    for l in ad.action.layers:
+        for st in l.strips:
+            for cb in st.channelbags:
+                for fc in cb.fcurves:
+                    for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.easing = kind
+def pop(o, t, dur=.32, base=None):
+    b = tuple(base or o.scale)
+    key(o, max(0, s(t) - 1), scale=(0, 0, 0)); key(o, s(t + dur * .6), scale=tuple(v * 1.14 for v in b)); key(o, s(t + dur), scale=b)
+def drop(o, t, h=3., dur=.32):
+    x, y, z = o.location; sc0 = tuple(o.scale)
+    key(o, max(0, s(t) - 1), location=(x, y, z + h)); key(o, s(t + dur), location=(x, y, z))
+    key(o, s(t + dur) + 2, location=(x, y, z - .03)); key(o, s(t + dur) + 6, location=(x, y, z))
+    o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t) - 2)); o.scale = sc0; o.keyframe_insert('scale', frame=s(t))
+
+# 스크립트를 그대로 실행하되 마지막 렌더만 빼고 장면을 남긴다
+code = open(os.path.join(HERE, OBJ + '.py'), encoding='utf-8').read()
+code = code.replace('bpy.ops.render.render(write_still=True)', '')
+kit.finish = lambda sc, out, samples, target=(.1, 0, 1.05): rig.setup(sc, out, samples, target=target)
+sys.argv = [sys.argv[0], '--', '/tmp/_x.png', str(SAMPLES)]
+g = {'__file__': os.path.join(HERE, OBJ + '.py'), '__name__': '__main__'}
+exec(compile(code, OBJ + '.py', 'exec'), g)
+sc = bpy.context.scene; objs = bpy.data.objects
+kids = lambda o: [c for c in objs if c.parent == o]
+
+# ── 오브젝트별 움직임 ──
+if OBJ == 'clock':
+    root = objs['clock']; pivs = [o for o in objs if o.name.startswith('piv')]
+    hour, minute = pivs[0], pivs[1]
+    key(hour, 0, rotation_euler=(0, math.radians(210), 0)); key(minute, 0, rotation_euler=(0, 0, 0))
+    key(hour, s(.25), rotation_euler=(0, math.radians(210), 0)); key(minute, s(.25), rotation_euler=(0, 0, 0))
+    key(hour, s(1.3), rotation_euler=(0, math.radians(510), 0)); key(minute, s(1.3), rotation_euler=(0, math.radians(3600), 0))
+    ease_all(hour); ease_all(minute)
+    # 17시에 닿으면 알람처럼 몸통이 떨린다
+    r0 = root.rotation_euler.copy()
+    for i, a in enumerate((0, 4, -4, 3, -3, 1.5, 0)):
+        key(root, s(1.3) + i * 2, rotation_euler=(r0.x, math.radians(a), r0.z))
+    tx = [o for o in objs if o.type == 'FONT'][0]
+    chip = objs['chip']
+    def swap(scn, *_):
+        tx.data.body = '17:00 퇴근' if scn.frame_current >= s(1.35) else '07:00 출근'
+    bpy.app.handlers.frame_change_pre.append(swap)
+    key(chip, s(1.3), scale=(1, 1, 1)); key(chip, s(1.38), scale=(.0, .0, .0)); key(chip, s(1.52), scale=(1.12, 1.12, 1.12)); key(chip, s(1.62), scale=(1, 1, 1))
+elif OBJ == 'tokens':
+    tiles = [o for o in objs if o.name.startswith('t') and o.type == 'EMPTY' and o.name != 'tokens']
+    tiles.sort(key=lambda o: o.location.x)
+    for i, o in enumerate(tiles): drop(o, .15 + i * .22)
+elif OBJ == 'blocks':
+    root = objs['blocks']
+    cubes = [o for o in kids(root) if o.type == 'MESH' and o.dimensions.x > .7 and o.dimensions.z > .25]
+    cubes.sort(key=lambda o: (o.location.z, o.location.x))
+    for i, o in enumerate(cubes): drop(o, .1 + i * .09, h=2.5, dur=.26)
+    pop(objs['badge'], .1 + len(cubes) * .09 + .25)
+elif OBJ == 'shield':
+    root = objs['shield']
+    ps = [o for o in kids(root) if o.name.startswith('p')]
+    for i, o in enumerate(ps):
+        l0 = o.location.copy(); bb = sum((Vector(v) for v in o.bound_box), Vector()) / 8
+        d = Vector((bb.x, 0, bb.z - .05)).normalized() * 1.8
+        key(o, 0, location=l0 + d, rotation_euler=(0, math.radians(40 * (1 if i % 2 else -1)), 0))
+        key(o, s(.2 + i * .1), location=l0 + d * .98)
+        key(o, s(.62 + i * .1), location=l0 - d * .02, rotation_euler=(0, 0, 0))
+        key(o, s(.72 + i * .1), location=l0)
+        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=s(.18 + i * .1)); o.scale = (1, 1, 1); o.keyframe_insert('scale', frame=s(.24 + i * .1))
+    rest = [o for o in kids(root) if not o.name.startswith('p')]
+    for o in rest: pop(o, 1.15)
+    r0 = root.rotation_euler.copy()
+    key(root, s(1.05), scale=(1, 1, 1)); key(root, s(1.15), scale=(1.06, 1.06, .95)); key(root, s(1.3), scale=(1, 1, 1))
+elif OBJ == 'sign':
+    root = objs['sign']; pen = objs['pen']
+    sig = [o for o in objs if o.type == 'CURVE'][0]
+    sig.data.bevel_factor_mapping_end = 'SPLINE'
+    sig.data.bevel_factor_end = 0; sig.data.keyframe_insert('bevel_factor_end', frame=s(.35))
+    sig.data.bevel_factor_end = 1; sig.data.keyframe_insert('bevel_factor_end', frame=s(1.2))
+    p1 = Vector(pen.location)
+    pts = [(-.15, -.62), (0, -.45), (.12, -.66), (.24, -.5), (.34, -.64), (.48, -.55)]
+    off = Vector((p1.x - .48, 0, p1.z + .55))
+    key(pen, 0, location=(p1.x + .6, p1.y - .6, p1.z + .8))
+    for i, (x, z) in enumerate(pts):
+        key(pen, s(.35 + i * .17), location=(x + off.x, p1.y, z + off.z))
+    key(pen, s(1.55), location=(p1.x + .1, p1.y - .15, p1.z + .12))
+    dot = [o for o in kids(root) if o.type == 'MESH' and o.data.materials and o.data.materials[0].name.startswith('kakao')][0]
+    pop(dot, 1.25, base=tuple(dot.scale))
+    key(root, 0, location=(0, 0, .2)); key(root, s(.3), location=(0, 0, 1.25))
+elif OBJ == 'pay':
+    root = objs['pay']; sl = objs['slip']; coin = objs['coin']
+    l0 = Vector(sl.location); key(sl, s(.25), location=(l0.x, l0.y, l0.z - 1.1)); key(sl, s(.75), location=l0 + Vector((0, 0, .06))); key(sl, s(.9), location=l0)
+    c0 = Vector(coin.location); r0 = coin.rotation_euler.copy()
+    key(coin, s(.7), location=(c0.x - .5, c0.y, c0.z - .6), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
+    key(coin, s(1.1), location=c0 + Vector((0, 0, .25)), rotation_euler=r0)
+    key(coin, s(1.3), location=c0)
+    pop(coin, .7, base=tuple(coin.scale))
+    key(root, 0, scale=(.9, .9, .9)); key(root, s(.3), scale=(1.03, 1.03, 1.03)); key(root, s(.45), scale=(1, 1, 1))
+
+# ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
+cam = sc.camera; t = Vector(TARGET)
+tg = bpy.data.objects.new('tg', None); sc.collection.objects.link(tg); tg.location = t
+for c in list(cam.constraints): cam.constraints.remove(c)
+con = cam.constraints.new('TRACK_TO'); con.target = tg; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
+v = Vector(cam.location) - t; R = v.length; az0 = math.atan2(v.y, v.x); el = math.asin(v.z / R)
+SW = float(os.environ.get('SW', '44'))
+def campos(k):        # k 0→1
+    az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
+    rr = R * (1.38 - .38 * k); e = el + math.radians(9) * (1 - k)
+    return t + Vector((math.cos(az) * math.cos(e), math.sin(az) * math.cos(e), math.sin(e))) * rr
+for i in range(0, N + 1, 3):
+    k = i / N; k = 1 - (1 - k) ** 2.2
+    cam.location = campos(k); cam.keyframe_insert('location', frame=i)
+cam.data.dof.focus_object = tg
+sc.frame_start = 0; sc.frame_end = N; sc.render.fps = FPS
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
+sc.render.resolution_x, sc.render.resolution_y = 800, 640
+sc.render.use_persistent_data = True; sc.cycles.max_bounces = 4; sc.cycles.adaptive_threshold = .03
+sc.cycles.samples = SAMPLES
+os.makedirs(OUT, exist_ok=True)
+STILL = os.environ.get('STILL')
+if STILL:
+    for f in STILL.split(','):
+        sc.frame_set(int(f)); sc.render.filepath = os.path.join(OUT, '%s_%s.png' % (OBJ, f)); bpy.ops.render.render(write_still=True)
+else:
+    sc.render.filepath = os.path.join(OUT, OBJ + '_'); bpy.ops.render.render(animation=True)

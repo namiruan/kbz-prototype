@@ -2,8 +2,8 @@
    ─────────────────────────────────────────────────────────
    근로자와 큰 휴대폰은 한 장의 3D 그림(레퍼런스 1118:5222)을 두 층으로 나눈 것이다. 인물은 움직이지 않고,
    카메라가 움직인다: 넓게 열고 → 스캔 동안 화면 속 얼굴로 밀고 들어가 → 인증(초록 꺾쇠 · 체크 · 07:00 출근) →
-   손 든 근로자 쪽으로 빠져나와 → 휩 팬으로 장면 02(출퇴근표) · 03(17:00 · 공수) · 04(4대보험 · 계약서 · 원천징수) ·
-   05(임금명세서 · 알림톡)를 차례로 지나 → 다시 근로자로. 장면 02~05 그림은 같은 Figma 파일의 이미지 생성(1174:4935~4938). 앞의 근로자가 뒤의 휴대폰보다 더 움직여(시차) 입체감이 나고,
+   손 든 근로자 쪽으로 빠져나와 → 휩 팬으로 오브젝트 영상(출퇴근 세 방식 · 17:00 · 공수 · 4대보험 · 계약서 · 급여)으로
+   넘어가 → 다시 근로자로. 영상은 docs/visual/blender/anim_obj.py 로 승인된 오브젝트를 공용 조명 그대로 렌더한 것. 앞의 근로자가 뒤의 휴대폰보다 더 움직여(시차) 입체감이 나고,
    초점이 화면과 근로자 사이를 오간다. 인증 순간 유리 위로 빛이 한 번 지나간다.
    모든 모습은 시각 t 하나로 정해진다(frame(t)). ?t=초 를 붙이면 그 순간에 멈춘다.
    움직임 줄이기면 인증된 한 순간에 멈춘다. 스크립트가 없으면 HTML 의 정지 그림이 선다.
@@ -15,20 +15,19 @@
   var DIR = 'images/face-attendance/hero/';
   var K = .88, OX = 68, OY = -46;                       // 원본 그림(1024px) → 무대
   function P(x, y) { return [OX + x * K, OY + y * K]; }
-  var LOOP = 22;
-  var SCAN0 = 2.3, SCAN1 = 3.9, OK0 = 4.0, OK1 = 7.2;
-  // 뒤이은 장면 02~05 — 같은 바닥 위 오른쪽으로 1500u 씩 떨어져 놓인다(그림 1536px = 1250u).
+  // 뒤이은 장면은 Blender 로 움직인 3D 오브젝트 영상 한 편(시계 · 세 방식 · 공수 · 4대보험 · 계약서 · 급여봉투).
+  // 영상은 같은 바닥 오른쪽(x=2000)에 놓이고, 카메라가 휩 팬으로 넘어가면 재생된다.
   // 카메라에서 먼 장면은 옅어져, 지나간 장면이 왼쪽 글 뒤에 남지 않는다
-  var SX = [0, 500, 2000, 3500, 5000, 6500], SK = 1250 / 1536;
+  var SX = [0, 500, 2000];
+  var V0 = 5.2, VL = 12.1;                               // 영상이 시작하는 시각, 길이(초)
+  var LOOP = V0 + VL + .7;
+  var SCAN0 = 1.0, SCAN1 = 2.0, OK0 = 2.1, OK1 = 4.9;
   // 카메라 [시각, 화면 가운데에 올 무대 자리 x, y, 배율, 기울기(도)] — 마지막 값이 처음 값과 같아 이음매가 없다
-  // 장면 사이는 빠르게 휘두르는 팬(휩 팬) — 그동안 화면이 가로로 번진다
-  var CAM = [[0, 520, 400, 1, -.4], [2.0, 556, 372, 1.1, .2], [3.5, 596, 262, 1.62, .6], [4.3, 600, 256, 1.7, .5],
-    [5.8, 455, 440, 1.24, -.5], [6.9, 470, 420, 1.12, -.3],
-    [7.5, SX[2] - 40, 400, 1.12, .3], [10.3, SX[2] + 30, 412, 1.3, -.2],
-    [10.9, SX[3] - 40, 400, 1.1, .3], [13.6, SX[3] + 20, 412, 1.26, -.2],
-    [14.2, SX[4], 400, .94, .3], [17.0, SX[4] + 10, 406, 1.05, -.2],
-    [17.6, SX[5] - 40, 400, 1.06, .3], [20.4, SX[5] - 10, 400, 1.22, -.2],
-    [22, 520, 400, 1, -.4]];
+  // 템포가 빠른 광고 카메라 — 짧게 열고 바로 화면으로 밀고 들어가, 인증 뒤 근로자로 크게 돌아 나온 뒤 휩 팬
+  var CAM = [[0, 470, 430, .96, -1.2], [.9, 560, 350, 1.22, .6], [1.9, 600, 258, 1.78, 1.0], [2.7, 604, 250, 1.84, .7],
+    [3.7, 430, 455, 1.32, -1.1], [4.7, 470, 425, 1.18, -.6],
+    [5.25, SX[2], 400, 1.35, 0], [V0 + VL, SX[2], 400, 1.35, 0],
+    [LOOP, 470, 430, .96, -1.2]];
   // 층마다 깊이 — 가까운 것일수록 카메라를 따라 더 크게 움직인다
   var DEPTH = { back: .78, glow: .85, phone: 1, man: 1.13, front: 1.42 };
 
@@ -61,21 +60,15 @@
     badge = scr.querySelector('.fh-badge'), pill = scr.querySelector('.fh-pill');
   var m0 = P(252, 379);
   var man = at(img('fh-l fh-man', 'v2-worker.webp'), m0[0], m0[1], DEPTH.man);
-  // 장면 02~05 — 그림 한 장 + 그 위 평면 글자. 글자는 그림 px 좌표로 놓는다
-  function sc(k, html) {
-    var n = at(div('fh-l fh-scene'), SX[k] - 1536 * SK / 2, 400 - 1024 * SK / 2, 1, k);
-    n._s = SK; n.innerHTML = '<img src="' + DIR + 'scene-0' + k + '.webp" alt="">' + html; return n;
-  }
-  function tag(c, x, y, txt, rot) {
-    return '<div class="fh-t ' + c + '" style="left:' + x + 'px;top:' + y + 'px' + (rot ? ';--r:' + rot + 'deg' : '') + '">' + txt + '</div>';
-  }
-  sc(2, tag('fh-row', 556, 470, '김○○<b>06:58 출근</b>', -6.6) + tag('fh-row', 600, 556, '박○○<b>07:00 출근</b>', -6.6) +
-    tag('fh-row', 648, 646, '이○○<b>07:04 출근</b>', -6.6));
-  sc(3, tag('fh-pill2', 565, 820, '17:00 퇴근') + tag('fh-pill2 fh-gong', 1035, 820, '공수 <b>0.0</b>'));
-  sc(4, tag('fh-cap', 330, 790, '4대보험 신고대상') + tag('fh-cap', 760, 820, '근로계약서 서명') + tag('fh-cap', 1190, 830, '원천징수 자동 계산'));
-  sc(5, tag('fh-hd', 470, 282, '10월 임금명세서', -8) + tag('fh-tot', 528, 712, '임금총액<b>0원</b>', -8) +
-    tag('fh-pill2 fh-kakao', 1010, 610, '10월 임금명세서를 보내드렸습니다.'));
-  var SC = {}; [2, 3, 4, 5].forEach(function (k) { SC[k] = [].slice.call(rig.querySelectorAll('.fh-scene')[k - 2].querySelectorAll('.fh-t')); });
+  // 오브젝트 영상
+  var vid = document.createElement('video');
+  vid.className = 'fh-vid'; vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
+  vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
+  // WebM(VP9) 을 먼저 — H.264 를 못 트는 브라우저도 있다. Safari 는 MP4 로
+  [['objects.webm', 'video/webm'], ['objects.mp4', 'video/mp4']].forEach(function (f) {
+    var so = document.createElement('source'); so.src = DIR + f[0]; so.type = f[1]; vid.appendChild(so);
+  });
+  var vl = at(div('fh-l fh-vbox'), SX[2] - 500, 0, 1, 2); vl.appendChild(vid);
   stage.appendChild(rig);
 
   var FACE = [P(481, 201), P(709, 227), P(710, 476), P(483, 448)];   // 꺾쇠 바깥 모서리(왼쪽 위부터 시계 방향)
@@ -112,7 +105,7 @@
     r.push((b[1] - a[1]) * dk * (kk < .5 ? 12 * kk * kk : 12 * (1 - kk) * (1 - kk)));   // 가로 속도(u/초)
     // 손에 든 카메라의 아주 작은 흔들림(한 바퀴에 맞물리는 주기)
     var w = Math.PI * 2 / LOOP;
-    r[0] += 1.6 * Math.sin(t * w * 5); r[1] += 1.2 * Math.sin(t * w * 7 + 1);
+    r[0] += 2.2 * Math.sin(t * w * 9); r[1] += 1.6 * Math.sin(t * w * 13 + 1);
     return r;
   }
   function quad(w, h, q) {
@@ -128,7 +121,7 @@
 
   function ease(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
   function blur(n, v) { n.style.filter = v > .05 ? 'blur(' + (v * U).toFixed(2) + 'px)' : ''; }
-  var last = 0;
+  var last = 0, frozen = false;
   function frame(t) {
     last = t;
     t = ((t % LOOP) + LOOP) % LOOP;
@@ -148,33 +141,31 @@
     pill.style.opacity = pin.toFixed(3);
     pill.style.transform = 'translate(-50%,' + ((1 - pin) * 14).toFixed(1) + 'px)';
     // 유리 위를 지나가는 빛 — 처음 열 때 옅게, 인증 순간 또렷하게
-    var s1 = (t - .6) / 1.6, s2 = (t - OK0 + .05) / 1.1, two = s2 >= 0 && s2 <= 1, sw = two ? s2 : s1;
+    var s1 = (t - .1) / 1.0, s2 = (t - OK0 + .05) / 1.1, two = s2 >= 0 && s2 <= 1, sw = two ? s2 : s1;
     sweep.style.opacity = (sw >= 0 && sw <= 1 ? (two ? .9 : .45) * Math.sin(sw * Math.PI) : 0).toFixed(3);
     sweep.style.backgroundPosition = (-60 + sw * 220).toFixed(1) + '% 0';
     bokeh.forEach(function (n) {
       n.style.marginTop = 'calc(var(--u)*' + (10 * Math.sin(t / LOOP * Math.PI * 2 + n._ph)).toFixed(2) + ')';
     });
-    // 장면 글자 — 장면에 들어선 뒤 차례로 떠오른다
-    function up(n, t0) { var e = ease((t - t0) / .35); n.style.opacity = e.toFixed(3); n.style.setProperty('--y', ((1 - e) * 16).toFixed(1) + 'px'); return e; }
-    SC[2].forEach(function (n, i) { up(n, 7.9 + i * .45); });
-    up(SC[3][0], 11.3); up(SC[3][1], 11.6);
-    SC[3][1].querySelector('b').textContent = (Math.round(ease((t - 11.8) / 1.0) * 10) / 10).toFixed(1);
-    SC[4].forEach(function (n, i) { up(n, 14.5 + i * .45); });
-    up(SC[5][0], 17.8); up(SC[5][1], 18.0); up(SC[5][2], 19.3);
-    SC[5][1].querySelector('b').textContent = Math.round(2643900 * ease((t - 18.1) / 1.1)).toLocaleString('ko-KR') + '원';
+    // 영상: 휩 팬이 시작되면 처음부터 재생, 멈춘 화면(?t=)이면 그 자리로 감는다
+    var vt = t - V0;
+    if (vt >= -.1 && vt < VL) {
+      if (frozen) { if (Math.abs(vid.currentTime - Math.max(0, vt)) > .02) vid.currentTime = Math.max(0, vt); }
+      else if (vid.paused) { vid.currentTime = Math.max(0, vt); vid.play().catch(function () {}); }
+    } else if (!vid.paused) vid.pause();
     camera(camAt(t));
     // 초점: 화면으로 밀고 들어가면 앞의 근로자가 흐려지고, 빠져나와 근로자를 잡으면 뒤의 휴대폰이 살짝 흐려진다
-    var bm = 5 * ease((t - 2.2) / .9) * (1 - ease((t - 4.5) / .9));
-    var bp = 1.6 * ease((t - 5.0) / .7) * (1 - ease((t - 7.2) / .9));
+    var bm = 5 * ease((t - .9) / .6) * (1 - ease((t - 2.6) / .6));
+    var bp = 1.6 * ease((t - 3.1) / .5) * (1 - ease((t - 4.7) / .4));
     blur(man, bm); blur(phone, bp); blur(scr, bp); blur(sweep, bp);
   }
 
   stage.classList.add('fh-on');
-  stage.fhFrame = frame;   // 검수 · 녹화용: 원하는 시각을 그대로 그린다
+  stage.fhFrame = function (t) { frozen = true; frame(t); };   // 검수 · 녹화용: 원하는 시각을 그대로 그린다
   fit(); window.addEventListener('resize', function () { fit(); frame(last); });
   var q = /[?&]t=([\d.]+)/.exec(location.search);
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (q || still) { frame(q ? parseFloat(q[1]) : 4.7); return; }
+  if (q || still) { frozen = true; frame(q ? parseFloat(q[1]) : 2.9); return; }
   var t0 = null;
   function loop(ts) {
     if (t0 === null) t0 = ts;
