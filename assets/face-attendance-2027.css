@@ -331,35 +331,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .hero-copy{position:relative;z-index:2}
 .fh-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .fh-on .fh-still{display:none}
-.fh-stage>.fh-l{position:absolute;left:0;top:0;transform-origin:0 0}
-.fh-phone{width:calc(var(--u)*560);height:auto}
+.fh-rig{position:absolute;inset:0;transform-origin:50% 50%}
+.fh-rig>.fh-l{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.fh-phone{width:calc(var(--u)*297.4);height:auto}
+.fh-man{width:calc(var(--u)*193.6);height:auto}
+.fh-glow{width:calc(var(--u)*640);height:calc(var(--u)*640);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(146,193,240,.42),rgba(146,193,240,0))}
+.fh-bokeh{border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(196,222,250,.35) 60%,rgba(196,222,250,0))}
+.fh-back{opacity:.55;filter:blur(1px)}
+.fh-front{opacity:.5;filter:blur(6px)}
 .fh-shadow,.fh-pshadow{border-radius:50%}
-.fh-pshadow{width:calc(var(--u)*330);height:calc(var(--u)*70);
-  background:radial-gradient(closest-side,rgba(30,60,120,.26),rgba(30,60,120,0))}
-.fh-shadow{width:calc(var(--u)*230);height:calc(var(--u)*46);
-  background:radial-gradient(closest-side,rgba(30,60,120,.28),rgba(30,60,120,0))}
-.fh-man{width:calc(var(--u)*342);height:calc(var(--u)*565)}
-.fh-mb{position:absolute;inset:0;transform-origin:42.5% 97.6%}   /* 발 중심(85, 322 / 200×330) */
-.fh-man img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.fh-l{will-change:transform}
-/* 화면 — 375×812 판을 휴대폰 화면 네 모서리에 맞춰 비튼다(matrix3d) */
-.fh-scr{width:375px;height:812px;overflow:hidden;border-radius:40px;
-  background:linear-gradient(180deg,#F4F8FE 0%,#E3EDFA 55%,#D6E4F6 100%)}
-.fh-notch{position:absolute;left:50%;top:20px;width:112px;height:32px;margin-left:-56px;border-radius:16px;background:#0B1530}
-.fh-body{position:absolute;left:40px;top:300px;width:295px;height:400px;object-fit:cover;object-position:50% 0;
-  filter:blur(16px);opacity:.55}
-.fh-cam{position:absolute;left:62px;top:120px;width:251px;height:290px;border-radius:22px;overflow:hidden;background:#E8F0FB}
-.fh-cam img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.fh-scan{position:absolute;left:0;right:0;height:46px;margin-top:-23px;
-  background:linear-gradient(180deg,rgba(80,150,255,0),rgba(80,150,255,.45) 48%,#fff 50%,rgba(80,150,255,.45) 52%,rgba(80,150,255,0))}
-.fh-br{position:absolute;width:44px;height:44px;border:6px solid #1F57D6;transition:border-color .2s}
-.fh-br.tl{left:44px;top:102px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
-.fh-br.tr{right:44px;top:102px;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
-.fh-br.bl{left:44px;top:384px;border-right:0;border-top:0;border-radius:0 0 0 18px}
-.fh-br.br{right:44px;top:384px;border-left:0;border-top:0;border-radius:0 0 18px 0}
-.fh-ok .fh-br{border-color:#22B36B}
-.fh-pill{position:absolute;left:50%;top:470px;transform:translateX(-50%);padding:14px 30px;border-radius:999px;
-  background:#22B36B;color:#fff;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;opacity:0}
-.fh-badge{position:absolute;left:286px;top:78px;width:84px;height:84px;border-radius:50%;background:#22B36B;
+.fh-pshadow{width:calc(var(--u)*320);height:calc(var(--u)*56);
+  background:radial-gradient(closest-side,rgba(30,60,120,.22),rgba(30,60,120,0))}
+.fh-shadow{width:calc(var(--u)*190);height:calc(var(--u)*40);
+  background:radial-gradient(closest-side,rgba(30,60,120,.3),rgba(30,60,120,0))}
+/* 유리 위를 지나가는 빛 — 휴대폰 그림의 모양대로만 비친다 */
+.fh-sweep{width:calc(var(--u)*297.4);aspect-ratio:676/1596;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%) 0 0/250% 100% no-repeat;
+  -webkit-mask:url(../images/face-attendance/hero/v2-phone.webp) 0 0/100% 100%;mask:url(../images/face-attendance/hero/v2-phone.webp) 0 0/100% 100%}
+/* 화면 속 얼굴 칸 — 300×300 판을 꺾쇠 네 모서리에 맞춰 비튼다(matrix3d) */
+.fh-scr{width:300px;height:300px}
+.fh-scan{position:absolute;left:2%;right:2%;top:-23px;height:46px;opacity:0;
+  background:linear-gradient(180deg,rgba(80,150,255,0),rgba(80,150,255,.42) 46%,#fff 50%,rgba(80,150,255,.42) 54%,rgba(80,150,255,0));
+  box-shadow:0 0 24px rgba(120,180,255,.5)}
+.fh-okglow{position:absolute;inset:0;border-radius:24px;opacity:0;
+  box-shadow:0 0 0 6px rgba(34,179,107,.55),0 0 40px 12px rgba(34,179,107,.35)}
+.fh-gbr{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:visible}
+.fh-badge{position:absolute;left:262px;top:-42px;width:80px;height:80px;border-radius:50%;background:#22B36B;
   box-shadow:0 8px 18px rgba(20,120,70,.35);transform:scale(0)}
 .fh-badge svg{width:100%;height:100%}
+.fh-pill{position:absolute;left:50%;top:326px;padding:12px 26px;border-radius:999px;opacity:0;
+  background:#22B36B;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(20,120,70,.25)}
