@@ -4,7 +4,7 @@ from mathutils import Vector
 
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '/tmp/clock.png'
 SAMPLES = int(sys.argv[sys.argv.index('--') + 2]) if '--' in sys.argv and len(sys.argv) > sys.argv.index('--') + 2 else 96
-FONT = __import__('os').environ.get('KBZ_FONT', 'Pretendard-ExtraBold.otf')   # npm 패키지 pretendard 의 dist/public/static 에 있다
+FONT = os.environ.get('KBZ_FONT', 'Pretendard-ExtraBold.otf')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -143,53 +143,7 @@ tx = bpy.context.object; tx.data.body = '07:00 출근'; tx.data.font = font; tx.
 tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'; tx.data.extrude = .015; tx.data.bevel_depth = .004
 tx.data.materials.append(M['ink']); tx.parent = chip
 
-# 바닥 — 그림자만 받는다
-# 바닥 — 뒤로 휘어 올라가는 하늘빛 배경판(이음매 없는 무한 배경). 그림자가 푸르게 진다
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); fl = bpy.context.object
-me = fl.data; import bmesh; bm = bmesh.new(); bm.from_mesh(me); bm.clear()
-N = 40; rows = []
-for i in range(N + 1):
-    a = i / N * math.pi / 2; y = 3 + math.sin(a) * 4 if i else -14; z = (1 - math.cos(a)) * 4
-    if i == 0: y, z = -14, 0
-    rows.append([bm.verts.new((x, y, z)) for x in (-20, 20)])
-# 앞쪽 평평한 바닥(-14 → 3) 다음 원호로 위로
-rows[0] = [bm.verts.new((x, -14, 0)) for x in (-20, 20)]
-for i in range(N):
-    bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
-top = [bm.verts.new((x, 7, 20)) for x in (-20, 20)]
-bm.faces.new((rows[N][0], rows[N][1], top[1], top[0]))
-bm.to_mesh(me); bm.free()
-for p in me.polygons: p.use_smooth = True
-fm = mat('floor', '#EAF5FE', .9, 0, .5); fm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = .1
-fl.data.materials.append(fm)
-
-# 조명 — 큰 소프트박스(왼쪽 위 주광) · 오른쪽 보조 · 뒤 테두리 · 위 띠
-def area(name, loc, size, w, col='#FFFFFF', shape='RECTANGLE', sy=None):
-    l = bpy.data.lights.new(name, 'AREA'); l.energy = w; l.shape = shape; l.size = size; l.size_y = sy or size; l.color = hexc(col)[:3]
-    o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
-    d = Vector((0, 0, 1)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    return o
-area('key', (-4, -5, 9), 12, 1500, '#FFFFFF')
-area('fill', (5.5, -3.5, 2.5), 4, 260, '#DDEBFF')
-area('rim', (2.5, 5, 4.5), 6, 380, '#E6F1FF')
-area('top', (0, -1, 8), 8, 200, '#FFFFFF', sy=4)
-st = area('strip', (-2.2, -6.5, 3.0), .6, 900, '#FFFFFF', sy=4)   # 유리 · 래커에 맺히는 길쭉한 하이라이트 — 반사에만 보인다
-st.visible_diffuse = False; st.visible_volume_scatter = False
-
-w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#DCEBFA'); bg.inputs['Strength'].default_value = 1.4
-
-cam = bpy.data.cameras.new('cam'); cam.lens = 85
-co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
-co.location = (3.6, -10.5, 4.6)
-co.rotation_euler = (Vector((.1, 0, 1.05)) - co.location).to_track_quat('-Z', 'Y').to_euler()
-
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES
-sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 8
-sc.render.film_transparent = False
-sc.render.resolution_x = sc.render.resolution_y = 900
-sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -1.25
-sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
-sc.render.filepath = OUT
+import os, sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rig
+rig.setup(sc, OUT, SAMPLES, target=(.1, 0, 1.05))
 bpy.ops.render.render(write_still=True)
