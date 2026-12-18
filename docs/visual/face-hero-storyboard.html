@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안면인식 출퇴근관리 히어로 — 썸네일 스토리보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<!-- 콘티 확인용 문서라 스타일을 이 파일 안에 둔다(화면이 아니다). 장면 안 크기는 모두 cqw — 프레임 폭에 따라 같이 줄어든다 -->
+<style>
+:root{--cobalt:#004299;--navy:#07357A;--royal:#2064B9;--sky:#5397CD;--sky2:#92C1E1;--ice:#E5F7FD;--ice2:#D5E7F2;--ice50:#F1FAFD;--gray:#5B6170;--ink:#1B2333;--kakao:#FEE500;
+  --font:"Pretendard Variable","Pretendard",-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F7FB;color:var(--ink);font-family:var(--font);letter-spacing:-.02em;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 80px}
+h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.04em}h1 b{font-weight:800}
+.sub{margin:8px 0 0;color:var(--gray);font-size:15px}
+.plan{margin-top:44px}
+.plan-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.plan-h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy)}
+.plan-h p{margin:0;color:var(--gray);font-size:15px}
+.rec{padding:3px 10px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:12px;font-weight:700}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.board.is-3 .cut{}
+.cut{margin:0}
+.cap{margin-top:9px;font-size:14px;line-height:1.5;color:var(--gray)}
+.cap b{display:flex;gap:8px;align-items:baseline;color:var(--ink);font-size:15px}
+.cap b i{font-style:normal;font-weight:600;font-size:12px;color:var(--sky)}
+.cap em{font-style:normal;color:var(--cobalt);font-weight:700}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.board{grid-template-columns:1fr}}
+
+/* ── 프레임 ── */
+.fr{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;container-type:inline-size;
+  background:radial-gradient(ellipse 60% 70% at 60% 50%,#DCEBF8 0%,rgba(220,235,248,0) 70%),linear-gradient(180deg,var(--ice50),#fff);
+  box-shadow:0 0 0 1px var(--ice2),0 6px 18px rgba(7,53,122,.06)}
+.fr-n{position:absolute;left:3cqw;top:3cqw;z-index:9;font-size:3.4cqw;font-weight:800;color:var(--sky2)}
+.ab{position:absolute}
+/* 카드 */
+.card{position:absolute;background:#fff;border-radius:2.4cqw;box-shadow:0 1.2cqw 3cqw rgba(7,53,122,.12),0 0 0 .25cqw rgba(213,231,242,.9)}
+.ghost{opacity:.35}
+/* 얼굴 */
+.face{width:24cqw;aspect-ratio:1;padding:3cqw}
+.face svg{width:100%;height:100%;display:block}
+.brk{position:absolute;inset:1.6cqw}
+.brk::before,.brk::after,.brk i::before,.brk i::after{content:"";position:absolute;width:4.4cqw;height:4.4cqw;border:.7cqw solid var(--royal)}
+.brk::before{left:0;top:0;border-right:0;border-bottom:0;border-radius:1cqw 0 0 0}
+.brk::after{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 1cqw 0 0}
+.brk i::before{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 1cqw}
+.brk i::after{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 1cqw 0}
+.brk.is-wide{inset:-3cqw}
+.ok{position:absolute;width:6.4cqw;height:6.4cqw;border-radius:50%;background:var(--cobalt);display:grid;place-items:center;box-shadow:0 0 0 .7cqw #fff}
+.ok::after{content:"";width:2.6cqw;height:1.4cqw;border-left:.6cqw solid #fff;border-bottom:.6cqw solid #fff;transform:translateY(-.3cqw) rotate(-45deg)}
+/* 칩 */
+.chip{position:absolute;display:inline-flex;align-items:center;gap:1.2cqw;padding:1.2cqw 2.4cqw;border-radius:99cqw;background:var(--navy);color:#fff;
+  font-size:2.9cqw;font-weight:700;white-space:nowrap;box-shadow:0 1cqw 2cqw rgba(7,53,122,.25)}
+.chip s{text-decoration:line-through;opacity:.55;font-weight:500}
+.chip.is-l{background:#fff;color:var(--navy);box-shadow:0 1cqw 2cqw rgba(7,53,122,.14),0 0 0 .25cqw var(--ice2)}
+.chip .dot{width:2cqw;height:2cqw;border-radius:50%;background:var(--sky2)}
+/* 표 */
+.tbl{padding:2.4cqw 2.6cqw;font-size:2.5cqw}
+.tbl .th,.tbl .tr{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:1cqw;align-items:center;padding:1.1cqw 0}
+.tbl .th{color:var(--sky);font-weight:700;border-bottom:.25cqw solid var(--ice2)}
+.tbl .tr + .tr{border-top:.2cqw solid var(--ice)}
+.tbl .tr span{color:var(--ink);font-weight:600}
+.bar{display:block;height:1.6cqw;border-radius:1cqw;background:var(--ice2)}
+.tbl .tr.is-hit{background:var(--ice);border-radius:1.2cqw;margin:0 -1.2cqw;padding-inline:1.2cqw}
+.tbl .num{color:var(--cobalt);font-weight:900;font-size:3cqw}
+.tag{display:inline-block;padding:.3cqw 1.2cqw;border-radius:99cqw;background:var(--ice);color:var(--royal);font-size:2.1cqw;font-weight:700}
+/* 작은 카드 */
+.mini{width:25cqw;padding:2.4cqw}
+.mini h4{margin:0 0 1.4cqw;font-size:2.7cqw;font-weight:800;color:var(--navy)}
+.mini .ln{height:1.4cqw;border-radius:1cqw;background:var(--ice2);margin-top:1.1cqw}
+.mini .big{font-size:4.6cqw;font-weight:900;color:var(--cobalt);letter-spacing:-.04em}
+.mini .ok{position:relative;width:4.6cqw;height:4.6cqw;box-shadow:none;margin-top:1cqw}
+.mini .ok::after{width:1.9cqw;height:1cqw;border-width:.45cqw}
+/* 명세서 */
+.slip{width:30cqw;padding:2.8cqw}
+.slip h4{margin:0;font-size:3.1cqw;font-weight:800;color:var(--navy)}
+.slip .row{display:flex;justify-content:space-between;margin-top:1.4cqw;font-size:2.3cqw;color:var(--gray)}
+.slip .sum{gap:2cqw;margin-top:2cqw;padding-top:1.6cqw;border-top:.25cqw solid var(--ice2);display:flex;justify-content:space-between;align-items:baseline;font-size:2.4cqw;font-weight:700}
+.slip .sum b{font-size:4.2cqw;color:var(--cobalt);font-weight:900}
+/* 카카오 */
+.kk{position:absolute;width:24cqw;border-radius:2cqw;overflow:hidden;background:#fff;box-shadow:0 1.2cqw 3cqw rgba(7,53,122,.14)}
+.kk p{margin:0;padding:1.3cqw 2cqw;font-size:2.4cqw;font-weight:800;background:var(--kakao);color:#3A1D1D}
+.kk div{padding:1.6cqw 2cqw;font-size:2.2cqw;line-height:1.45;color:var(--gray)}
+/* 움직임 화살표 — 콘티 표기 */
+.mv{position:absolute;overflow:visible;pointer-events:none}
+.mv path{fill:none;stroke:var(--sky);stroke-width:.55;stroke-dasharray:1.6 1.3;stroke-linecap:round}
+.mv .hd{fill:var(--sky);stroke:none}
+.note{position:absolute;padding:.6cqw 1.6cqw;border-radius:1cqw;background:rgba(83,151,205,.12);color:var(--royal);font-size:2.3cqw;font-weight:700;white-space:nowrap}
+/* 종이 */
+.paper{position:absolute;padding:2.4cqw 2.6cqw;background:#FBFAF6;border-radius:1cqw;box-shadow:0 1.2cqw 3cqw rgba(7,53,122,.12);transform:rotate(-2deg);font-size:2.4cqw;color:#6A6A6A}
+.paper .pl{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1.4cqw;padding:1.1cqw 0;border-bottom:.2cqw solid #E4E0D6;font-family:"Nanum Pen Script",cursive}
+.paper .q{color:#A0A0A0}
+.scrib{display:inline-block;width:70%;height:1.2cqw;border-radius:1cqw;background:#9AA3B3;opacity:.6}
+.blank{display:inline-block;width:70%;height:1.2cqw;border-bottom:.3cqw dashed #C9C2B3}
+.mark{color:var(--royal);font-weight:800}
+/* 타임랩스 */
+.clock{position:absolute;right:4cqw;top:4cqw;padding:1.2cqw 2.4cqw;border-radius:99cqw;background:var(--navy);color:#fff;font-size:3.4cqw;font-weight:900}
+.ground{position:absolute;left:0;right:0;bottom:0;height:28cqw;background:linear-gradient(180deg,#DCEBF8,#C8DDF0)}
+.gate{position:absolute;bottom:20cqw;width:16cqw;height:22cqw;border:.6cqw solid var(--sky);border-bottom:0;border-radius:2cqw 2cqw 0 0}
+.man{position:absolute;width:5cqw;height:11cqw}
+.man::before{content:"";position:absolute;left:1cqw;top:0;width:3cqw;height:3cqw;border-radius:50%;background:var(--royal)}
+.man::after{content:"";position:absolute;left:0;top:3.4cqw;width:5cqw;height:7.6cqw;border-radius:2cqw 2cqw .6cqw .6cqw;background:var(--cobalt)}
+.man.is-l{opacity:.5}
+.ic{position:absolute;padding:.8cqw 1.6cqw;border-radius:99cqw;background:#fff;color:var(--navy);font-size:2.2cqw;font-weight:800;box-shadow:0 .8cqw 1.6cqw rgba(7,53,122,.15)}
+.cnt{position:absolute;left:4cqw;top:12cqw;display:flex;gap:3cqw}
+.cnt div{font-size:2.4cqw;color:var(--gray)}
+.cnt b{display:block;font-size:6cqw;font-weight:900;color:var(--navy);line-height:1.05}
+.cal{position:absolute;width:26cqw;padding:2cqw;background:#fff;border-radius:2cqw;box-shadow:0 1.2cqw 3cqw rgba(7,53,122,.12)}
+.cal h4{margin:0 0 1cqw;font-size:2.8cqw;color:var(--navy)}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:.6cqw}
+.cal .g i{aspect-ratio:1;border-radius:.6cqw;background:var(--ice)}
+.cal .g i.on{background:var(--sky2)}
+.cal .g i.last{background:var(--cobalt)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="av" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#E5F7FD"/>
+    <path d="M18 100c2-20 16-30 32-30s30 10 32 30z" fill="#2064B9"/>
+    <path d="M40 70h20l-4 9h-12z" fill="#F2D3BE"/>
+    <circle cx="50" cy="45" r="17" fill="#F7DFCD"/>
+    <path d="M30 42c0-14 9-22 20-22s20 8 20 22c-4-3-8-4-20-4s-16 1-20 4z" fill="#fff"/>
+    <path d="M29 42h42" stroke="#D5E7F2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="48" r="1.8" fill="#1B2333"/><circle cx="56" cy="48" r="1.8" fill="#1B2333"/>
+    <path d="M45 55q5 3 10 0" stroke="#1B2333" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <h1>안면인식 출퇴근관리 히어로 · <b>썸네일 스토리보드</b></h1>
+  <p class="sub">헤드카피 「얼굴 한 번 찍으면 급여 정산까지 끝」을 그림으로 옮긴다. 점선 화살표는 움직임 방향, 파란 메모는 연출 설명이다. 그림 속 시각 · 금액은 소개서 예시 화면의 값.</p>
+
+  <!-- ===================== 안 A ===================== -->
+  <section class="plan">
+    <div class="plan-h"><h2>안 A · 얼굴 한 번 → 명세서 한 장</h2><span class="rec">추천</span><p>2D UI 카드 릴레이 · 약 12초 반복</p></div>
+    <div class="board">
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">01</span>
+          <div class="card face" style="left:38cqw;top:14cqw"><svg><use href="#av"/></svg><span class="brk"><i></i></span><span class="ok" style="right:-2cqw;bottom:-2cqw"></span></div>
+          <svg class="mv" style="left:30cqw;top:8cqw;width:40cqw;height:40cqw" viewBox="0 0 40 40"><path d="M2 2l5 5M38 2l-5 5M2 38l5-5M38 38l-5-5"/></svg>
+          <span class="chip" style="left:33cqw;top:45cqw"><s>06:53</s>07:00 출근</span>
+          <span class="note" style="left:4cqw;bottom:4cqw">꺾쇠 넷이 모여 얼굴을 잡고 ✓</span>
+        </div>
+        <figcaption class="cap"><b>얼굴 한 번<i>0 – 1.5s</i></b>꺾쇠가 바깥에서 모여 얼굴을 잡는다. 인증 시각이 <em>인정 출근 07:00</em>으로 바뀌는 칩.</figcaption>
+      </figure>
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">02</span>
+          <div class="card face ghost" style="left:4cqw;top:16cqw;width:18cqw"><svg><use href="#av"/></svg></div>
+          <div class="card tbl" style="left:36cqw;top:10cqw;width:58cqw">
+            <div class="th"><span>근로자</span><span>출근</span><span>퇴근</span><span>공수</span></div>
+            <div class="tr"><span>김○○</span><span>06:58</span><i class="bar"></i><i class="bar"></i></div>
+            <div class="tr is-hit"><span>박○○</span><span>07:00</span><i class="bar"></i><i class="bar"></i></div>
+            <div class="tr"><span>이○○</span><span>07:04</span><i class="bar"></i><i class="bar"></i></div>
+          </div>
+          <span class="chip is-l" style="left:24cqw;top:6cqw"><i class="dot"></i>앱</span>
+          <span class="chip is-l" style="left:22cqw;top:44cqw"><i class="dot"></i>GPS</span>
+          <svg class="mv" style="left:20cqw;top:20cqw;width:20cqw;height:12cqw" viewBox="0 0 20 12"><path d="M0 8 Q10 0 18 6"/><path class="hd" d="M18 6l-2.6-.2 1.4 2.2z"/></svg>
+          <span class="note" style="left:4cqw;bottom:4cqw">세 방식의 칩이 한 표로 모인다</span>
+        </div>
+        <figcaption class="cap"><b>같은 표로<i>1.5 – 3.5s</i></b>출근 칩이 표의 한 행에 꽂히고, 위아래에서 <em>앱 · GPS</em> 칩이 들어와 다른 행을 채운다.</figcaption>
+      </figure>
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">03</span>
+          <div class="card tbl" style="left:14cqw;top:10cqw;width:72cqw">
+            <div class="th"><span>근로자</span><span>출근</span><span>퇴근</span><span>공수</span></div>
+            <div class="tr"><span>김○○</span><span>06:58</span><span>17:00</span><span class="num">1.0</span></div>
+            <div class="tr is-hit"><span>박○○</span><span>07:00</span><span>17:00</span><span class="num">1.0</span></div>
+            <div class="tr"><span>이○○</span><span>07:04</span><span>15:00</span><span class="num">0.8</span></div>
+          </div>
+          <span class="chip" style="left:44cqw;top:47cqw">17:00 퇴근</span>
+          <span class="note" style="right:4cqw;bottom:4cqw">공수 숫자 카운트업</span>
+        </div>
+        <figcaption class="cap"><b>공수 자동 산정<i>3.5 – 5.5s</i></b>퇴근이 찍히면 행 끝의 공수가 <em>0 → 1.0</em>으로 굴러 올라간다.</figcaption>
+      </figure>
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">04</span>
+          <div class="card tbl ghost" style="left:30cqw;top:4cqw;width:40cqw;height:12cqw"></div>
+          <div class="card mini" style="left:5cqw;top:24cqw"><h4>4대보험 신고대상</h4><span class="tag">취득</span> <span class="tag">고용</span><span class="ok"></span></div>
+          <div class="card mini" style="left:37.5cqw;top:24cqw"><h4>근로계약서</h4><div class="ln"></div><div class="ln" style="width:60%"></div><span class="ok"></span></div>
+          <div class="card mini" style="left:70cqw;top:24cqw"><h4>원천징수</h4><span class="big">34,930</span><div class="ln" style="width:70%"></div></div>
+          <svg class="mv" style="left:20cqw;top:14cqw;width:60cqw;height:10cqw" viewBox="0 0 60 10"><path d="M30 0 Q10 2 4 9M30 0v9M30 0 Q50 2 56 9"/></svg>
+        </div>
+        <figcaption class="cap"><b>확정 뒤 업무<i>5.5 – 8s</i></b>표가 접히며 카드 셋으로 갈라진다. <em>신고대상 ✓ · 계약서 서명 ✓ · 원천징수 금액 카운트업</em>.</figcaption>
+      </figure>
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">05</span>
+          <div class="card slip" style="left:16cqw;top:10cqw"><h4>임금명세서</h4>
+            <div class="row"><span>소득세</span><span>34,930</span></div>
+            <div class="row"><span>지방소득세</span><span>3,490</span></div>
+            <div class="sum"><span>임금총액</span><b>2,643,900</b></div>
+          </div>
+          <div class="kk" style="left:56cqw;top:22cqw"><p>알림톡 도착</p><div>10월 임금명세서를 보내드렸습니다.</div></div>
+          <svg class="mv" style="left:44cqw;top:28cqw;width:12cqw;height:6cqw" viewBox="0 0 12 6"><path d="M0 3h10"/><path class="hd" d="M12 3l-2.6-1.6v3.2z"/></svg>
+          <span class="note" style="left:4cqw;bottom:4cqw">카드 셋이 모여 한 장으로</span>
+        </div>
+        <figcaption class="cap"><b>급여 정산까지<i>8 – 10.5s</i></b>세 카드가 겹쳐 <em>임금명세서</em> 한 장이 되고, 카카오 알림톡이 붙는다.</figcaption>
+      </figure>
+
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">06</span>
+          <div class="card face" style="left:12cqw;top:16cqw;width:22cqw"><svg><use href="#av"/></svg><span class="brk"><i></i></span></div>
+          <svg class="mv" style="left:34cqw;top:26cqw;width:24cqw;height:4cqw" viewBox="0 0 24 4"><path d="M0 2h24" style="stroke-dasharray:none;stroke:#2064B9;stroke-width:.7"/></svg>
+          <div class="card slip" style="left:58cqw;top:12cqw;width:32cqw"><h4>임금명세서</h4><div class="sum"><span>임금총액</span><b>2,643,900</b></div></div>
+          <span class="ok" style="left:43cqw;top:25cqw;width:8cqw;height:8cqw"></span>
+          <span class="note" style="left:4cqw;bottom:4cqw">멈춘 뒤 흐려지며 01로</span>
+        </div>
+        <figcaption class="cap"><b>한 번에 해결<i>10.5 – 12s</i></b>명세서가 첫 얼굴 카드 옆에 내려앉고 선으로 이어진다. <em>움직임 줄이기에서는 이 장면이 정지 화면</em>.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ===================== 안 B ===================== -->
+  <section class="plan">
+    <div class="plan-h"><h2>안 B · 종이 출역부가 화면으로</h2><p>전후 비교 · 약 8초 · 아이브로우 질문과 맞물림</p></div>
+    <div class="board">
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">01</span>
+          <div class="paper" style="left:20cqw;top:10cqw;width:60cqw">
+            <div class="pl"><b>성명</b><b>출근</b><b>퇴근</b></div>
+            <div class="pl"><span class="scrib"></span><span>7:0?</span><span class="blank"></span></div>
+            <div class="pl"><span class="scrib"></span><span class="mark">대리?</span><span>5:00</span></div>
+            <div class="pl"><span class="scrib"></span><span class="blank"></span><span class="blank"></span></div>
+          </div>
+          <span class="note" style="left:4cqw;bottom:4cqw">빈칸 · 지운 자국 · 의심 표시</span>
+        </div>
+        <figcaption class="cap"><b>손으로 맞추는 출역부<i>0 – 2s</i></b>빈칸과 물음표가 남은 종이 명부.</figcaption>
+      </figure>
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">02</span>
+          <div class="paper" style="left:20cqw;top:10cqw;width:60cqw;transform:rotate(-1deg)">
+            <div class="pl"><b>성명</b><b>출근</b><b>퇴근</b></div>
+            <div class="pl"><span class="scrib"></span><span class="tag">07:00 ✓</span><span class="tag">17:00 ✓</span></div>
+            <div class="pl"><span class="scrib"></span><span class="tag">06:58 ✓</span><span class="mark">대리?</span></div>
+            <div class="pl"><span class="scrib"></span><span class="blank"></span><span class="blank"></span></div>
+          </div>
+          <span class="note" style="left:4cqw;bottom:4cqw">칸이 하나씩 얼굴 인증 칩으로</span>
+        </div>
+        <figcaption class="cap"><b>칸이 칩으로<i>2 – 5s</i></b>칸마다 얼굴 인증 칩이 덮여 빈칸 · 물음표가 사라진다.</figcaption>
+      </figure>
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">03</span>
+          <div class="card tbl" style="left:20cqw;top:10cqw;width:60cqw">
+            <div class="th"><span>근로자</span><span>출근</span><span>퇴근</span><span>공수</span></div>
+            <div class="tr"><span>김○○</span><span>07:00</span><span>17:00</span><span class="num">1.0</span></div>
+            <div class="tr"><span>박○○</span><span>06:58</span><span>17:00</span><span class="num">1.0</span></div>
+            <div class="tr"><span>이○○</span><span>07:04</span><span>15:00</span><span class="num">0.8</span></div>
+          </div>
+          <span class="note" style="left:4cqw;bottom:4cqw">종이가 넘어가며 화면 표로</span>
+        </div>
+        <figcaption class="cap"><b>화면으로 넘어감<i>5 – 8s</i></b>종이가 뒤집혀 공수까지 채워진 표가 된다. <em>급여까지는 보여 주기 어렵다</em>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 안 C ===================== -->
+  <section class="plan">
+    <div class="plan-h"><h2>안 C · 현장의 하루 타임랩스</h2><p>약 10초 · 현장 그림이 있어 퇴직공제 히어로와 겹칠 수 있음</p></div>
+    <div class="board">
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">01</span>
+          <span class="clock">07:00</span>
+          <div class="ground"></div><div class="gate" style="left:42cqw"></div>
+          <span class="man" style="left:30cqw;bottom:12cqw"></span><span class="man" style="left:46cqw;bottom:16cqw"></span><span class="man is-l" style="left:64cqw;bottom:10cqw"></span>
+          <span class="ic" style="left:43cqw;top:24cqw">얼굴</span><span class="ic" style="left:22cqw;top:36cqw">앱</span><span class="ic" style="left:64cqw;top:38cqw">GPS</span>
+        </div>
+        <figcaption class="cap"><b>아침 출근<i>0 – 3s</i></b>근로자가 들어오며 세 방식 표시가 머리 위에 뜬다.</figcaption>
+      </figure>
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">02</span>
+          <span class="clock">12:30</span>
+          <div class="cnt"><div>출근<b>128</b></div><div>근무 중<b>125</b></div><div>확인할 일<b>4</b></div></div>
+          <div class="ground" style="height:18cqw"></div>
+          <span class="note" style="left:4cqw;bottom:4cqw">숫자가 시계와 함께 오름</span>
+        </div>
+        <figcaption class="cap"><b>한낮의 현황<i>3 – 6s</i></b>소개서 9쪽 요약 화면의 숫자가 오른다.</figcaption>
+      </figure>
+      <figure class="cut">
+        <div class="fr"><span class="fr-n">03</span>
+          <div class="cal" style="left:12cqw;top:12cqw"><h4>10월</h4><div class="g">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="last"></i><i></i><i></i></div></div>
+          <div class="kk" style="left:52cqw;top:20cqw"><p>알림톡 도착</p><div>10월 임금명세서를 보내드렸습니다.</div></div>
+        </div>
+        <figcaption class="cap"><b>월말 정산<i>6 – 10s</i></b>달력이 채워지고 마지막 날 명세서가 나간다.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+</body>
+</html>
