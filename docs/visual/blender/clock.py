@@ -52,14 +52,14 @@ M = {
     'shell': tex(mat('shell', '#1E5BD6', .62, 0, .5, sss=.06), 'grain'),        # 몸통 — 무광 소프트터치
     'lacquer': mat('lacquer', '#1A55D2', .16, 1, .03),                          # 종 — 광택 래커
     'rim': mat('rim', '#8DBDF0', .22, 1, .05),                                  # 테 — 광택
-    'face': mat('face', '#F6F9FD', .34, .35, .2, sss=.2),                       # 문자판 — 반광 세라믹
+    'face': mat('face', '#E6EEF8', .34, .35, .2, sss=.2),                       # 문자판 — 반광 세라믹
     'deep': mat('deep', '#0D42B4', .2, 1, .04),                                 # 바늘 — 광택
     'tick': tex(mat('tick', '#1E5BD6', .58, 0, .5), 'grain'),                   # 눈금 — 무광
     'dot': mat('dot', '#8DBDF0', .5, 0, .5),
     'alu': tex(mat('alu', '#C9D3E1', .28, 0, .5, metal=1.), 'brush'),           # 손잡이 · 꼭지 — 헤어라인 알루미늄
     'rubber': tex(mat('rubber', '#0D3A9E', .85, 0, .5), 'grain'),               # 다리 — 고무
     'chip': tex(mat('chip', '#1E5BD6', .6, 0, .5), 'grain'),                    # 칩 — 무광
-    'ink': mat('ink', '#FFFFFF', .25, .8, .05),                                 # 칩 글자 — 광택
+    'ink': mat('ink', '#FFFFFF', .7, 0, .3),                                    # 칩 글자 — 평면 무광(입체·광택 없음)
     'glass': glass('glass', '#F2F8FF', .06),                                    # 문자판 덮개 — 맑은 유리
 }
 
@@ -138,9 +138,9 @@ chip.location = (.78, -.55, -.78); chip.rotation_euler = (0, 0, math.radians(8))
 bpy.ops.mesh.primitive_cube_add(size=1); c = bpy.context.object; c.scale = (1.15, .22, .36); bpy.ops.object.transform_apply(scale=True)
 smooth(c, .17, 10); put(c, M['chip'], chip)
 font = bpy.data.fonts.load(FONT)
-bpy.ops.object.text_add(location=(0, -.115, -.005), rotation=(math.pi / 2, 0, 0))
+bpy.ops.object.text_add(location=(0, -.1112, -.005), rotation=(math.pi / 2, 0, 0))
 tx = bpy.context.object; tx.data.body = '07:00 출근'; tx.data.font = font; tx.data.size = .23
-tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'; tx.data.extrude = .015; tx.data.bevel_depth = .004
+tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'; tx.data.extrude = 0; tx.data.bevel_depth = 0  # 글자는 평면 — 따로 요청이 없으면 입체로 만들지 않는다
 tx.data.materials.append(M['ink']); tx.parent = chip
 
 import os, sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
