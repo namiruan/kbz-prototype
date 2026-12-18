@@ -36,7 +36,6 @@
   var rig = div('fh-rig'), layers = [];
   function at(n, x, y, d, k) { n._x = x; n._y = y; n._d = d; n._k = k || 1; layers.push(n); rig.appendChild(n); return n; }
 
-  at(div('fh-l fh-glow'), 300, 40, DEPTH.glow);
   var bokeh = [];
   [[150, 150, 26, 'back'], [860, 120, 18, 'back'], [930, 520, 30, 'back'], [210, 560, 16, 'back'], [760, 40, 12, 'back'],
    [80, 330, 46, 'front'], [960, 300, 60, 'front'], [880, 760, 40, 'front']].forEach(function (b, i) {

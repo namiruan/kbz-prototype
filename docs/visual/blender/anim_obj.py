@@ -31,11 +31,24 @@ def drop(o, t, h=3., dur=.32):
 # 스크립트를 그대로 실행하되 마지막 렌더만 빼고 장면을 남긴다
 code = open(os.path.join(HERE, OBJ + '.py'), encoding='utf-8').read()
 code = code.replace('bpy.ops.render.render(write_still=True)', '')
-kit.finish = lambda sc, out, samples, target=(.1, 0, 1.05): rig.setup(sc, out, samples, target=target)
+STAGE = []
+def _fin(sc, out, samples, target=(.1, 0, 1.05)):
+    before = set(bpy.data.objects); rig.setup(sc, out, samples, target=target)
+    STAGE.extend(o for o in bpy.data.objects if o not in before and o.type == 'MESH')
+kit.finish = _fin
+_setup0 = rig.setup
+def _setup(sc, out, samples, target=(.1, 0, 1.05), **kw):
+    before = set(bpy.data.objects); _setup0(sc, out, samples, target=target, **kw)
+    STAGE.extend(o for o in bpy.data.objects if o not in before and o.type == 'MESH')
+rig.setup = _setup
 sys.argv = [sys.argv[0], '--', '/tmp/_x.png', str(SAMPLES)]
 g = {'__file__': os.path.join(HERE, OBJ + '.py'), '__name__': '__main__'}
 exec(compile(code, OBJ + '.py', 'exec'), g)
 sc = bpy.context.scene; objs = bpy.data.objects
+# 배경판은 빛 · 반사에는 그대로 쓰고 카메라에는 안 보이게. 바닥 그림자만 그림자 받이로 남기고 배경은 투명
+for o in STAGE: o.visible_camera = False; o.visible_shadow = False
+bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, .002)); sh = bpy.context.object; sh.is_shadow_catcher = True
+sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
 kids = lambda o: [c for c in objs if c.parent == o]
 
 # ── 오브젝트별 움직임 ──

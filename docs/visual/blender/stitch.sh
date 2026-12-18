@@ -1,4 +1,4 @@
-cd /tmp/claude-0/s/526467462049/scratchpad/blend/anim
+cd /tmp/claude-0/s/526467462049/scratchpad/blend/animc
 L=$(python3 -c "print(67/30)"); T=0.25
 args=""; i=0
 for o in tokens clock blocks shield sign pay; do args="$args -framerate 30 -i ${o}_%04d.png"; done
