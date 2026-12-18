@@ -113,6 +113,24 @@ h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.04em}h1 b{font-weigh
 .cal .g i{aspect-ratio:1;border-radius:.6cqw;background:var(--ice)}
 .cal .g i.on{background:var(--sky2)}
 .cal .g i.last{background:var(--cobalt)}
+
+/* ── 3D 섞기 ── UI 카드는 비스듬히 눕혀 깊이를 주고, 3D 부품은 카드 위로 솟는다 */
+.fr.is-3d{perspective:120cqw}
+.tilt{transform:rotateX(22deg) rotateZ(-8deg);transform-origin:50% 60%;
+  box-shadow:0 3cqw 5cqw rgba(7,53,122,.16),0 0 0 .25cqw rgba(213,231,242,.9)}
+.tilt-r{transform:rotateX(22deg) rotateZ(8deg)}
+.o3{position:absolute;height:auto;filter:drop-shadow(0 2.2cqw 2cqw rgba(7,53,122,.22))}
+.o3.f{animation:none}
+.shd{position:absolute;height:3cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(7,53,122,.2),rgba(7,53,122,0))}
+.bust{position:absolute;overflow:hidden;border-radius:3cqw;background:#9CC0E6;
+  box-shadow:0 2.4cqw 4cqw rgba(7,53,122,.22),inset 0 0 0 .5cqw rgba(255,255,255,.7)}
+.bust img{width:100%;height:100%;object-fit:cover;display:block}
+.glass{position:absolute;border-radius:4cqw;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(207,230,255,.45));
+  box-shadow:inset 0 0 0 .4cqw rgba(255,255,255,.9),0 2.4cqw 4cqw rgba(7,53,122,.15);backdrop-filter:blur(4px)}
+.tag3{position:absolute;padding:.5cqw 1.4cqw;border-radius:99cqw;background:var(--navy);color:#fff;font-size:2cqw;font-weight:700;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 16px;font-size:13.5px;color:var(--gray)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -135,84 +153,95 @@ h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.04em}h1 b{font-weigh
 
   <!-- ===================== 안 A ===================== -->
   <section class="plan">
-    <div class="plan-h"><h2>안 A · 얼굴 한 번 → 명세서 한 장</h2><span class="rec">추천</span><p>2D UI 카드 릴레이 · 약 12초 반복</p></div>
+    <div class="plan-h"><h2>안 A · 얼굴 한 번 → 명세서 한 장</h2><span class="rec">추천</span><p>UI 카드 + 3D 부품 · 약 12초 반복</p></div>
+    <p class="legend"><span><i style="background:#fff;box-shadow:0 0 0 1px #D5E7F2"></i>UI 카드 — 비스듬히 눕혀 바닥에 놓인 판처럼</span><span><i style="background:#1F5FD1"></i>3D 부품 — 블루 광택 클레이, 카드 위로 솟아 둥실</span><span>3D 그림은 브랜드 레퍼런스 · 소개서 표지에서 빌린 <b>자리 표시</b>이고, 본 작업에서는 3d.md 대로 새로 만든다</span></p>
     <div class="board">
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">01</span>
-          <div class="card face" style="left:38cqw;top:14cqw"><svg><use href="#av"/></svg><span class="brk"><i></i></span><span class="ok" style="right:-2cqw;bottom:-2cqw"></span></div>
-          <svg class="mv" style="left:30cqw;top:8cqw;width:40cqw;height:40cqw" viewBox="0 0 40 40"><path d="M2 2l5 5M38 2l-5 5M2 38l5-5M38 38l-5-5"/></svg>
-          <span class="chip" style="left:33cqw;top:45cqw"><s>06:53</s>07:00 출근</span>
-          <span class="note" style="left:4cqw;bottom:4cqw">꺾쇠 넷이 모여 얼굴을 잡고 ✓</span>
+        <div class="fr is-3d"><span class="fr-n">01</span>
+          <div class="glass" style="left:30cqw;top:7cqw;width:30cqw;height:46cqw"></div>
+          <div class="bust" style="left:33.5cqw;top:11cqw;width:23cqw;height:23cqw"><img src="storyboard/worker.webp" alt=""></div>
+          <span class="brk" style="left:31.5cqw;top:9cqw;width:27cqw;height:27cqw;right:auto;bottom:auto"><i></i></span>
+          <span class="ok" style="left:53cqw;top:30cqw"></span>
+          <span class="chip" style="left:32cqw;top:40cqw"><s>06:53</s>07:00 출근</span>
+          <span class="shd" style="left:64cqw;top:50cqw;width:22cqw"></span>
+          <img class="o3" src="storyboard/gear.webp" alt="" style="left:64cqw;top:16cqw;width:22cqw">
+          <span class="note" style="left:4cqw;bottom:4cqw">3D 근로자 + 꺾쇠 · 톱니시계가 07:00 으로 딸깍</span>
         </div>
-        <figcaption class="cap"><b>얼굴 한 번<i>0 – 1.5s</i></b>꺾쇠가 바깥에서 모여 얼굴을 잡는다. 인증 시각이 <em>인정 출근 07:00</em>으로 바뀌는 칩.</figcaption>
+        <figcaption class="cap"><b>얼굴 한 번<i>0 – 1.5s</i></b>유리판 속 <em>3D 근로자</em>를 꺾쇠가 잡고 ✓. 옆의 <em>3D 톱니시계</em> 바늘이 06:53 에서 07:00 으로 넘어간다.</figcaption>
       </figure>
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">02</span>
-          <div class="card face ghost" style="left:4cqw;top:16cqw;width:18cqw"><svg><use href="#av"/></svg></div>
-          <div class="card tbl" style="left:36cqw;top:10cqw;width:58cqw">
+        <div class="fr is-3d"><span class="fr-n">02</span>
+          <div class="card tbl tilt" style="left:30cqw;top:12cqw;width:60cqw">
             <div class="th"><span>근로자</span><span>출근</span><span>퇴근</span><span>공수</span></div>
             <div class="tr"><span>김○○</span><span>06:58</span><i class="bar"></i><i class="bar"></i></div>
             <div class="tr is-hit"><span>박○○</span><span>07:00</span><i class="bar"></i><i class="bar"></i></div>
             <div class="tr"><span>이○○</span><span>07:04</span><i class="bar"></i><i class="bar"></i></div>
           </div>
-          <span class="chip is-l" style="left:24cqw;top:6cqw"><i class="dot"></i>앱</span>
-          <span class="chip is-l" style="left:22cqw;top:44cqw"><i class="dot"></i>GPS</span>
-          <svg class="mv" style="left:20cqw;top:20cqw;width:20cqw;height:12cqw" viewBox="0 0 20 12"><path d="M0 8 Q10 0 18 6"/><path class="hd" d="M18 6l-2.6-.2 1.4 2.2z"/></svg>
-          <span class="note" style="left:4cqw;bottom:4cqw">세 방식의 칩이 한 표로 모인다</span>
+          <div class="bust" style="left:5cqw;top:16cqw;width:16cqw;height:16cqw;opacity:.55"><img src="storyboard/worker.webp" alt=""></div>
+          <span class="chip is-l" style="left:22cqw;top:6cqw"><i class="dot"></i>앱</span>
+          <span class="chip is-l" style="left:20cqw;top:46cqw"><i class="dot"></i>GPS</span>
+          <svg class="mv" style="left:19cqw;top:20cqw;width:20cqw;height:12cqw" viewBox="0 0 20 12"><path d="M0 8 Q10 0 18 6"/><path class="hd" d="M18 6l-2.6-.2 1.4 2.2z"/></svg>
+          <span class="note" style="left:4cqw;bottom:4cqw">표가 바닥에 누운 판 · 칩이 위에서 떨어져 꽂힘</span>
         </div>
-        <figcaption class="cap"><b>같은 표로<i>1.5 – 3.5s</i></b>출근 칩이 표의 한 행에 꽂히고, 위아래에서 <em>앱 · GPS</em> 칩이 들어와 다른 행을 채운다.</figcaption>
+        <figcaption class="cap"><b>같은 표로<i>1.5 – 3.5s</i></b>출퇴근표가 <em>비스듬히 누운 판</em>으로 놓이고, 출근 · 앱 · GPS 칩이 위에서 내려와 행에 꽂힌다.</figcaption>
       </figure>
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">03</span>
-          <div class="card tbl" style="left:14cqw;top:10cqw;width:72cqw">
+        <div class="fr is-3d"><span class="fr-n">03</span>
+          <div class="card tbl tilt" style="left:10cqw;top:14cqw;width:62cqw">
             <div class="th"><span>근로자</span><span>출근</span><span>퇴근</span><span>공수</span></div>
             <div class="tr"><span>김○○</span><span>06:58</span><span>17:00</span><span class="num">1.0</span></div>
             <div class="tr is-hit"><span>박○○</span><span>07:00</span><span>17:00</span><span class="num">1.0</span></div>
             <div class="tr"><span>이○○</span><span>07:04</span><span>15:00</span><span class="num">0.8</span></div>
           </div>
-          <span class="chip" style="left:44cqw;top:47cqw">17:00 퇴근</span>
-          <span class="note" style="right:4cqw;bottom:4cqw">공수 숫자 카운트업</span>
+          <span class="shd" style="left:70cqw;top:46cqw;width:22cqw"></span>
+          <img class="o3" src="storyboard/gear.webp" alt="" style="left:72cqw;top:14cqw;width:19cqw">
+          <span class="tag3" style="left:73cqw;top:40cqw">17:00</span>
+          <span class="note" style="left:4cqw;bottom:4cqw">시계가 17:00 → 공수 카운트업</span>
         </div>
-        <figcaption class="cap"><b>공수 자동 산정<i>3.5 – 5.5s</i></b>퇴근이 찍히면 행 끝의 공수가 <em>0 → 1.0</em>으로 굴러 올라간다.</figcaption>
+        <figcaption class="cap"><b>공수 자동 산정<i>3.5 – 5.5s</i></b><em>톱니시계</em>가 17:00 으로 돌면 판 위 공수가 <em>0 → 1.0</em>. 숫자는 판 위로 살짝 솟았다 내려앉는다.</figcaption>
       </figure>
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">04</span>
-          <div class="card tbl ghost" style="left:30cqw;top:4cqw;width:40cqw;height:12cqw"></div>
-          <div class="card mini" style="left:5cqw;top:24cqw"><h4>4대보험 신고대상</h4><span class="tag">취득</span> <span class="tag">고용</span><span class="ok"></span></div>
-          <div class="card mini" style="left:37.5cqw;top:24cqw"><h4>근로계약서</h4><div class="ln"></div><div class="ln" style="width:60%"></div><span class="ok"></span></div>
-          <div class="card mini" style="left:70cqw;top:24cqw"><h4>원천징수</h4><span class="big">34,930</span><div class="ln" style="width:70%"></div></div>
-          <svg class="mv" style="left:20cqw;top:14cqw;width:60cqw;height:10cqw" viewBox="0 0 60 10"><path d="M30 0 Q10 2 4 9M30 0v9M30 0 Q50 2 56 9"/></svg>
+        <div class="fr is-3d"><span class="fr-n">04</span>
+          <div class="card tbl tilt ghost" style="left:22cqw;top:40cqw;width:56cqw;height:16cqw"></div>
+          <span class="shd" style="left:6cqw;top:46cqw;width:22cqw"></span><span class="shd" style="left:39cqw;top:48cqw;width:22cqw"></span><span class="shd" style="left:72cqw;top:46cqw;width:22cqw"></span>
+          <img class="o3" src="storyboard/clip.webp" alt="" style="left:9cqw;top:10cqw;width:16cqw">
+          <img class="o3" src="storyboard/contract.webp" alt="" style="left:37cqw;top:8cqw;width:26cqw">
+          <img class="o3" src="storyboard/bag.webp" alt="" style="left:74cqw;top:10cqw;width:17cqw">
+          <span class="tag3" style="left:7cqw;top:41cqw">4대보험 신고대상</span><span class="tag3" style="left:42cqw;top:43cqw">근로계약서</span><span class="tag3" style="left:75cqw;top:41cqw">원천징수</span>
+          <svg class="mv" style="left:20cqw;top:34cqw;width:60cqw;height:8cqw" viewBox="0 0 60 8"><path d="M30 8 Q12 6 6 0M30 8V0M30 8 Q48 6 54 0"/></svg>
         </div>
-        <figcaption class="cap"><b>확정 뒤 업무<i>5.5 – 8s</i></b>표가 접히며 카드 셋으로 갈라진다. <em>신고대상 ✓ · 계약서 서명 ✓ · 원천징수 금액 카운트업</em>.</figcaption>
+        <figcaption class="cap"><b>확정 뒤 업무<i>5.5 – 8s</i></b>표에서 <em>3D 부품 셋</em>이 튀어 오른다 — 클립보드 ✓(신고대상) · 서류와 도장(계약서) · ₩ 주머니(원천징수).</figcaption>
       </figure>
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">05</span>
-          <div class="card slip" style="left:16cqw;top:10cqw"><h4>임금명세서</h4>
-            <div class="row"><span>소득세</span><span>34,930</span></div>
-            <div class="row"><span>지방소득세</span><span>3,490</span></div>
-            <div class="sum"><span>임금총액</span><b>2,643,900</b></div>
-          </div>
-          <div class="kk" style="left:56cqw;top:22cqw"><p>알림톡 도착</p><div>10월 임금명세서를 보내드렸습니다.</div></div>
-          <svg class="mv" style="left:44cqw;top:28cqw;width:12cqw;height:6cqw" viewBox="0 0 12 6"><path d="M0 3h10"/><path class="hd" d="M12 3l-2.6-1.6v3.2z"/></svg>
-          <span class="note" style="left:4cqw;bottom:4cqw">카드 셋이 모여 한 장으로</span>
+        <div class="fr is-3d"><span class="fr-n">05</span>
+          <span class="shd" style="left:14cqw;top:52cqw;width:30cqw"></span>
+          <img class="o3" src="storyboard/doc.webp" alt="" style="left:16cqw;top:7cqw;width:26cqw">
+          <span class="tag3" style="left:18cqw;top:46cqw">임금명세서 · 2,643,900</span>
+          <img class="o3" src="storyboard/chat.webp" alt="" style="left:52cqw;top:8cqw;width:22cqw">
+          <div class="kk" style="left:56cqw;top:28cqw"><p>알림톡 도착</p><div>10월 임금명세서를 보내드렸습니다.</div></div>
+          <svg class="mv" style="left:42cqw;top:22cqw;width:12cqw;height:6cqw" viewBox="0 0 12 6"><path d="M0 3h10"/><path class="hd" d="M12 3l-2.6-1.6v3.2z"/></svg>
+          <span class="note" style="left:4cqw;bottom:4cqw">셋이 모여 3D 명세서 한 장</span>
         </div>
-        <figcaption class="cap"><b>급여 정산까지<i>8 – 10.5s</i></b>세 카드가 겹쳐 <em>임금명세서</em> 한 장이 되고, 카카오 알림톡이 붙는다.</figcaption>
+        <figcaption class="cap"><b>급여 정산까지<i>8 – 10.5s</i></b>세 부품이 빨려 들어가 <em>3D 명세서(✓ 배지)</em> 한 장이 되고, <em>유리 말풍선</em>에서 알림톡 카드가 나온다.</figcaption>
       </figure>
 
       <figure class="cut">
-        <div class="fr"><span class="fr-n">06</span>
-          <div class="card face" style="left:12cqw;top:16cqw;width:22cqw"><svg><use href="#av"/></svg><span class="brk"><i></i></span></div>
-          <svg class="mv" style="left:34cqw;top:26cqw;width:24cqw;height:4cqw" viewBox="0 0 24 4"><path d="M0 2h24" style="stroke-dasharray:none;stroke:#2064B9;stroke-width:.7"/></svg>
-          <div class="card slip" style="left:58cqw;top:12cqw;width:32cqw"><h4>임금명세서</h4><div class="sum"><span>임금총액</span><b>2,643,900</b></div></div>
-          <span class="ok" style="left:43cqw;top:25cqw;width:8cqw;height:8cqw"></span>
-          <span class="note" style="left:4cqw;bottom:4cqw">멈춘 뒤 흐려지며 01로</span>
+        <div class="fr is-3d"><span class="fr-n">06</span>
+          <div class="glass" style="left:8cqw;top:9cqw;width:28cqw;height:42cqw"></div>
+          <div class="bust" style="left:11cqw;top:12cqw;width:22cqw;height:22cqw"><img src="storyboard/worker.webp" alt=""></div>
+          <span class="tag3" style="left:13cqw;top:39cqw">07:00 출근</span>
+          <svg class="mv" style="left:36cqw;top:26cqw;width:24cqw;height:4cqw" viewBox="0 0 24 4"><path d="M0 2h24" style="stroke-dasharray:none;stroke:#2064B9;stroke-width:.7"/></svg>
+          <span class="ok" style="left:44cqw;top:24.5cqw;width:7cqw;height:7cqw"></span>
+          <span class="shd" style="left:60cqw;top:50cqw;width:28cqw"></span>
+          <img class="o3" src="storyboard/doc.webp" alt="" style="left:62cqw;top:9cqw;width:24cqw">
+          <span class="note" style="left:4cqw;bottom:4cqw">둥실 멈춤 → 흐려지며 01로</span>
         </div>
-        <figcaption class="cap"><b>한 번에 해결<i>10.5 – 12s</i></b>명세서가 첫 얼굴 카드 옆에 내려앉고 선으로 이어진다. <em>움직임 줄이기에서는 이 장면이 정지 화면</em>.</figcaption>
+        <figcaption class="cap"><b>한 번에 해결<i>10.5 – 12s</i></b>근로자와 명세서가 한 줄로 이어지고 둘 다 천천히 둥실. <em>움직임 줄이기에서는 이 장면이 정지 화면</em>.</figcaption>
       </figure>
 
     </div>
