@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안면인식 출퇴근관리 히어로 — 3D 오브젝트 초안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<!-- 검수용 문서라 스타일을 이 파일 안에 둔다 -->
+<style>
+:root{--navy:#07357A;--royal:#2064B9;--sky:#5397CD;--ice2:#D5E7F2;--ice50:#F1FAFD;--gray:#5B6170;--ink:#1B2333}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F7FB;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;letter-spacing:-.02em;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 80px}
+h1{margin:0;font-size:30px;font-weight:300;letter-spacing:-.04em}h1 b{font-weight:800}
+.sub{margin:8px 0 28px;color:var(--gray);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+.tile{margin:0;padding:14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--ice2)}
+.fh3d{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,#DCEBF8,rgba(220,235,248,0) 72%),var(--ice50)}
+.fh3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tile h2{margin:12px 0 2px;font-size:16px;font-weight:800;color:var(--navy)}
+.tile .when{font-size:12px;font-weight:700;color:var(--sky)}
+.tile p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--gray)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>히어로 3D 오브젝트 · <b>초안</b></h1>
+  <p class="sub">스토리보드 안 A 의 새 3D 세트. three.js 로 짠 블루 광택 클레이이고, 부품이 따로 움직인다. 넓은 화면에서는 마우스를 따라 살짝 기운다.</p>
+  <div class="grid">
+    <figure class="tile"><div class="fh3d" data-obj="phone"></div><span class="when">컷 01 · 06</span><h2>① 유리 휴대폰</h2><p>꺾쇠가 조여들고, 스캔선이 위아래로 훑고, ✓ 배지가 톡.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="clock"></div><span class="when">컷 01 · 03</span><h2>② 둥근 시계</h2><p>06:53 → 07:00 딸깍 + 출근 칩. 17:00 으로 돌고 퇴근 칩.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="tokens"></div><span class="when">컷 02</span><h2>③ 세 방식 토큰</h2><p>얼굴 · 휴대폰 · GPS 핀이 차례로 떨어져 한 줄로 모인다.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="blocks"></div><span class="when">컷 03</span><h2>④ 공수 블록</h2><p>1.0 은 다섯 칸, 0.8 은 네 칸. 다 쌓이면 ✓.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="shield"></div><span class="when">컷 04</span><h2>⑤ 네 조각 방패</h2><p>4대보험 — 네 조각이 사방에서 날아와 맞물리고 ✓.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="sign"></div><span class="when">컷 04</span><h2>⑥ 계약서와 펜</h2><p>펜이 서명을 그리고, 끝에 카카오 노랑 점.</p></figure>
+    <figure class="tile"><div class="fh3d" data-obj="pay"></div><span class="when">컷 05 · 06</span><h2>⑦ 급여봉투</h2><p>덮개가 열리고 명세서가 올라오고, ₩ 동전이 튀어 돈다.</p></figure>
+  </div>
+</div>
+<script type="module" src="../../assets/face-hero-3d.js?v=1"></script>
+</body>
+</html>
