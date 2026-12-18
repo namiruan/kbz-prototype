@@ -1,5 +1,6 @@
 # ① 휴대폰 — 실제 기기처럼: 내추럴 티타늄 테(얇고 평평한 옆면), 검은 유리 앞판, 실제 앱 화면
 # 화면(screen.png)은 face-attendance-worker.html?screen=w-cam-ok(출근 인증 성공)를 375×812 · 3배로 찍어 모서리를 둥글게 깎은 것.
+# 카메라 미리보기 사진은 3D 아이콘풍 근로자로 바꿔 찍었다 — Figma「제목 없음」 1118:5222 를 참고해 생성(scratchpad 의 avatar3d.png, 크기 80% · 위치 62%).
 # 그 화면은 Figma 「[현장소장] 앱 디자인 리뉴얼 시안」을 따른다.
 import bpy, math, os, sys, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
