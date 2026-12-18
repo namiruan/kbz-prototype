@@ -1,4 +1,4 @@
-# ① 휴대폰 — 실제 기기처럼: 블루 아노다이징 알루미늄 테, 검은 유리 앞판, 실제 앱 화면
+# ① 휴대폰 — 실제 기기처럼: 내추럴 티타늄 테(얇고 평평한 옆면), 검은 유리 앞판, 실제 앱 화면
 # 화면(screen.png)은 face-attendance-worker.html?screen=w-cam-ok(출근 인증 성공)를 375×812 · 3배로 찍어 모서리를 둥글게 깎은 것.
 # 그 화면은 Figma 「[현장소장] 앱 디자인 리뉴얼 시안」을 따른다.
 import bpy, math, os, sys, bmesh
@@ -8,9 +8,9 @@ OUT, SAMPLES = args('/tmp/phone.png')
 HERE = os.path.dirname(os.path.abspath(__file__))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 M = materials()
-root = empty('phone', (0, 0, 1.62), (math.radians(-4), 0, math.radians(-24))); root.scale = (1.3,) * 3
+root = empty('phone', (0, 0, 1.6), (math.radians(-6), math.radians(4), math.radians(-20))); root.scale = (1.3,) * 3
 
-W, H, D, R = 1.1, 2.27, .11, .19
+W, H, D, R = 1.08, 2.24, .085, .17
 def outline(w, h, r, n=12):
     pts = []
     for cx, cz, a0 in ((w/2-r, h/2-r, 0), (-w/2+r, h/2-r, 90), (-w/2+r, -h/2+r, 180), (w/2-r, -h/2+r, 270)):
@@ -26,14 +26,14 @@ def slab(w, h, r, d, y, m, bevel):
     for p in me.polygons: p.use_smooth = True
     return put(o, m, root)
 
-frame = mat('frame', '#2457C8', .3, .4, .15, metal=.85)            # 블루 아노다이징 — 반광 금속
+frame = mat('frame', '#D9DCE1', .32, .2, .2, metal=1.)             # 내추럴 티타늄 — 헤어라인 금속, 쨍한 색 없이
 tex(frame, 'brush')
 black = mat('black', '#070B14', .05, 1, .02)                       # 앞 유리 — 검은 광택
-slab(W, H, R, D, 0, frame, .045)                                   # 몸체(테)
-slab(W - .02, H - .02, R - .01, .012, -D / 2 - .002, black, .004)  # 앞 유리판
+slab(W, H, R, D, 0, frame, .018)                                   # 몸체(테) — 옆면은 평평하게, 모서리만 살짝
+slab(W - .016, H - .016, R - .008, .01, -D / 2 - .001, black, .003)  # 앞 유리판
 
 # 화면 — 앱 화면 이미지. 스스로 빛나고 위에 얇은 유리 반사
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -D / 2 - .0095, 0), rotation=(math.pi / 2, 0, 0))
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -D / 2 - .0072, 0), rotation=(math.pi / 2, 0, 0))
 scr = bpy.context.object; scr.scale = (1.0, 2.167, 1); scr.parent = root
 sm = bpy.data.materials.new('screen'); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.clear()
 img = nt.nodes.new('ShaderNodeTexImage'); img.image = bpy.data.images.load(os.path.join(HERE, 'screen.png')); img.interpolation = 'Cubic'
@@ -48,7 +48,7 @@ nt.links.new(img.outputs['Alpha'], mx.inputs['Fac']); nt.links.new(tr.outputs[0]
 nt.links.new(mx.outputs[0], out.inputs['Surface'])
 scr.data.materials.append(sm)
 # 카메라 섬(검은 알약) · 옆 버튼
-isl = slab(.22, .066, .032, .004, -D / 2 - .0105, black, .0015); isl.location.z = H / 2 - .1
-for z, l in ((.62, .2), (.36, .2)): rbox((.02, .05, l), (-W / 2 - .006, 0, z), frame, .01, parent=root)
-rbox((.02, .05, .32), (W / 2 + .006, 0, .45), frame, .01, parent=root)
+isl = slab(.22, .066, .032, .004, -D / 2 - .008, black, .0015); isl.location.z = H / 2 - .1
+for z, l in ((.62, .2), (.36, .2)): rbox((.016, .04, l), (-W / 2 - .004, 0, z), frame, .008, parent=root)
+rbox((.016, .04, .32), (W / 2 + .004, 0, .45), frame, .008, parent=root)
 finish(sc, OUT, SAMPLES, target=(.1, 0, 1.6))
