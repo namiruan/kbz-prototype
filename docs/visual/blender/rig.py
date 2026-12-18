@@ -8,7 +8,8 @@
 # 글자는 따로 요청이 없으면 평면(두께·베벨 없음, 무광)으로 얹는다.
 # 기본은 airy(밝은 스튜디오) — 레퍼런스 images/ref/style/diorama-site.jpg 처럼 밝고 맑게, 그림자는 짧고 옅게.
 # 배경은 흰빛에 가까운 옅은 블루 — 블루는 오브젝트가 맡고, 배경·주변광은 회색·검정으로도 짙은 블루로도 가지 않게.
-# 색 변환은 Standard + Medium Low Contrast — AgX 는 뿌옇게 보여 쓰지 않는다.
+# 색 변환은 Khronos PBR Neutral — 밝은 곳에서 채널이 따로 잘려 색조가 하늘색·보라로 갈라지는 것(화이트 밸런스 어긋남)을 막는다.
+#   Standard 는 밝은 곳이 청록으로 틀어지고, AgX 는 뿌옇게 보여 쓰지 않는다.
 # 다른 조명은 KBZ_LIGHT 로 고른다: three(3점) · side(측광) · top(무대 스포트) · window(블라인드 창문빛)
 import bpy, math, bmesh, os
 from mathutils import Vector
@@ -111,7 +112,7 @@ def p_airy(sc, t):       # 밝은 스튜디오 — 위에서 큰 소프트박스
     _area(sc, 'front', (1, -10, 3.5), 8, 380, LIGHT, sy=4, target=t)
     _area(sc, 'rim', (3.4, 4.2, 4.4), 2.5, 500, LIGHT, sy=4, target=t)
     _area(sc, 'spec', (-2.2, -6.5, 3.0), .6, 500, LIGHT, sy=4, target=t, diffuse=False)
-    return -1.15
+    return -.8
 
 PRESETS = {'airy': p_airy, 'three': p_three, 'side': p_side, 'top': p_top, 'window': p_window}
 
@@ -130,6 +131,6 @@ def setup(sc, out, samples=64, res=900, target=(0, 0, 1.0), cam_loc=(3.6, -10.5,
     sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = samples
     sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.max_bounces = 8
     sc.render.resolution_x = sc.render.resolution_y = res
-    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium Low Contrast'; sc.view_settings.exposure = exp
+    sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.look = 'None'; sc.view_settings.exposure = exp
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'
     sc.render.filepath = out
