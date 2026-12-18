@@ -26,12 +26,12 @@ def mat(name, col, rough=.32, coat=1., coat_r=.06, metal=0., sss=0.):
     b.inputs['Subsurface Scale'].default_value = .05
     return m
 
-M = {
-    'blue': mat('blue', '#1650D8', .26, 1, .04, sss=.12),
-    'deep': mat('deep', '#0A3BB0', .3, 1, .05, sss=.1),
-    'sky': mat('sky', '#6FA8EA', .3, 1, .05, sss=.2),
-    'white': mat('white', '#F7FAFE', .3, .7, .06, sss=.2),
-    'chrome': mat('chrome', '#DDE2EA', .14, .3, .05, metal=1.),
+M = {   # 레퍼런스(diorama-site)처럼 무광~반광 — 코트 광택을 거의 빼고 거칠기를 올린다
+    'blue': mat('blue', '#1E5BD6', .55, .12, .4, sss=.08),
+    'deep': mat('deep', '#0D42B4', .58, .1, .4, sss=.05),
+    'sky': mat('sky', '#8DBDF0', .6, .08, .4, sss=.15),
+    'white': mat('white', '#F5F8FC', .62, 0, .5, sss=.2),
+    'chrome': mat('chrome', '#C9D4E3', .38, 0, .5, metal=.75),   # 반짝이는 크롬 대신 무광 알루미늄
 }
 
 def smooth(o, bevel=.06, seg=6, sub=0):
@@ -135,13 +135,13 @@ def area(name, loc, size, w, col='#FFFFFF', shape='RECTANGLE', sy=None):
     o = bpy.data.objects.new(name, l); sc.collection.objects.link(o); o.location = loc
     d = Vector((0, 0, 1)) - Vector(loc); o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     return o
-area('key', (-3.5, -4, 8.5), 7, 1500, '#FFFFFF')
+area('key', (-4, -5, 9), 12, 1500, '#FFFFFF')
 area('fill', (5.5, -3.5, 2.5), 4, 260, '#DDEBFF')
-area('rim', (2.5, 5, 4.5), 3, 650, '#E6F1FF')
-area('top', (0, -1, 8), 6, 300, '#FFFFFF', sy=1.2)
+area('rim', (2.5, 5, 4.5), 6, 380, '#E6F1FF')
+area('top', (0, -1, 8), 8, 200, '#FFFFFF', sy=4)
 
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#DCEBFA'); bg.inputs['Strength'].default_value = .8
+bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = hexc('#DCEBFA'); bg.inputs['Strength'].default_value = 1.4
 
 cam = bpy.data.cameras.new('cam'); cam.lens = 85
 co = bpy.data.objects.new('cam', cam); sc.collection.objects.link(co); sc.camera = co
