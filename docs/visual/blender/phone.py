@@ -1,4 +1,6 @@
-# ① 휴대폰 — 실제 기기처럼: 블루 아노다이징 알루미늄 테, 검은 유리 앞판, 앱 화면(소개서 7쪽 「얼굴 인증」)
+# ① 휴대폰 — 실제 기기처럼: 블루 아노다이징 알루미늄 테, 검은 유리 앞판, 실제 앱 화면
+# 화면(screen.png)은 face-attendance-worker.html?screen=w-cam-ok(출근 인증 성공)를 375×812 · 3배로 찍어 모서리를 둥글게 깎은 것.
+# 그 화면은 Figma 「[현장소장] 앱 디자인 리뉴얼 시안」을 따른다.
 import bpy, math, os, sys, bmesh
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
@@ -35,7 +37,7 @@ bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -D / 2 - .0095, 0), rotati
 scr = bpy.context.object; scr.scale = (1.0, 2.167, 1); scr.parent = root
 sm = bpy.data.materials.new('screen'); sm.use_nodes = True; nt = sm.node_tree; nt.nodes.clear()
 img = nt.nodes.new('ShaderNodeTexImage'); img.image = bpy.data.images.load(os.path.join(HERE, 'screen.png')); img.interpolation = 'Cubic'
-em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.45
+em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.2
 gls = nt.nodes.new('ShaderNodeBsdfGlossy'); gls.inputs['Roughness'].default_value = .02; gls.inputs['Color'].default_value = (1, 1, 1, 1)
 fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.5
 add = nt.nodes.new('ShaderNodeMixShader')
