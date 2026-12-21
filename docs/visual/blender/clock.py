@@ -4,7 +4,7 @@ from mathutils import Vector
 
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '/tmp/clock.png'
 SAMPLES = int(sys.argv[sys.argv.index('--') + 2]) if '--' in sys.argv and len(sys.argv) > sys.argv.index('--') + 2 else 96
-FONT = os.environ.get('KBZ_FONT', 'Pretendard-ExtraBold.otf')
+FONT = os.path.join(os.environ.get('KBZ_FONT_DIR', 'Pretendard'), 'Pretendard-ExtraBold.otf')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -107,12 +107,25 @@ gl.visible_shadow = False   # 유리가 문자판에 그림자를 드리워 회�
 bpy.ops.mesh.primitive_torus_add(major_radius=.9, minor_radius=.075, location=(0, -.24, 0), rotation=(math.pi / 2, 0, 0), major_segments=128, minor_segments=24)
 t = bpy.context.object; [setattr(p, 'use_smooth', True) for p in t.data.polygons]; put(t, M['rim'], root)
 
-# 눈금 — 12 · 3 · 6 · 9 는 파랑 굵게, 나머지는 하늘색 점
-for i in range(12):
-    a = i / 12 * math.tau; big = i % 3 == 0; r = .66
-    x, z = math.sin(a) * r, math.cos(a) * r
-    if big: rbox((.075, .05, .2), (x, -.28, z), M['tick'], .03, rot=(0, -a, 0), parent=root)
-    else: sphere(.035, (x, -.27, z), M['dot'], parent=root)
+# 시간표 고리 — 문자판 안쪽에 한 시간씩 칸이 둘러 있다. 07~17시 열 칸이 차례로 차오른다(anim_obj 가 seg 를 키운다)
+import bmesh
+def arcseg(h, r0, r1, y, m, name, gap=2.2, th=.035):
+    a0 = math.radians(h * 30 + gap / 2); a1 = math.radians((h + 1) * 30 - gap / 2); n = 16
+    bm = bmesh.new(); vs = []
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n; vs.append(bm.verts.new((math.sin(a) * r1, y, math.cos(a) * r1)))
+    for i in range(n, -1, -1):
+        a = a0 + (a1 - a0) * i / n; vs.append(bm.verts.new((math.sin(a) * r0, y, math.cos(a) * r0)))
+    bm.faces.new(vs); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
+    so = o.modifiers.new('so', 'SOLIDIFY'); so.thickness = th; so.offset = 0
+    bv = o.modifiers.new('bv', 'BEVEL'); bv.width = .012; bv.segments = 4; bv.limit_method = 'ANGLE'
+    for pg in me.polygons: pg.use_smooth = True
+    return put(o, m, root)
+M['slot'] = mat('slot', '#DCE7F5', .55, 0, .5)                        # 빈 칸 — 옅은 회청 무광
+M['fill'] = mat('fill', '#2F6BE0', .25, .8, .06)                      # 찬 칸 — 광택 블루
+for h in range(7, 17):
+    o = arcseg(h % 12, .5, .7, -.285, M['fill'], 'seg%02d' % h, gap=3.5)
 
 # 바늘 — 중심을 축으로 도는 빈 객체에 붙인다. 07:00
 def hand(L, w, m, ang, y):
@@ -131,17 +144,6 @@ for s in (-1, 1):
     f = cyl(.11, .14, (.55 * s, .06, -.98), M['rubber'], rot=(0, 0, 0), bevel=.05, parent=root); f.rotation_euler = (0, math.radians(-25 * s), 0)
 bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.05, location=(0, .1, 1.08), rotation=(math.pi / 2, 0, 0), major_segments=64, minor_segments=16)
 h = bpy.context.object; [setattr(p, 'use_smooth', True) for p in h.data.polygons]; put(h, M['alu'], root)
-
-# 출근 칩 — 파란 알약 + 흰 글자(입체)
-chip = bpy.data.objects.new('chip', None); sc.collection.objects.link(chip); chip.parent = root
-chip.location = (.78, -.55, -.78); chip.rotation_euler = (0, 0, math.radians(8))
-bpy.ops.mesh.primitive_cube_add(size=1); c = bpy.context.object; c.scale = (1.15, .22, .36); bpy.ops.object.transform_apply(scale=True)
-smooth(c, .17, 10); put(c, M['chip'], chip)
-font = bpy.data.fonts.load(FONT)
-bpy.ops.object.text_add(location=(0, -.1112, -.005), rotation=(math.pi / 2, 0, 0))
-tx = bpy.context.object; tx.data.body = '07:00 출근'; tx.data.font = font; tx.data.size = .23
-tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'; tx.data.extrude = 0; tx.data.bevel_depth = 0  # 글자는 평면 — 따로 요청이 없으면 입체로 만들지 않는다
-tx.data.materials.append(M['ink']); tx.parent = chip
 
 import os, sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rig

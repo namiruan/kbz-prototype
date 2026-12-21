@@ -47,7 +47,8 @@ exec(compile(code, OBJ + '.py', 'exec'), g)
 sc = bpy.context.scene; objs = bpy.data.objects
 # 배경판은 빛 · 반사에는 그대로 쓰고 카메라에는 안 보이게. 바닥 그림자만 그림자 받이로 남기고 배경은 투명
 for o in STAGE: o.visible_camera = False; o.visible_shadow = False
-bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, .002)); sh = bpy.context.object; sh.is_shadow_catcher = True
+if not os.environ.get('NOSHADOW'):
+    bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, .002)); sh = bpy.context.object; sh.is_shadow_catcher = True
 sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
 kids = lambda o: [c for c in objs if c.parent == o]
 
@@ -63,12 +64,13 @@ if OBJ == 'clock':
     r0 = root.rotation_euler.copy()
     for i, a in enumerate((0, 4, -4, 3, -3, 1.5, 0)):
         key(root, s(1.3) + i * 2, rotation_euler=(r0.x, math.radians(a), r0.z))
-    tx = [o for o in objs if o.type == 'FONT'][0]
-    chip = objs['chip']
-    def swap(scn, *_):
-        tx.data.body = '17:00 퇴근' if scn.frame_current >= s(1.35) else '07:00 출근'
-    bpy.app.handlers.frame_change_pre.append(swap)
-    key(chip, s(1.3), scale=(1, 1, 1)); key(chip, s(1.38), scale=(.0, .0, .0)); key(chip, s(1.52), scale=(1.12, 1.12, 1.12)); key(chip, s(1.62), scale=(1, 1, 1))
+    # 시간표 칸이 시침을 따라 한 칸씩 차오른다(07→17시)
+    segs = sorted([o for o in objs if o.name.startswith('seg')], key=lambda o: o.name)
+    for i, o in enumerate(segs):
+        t0 = .25 + (i + .55) / 10 * 1.05
+        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t0) - 1))
+        o.scale = (1.08, 1.08, 1.08); o.keyframe_insert('scale', frame=s(t0) + 3)
+        o.scale = (1, 1, 1); o.keyframe_insert('scale', frame=s(t0) + 6)
 elif OBJ == 'tokens':
     tiles = [o for o in objs if o.name.startswith('t') and o.type == 'EMPTY' and o.name != 'tokens']
     tiles.sort(key=lambda o: o.location.x)
@@ -122,22 +124,24 @@ elif OBJ == 'pay':
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
-tg = bpy.data.objects.new('tg', None); sc.collection.objects.link(tg); tg.location = t
-for c in list(cam.constraints): cam.constraints.remove(c)
-con = cam.constraints.new('TRACK_TO'); con.target = tg; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
-v = Vector(cam.location) - t; R = v.length; az0 = math.atan2(v.y, v.x); el = math.asin(v.z / R)
-SW = float(os.environ.get('SW', '44'))
-def campos(k):        # k 0→1
-    az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
-    rr = R * (1.38 - .38 * k); e = el + math.radians(9) * (1 - k)
-    return t + Vector((math.cos(az) * math.cos(e), math.sin(az) * math.cos(e), math.sin(e))) * rr
-for i in range(0, N + 1, 3):
-    k = i / N; k = 1 - (1 - k) ** 2.2
-    cam.location = campos(k); cam.keyframe_insert('location', frame=i)
-cam.data.dof.focus_object = tg
+if not os.environ.get('CAMFIX'):
+    tg = bpy.data.objects.new('tg', None); sc.collection.objects.link(tg); tg.location = t
+    for c in list(cam.constraints): cam.constraints.remove(c)
+    con = cam.constraints.new('TRACK_TO'); con.target = tg; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
+    v = Vector(cam.location) - t; R = v.length; az0 = math.atan2(v.y, v.x); el = math.asin(v.z / R)
+    SW = float(os.environ.get('SW', '44'))
+    def campos(k):        # k 0→1
+        az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
+        rr = R * (1.38 - .38 * k); e = el + math.radians(9) * (1 - k)
+        return t + Vector((math.cos(az) * math.cos(e), math.sin(az) * math.cos(e), math.sin(e))) * rr
+    for i in range(0, N + 1, 3):
+        k = i / N; k = 1 - (1 - k) ** 2.2
+        cam.location = campos(k); cam.keyframe_insert('location', frame=i)
+    cam.data.dof.focus_object = tg
+
 sc.frame_start = 0; sc.frame_end = N; sc.render.fps = FPS
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
-sc.render.resolution_x, sc.render.resolution_y = 800, 640
+sc.render.resolution_x, sc.render.resolution_y = [int(v) for v in os.environ.get('RES', '800x640').split('x')]
 sc.render.use_persistent_data = True; sc.cycles.max_bounces = 4; sc.cycles.adaptive_threshold = .03
 sc.cycles.samples = SAMPLES
 os.makedirs(OUT, exist_ok=True)

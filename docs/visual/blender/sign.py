@@ -17,7 +17,10 @@ pts = [(-.15, -.05, -.62), (0, -.05, -.45), (.12, -.05, -.66), (.24, -.05, -.5),
 curve_tube(pts, .018, M['deep'], parent=root)
 sphere(.06, (.58, -.06, -.58), M['kakao'], scale=(1, .4, 1), parent=root)       # 카카오 서명 점
 # 펜 — 알루미늄 몸통 + 광택 캡 + 뾰족한 끝. 서명 끝에 닿아 있다
-pen = empty('pen', (.95, -.62, -.18), (0, math.radians(-38), math.radians(8)), root)
+# 펜 — 끝이 서명 끝에 닿고, 몸통은 오른쪽 위 앞으로 들려 있다(손에 쥔 각도)
+from mathutils import Vector
+TIP = Vector((.47, -.07, -.56)); AX = Vector((.62, -.42, .66)).normalized()
+pen = empty('pen', tuple(TIP + AX * .87), tuple(AX.to_track_quat('Z', 'Y').to_euler()), root)
 cyl(.075, 1.3, (0, 0, 0), M['alu'], rot=(0, 0, 0), bevel=.02, parent=pen)
 cyl(.082, .5, (0, 0, .5), M['lacquer'], rot=(0, 0, 0), bevel=.03, parent=pen)
 cone(.075, .01, .22, (0, 0, -.76), M['deep'], rot=(math.pi, 0, 0), bevel=.005, parent=pen)

@@ -37,7 +37,9 @@ def piece(q, m, gap=.03):
     for p in me.polygons: p.use_smooth = True
     return put(o, m, root)
 
-for q, m in enumerate((M['lacquer'], M['shell'], M['lacquer'], M['shell'])):   # 광택 · 무광 번갈아
+# 네 조각은 명도를 달리한다 — 왼쪽 위가 가장 밝고 시계 방향으로 짙어진다. 광택 · 무광도 섞는다
+M['pale'] = mat('pale', '#C6DDF7', .3, .6, .08)
+for q, m in enumerate((M['sky'], M['shell'], M['deep'], M['pale'])):   # 오른쪽 위 · 오른쪽 아래 · 왼쪽 아래 · 왼쪽 위
     piece(q, m)
 # 가운데 흰 원판 + 파란 ✓
 cyl(.4, .12, (0, -.19, .05), M['white'], bevel=.05, parent=root)
