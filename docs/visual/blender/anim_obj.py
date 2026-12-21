@@ -113,22 +113,29 @@ elif OBJ == 'sign':
     pop(dot, 1.25, base=tuple(dot.scale))
     key(root, 0, location=(0, 0, .2)); key(root, s(.3), location=(0, 0, 1.25))
 elif OBJ == 'pay':
-    root = objs['pay']; pl = objs['plane']; coin = objs['coin']
-    # 종이비행기: 왼쪽 아래에서 둥글게 날아올라(기울며) 제자리에 살짝 지나쳤다 멈추고, 떠서 출렁인다
-    L0 = Vector(pl.location); R0 = pl.rotation_euler.copy()
-    def rr(dx, dy, dz): return (R0.x + math.radians(dx), R0.y + math.radians(dy), R0.z + math.radians(dz))
-    key(pl, 0, location=L0 + Vector((-2.6, .4, -1.5)), rotation_euler=rr(-45, 22, -18))
-    key(pl, s(.28), location=L0 + Vector((-1.1, .1, -.35)), rotation_euler=rr(-25, 4, -8))
-    key(pl, s(.55), location=L0 + Vector((.28, 0, .2)), rotation_euler=rr(12, -10, 6))
-    key(pl, s(.8), location=L0, rotation_euler=rr(-3, 2, 0))
-    key(pl, s(1.5), location=L0 + Vector((0, 0, .07)), rotation_euler=rr(2, -2, 1))
-    key(pl, N, location=L0, rotation_euler=R0)
+    pl = objs['plane']; coin = objs['coin']; con = pl.constraints[0]; td = bpy.data.curves['trail']
+    # 길 위 위치: 빠르게 들어와 고리를 돌고, 끝에서 부드럽게 선다(ease-out)
+    T1 = s(1.05)
+    for i in range(0, T1 + 1):
+        k = i / T1; e = 1 - (1 - k) ** 2.6
+        con.offset_factor = e; con.keyframe_insert('offset_factor', frame=i)
+        # 꼬리: 앞끝은 비행기를 따라, 뒤끝은 0.3 만큼 늦게 따라와 짧아진다
+        td.bevel_factor_end = e; td.keyframe_insert('bevel_factor_end', frame=i)
+        td.bevel_factor_start = max(0, e - .32 - .2 * k); td.keyframe_insert('bevel_factor_start', frame=i)
+    # 선 뒤 꼬리는 끝까지 감겨 사라진다
+    for i in range(T1 + 1, T1 + s(.35) + 1):
+        k = (i - T1) / s(.35)
+        td.bevel_factor_start = min(1, (1 - .52) + .52 * (1 - (1 - k) ** 2)); td.keyframe_insert('bevel_factor_start', frame=i)
+    # 자리 잡은 뒤 살짝 둥실
+    pl.delta_location = (0, 0, 0); pl.keyframe_insert('delta_location', frame=T1)
+    pl.delta_location = (0, 0, .06); pl.keyframe_insert('delta_location', frame=s(1.7))
+    pl.delta_location = (0, 0, 0); pl.keyframe_insert('delta_location', frame=N)
     # 동전: 비행기가 자리 잡을 때 아래에서 돌며 튀어 오른다
     c0 = Vector(coin.location); r0 = coin.rotation_euler.copy()
-    key(coin, s(.7), location=(c0.x - .3, c0.y, c0.z - .7), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
-    key(coin, s(1.1), location=c0 + Vector((0, 0, .25)), rotation_euler=r0)
-    key(coin, s(1.3), location=c0)
-    pop(coin, .7, base=tuple(coin.scale))
+    key(coin, s(.85), location=(c0.x - .25, c0.y, c0.z - .6), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
+    key(coin, s(1.25), location=c0 + Vector((0, 0, .22)), rotation_euler=r0)
+    key(coin, s(1.45), location=c0)
+    pop(coin, .85, base=tuple(coin.scale))
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
