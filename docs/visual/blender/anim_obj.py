@@ -113,29 +113,45 @@ elif OBJ == 'sign':
     pop(dot, 1.25, base=tuple(dot.scale))
     key(root, 0, location=(0, 0, .2)); key(root, s(.3), location=(0, 0, 1.25))
 elif OBJ == 'pay':
+    from mathutils import Matrix, Quaternion
     pl = objs['plane']; coin = objs['coin']; con = pl.constraints[0]; td = bpy.data.curves['trail']
-    # 길 위 위치: 빠르게 들어와 고리를 돌고, 끝에서 부드럽게 선다(ease-out)
-    T1 = s(1.05)
-    for i in range(0, T1 + 1):
-        k = i / T1; e = 1 - (1 - k) ** 2.6
+    T1 = s(1.3)                                   # 고리를 도는 시간 — 너무 짧으면 프레임마다 많이 돌아 끊겨 보인다
+    es = [1 - (1 - i / T1) ** 2.6 for i in range(T1 + 1)]
+    # 길 위 자리만 제약으로 받고, 방향은 직접 계산한다 — Follow Path 의 위(Z) 기준은 고리 꼭대기에서 뒤집혀 툭 돈다
+    con.use_curve_follow = False
+    def P(e):
+        con.offset_factor = min(1, max(0, e)); bpy.context.view_layer.update(); return pl.matrix_world.translation.copy()
+    def Tan(e):
+        a, b = max(0, e - .004), min(1, e + .004); return (P(b) - P(a)).normalized()
+    R_local = pl.rotation_euler.to_matrix()
+    Ts = [Tan(e) for e in es]
+    # 끝 자세: 진행 방향 X, 위는 월드 Z 를 진행 방향에 수직으로 — 지금까지의 마지막 자세와 같다
+    Z = Vector((0, 0, 1)); T = Ts[-1]; U = (Z - T * Z.dot(T)).normalized(); Y = U.cross(T)
+    frames = [None] * (T1 + 1); frames[-1] = Matrix((T, Y, U)).transposed()
+    # 끝에서 거꾸로 '돌림 최소' 틀을 옮긴다(평행 이동) — 뒤집힘 없이 이어진다
+    for i in range(T1 - 1, -1, -1):
+        q = Ts[i + 1].rotation_difference(Ts[i]); frames[i] = q.to_matrix() @ frames[i + 1]
+    pl.rotation_mode = 'QUATERNION'; prev = None
+    for i in range(T1 + 1):
+        q = (frames[i] @ R_local).to_quaternion()
+        if prev is not None and prev.dot(q) < 0: q.negate()
+        prev = q; pl.rotation_quaternion = q; pl.keyframe_insert('rotation_quaternion', frame=i)
+    for i, e in enumerate(es):
         con.offset_factor = e; con.keyframe_insert('offset_factor', frame=i)
-        # 꼬리: 앞끝은 비행기를 따라, 뒤끝은 0.3 만큼 늦게 따라와 짧아진다
+        k = i / T1
         td.bevel_factor_end = e; td.keyframe_insert('bevel_factor_end', frame=i)
         td.bevel_factor_start = max(0, e - .32 - .2 * k); td.keyframe_insert('bevel_factor_start', frame=i)
-    # 선 뒤 꼬리는 끝까지 감겨 사라진다
-    for i in range(T1 + 1, T1 + s(.35) + 1):
+    for i in range(T1 + 1, min(N, T1 + s(.35)) + 1):
         k = (i - T1) / s(.35)
         td.bevel_factor_start = min(1, (1 - .52) + .52 * (1 - (1 - k) ** 2)); td.keyframe_insert('bevel_factor_start', frame=i)
-    # 자리 잡은 뒤 살짝 둥실
     pl.delta_location = (0, 0, 0); pl.keyframe_insert('delta_location', frame=T1)
-    pl.delta_location = (0, 0, .06); pl.keyframe_insert('delta_location', frame=s(1.7))
+    pl.delta_location = (0, 0, .05); pl.keyframe_insert('delta_location', frame=min(N - 4, s(1.8)))
     pl.delta_location = (0, 0, 0); pl.keyframe_insert('delta_location', frame=N)
-    # 동전: 비행기가 자리 잡을 때 아래에서 돌며 튀어 오른다
     c0 = Vector(coin.location); r0 = coin.rotation_euler.copy()
-    key(coin, s(.85), location=(c0.x - .25, c0.y, c0.z - .6), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
-    key(coin, s(1.25), location=c0 + Vector((0, 0, .22)), rotation_euler=r0)
-    key(coin, s(1.45), location=c0)
-    pop(coin, .85, base=tuple(coin.scale))
+    key(coin, s(1.0), location=(c0.x - .25, c0.y, c0.z - .6), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
+    key(coin, s(1.4), location=c0 + Vector((0, 0, .22)), rotation_euler=r0)
+    key(coin, s(1.6), location=c0)
+    pop(coin, 1.0, base=tuple(coin.scale))
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
