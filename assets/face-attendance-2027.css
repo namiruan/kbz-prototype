@@ -366,7 +366,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-spr{position:absolute;left:calc(var(--u)*-180);top:calc(var(--u)*-144);width:calc(var(--u)*360);height:calc(var(--u)*288);
   background-size:1000% 700%;background-repeat:no-repeat}
 .fh-tag{position:absolute;left:0;top:calc(var(--u)*118);display:flex;align-items:center;gap:calc(var(--u)*8);white-space:nowrap;
-  padding:calc(var(--u)*8) calc(var(--u)*16) calc(var(--u)*15) calc(var(--u)*9);border-radius:999px;background:#fff;
+  padding:calc(var(--u)*8) calc(var(--u)*16) calc(var(--u)*8) calc(var(--u)*9);border-radius:999px;background:#fff;
   box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(30,70,140,.12);
   font-size:calc(var(--u)*27);font-weight:700;letter-spacing:-.02em;color:#7A8699;transform:translateX(-50%);
   transition:color .2s}
@@ -374,15 +374,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-tag-i svg{display:block;width:100%;height:100%;opacity:0;transition:opacity .15s}
 .fh-tag.is-done{color:#0E2A5C}
 /* 이름표 아래의 처리 게이지 — 왼쪽에서 오른쪽으로 찬다 */
-.fh-tag-g{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);bottom:calc(var(--u)*3);height:calc(var(--u)*4);
-  border-radius:999px;background:#E3EAF3;overflow:hidden}
-.fh-tag-g i{display:block;height:100%;width:100%;border-radius:inherit;background:#2F6BE0;transform-origin:0 50%;transform:scaleX(0)}
-.fh-tag.is-done .fh-tag-g i{background:#22B36B}
-/* 휴대폰에서 각 일로 이어지는 선 — 점선 길 위로 파란 선이 게이지처럼 찬다 */
-.fh-link{width:0;height:0}
-.fh-link-r{position:absolute;left:0;top:calc(var(--u)*-2.5);height:calc(var(--u)*5);transform-origin:0 50%}
-.fh-link-r::before{content:"";position:absolute;inset:0;border-top:calc(var(--u)*5) dotted #C3D3E8}
-.fh-link-r i{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:999px;background:#2F6BE0;transform-origin:0 50%;transform:scaleX(0)}
+.fh-prog{width:0;height:0}
+.fh-prog svg{position:absolute;overflow:visible}
+.fh-prog-t,.fh-prog-s{fill:none;stroke-linecap:round}
+.fh-prog-t{stroke:#D3DFEE;stroke-width:6;stroke-dasharray:1.5 10}
+.fh-prog-s{stroke:#2F6BE0;stroke-width:9}
+.fh-prog-s.is-done{stroke:#22B36B}
+.fh-prog-h{fill:#fff;stroke:#2F6BE0;stroke-width:5;filter:drop-shadow(0 0 6px rgba(47,107,224,.7))}
 .fh-tag.is-done .fh-tag-i{background:#22B36B}
 .fh-tag.is-done .fh-tag-i svg{opacity:1}
 
