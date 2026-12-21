@@ -75,7 +75,7 @@
     '<img class="fh-ui-a" src="' + DIR + 'cam-ui-scan.webp" alt=""><img class="fh-ui-b" src="' + DIR + 'cam-ui-ok.webp" alt="">' +
     '<div class="fh-box"><div class="fh-scan"></div></div>' +
     '<div class="fh-okglow"></div><div class="fh-glare"></div></div>';
-  var ui = scr.firstChild, uiOk = scr.querySelector('.fh-ui-b'), scan = scr.querySelector('.fh-scan'),
+  var ui = scr.firstChild, uiOk = scr.querySelector('.fh-ui-b'), uiScan = scr.querySelector('.fh-ui-a'), scan = scr.querySelector('.fh-scan'),
     glow = scr.querySelector('.fh-okglow'), glare = scr.querySelector('.fh-glare'),
     face = scr.querySelector('.fh-feed'), blink = scr.querySelector('.fh-blink');
   var BLINK = [.45, 2.95, 6.4, 8.6];   // 눈 깜빡이는 시각(초) — 한 번에 0.2초쯤
@@ -142,6 +142,7 @@
     // 인증: 실제 앱의 성공 화면으로 넘어가고, 초록 칸에서 빛이 한 번 번진다
     var ok = t >= OK0 && t < OK1, out = ok ? ease((OK1 - t) / .35) : 0, inn = ok ? ease((t - OK0) / .16) : 0;
     uiOk.style.opacity = (inn * out).toFixed(3);
+    uiScan.style.opacity = (1 - inn * out).toFixed(3);   // 완료 화면이 뜨면 「얼굴을 맞춰주세요」 판은 사라진다
     var gk = ok ? (t - OK0) / .9 : 1;
     glow.style.opacity = (gk < 1 ? (1 - gk) * inn : 0).toFixed(3);
     glow.style.transform = 'scale(' + (1 + Math.min(1, gk) * .12).toFixed(3) + ')';
@@ -173,7 +174,9 @@
       if (!alive || d < .22) { j.n.style.opacity = 0; return; }
       var e = d - .22, pk = Math.min(1, e / .34), pop = e < .34 ? ease(pk) * (1 + .18 * Math.sin(pk * Math.PI)) : 1;
       var fp = fin > 0 && fin < 1 ? 1 + .08 * Math.sin(fin * Math.PI) : 1;   // 마지막에 모두 함께 한 번 들썩
-      j.n.style.opacity = (Math.min(1, e / .1) * (1 - dim * .55) * (1 - back)).toFixed(3);
+      j.n.style.opacity = (Math.min(1, e / .1) * (1 - back)).toFixed(3);
+      j.spr.style.opacity = (1 - dim * .55).toFixed(3);
+      j.tag.classList.toggle('is-dim', dim > .5);
       var f = Math.min(SPR.n - 1, Math.floor(e * SPR.fps)), col = f % SPR.cols, row = Math.floor(f / SPR.cols);
       j.spr.style.backgroundPosition = (col / (SPR.cols - 1) * 100).toFixed(3) + '% ' + (row / (SPR.rows - 1) * 100).toFixed(3) + '%';
       j.spr.style.transform = 'scale(' + (pop * fp * (1 - dim * .14) * (1 - back * .6)).toFixed(3) + ')';

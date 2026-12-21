@@ -383,4 +383,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-prog-h{fill:#fff;stroke:#2F6BE0;stroke-width:5;filter:drop-shadow(0 0 6px rgba(47,107,224,.7))}
 .fh-tag.is-done .fh-tag-i{background:#22B36B}
 .fh-tag.is-done .fh-tag-i svg{opacity:1}
+.fh-tag.is-dim{color:#9AA6B8;box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) rgba(30,70,140,.08)}
+.fh-tag.is-dim .fh-tag-i{background:#9ED9BC}
 
