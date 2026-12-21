@@ -175,12 +175,12 @@
       var e = d - .22, pk = Math.min(1, e / .34), pop = e < .34 ? ease(pk) * (1 + .18 * Math.sin(pk * Math.PI)) : 1;
       var fp = fin > 0 && fin < 1 ? 1 + .08 * Math.sin(fin * Math.PI) : 1;   // 마지막에 모두 함께 한 번 들썩
       j.n.style.opacity = (Math.min(1, e / .1) * (1 - back)).toFixed(3);
-      j.spr.style.opacity = (1 - dim * .55).toFixed(3);
       j.tag.classList.toggle('is-dim', dim > .5);
       var f = Math.min(SPR.n - 1, Math.floor(e * SPR.fps)), col = f % SPR.cols, row = Math.floor(f / SPR.cols);
       j.spr.style.backgroundPosition = (col / (SPR.cols - 1) * 100).toFixed(3) + '% ' + (row / (SPR.rows - 1) * 100).toFixed(3) + '%';
       j.spr.style.transform = 'scale(' + (pop * fp * (1 - dim * .14) * (1 - back * .6)).toFixed(3) + ')';
-      j.spr.style.filter = dim > .01 ? 'saturate(' + (1 - dim * .65).toFixed(3) + ')' : '';
+      // 비활성: 투명하게 하지 않는다(뒤 링이 비친다) — 색을 빼고 대비를 낮춰 바탕 쪽으로 물린다
+      j.spr.style.filter = dim > .01 ? 'saturate(' + (1 - dim * .75).toFixed(3) + ') contrast(' + (1 - dim * .45).toFixed(3) + ') brightness(' + (1 + dim * .18).toFixed(3) + ')' : '';
       // 이름표: 나오자마자 게이지가 차고(처리 중), 다 차면 ✓ 완료
       var tg = ease((e - .05) / .2);
       j.tag.style.opacity = tg.toFixed(3);
