@@ -113,14 +113,22 @@ elif OBJ == 'sign':
     pop(dot, 1.25, base=tuple(dot.scale))
     key(root, 0, location=(0, 0, .2)); key(root, s(.3), location=(0, 0, 1.25))
 elif OBJ == 'pay':
-    root = objs['pay']; sl = objs['slip']; coin = objs['coin']
-    l0 = Vector(sl.location); key(sl, s(.25), location=(l0.x, l0.y, l0.z - 1.1)); key(sl, s(.75), location=l0 + Vector((0, 0, .06))); key(sl, s(.9), location=l0)
+    root = objs['pay']; pl = objs['plane']; coin = objs['coin']
+    # 종이비행기: 왼쪽 아래에서 둥글게 날아올라(기울며) 제자리에 살짝 지나쳤다 멈추고, 떠서 출렁인다
+    L0 = Vector(pl.location); R0 = pl.rotation_euler.copy()
+    def rr(dx, dy, dz): return (R0.x + math.radians(dx), R0.y + math.radians(dy), R0.z + math.radians(dz))
+    key(pl, 0, location=L0 + Vector((-2.6, .4, -1.5)), rotation_euler=rr(-45, 22, -18))
+    key(pl, s(.28), location=L0 + Vector((-1.1, .1, -.35)), rotation_euler=rr(-25, 4, -8))
+    key(pl, s(.55), location=L0 + Vector((.28, 0, .2)), rotation_euler=rr(12, -10, 6))
+    key(pl, s(.8), location=L0, rotation_euler=rr(-3, 2, 0))
+    key(pl, s(1.5), location=L0 + Vector((0, 0, .07)), rotation_euler=rr(2, -2, 1))
+    key(pl, N, location=L0, rotation_euler=R0)
+    # 동전: 비행기가 자리 잡을 때 아래에서 돌며 튀어 오른다
     c0 = Vector(coin.location); r0 = coin.rotation_euler.copy()
-    key(coin, s(.7), location=(c0.x - .5, c0.y, c0.z - .6), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
+    key(coin, s(.7), location=(c0.x - .3, c0.y, c0.z - .7), rotation_euler=(r0.x, r0.y, r0.z - math.radians(360)))
     key(coin, s(1.1), location=c0 + Vector((0, 0, .25)), rotation_euler=r0)
     key(coin, s(1.3), location=c0)
     pop(coin, .7, base=tuple(coin.scale))
-    key(root, 0, scale=(.9, .9, .9)); key(root, s(.3), scale=(1.03, 1.03, 1.03)); key(root, s(.45), scale=(1, 1, 1))
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
