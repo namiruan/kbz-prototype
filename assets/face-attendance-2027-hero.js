@@ -33,7 +33,7 @@
   var STEP0 = 3.35, STEP = 1.2, FIN = 8.2;
   var RG = { x: 565, y: 390, rx: 480, ry: 310 };   // 손 뒤 진행 링(타원) — 9시에서 시작해 시계 방향으로 찬다
   var JOBS = [['sign', '근로계약 서명', 226, 171], ['clock', '공수 1.0', 904, 171],
-    ['shield', '4대보험 신고', 904, 609], ['pay', '임금명세서 발송', 226, 609, 1.45]]   // 다섯째 값: 판 확대(종이비행기는 고리를 돌 자리가 필요해 판 안에서 작다);   // 일의 순서: 계약 → 공수 → 4대보험 → 임금명세서
+    ['shield', '4대보험 신고', 904, 609], ['pay', '임금명세서 발송', 226, 609, 1.15]]   // 다섯째 값: 판 확대(종이비행기는 고리를 돌 자리가 필요해 판 안에서 작다);   // 일의 순서: 계약 → 공수 → 4대보험 → 임금명세서
   var PH = [540, 300];                                   // 선이 나가는 휴대폰 가운데
   var SPR = { cols: 10, rows: 7, n: 67, fps: 30 };       // 오브젝트 판: 400×320 칸, 67장(2.2초)
   var DONE = 1.0;                                        // 시작부터 이름표가 '완료' 로 바뀌기까지
@@ -85,7 +85,7 @@
   var jobs = JOBS.map(function (j, i) {
     var t0 = STEP0 + i * STEP;
     var n = at(div('fh-l fh-job'), j[2], j[3], DEPTH.obj);
-    n.innerHTML = '<div class="fh-spr" style="background-image:url(' + DIR + 'job-' + j[0] + '.webp?v=6)"></div>' +
+    n.innerHTML = '<div class="fh-spr" style="background-image:url(' + DIR + 'job-' + j[0] + '.webp?v=7)"></div>' +
       '<div class="fh-tag"><span class="fh-tag-i"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#fff" ' +
       'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fh-tag-t">' + j[1] + '</span></div>';
     return { n: n, spr: n.firstChild, tag: n.lastChild, t0: t0, ph: i * 1.3, k: j[4] || 1 };
