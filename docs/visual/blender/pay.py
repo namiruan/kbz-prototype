@@ -68,11 +68,12 @@ con = plane.constraints.new('FOLLOW_PATH'); con.target = path; con.use_curve_fol
 con.use_fixed_location = True; con.forward_axis = 'FORWARD_X'; con.up_axis = 'UP_Z'; con.offset_factor = 1.0
 td.bevel_factor_start = 1; td.bevel_factor_end = 1
 
-# ₩ 동전 — 알루미늄, 비행기 아래에서 튀어 오른다
-coin = empty('coin', (1.35, -.5, -.15), (math.radians(80), math.radians(18), math.radians(-25)), root)
-cyl(.3, .08, (0, 0, 0), M['alu'], rot=(0, 0, 0), bevel=.032, parent=coin)
-torus(.24, .016, (0, 0, .042), M['alu'], rot=(0, 0, 0), parent=coin)
-text('₩', .3, (0, 0, .0405), M['inkb'], fx, rot=(0, 0, 0), parent=coin)
+# ₩ 동전 — 알루미늄 테 + 블루 에나멜 가운데 판 + 흰 ₩(평면). 앞면이 카메라를 보게 세운다
+coin = empty('coin', (1.5, -.5, -.32), (math.radians(82), 0, math.radians(-14)), root)
+coin.scale = (1.2, 1.2, 1.2)
+cyl(.32, .09, (0, 0, 0), M['alu'], rot=(0, 0, 0), bevel=.035, parent=coin)
+cyl(.235, .02, (0, 0, .046), M['lacquer'], rot=(0, 0, 0), bevel=.008, parent=coin)
+text('₩', .3, (0, -.006, .0575), M['ink'], fx, rot=(0, 0, 0), parent=coin)
 if os.environ.get('SHOWPATH'):
     td.bevel_factor_start = 0
 finish(sc, OUT, SAMPLES, target=(.15, 0, 1.0))

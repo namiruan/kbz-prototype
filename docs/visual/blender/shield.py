@@ -43,5 +43,5 @@ for q, m in enumerate((M['sky'], M['shell'], M['deep'], M['pale'])):   # 오른�
     piece(q, m)
 # 가운데 흰 원판 + 파란 ✓
 cyl(.4, .12, (0, -.19, .05), M['white'], bevel=.05, parent=root)
-check(.48, (0, -.2505, .05), M['inkb'], thick=.004, parent=root)
+check(.48, (0, -.272, .05), M['inkb'], thick=.004, parent=root)   # 원판이 1.14배로 튈 때 앞면(-.258)에 묻히지 않게 앞으로
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.25))
