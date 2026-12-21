@@ -2,7 +2,8 @@
    ─────────────────────────────────────────────────────────
    팔 없이 떠 있는 목장갑이 든 휴대폰(3D 그림 한 장, Figma 1326:4973). 손은 움직이지 않고 카메라가 움직인다.
    화면에는 실제 근로자 앱(face-attendance-worker.html)의 얼굴 인증 화면 두 장(w-cam · w-cam-ok)을 화면 네 모서리에 맞춰 비틀어 얹고,
-   화면 모양 마스크로 둥근 모서리와 카메라 홈을 살린다. 화면 속 얼굴은 따로 떼어 카메라에 비친 것처럼 흔들리고 눈을 깜빡인다.
+   화면 모양 마스크로 둥근 모서리와 카메라 홈을 살린다. 앱 화면은 어둠 · 글자만 남긴 투명 판이고, 그 밑에 화면 전체를 채우는
+   근로자 셀피(Figma 1338:4973)가 카메라에 비친 것처럼 흔들리고 눈을 깜빡인다.
    흐름: 스캔 동안 화면 속 얼굴 칸으로 밀고 들어가 → 인증(초록 칸 · 출근이 등록되었습니다) → 한 번에 넓게 빠져나오면
    손 둘레에서 출근 뒤의 일이 하나씩 끝난다 — 공수(시간표가 차오르는 시계) · 4대보험(네 조각 방패) · 근로계약(펜이 서명) ·
    임금명세서(급여봉투). 오브젝트는 docs/visual/blender/anim_obj.py 로 승인된 모델 · 공용 조명 그대로, 카메라를 고정해
@@ -21,17 +22,21 @@
   var SCAN0 = 1.0, SCAN1 = 2.0, OK0 = 2.1, OK1 = 9.5;
   // 카메라 [시각, 화면 가운데에 올 무대 자리 x, y, 배율, 기울기(도)] — 마지막 값이 처음 값과 같아 이음매가 없다
   // 짧게 열고 바로 화면 속 얼굴 칸으로 밀고 들어가, 인증 뒤 한 번에 넓게 빠져나와 손 둘레를 보여 주고, 다시 화면으로
-  var CAM = [[0, 585, 395, 1.14, -1.5], [.9, 560, 322, 1.42, .5], [1.9, 540, 274, 2.05, 1.0], [2.8, 542, 270, 2.15, .6],
-    [3.75, 562, 405, .92, -1.0], [7.6, 572, 398, .98, 1.1], [8.9, 556, 318, 1.42, .3],
+  // 밀고 들어가기 · 빠져나오기는 짧고 세게(지수 곡선), 그 사이는 천천히 흐른다
+  var CAM = [[0, 585, 395, 1.14, -1.5], [.75, 548, 288, 1.92, .8], [2.75, 542, 270, 2.2, .6],
+    [3.25, 560, 405, .92, -1.4], [8.3, 574, 398, .99, 1.1], [9.5, 550, 300, 1.62, .3],
     [LOOP, 585, 395, 1.14, -1.5]];
   // 층마다 깊이 — 가까운 것일수록 카메라를 따라 더 크게 움직인다
   var DEPTH = { back: .74, phone: 1, obj: 1.06, front: 1.45 };
   // 손 둘레에서 끝나는 일 — [그림, 이름표, 무대 x, y, 나타나는 시각]
-  var JOBS = [['clock', '공수 1.0', 180, 200, 3.55], ['shield', '4대보험 신고', 950, 205, 4.15],
-    ['sign', '근로계약 서명', 955, 570, 4.75], ['pay', '임금명세서 발송', 170, 585, 5.35]];
+  // 한 번에 하나씩: 휴대폰에서 선이 차오르고 → 오브젝트가 나와 제 움직임 → 이름표 게이지가 차고 ✓ → 다음 일. 끝난 일은 흐려진다
+  var STEP0 = 3.35, STEP = 1.2, FIN = 8.2;
+  var JOBS = [['clock', '공수 1.0', 180, 200], ['shield', '4대보험 신고', 950, 205],
+    ['sign', '근로계약 서명', 955, 570], ['pay', '임금명세서 발송', 170, 585]];
+  var PH = [540, 300];                                   // 선이 나가는 휴대폰 가운데
   var SPR = { cols: 10, rows: 7, n: 67, fps: 30 };       // 오브젝트 판: 400×320 칸, 67장(2.2초)
-  var DONE = 1.45;                                       // 나타난 뒤 이름표가 '완료' 로 바뀌기까지
-  var OUT0 = 9.0;                                        // 모두 물러나기 시작하는 시각
+  var DONE = 1.0;                                        // 시작부터 이름표가 '완료' 로 바뀌기까지
+  var OUT0 = 9.05;                                       // 모두 물러나기 시작하는 시각
 
   function div(c) { var d = document.createElement('div'); d.className = c; return d; }
   function img(c, src) { var i = document.createElement('img'); i.className = c; i.src = DIR + src; i.alt = ''; return i; }
@@ -51,24 +56,32 @@
   var hand = at(img('fh-l fh-hand', 'glove.webp'), g0[0], g0[1], DEPTH.phone); hand._s = K;
   // 화면: 화면 모양 마스크 안에 실제 앱 화면(390×858)을 네 모서리에 맞춰 비튼다
   var scr = at(div('fh-l fh-scr'), g0[0], g0[1], DEPTH.phone); scr._s = K;
-  scr.innerHTML = '<div class="fh-ui"><img class="fh-ui-a" src="' + DIR + 'ui-scan.webp" alt="">' +
-    '<img class="fh-ui-b" src="' + DIR + 'ui-ok.webp" alt=""><div class="fh-box"><div class="fh-face">' +
-    '<img src="' + DIR + 'face-open.webp" alt=""><img class="fh-blink" src="' + DIR + 'face-blink.webp" alt=""></div>' +
-    '<div class="fh-tint"></div><div class="fh-scan"></div></div>' +
+  // 맨 아래 카메라에 비친 근로자(화면 전체), 그 위에 실제 앱의 어둠 · 글자(투명 판 두 장: 인증 전 · 후)
+  scr.innerHTML = '<div class="fh-ui"><div class="fh-feed"><img src="' + DIR + 'cam-feed.webp" alt="">' +
+    '<img class="fh-blink" src="' + DIR + 'cam-feed-blink.webp" alt=""></div>' +
+    '<img class="fh-ui-a" src="' + DIR + 'cam-ui-scan.webp" alt=""><img class="fh-ui-b" src="' + DIR + 'cam-ui-ok.webp" alt="">' +
+    '<div class="fh-box"><div class="fh-scan"></div></div>' +
     '<div class="fh-okglow"></div><div class="fh-glare"></div></div>';
   var ui = scr.firstChild, uiOk = scr.querySelector('.fh-ui-b'), scan = scr.querySelector('.fh-scan'),
     glow = scr.querySelector('.fh-okglow'), glare = scr.querySelector('.fh-glare'),
-    face = scr.querySelector('.fh-face'), blink = scr.querySelector('.fh-blink'), tint = scr.querySelector('.fh-tint');
-  var BLINK = [.55, 3.1, 6.4, 8.6];   // 눈 깜빡이는 시각(초) — 한 번에 0.2초쯤
+    face = scr.querySelector('.fh-feed'), blink = scr.querySelector('.fh-blink');
+  var BLINK = [.45, 2.95, 6.4, 8.6];   // 눈 깜빡이는 시각(초) — 한 번에 0.2초쯤
   var SCREEN = [[337, 95], [603, 79], [609, 643], [354, 649]];   // 원본 그림의 화면 네 모서리(왼쪽 위부터 시계 방향)
   ui.style.transform = quad(390, 858, SCREEN);
   // 손 둘레의 일 — 오브젝트 판 + 이름표(처리 중 → ✓ 완료)
   var jobs = JOBS.map(function (j, i) {
+    var t0 = STEP0 + i * STEP;
+    // 휴대폰에서 이 일까지 이어지는 선
+    var dx = j[2] - PH[0], dy = j[3] - PH[1], L = Math.sqrt(dx * dx + dy * dy), st = 200, en = 150;
+    var ln = at(div('fh-l fh-link'), PH[0], PH[1], DEPTH.obj);
+    ln.innerHTML = '<div class="fh-link-r" style="width:calc(var(--u)*' + (L - st - en).toFixed(1) + ');transform:rotate(' +
+      (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg) translateX(calc(var(--u)*' + st + '))"><i></i></div>';
     var n = at(div('fh-l fh-job'), j[2], j[3], DEPTH.obj);
     n.innerHTML = '<div class="fh-spr" style="background-image:url(' + DIR + 'job-' + j[0] + '.webp)"></div>' +
       '<div class="fh-tag"><span class="fh-tag-i"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#fff" ' +
-      'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fh-tag-t">' + j[1] + '</span></div>';
-    return { n: n, spr: n.firstChild, tag: n.lastChild, t0: j[4], ph: i * 1.3 };
+      'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fh-tag-t">' + j[1] + '</span>' +
+      '<span class="fh-tag-g"><i></i></span></div>';
+    return { n: n, spr: n.firstChild, tag: n.lastChild, g: n.querySelector('.fh-tag-g i'), ln: ln, lf: ln.querySelector('i'), t0: t0, ph: i * 1.3 };
   });
   stage.appendChild(rig);
 
@@ -87,7 +100,8 @@
   function camAt(t) {
     for (var i = 0; i < CAM.length - 1; i++) if (t < CAM[i + 1][0]) break;
     var a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)], k = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 0;
-    k = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // 짐벌처럼 천천히 출발해 천천히 멈춘다
+    if (b[0] - a[0] < .9) k = k <= 0 ? 0 : k >= 1 ? 1 : k < .5 ? Math.pow(2, 20 * k - 10) / 2 : (2 - Math.pow(2, -20 * k + 10)) / 2;   // 짧은 이동은 세게
+    else k = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // 긴 이동은 짐벌처럼 천천히
     var r = [];
     for (var j = 1; j < 5; j++) r.push(a[j] + (b[j] - a[j]) * k);
     // 손에 든 카메라의 아주 작은 흔들림(한 바퀴에 맞물리는 주기)
@@ -120,7 +134,6 @@
     // 인증: 실제 앱의 성공 화면으로 넘어가고, 초록 칸에서 빛이 한 번 번진다
     var ok = t >= OK0 && t < OK1, out = ok ? ease((OK1 - t) / .35) : 0, inn = ok ? ease((t - OK0) / .16) : 0;
     uiOk.style.opacity = (inn * out).toFixed(3);
-    tint.style.opacity = (inn * out).toFixed(3);
     var gk = ok ? (t - OK0) / .9 : 1;
     glow.style.opacity = (gk < 1 ? (1 - gk) * inn : 0).toFixed(3);
     glow.style.transform = 'scale(' + (1 + Math.min(1, gk) * .12).toFixed(3) + ')';
@@ -129,7 +142,7 @@
     glare.style.opacity = (sw >= 0 && sw <= 1 ? (two ? .55 : .3) * Math.sin(sw * Math.PI) : 0).toFixed(3);
     glare.style.transform = 'translateX(' + (-120 + sw * 240).toFixed(1) + '%)';
     // 휴대폰에서 퍼져 나가는 고리 — 빠져나오는 카메라와 함께 손 둘레로 번진다
-    var rk = (t - 3.0) / 1.1;
+    var rk = (t - 2.8) / 1.0;
     ring.style.opacity = (rk > 0 && rk < 1 ? .7 * (1 - rk) : 0).toFixed(3);
     ring.style.setProperty('--k', (rk > 0 && rk < 1 ? .2 + rk * 1.6 : 0).toFixed(3));
     // 손에 들고 있는 휴대폰 — 아주 조금씩 흔들린다(한 바퀴에 맞물리는 주기)
@@ -138,35 +151,49 @@
     // 화면 속 얼굴 — 실제 카메라에 비친 것처럼: 휴대폰이 흔들리면 얼굴은 반대로 밀리고, 손의 잔떨림이 더해진다
     var jx = -hand._bx * 1.6 + 1.3 * Math.sin(t * hw * 23) + .8 * Math.sin(t * hw * 37 + 2),
       jy = -hand._by * 1.2 + 1.1 * Math.sin(t * hw * 29 + 1) + .7 * Math.sin(t * hw * 41),
-      jr = .6 * Math.sin(t * hw * 5 + .3), jz = 1 + .012 * Math.sin(t * hw * 4);
+      jr = .6 * Math.sin(t * hw * 5 + .3), jz = 1.045 + .012 * Math.sin(t * hw * 4);
     face.style.transform = 'translate(' + jx.toFixed(2) + 'px,' + jy.toFixed(2) + 'px) rotate(' + jr.toFixed(3) + 'deg) scale(' + jz.toFixed(4) + ')';
     // 눈 깜빡임 — 빠르게 감고 조금 천천히 뜬다
     var bo = 0;
     BLINK.forEach(function (b0) { var d = t - b0; if (d >= 0 && d < .22) bo = Math.max(bo, d < .06 ? d / .06 : d < .1 ? 1 : 1 - (d - .1) / .12); });
     blink.style.opacity = bo.toFixed(3);
     // 손 둘레의 일 — 튀어나와 제 움직임(판)을 한 번 하고, 이름표가 처리 중 → ✓ 완료. 끝에는 모두 휴대폰 쪽으로 물러난다
-    var back = ease((t - OUT0) / .55);
+    var back = ease((t - OUT0) / .5), fin = ease((t - FIN) / .3);
     jobs.forEach(function (j, i) {
-      var d = t - j.t0, on = d >= 0 && t < OUT0 + .6;
-      if (!on) { j.n.style.opacity = 0; return; }
-      var pk = Math.min(1, d / .36), pop = d < .36 ? ease(pk) * (1 + .16 * Math.sin(pk * Math.PI)) : 1;
-      j.n.style.opacity = (Math.min(1, d / .12) * (1 - back)).toFixed(3);
-      var f = Math.min(SPR.n - 1, Math.floor(d * SPR.fps)), col = f % SPR.cols, row = Math.floor(f / SPR.cols);
+      var d = t - j.t0, alive = d >= 0 && t < OUT0 + .55;
+      // 선: 0.3초에 걸쳐 휴대폰에서 일까지 차오른다
+      var lk = ease(d / .3);
+      j.lf.style.transform = 'scaleX(' + lk.toFixed(3) + ')';
+      var nextOn = i < jobs.length - 1 && t >= jobs[i + 1].t0;   // 다음 일이 시작됐으면 이 일은 뒤로 물러선다
+      var dim = nextOn ? ease((t - jobs[i + 1].t0) / .3) * (1 - fin) : 0;
+      j.ln.style.opacity = alive ? ((1 - dim * .8) * (1 - back)).toFixed(3) : 0;
+      if (!alive || d < .22) { j.n.style.opacity = 0; return; }
+      var e = d - .22, pk = Math.min(1, e / .34), pop = e < .34 ? ease(pk) * (1 + .18 * Math.sin(pk * Math.PI)) : 1;
+      var fp = fin > 0 && fin < 1 ? 1 + .08 * Math.sin(fin * Math.PI) : 1;   // 마지막에 모두 함께 한 번 들썩
+      j.n.style.opacity = (Math.min(1, e / .1) * (1 - dim * .55) * (1 - back)).toFixed(3);
+      var f = Math.min(SPR.n - 1, Math.floor(e * SPR.fps)), col = f % SPR.cols, row = Math.floor(f / SPR.cols);
       j.spr.style.backgroundPosition = (col / (SPR.cols - 1) * 100).toFixed(3) + '% ' + (row / (SPR.rows - 1) * 100).toFixed(3) + '%';
-      j.spr.style.transform = 'scale(' + (pop * (1 - back * .6)).toFixed(3) + ')';
-      var tg = ease((d - .25) / .25);
+      j.spr.style.transform = 'scale(' + (pop * fp * (1 - dim * .14) * (1 - back * .6)).toFixed(3) + ')';
+      j.spr.style.filter = dim > .01 ? 'saturate(' + (1 - dim * .65).toFixed(3) + ')' : '';
+      // 이름표: 나오자마자 게이지가 차고(처리 중), 다 차면 ✓ 완료
+      var tg = ease((e - .05) / .2), gk = Math.max(0, Math.min(1, (d - .35) / (DONE - .35)));
       j.tag.style.opacity = tg.toFixed(3);
+      j.g.style.transform = 'scaleX(' + (gk * gk * (3 - 2 * gk)).toFixed(3) + ')';
       j.tag.classList.toggle('is-done', d >= DONE);
       var dp = d >= DONE ? Math.min(1, (d - DONE) / .3) : 0;
-      j.tag.style.transform = 'translate(-50%,' + ((1 - tg) * 10).toFixed(1) + 'px) scale(' + (1 + .08 * Math.sin(dp * Math.PI)).toFixed(3) + ')';
+      j.tag.style.transform = 'translate(-50%,' + ((1 - tg) * 10).toFixed(1) + 'px) scale(' + ((1 + .1 * Math.sin(dp * Math.PI)) * (1 - dim * .1)).toFixed(3) + ')';
       // 둥실 — 휴대폰 쪽으로 물러날 때는 끌려 들어간다
-      j.n._bx = (540 - JOBS[i][2]) * back * .55;
-      j.n._by = 6 * Math.sin(t * hw * 3 + j.ph) + (300 - JOBS[i][3]) * back * .55;
+      j.n._bx = (PH[0] - JOBS[i][2]) * back * .55;
+      j.n._by = 6 * Math.sin(t * hw * 3 + j.ph) + (PH[1] - JOBS[i][3]) * back * .55;
     });
     bokeh.forEach(function (n) {
       n.style.marginTop = 'calc(var(--u)*' + (10 * Math.sin(t / LOOP * Math.PI * 2 + n._ph)).toFixed(2) + ')';
     });
-    camera(camAt(t));
+    var c = camAt(t), c2 = camAt(t + 1 / 60);
+    camera(c);
+    // 세게 밀고 · 빠져나올 때 화면이 살짝 번진다(카메라 속도에 비례)
+    var sp = Math.abs(Math.log(c2[2] / c[2])) * 60 * 6 + Math.hypot(c2[0] - c[0], c2[1] - c[1]) * 60 / 220;
+    rig.style.filter = sp > 1.2 ? 'blur(' + (Math.min(5, (sp - 1.2) * .9) * U).toFixed(2) + 'px)' : '';
     // 초점: 화면으로 밀고 들어가면 앞 빛망울이 더 흐려져 깊이가 난다
     var bf = 6 * ease((t - .9) / .6) * (1 - ease((t - 2.8) / .6));
     bokeh.forEach(function (n) { if (n._d > 1) blur(n, 6 + bf * 2); });

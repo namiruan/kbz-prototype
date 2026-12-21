@@ -344,14 +344,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-ui{position:absolute;left:0;top:0;width:390px;height:858px;transform-origin:0 0;overflow:hidden;background:#1d2330}
 .fh-ui img{position:absolute;inset:0;width:100%;height:100%}
 .fh-ui-b{opacity:0}
-/* 얼굴 칸(실제 앱의 .cam__box 자리) */
-/* 얼굴 칸 안쪽(실제 앱 .cam__box 의 3px 테 안) — 카메라에 비친 얼굴을 따로 두어 손 떨림을 따라 흔들리고 눈을 깜빡인다 */
-.fh-box{position:absolute;left:58px;top:210px;width:274px;height:353px;border-radius:21px;overflow:hidden;background:#e7f3fe}
-.fh-face{position:absolute;left:-13px;top:-13px;width:301px;height:380.5px;will-change:transform}
-.fh-face img{position:absolute;inset:0;width:100%;height:100%}
+/* 카메라에 비친 근로자(화면 전체) — 실제 앱의 어둠 · 글자(투명 판) 밑에서 손 떨림을 따라 흔들리고 눈을 깜빡인다.
+   흔들려도 가장자리가 드러나지 않게 조금 크게 둔다 */
+.fh-feed{position:absolute;inset:0;will-change:transform}
 .fh-blink{opacity:0}
-/* 성공 화면에서 칸 안에 도는 옅은 초록(실제 앱과 같은 값) */
-.fh-tint{position:absolute;inset:0;background:rgba(34,197,94,.076);opacity:0}
+/* 얼굴 칸(실제 앱 .cam__box 의 3px 테 안) — 스캔선만 이 안에서 움직인다 */
+.fh-box{position:absolute;left:58px;top:210px;width:274px;height:353px;border-radius:21px;overflow:hidden}
 .fh-scan{position:absolute;left:0;right:0;top:0;height:40px;margin-top:-20px;opacity:0;
   background:linear-gradient(180deg,rgba(80,150,255,0),rgba(80,150,255,.45) 46%,#fff 50%,rgba(80,150,255,.45) 54%,rgba(80,150,255,0))}
 .fh-okglow{position:absolute;left:55px;top:207px;width:280px;height:359px;border-radius:24px;opacity:0;
@@ -368,13 +366,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-spr{position:absolute;left:calc(var(--u)*-180);top:calc(var(--u)*-144);width:calc(var(--u)*360);height:calc(var(--u)*288);
   background-size:1000% 700%;background-repeat:no-repeat}
 .fh-tag{position:absolute;left:0;top:calc(var(--u)*118);display:flex;align-items:center;gap:calc(var(--u)*8);white-space:nowrap;
-  padding:calc(var(--u)*8) calc(var(--u)*16) calc(var(--u)*8) calc(var(--u)*9);border-radius:999px;background:#fff;
+  padding:calc(var(--u)*8) calc(var(--u)*16) calc(var(--u)*15) calc(var(--u)*9);border-radius:999px;background:#fff;
   box-shadow:0 calc(var(--u)*6) calc(var(--u)*18) rgba(30,70,140,.12);
   font-size:calc(var(--u)*27);font-weight:700;letter-spacing:-.02em;color:#7A8699;transform:translateX(-50%);
   transition:color .2s}
 .fh-tag-i{display:block;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:#D5DDE8;transition:background .2s}
 .fh-tag-i svg{display:block;width:100%;height:100%;opacity:0;transition:opacity .15s}
 .fh-tag.is-done{color:#0E2A5C}
+/* 이름표 아래의 처리 게이지 — 왼쪽에서 오른쪽으로 찬다 */
+.fh-tag-g{position:absolute;left:calc(var(--u)*14);right:calc(var(--u)*14);bottom:calc(var(--u)*3);height:calc(var(--u)*4);
+  border-radius:999px;background:#E3EAF3;overflow:hidden}
+.fh-tag-g i{display:block;height:100%;width:100%;border-radius:inherit;background:#2F6BE0;transform-origin:0 50%;transform:scaleX(0)}
+.fh-tag.is-done .fh-tag-g i{background:#22B36B}
+/* 휴대폰에서 각 일로 이어지는 선 — 점선 길 위로 파란 선이 게이지처럼 찬다 */
+.fh-link{width:0;height:0}
+.fh-link-r{position:absolute;left:0;top:calc(var(--u)*-2.5);height:calc(var(--u)*5);transform-origin:0 50%}
+.fh-link-r::before{content:"";position:absolute;inset:0;border-top:calc(var(--u)*5) dotted #C3D3E8}
+.fh-link-r i{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:999px;background:#2F6BE0;transform-origin:0 50%;transform:scaleX(0)}
 .fh-tag.is-done .fh-tag-i{background:#22B36B}
 .fh-tag.is-done .fh-tag-i svg{opacity:1}
 
