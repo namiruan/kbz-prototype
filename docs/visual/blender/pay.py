@@ -69,10 +69,10 @@ con.use_fixed_location = True; con.forward_axis = 'FORWARD_X'; con.up_axis = 'UP
 td.bevel_factor_start = 1; td.bevel_factor_end = 1
 
 # ₩ 동전 — 진짜 동전처럼: 금속 몸통, 도드라진 테, 톱니 옆면, 돋을새김 ₩(요청에 따라 이 글자만 입체)
-CM = os.environ.get('COIN', 'gold')
-base = {'gold': '#E9B949', 'silver': '#C9D1DC'}[CM]
-field = mat('cfield', base, .36, 0, .5, metal=1.)                  # 바탕 — 은은한 새틴
-relief = mat('crelief', base, .14, 0, .5, metal=1.)                # 테 · 글자 — 반짝
+CM = os.environ.get('COIN', 'silver')
+base = {'gold': '#E9B949', 'silver': '#98A5B7'}[CM]
+field = mat('cfield', base, .42, 0, .5, metal=1.)                  # 바탕 — 은은한 새틴
+relief = mat('crelief', '#E4E9F0' if CM == 'silver' else base, .12, 0, .5, metal=1.)                # 테 · 글자 — 반짝
 coin = empty('coin', (1.5, -.5, -.32), (math.radians(78), 0, math.radians(-16)), root)
 coin.scale = (1.25, 1.25, 1.25)
 cyl(.32, .1, (0, 0, 0), field, rot=(0, 0, 0), bevel=.012, parent=coin)
@@ -82,8 +82,8 @@ for i in range(72):                                                   # 톱니 �
     a_ = i / 72 * math.tau
     rbox((.014, .02, .082), (math.cos(a_) * .322, math.sin(a_) * .322, 0), relief, .005, rot=(0, 0, a_), parent=coin)
 bpy.ops.object.text_add(location=(0, -.004, .05), rotation=(0, 0, 0))
-t = bpy.context.object; t.data.body = '₩'; t.data.font = fx; t.data.size = .34
-t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.extrude = .007; t.data.bevel_depth = .004; t.data.bevel_resolution = 3
+t = bpy.context.object; t.data.body = '₩'; t.data.font = fx; t.data.size = .46
+t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.extrude = .009; t.data.bevel_depth = .005; t.data.bevel_resolution = 3
 t.location.z = .05 + .008
 put(t, relief, coin)
 if os.environ.get('SHOWPATH'):

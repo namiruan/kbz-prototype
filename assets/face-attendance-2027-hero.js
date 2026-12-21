@@ -85,7 +85,7 @@
   var jobs = JOBS.map(function (j, i) {
     var t0 = STEP0 + i * STEP;
     var n = at(div('fh-l fh-job'), j[2], j[3], DEPTH.obj);
-    n.innerHTML = '<div class="fh-spr" style="background-image:url(' + DIR + 'job-' + j[0] + '.webp?v=5)"></div>' +
+    n.innerHTML = '<div class="fh-spr" style="background-image:url(' + DIR + 'job-' + j[0] + '.webp?v=6)"></div>' +
       '<div class="fh-tag"><span class="fh-tag-i"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#fff" ' +
       'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fh-tag-t">' + j[1] + '</span></div>';
     return { n: n, spr: n.firstChild, tag: n.lastChild, t0: t0, ph: i * 1.3, k: j[4] || 1 };
