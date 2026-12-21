@@ -345,7 +345,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-ui img{position:absolute;inset:0;width:100%;height:100%}
 .fh-ui-b{opacity:0}
 /* 얼굴 칸(실제 앱의 .cam__box 자리) */
-.fh-box{position:absolute;left:55px;top:207px;width:280px;height:359px;border-radius:24px;overflow:hidden}
+/* 얼굴 칸 안쪽(실제 앱 .cam__box 의 3px 테 안) — 카메라에 비친 얼굴을 따로 두어 손 떨림을 따라 흔들리고 눈을 깜빡인다 */
+.fh-box{position:absolute;left:58px;top:210px;width:274px;height:353px;border-radius:21px;overflow:hidden;background:#e7f3fe}
+.fh-face{position:absolute;left:-13px;top:-13px;width:301px;height:380.5px;will-change:transform}
+.fh-face img{position:absolute;inset:0;width:100%;height:100%}
+.fh-blink{opacity:0}
+/* 성공 화면에서 칸 안에 도는 옅은 초록(실제 앱과 같은 값) */
+.fh-tint{position:absolute;inset:0;background:rgba(34,197,94,.076);opacity:0}
 .fh-scan{position:absolute;left:0;right:0;top:0;height:40px;margin-top:-20px;opacity:0;
   background:linear-gradient(180deg,rgba(80,150,255,0),rgba(80,150,255,.45) 46%,#fff 50%,rgba(80,150,255,.45) 54%,rgba(80,150,255,0))}
 .fh-okglow{position:absolute;left:55px;top:207px;width:280px;height:359px;border-radius:24px;opacity:0;

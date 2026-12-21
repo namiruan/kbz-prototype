@@ -50,10 +50,14 @@
   // 화면: 화면 모양 마스크 안에 실제 앱 화면(390×858)을 네 모서리에 맞춰 비튼다
   var scr = at(div('fh-l fh-scr'), g0[0], g0[1], DEPTH.phone); scr._s = K;
   scr.innerHTML = '<div class="fh-ui"><img class="fh-ui-a" src="' + DIR + 'ui-scan.webp" alt="">' +
-    '<img class="fh-ui-b" src="' + DIR + 'ui-ok.webp" alt=""><div class="fh-box"><div class="fh-scan"></div></div>' +
+    '<img class="fh-ui-b" src="' + DIR + 'ui-ok.webp" alt=""><div class="fh-box"><div class="fh-face">' +
+    '<img src="' + DIR + 'face-open.webp" alt=""><img class="fh-blink" src="' + DIR + 'face-blink.webp" alt=""></div>' +
+    '<div class="fh-tint"></div><div class="fh-scan"></div></div>' +
     '<div class="fh-okglow"></div><div class="fh-glare"></div></div>';
   var ui = scr.firstChild, uiOk = scr.querySelector('.fh-ui-b'), scan = scr.querySelector('.fh-scan'),
-    glow = scr.querySelector('.fh-okglow'), glare = scr.querySelector('.fh-glare');
+    glow = scr.querySelector('.fh-okglow'), glare = scr.querySelector('.fh-glare'),
+    face = scr.querySelector('.fh-face'), blink = scr.querySelector('.fh-blink'), tint = scr.querySelector('.fh-tint');
+  var BLINK = [.55, 3.15, 4.35];   // 눈 깜빡이는 시각(초) — 한 번에 0.2초쯤
   var SCREEN = [[337, 95], [603, 79], [609, 643], [354, 649]];   // 원본 그림의 화면 네 모서리(왼쪽 위부터 시계 방향)
   ui.style.transform = quad(390, 858, SCREEN);
   // 오브젝트 영상
@@ -122,6 +126,7 @@
     // 인증: 실제 앱의 성공 화면으로 넘어가고, 초록 칸에서 빛이 한 번 번진다
     var ok = t >= OK0 && t < OK1, out = ok ? ease((OK1 - t) / .35) : 0, inn = ok ? ease((t - OK0) / .16) : 0;
     uiOk.style.opacity = (inn * out).toFixed(3);
+    tint.style.opacity = (inn * out).toFixed(3);
     var gk = ok ? (t - OK0) / .9 : 1;
     glow.style.opacity = (gk < 1 ? (1 - gk) * inn : 0).toFixed(3);
     glow.style.transform = 'scale(' + (1 + Math.min(1, gk) * .12).toFixed(3) + ')';
@@ -133,6 +138,15 @@
     var hw = Math.PI * 2 / LOOP;
     hand._bx = scr._bx = 3 * Math.sin(t * hw * 3);
     hand._by = scr._by = 5 * Math.sin(t * hw * 2 + .6);
+    // 화면 속 얼굴 — 실제 카메라에 비친 것처럼: 휴대폰이 흔들리면 얼굴은 반대로 밀리고, 손의 잔떨림이 더해진다
+    var jx = -hand._bx * 1.6 + 1.3 * Math.sin(t * hw * 23) + .8 * Math.sin(t * hw * 37 + 2),
+      jy = -hand._by * 1.2 + 1.1 * Math.sin(t * hw * 29 + 1) + .7 * Math.sin(t * hw * 41),
+      jr = .6 * Math.sin(t * hw * 5 + .3), jz = 1 + .012 * Math.sin(t * hw * 4);
+    face.style.transform = 'translate(' + jx.toFixed(2) + 'px,' + jy.toFixed(2) + 'px) rotate(' + jr.toFixed(3) + 'deg) scale(' + jz.toFixed(4) + ')';
+    // 눈 깜빡임 — 빠르게 감고 조금 천천히 뜬다
+    var bo = 0;
+    BLINK.forEach(function (b0) { var d = t - b0; if (d >= 0 && d < .22) bo = Math.max(bo, d < .06 ? d / .06 : d < .1 ? 1 : 1 - (d - .1) / .12); });
+    blink.style.opacity = bo.toFixed(3);
     bokeh.forEach(function (n) {
       n.style.marginTop = 'calc(var(--u)*' + (10 * Math.sin(t / LOOP * Math.PI * 2 + n._ph)).toFixed(2) + ')';
     });
