@@ -2260,3 +2260,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   #gate .gx{grid-template-columns:minmax(300px,.8fr) minmax(0,1.38fr);align-items:start}
   #gate .gx-pts{padding-top:12px}
 }
+/* 누락 → 보완 완료 바뀜: 두 배지가 같은 자리에서 겹쳐 '작아지는' 것처럼 보이던 것 — 누락은 크기 변화 없이 먼저 사라지고, 그다음 보완 완료가 나타난다 */
+@keyframes gx-warn3{0%,12%{opacity:0;transform:scale(.85)}15%{opacity:1;transform:scale(1.08)}18%,40%{opacity:1;transform:none}43%,100%{opacity:0;transform:none}}
+@keyframes gx-late3{0%,45%{opacity:0;transform:scale(.85)}48%{opacity:1;transform:scale(1.08)}51%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+.gd-c.is-miss .is-warn{animation:gx-warn3 9s ease infinite}
+.gd-c.is-miss .is-late{animation:gx-late3 9s ease infinite,gd-gray 9s ease infinite}
+.gd-c.is-miss .is-warn,.gd-c.is-miss .is-late{grid-column:1;grid-row:3}
+/* 원인: 회색 처리(gd-gray)의 opacity:1 이 보완 완료의 opacity:0 을 덮어, 작게 줄어든 배지가 미리 보였다 — 회색 처리는 filter 로만 */
+@keyframes gd-gray{0%,74%{filter:none}79%,95%{filter:grayscale(1) opacity(.55)}100%{filter:none}}
