@@ -881,3 +881,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .bc-pic{order:3;margin-top:20px}
 /* '자꾸 안 맞네…' 는 수기 장면 내내 떠 있다 */
 @keyframes gc-say{0%{opacity:0;transform:scale(.5) translateY(8px)}5%{opacity:1;transform:scale(1.08)}8%,39%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+.gc-say.wk-say{top:-8px;right:calc(50% - 178px)}
+.gc-say.wk-say{right:auto;left:calc(50% + 22px)}
+/* ✓ 문구 높이를 카드마다 같게 — 근태 카드의 자리(판 위에서 194px)에 맞춘다 */
+.gc-id.wk-id{position:absolute;left:0;right:0;bottom:-4px;width:max-content;margin:0 auto}
+.gc--ok .gc-ring{margin-top:-20px}
