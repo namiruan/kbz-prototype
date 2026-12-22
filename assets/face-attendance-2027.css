@@ -637,3 +637,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .bc-t .is-old b,.bc-t .is-new b{font-size:16.5px;letter-spacing:-.03em}
 .bc-t .is-old b{font-weight:600}
 .bc-t .is-new b{font-weight:800}
+/* 그림 위 이름표는 걷는다 — 지금 쪽은 아래 글자에서 또렷하게 켠다(바탕 띠 + 진한 색) */
+.bc-tag{display:none}
+.bc-t b{padding:3px 8px;margin-left:-8px;border-radius:8px}
+.bc-t .is-new b{margin-left:-8px}
+.bc-t .is-old b{animation-name:bc-ob !important;opacity:1}
+.bc-t .is-new b{animation-name:bc-nb !important;opacity:1}
+@keyframes bc-ob{0%,40%{color:#2F3645;background:#E4E8EE}46%,94%{color:#A4ACB9;background:rgba(228,232,238,0)}100%{color:#2F3645;background:#E4E8EE}}
+@keyframes bc-nb{0%,44%{color:#9DB4D6;background:rgba(214,230,248,0)}50%,92%{color:var(--cobalt);background:#D6E6F8}98%,100%{color:#9DB4D6;background:rgba(214,230,248,0)}}
+.bcs:not(.is-anim) .bc-t .is-old b{animation:none !important;color:#A4ACB9;background:none}
+.bcs:not(.is-anim) .bc-t .is-new b{animation:none !important;color:var(--cobalt);background:#D6E6F8}
+@media (prefers-reduced-motion:reduce){
+  .bc-t .is-old b{animation:none !important;color:#A4ACB9;background:none}
+  .bc-t .is-new b{animation:none !important;color:var(--cobalt);background:#D6E6F8}
+}
