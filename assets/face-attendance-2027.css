@@ -2205,3 +2205,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gs-k{grid-column:1/-1}
 .sec-head .lead{max-width:none}
 @media (max-width:860px){ .gs{grid-template-columns:1fr} }
+/* 출입관제 — 본문 폭을 방식 섹션(#ways)과 같은 860px로, 넓은 화면에선 디오라마가 제목 오른쪽 빈자리로 올라온다 */
+#gate .gx,#gate .gs{max-width:860px;margin-left:auto;margin-right:auto}
+@media (min-width:1100px){
+  #gate .gx{align-items:start}
+  #gate .gd{margin-top:-290px}
+  #gate .gx-pts{padding-top:8px}
+}
+/* 860 칸 안에서 디오라마를 조금 넓게, 현장 카드는 세로로 쌓아 판 밖으로 넘치지 않게 */
+#gate .gx{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}
+#gate .gd-c{padding:10px 12px;grid-template-columns:1fr;gap:4px}
+#gate .gd-co{font-size:14px}
+#gate .gd-n{font-size:18px}
+#gate .gd-st{grid-column:1;grid-row:3;justify-self:start;height:24px;padding:0 9px;font-size:12px}
+@media (max-width:860px){ #gate .gx{grid-template-columns:1fr} }
