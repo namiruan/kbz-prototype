@@ -1342,3 +1342,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 방식 섹션 — 헤더 · 스위치 그룹 · GPS 띠 · 조합 칩을 한 960px 칸으로 페이지 가운데에 */
 #ways .sec-head,#ways .mode,#ways .mode + .tip,#ways .ways-combo{max-width:960px;margin-left:auto;margin-right:auto}
 .tip-k{letter-spacing:.04em;font-weight:800}
+/* 헤더는 다른 섹션(수기 vs 김반장)과 같은 왼쪽 선 — 960px 칸 가운데 정렬은 본문에만 */
+#ways .sec-head{max-width:none;margin-left:0;margin-right:0}
