@@ -1420,3 +1420,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .combo-track{animation:none}.combo-mq{overflow-x:auto;-webkit-mask:none;mask:none}
   .combo-track .cc[aria-hidden="true"]{display:none}
 }
+/* 카드 전체가 그림 — 그림은 판 전체에 깔고(피사체는 오른쪽), 글은 왼쪽 위에 */
+.cc{position:relative;display:block;width:min(460px,86vw);min-height:200px;padding:22px 24px;overflow:hidden;isolation:isolate}
+.cc-t{position:relative;z-index:1;width:62%}
+.cc-pic.ph{position:absolute;inset:0;z-index:-1;height:auto;min-height:0;border:0;border-radius:0;
+  justify-content:flex-end;align-items:flex-end;padding:14px 16px;text-align:right}
+.cc-pic.ph::before{display:none}
+@media (max-width:620px){.cc{min-height:190px;padding:18px 20px}.cc-t{width:66%}}
