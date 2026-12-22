@@ -1049,3 +1049,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .way .way-t .h3{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--cobalt)}
 .way .way-l{margin-top:6px;font-size:clamp(21px,1.9vw,24px);line-height:1.35;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
 .way .way-l b{color:var(--cobalt);font-weight:900}
+/* 한 줄 강조는 색이 아니라 굵기로 — 나머지는 가늘게, 핵심어만 가장 굵게 */
+.way .way-l{font-weight:400;color:var(--navy)}
+.way .way-l b{font-weight:900;color:var(--navy)}
+.way .way-l{font-size:clamp(20px,1.65vw,21px);letter-spacing:-.05em}
