@@ -1281,3 +1281,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes mode-bar-v{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .mode-list{gap:clamp(18px,2vw,26px)}
 .mode-list .tip{margin-top:6px}
+/* 두 기기를 같은 키로 — 폭이 아니라 높이로 맞춤(앱 이미지는 위아래 투명 여백이 약 7% 있어 그만큼 크게) */
+.mode-pic .mode-img.is-app,.mode-pic .mode-img.is-dev{width:auto!important;top:50%!important;transform:translate(-50%,calc(-50% + 24px)) scale(.96)}
+.mode-pic .mode-img.is-on{transform:translate(-50%,-50%) scale(1)}
+.mode-pic .mode-img.is-app{height:94%}
+.mode-pic .mode-img.is-dev{height:87%}
+/* 단말기 — 새 사진(옆면이 보이는 각도), 천천히 둥둥 뜸. 바닥 그림자가 함께 숨 쉰다 */
+.mode-pic .mode-img.is-dev{height:88%;filter:drop-shadow(0 26px 30px rgba(7,53,122,.22))}
+@media (prefers-reduced-motion:no-preference){
+  .mode-pic .mode-img.is-dev{animation:dev-float 4.2s ease-in-out infinite}
+  @keyframes dev-float{0%,100%{translate:0 0;filter:drop-shadow(0 26px 30px rgba(7,53,122,.22))}50%{translate:0 -12px;filter:drop-shadow(0 38px 34px rgba(7,53,122,.14))}}
+}
+.mode-pic .mode-img.is-dev{height:84%}
