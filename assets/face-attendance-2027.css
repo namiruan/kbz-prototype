@@ -1025,3 +1025,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   :is(.gc-a1,.gc-a2,.gc-a3){animation:none !important}
   .gc-a1{stroke-dasharray:50 100}.gc-a2{stroke-dasharray:0 50 10 100}.gc-a3{stroke-dasharray:0 60 40 100}
 }
+/* 모바일 — 그림 판이 이미 카드처럼 나뉘므로 칸 사이 가로선은 걷고 여백으로만 가른다 */
+@media (max-width:980px){
+  .bc + .bc{border-top:0}
+  .bc{padding:0 0 40px}
+  .bc:last-child{padding-bottom:0}
+}
+/* 멈춘 상태(움직임 줄이기 · 스크립트 없음)에서도 공수 · 인원 ✓ 문구는 가운데 — 근태용 translateX(-50%) 를 받지 않게 */
+.bcs:not(.is-anim) :is(.gc-id,.hc-id).wk-id{transform:none}
+@media (prefers-reduced-motion:reduce){:is(.gc-id,.hc-id).wk-id{transform:none !important;opacity:1}}
