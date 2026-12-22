@@ -717,3 +717,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .wk-cn.is-ok{animation:none !important;opacity:1}
   .wk-id{animation:none !important;opacity:1;transform:translateX(-50%)}
 }
+/* 근태 카드 손질 — 판 위에 또 판을 두지 않는다 · 가면은 얼굴을 덮는 흰 가면 · ✕ 없이 ? 만 */
+.bc-x.is-none{display:none}
+.wk-mask{fill:url(#wkMask);stroke:#C3CBD7;stroke-width:.8;filter:drop-shadow(0 2px 2.5px rgba(27,35,51,.22))}
+.wk-mask-hi{stroke:rgba(255,255,255,.95);stroke-width:1.6}
+.wk-hole{fill:#3C4352}
+.wk-pupil{display:none}
+.wk-mask-m{fill:none;stroke:#A9B2C0;stroke-width:1.6;stroke-linecap:round}
+.wk-strap{stroke:#8A93A3;stroke-width:1.4}
+.wk--mask .wk-plate{fill:url(#wkPlate)}
+.wk-cn path{stroke:#2064B9;filter:none}
+.wk-cn.is-ok path{stroke:#2BB673;filter:drop-shadow(0 0 4px rgba(43,182,115,.45))}
+.wk-beam{background:linear-gradient(90deg,transparent,rgba(43,182,115,.6) 18%,#2BB673 50%,rgba(43,182,115,.6) 82%,transparent);box-shadow:0 0 10px rgba(43,182,115,.6)}
+.wk-beam::after{background:linear-gradient(to top,rgba(43,182,115,.14),transparent)}
+.wk-id{padding:0;background:none;box-shadow:none;bottom:-6px;font-size:14.5px}
