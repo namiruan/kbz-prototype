@@ -476,3 +476,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .chips b{white-space:nowrap}
 .vs-old .ig-time,.vs-old .ig-live{width:clamp(130px,12vw,150px)}
 @media (max-width:520px){ .vs-old .ig-time,.vs-old .ig-live{width:100%} }
+/* 문구는 판 없이 글만 — 인포그래픽 카드와 겹쳐 복잡해지지 않게 */
+.chips{gap:4px}
+.chips li,.chips.is-old li{padding:0;background:none;border-radius:0;font-size:16px}
+.chips li{color:rgba(255,255,255,.8)}
+.chips.is-old li{color:#8A93A3}
