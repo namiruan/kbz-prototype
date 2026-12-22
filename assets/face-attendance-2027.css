@@ -1353,3 +1353,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   #ways .mode-pic::after{left:auto;right:0;margin-left:0;transform-origin:center}
 }
 @media (min-width:981px){#ways .mode-pic::after{width:200px;right:-6px}}
+/* 기기를 오른쪽 끝에서 안으로 — 그림 칸 오른쪽에서 64px 들여 */
+@media (min-width:981px){
+  #ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{left:calc(100% - 64px)}
+  #ways .mode-pic::after{right:58px}
+}
+/* 두 기기를 비스듬히 눕힘 — transform · translate(둥둥) 과 따로 도는 rotate 속성 */
+.mode-pic .mode-img{rotate:12deg}
+@media (min-width:981px){#ways .mode-pic::after{right:96px}}
