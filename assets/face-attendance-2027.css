@@ -2226,3 +2226,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 출입관제 → 실적: 흰색에서 실적 바탕(ice-50)으로 그라데이션으로 이어 경계를 없앤다 */
 #gate{background:linear-gradient(180deg,#fff 0%,#fff 45%,var(--ice-50) 100%)}
 #gate .gs{background:#fff}
+@media (min-width:1100px){ #gate .gd{margin-top:-150px} }
