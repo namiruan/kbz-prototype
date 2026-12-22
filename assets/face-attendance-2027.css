@@ -949,3 +949,58 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .hc-id.wk-id{bottom:-8px}
 .hc-say.wk-say{left:calc(50% + 48px);top:-20px}
 .hc-say.wk-say{left:calc(50% + 26px);top:-22px}
+
+/* ── 03 현장 인원 (다시) — 수기: 현장마다 전화로 물어본다 / 김반장: 지도 핀마다 인원이 뜨고 합계가 저절로 ── */
+.hp{position:relative;display:grid;place-items:center;width:100%;height:190px;top:-4px}
+.hp-phone{width:86px;height:150px;padding:8px;border-radius:20px;background:linear-gradient(160deg,#F4F6F9 0%,#DCE2EA 100%);
+  box-shadow:0 12px 22px rgba(27,35,51,.16),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(27,35,51,.08)}
+.hp-scr{height:100%;border-radius:13px;background:linear-gradient(180deg,#C7D0DC,#D6DDE6);box-shadow:inset 0 2px 3px rgba(27,35,51,.15);
+  display:grid;justify-items:center;align-content:center;gap:6px}
+.hp-ic{width:36px;height:36px;border-radius:50%;background:#7C8596;display:grid;place-items:center}
+.hp-ic svg{width:18px;height:18px;fill:#fff}
+.hp-scr em{font-style:normal;font-size:12px;font-weight:800;color:#3C4352}
+.hp-dots{display:flex;gap:3px}.hp-dots b{width:4px;height:4px;border-radius:50%;background:#7C8596}
+.hp-say.wk-say.is-1{left:auto;right:calc(50% + 36px);top:12px}
+.hp-say.wk-say.is-1::after{left:12px;right:auto;bottom:-4px;top:auto}
+.hp-say.wk-say.is-2{left:calc(50% + 36px);right:auto;top:auto;bottom:34px;margin:0}
+.hp-say.wk-say.is-2::after{left:auto;right:12px;bottom:-4px;top:auto}
+/* 김반장 */
+.hp--ok{align-content:start;padding-top:22px;gap:0}
+.hp-sites{display:flex;gap:18px}
+.hp-s{position:relative;display:grid;justify-items:center;width:62px}
+.hp-pin{width:30px;height:auto;filter:drop-shadow(0 5px 6px rgba(7,53,122,.25))}
+.hp-pin path{fill:#2064B9}.hp-pin circle{fill:#fff}
+.hp-s em{margin-top:4px;font-style:normal;font-size:11.5px;color:var(--gray);white-space:nowrap}
+.hp-c{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:10px;background:#fff;color:var(--navy);
+  font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 4px 10px rgba(7,53,122,.14);font-variant-numeric:tabular-nums}
+.hp-c i{font-style:normal;font-size:11px;font-weight:700;color:var(--gray);margin-left:1px}
+.hp-sum{margin-top:14px}
+.hp-sum + .hc-id.wk-id{bottom:-4px}
+/* 박자 */
+.hp-phone,.hp-dots b,.hp-say,.hp-s,.hp-c{animation-duration:6s;animation-iteration-count:infinite;animation-fill-mode:both;animation-play-state:paused}
+.bcs.is-play :is(.hp-phone,.hp-dots b,.hp-say,.hp-s,.hp-c){animation-play-state:running}
+.hp-phone{animation-name:hp-ring}
+@keyframes hp-ring{0%,3%,9%,17%,23%,31%,100%{transform:none}4%,18%{transform:rotate(-6deg)}5%,19%{transform:rotate(6deg)}6%,20%{transform:rotate(-5deg)}7%,21%{transform:rotate(4deg)}8%,22%{transform:rotate(-2deg)}}
+.hp-dots b{animation-name:hp-dot;animation-duration:1s}
+.hp-dots b:nth-child(2){animation-delay:.2s}.hp-dots b:nth-child(3){animation-delay:.4s}
+@keyframes hp-dot{0%,100%{opacity:.3}40%{opacity:1}}
+.hp-say.is-1{animation-name:gc-say}
+.hp-say.is-2{animation-name:hp-say2}
+@keyframes hp-say2{0%,16%{opacity:0;transform:scale(.5) translateY(8px)}21%{opacity:1;transform:scale(1.08)}24%,39%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+.hp-s{animation-name:hp-s1}.hp-s.is-2{animation-name:hp-s2}.hp-s.is-3{animation-name:hp-s3}
+@keyframes hp-s1{0%,46%{opacity:0;transform:translateY(-14px)}50%{opacity:1;transform:translateY(2px)}52%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hp-s2{0%,48%{opacity:0;transform:translateY(-14px)}52%{opacity:1;transform:translateY(2px)}54%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes hp-s3{0%,50%{opacity:0;transform:translateY(-14px)}54%{opacity:1;transform:translateY(2px)}56%,96%{opacity:1;transform:none}100%{opacity:0}}
+.hp-c{animation-name:hp-c1}.hp-s.is-2 .hp-c{animation-name:hp-c2}.hp-s.is-3 .hp-c{animation-name:hp-c3}
+@keyframes hp-c1{0%,54%{opacity:0;transform:translate(-50%,6px) scale(.6)}57%{opacity:1;transform:translate(-50%,-2px) scale(1.1)}59%,95%{opacity:1;transform:translate(-50%,0)}99%,100%{opacity:0}}
+@keyframes hp-c2{0%,57%{opacity:0;transform:translate(-50%,6px) scale(.6)}60%{opacity:1;transform:translate(-50%,-2px) scale(1.1)}62%,95%{opacity:1;transform:translate(-50%,0)}99%,100%{opacity:0}}
+@keyframes hp-c3{0%,60%{opacity:0;transform:translate(-50%,6px) scale(.6)}63%{opacity:1;transform:translate(-50%,-2px) scale(1.1)}65%,95%{opacity:1;transform:translate(-50%,0)}99%,100%{opacity:0}}
+.hp-sum .hc-cnt{animation-name:hp-cnt}
+@keyframes hp-cnt{0%,55%{--hc-n:0}68%,100%{--hc-n:125}}
+.bcs:not(.is-anim) :is(.hp-phone,.hp-dots b,.hp-say,.hp-s,.hp-c){animation:none}
+@media (prefers-reduced-motion:reduce){:is(.hp-phone,.hp-dots b,.hp-say,.hp-s,.hp-c){animation:none !important}}
+.hp-say.wk-say.is-1{right:calc(50% + 26px);top:4px}
+/* 현장 인원 시각 보정 — 다른 두 카드와 같은 중심 · ✓ 문구 같은 높이 */
+.hp--ok{padding-top:31px}
+.hp-phone{position:relative;top:-18px}
+.hp-sum + .hc-id.wk-id{bottom:-8px}
