@@ -1481,3 +1481,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #ways .ways-combo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(-1 * clamp(40px,4.5vw,56px));bottom:calc(-1 * clamp(56px,7vw,90px));background:#E4EFFA}
 #ways{overflow-x:clip}
 .cc-h{margin-top:0}
+.cc-h{white-space:nowrap}
