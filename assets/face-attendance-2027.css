@@ -1123,3 +1123,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @media (max-width:620px){
   .way-opt{grid-template-columns:1fr}
 }
+/* ＋ 배지 · 토글을 걷음 — 조합은 아래 칩과 'GPS 옵션' 표시로 말한다 */
+.ways.is-combo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+.way-opt{grid-template-columns:minmax(200px,.62fr) minmax(0,1fr)}
+@media (max-width:980px){.ways.is-combo{grid-template-columns:1fr;grid-template-rows:none}.way-opt{grid-template-columns:200px minmax(0,1fr)}}
+@media (max-width:620px){.way-opt{grid-template-columns:1fr}}
