@@ -1676,3 +1676,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .rec-p:first-of-type{padding-left:0;border-left:0}
 .rec-nm + .rec-p{padding-left:14px;border-left:1px solid rgba(19,20,22,.15)}
 @media (max-width:420px){ .rec-nm + .rec-p{padding-left:10px} }
+/* 근로자 줄이 차례로 눌리고(4.8초마다 다음 사람), 그때마다 네 결과가 다시 이어진다 — 한 바퀴 14.4초 */
+.rec-log{margin-top:8px;animation:rec-pick 14.4s ease infinite;animation-fill-mode:backwards}
+.rec-log:nth-of-type(3){animation-delay:4.8s}
+.rec-log:nth-of-type(4){animation-delay:9.6s}
+@keyframes rec-pick{0%,3.6%{transform:none;background:#fff;box-shadow:0 1px 4px rgba(19,20,22,.12)}
+  4.4%{transform:scale(.97)}
+  5.4%,30%{transform:none;background:#F2F7FF;box-shadow:0 0 0 2px #115ac6}
+  32%,100%{transform:none;background:#fff;box-shadow:0 1px 4px rgba(19,20,22,.12)}}
+@media (prefers-reduced-motion:reduce){ .rec-log{animation:none} .rec-log:nth-of-type(2){background:#F2F7FF;box-shadow:0 0 0 2px #115ac6} }
+/* 연결선 — 줄마다 제 몫의 세로선을 그어 끊김 없이 잇는다(첫 줄은 가운데부터, 끝 줄은 가운데까지). 가지는 줄 가장자리에 닿게 */
+.pipe-out::before{display:none}
+.po::after{content:"";position:absolute;left:calc(var(--bus) * -.5 - 1px);top:0;bottom:0;width:2px;background:rgba(146,193,225,.55)}
+.po:first-child::after{top:50%}
+.po:last-child::after{bottom:50%}
+.po::before,.pipe-in::after{background:rgba(146,193,225,.55)}
+.po::before{left:calc(var(--bus) * -.5 - 1px);width:calc(var(--bus) * .5 + 1px)}
+.pipe-in::after{right:calc(var(--bus) * -.5 - 1px);width:calc(var(--bus) * .5 + 1px)}
+@media (max-width:860px){
+  .po::after{left:calc(var(--bus) * -1 + 12px)}
+  .po:first-child::after{top:calc(var(--bus) * -1)}
+  .po::before{left:calc(var(--bus) * -1 + 12px);width:calc(var(--bus) - 12px)}
+  .pipe-in::after{display:none}
+}
+.po::after{top:-3px;bottom:-3px}
+.po:first-child::after{top:50%}
+.po:last-child::after{bottom:50%}
+@media (max-width:860px){ .po:first-child::after{top:calc(var(--bus) * -1)} }
+.po::after,.po::before,.pipe-in::after{background:#5382B3}
