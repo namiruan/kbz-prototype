@@ -2227,3 +2227,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #gate{background:linear-gradient(180deg,#fff 0%,#fff 45%,var(--ice-50) 100%)}
 #gate .gs{background:#fff}
 @media (min-width:1100px){ #gate .gd{margin-top:-150px} }
+/* 마감 — 배지 대신 현장 카드마다 자물쇠가 잠기고, 데이터가 회색으로 가라앉는다 */
+.gd-lock{display:none}
+.gd-lk{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cobalt);color:#fff;
+  opacity:0;transform:scale(.6);animation:gd-lk 9s ease infinite;z-index:1}
+.gd-lk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.gd-lk-s{animation:gd-lk-s 9s ease infinite}
+.gd-c:nth-child(2) .gd-lk,.gd-c:nth-child(2) .gd-lk-s{animation-delay:.12s}
+.gd-c:nth-child(3) .gd-lk,.gd-c:nth-child(3) .gd-lk-s{animation-delay:.24s}
+@keyframes gd-lk{0%,72%{opacity:0;transform:scale(.6)}75%{opacity:1;transform:scale(1.15)}78%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:scale(.6)}}
+@keyframes gd-lk-s{0%,77%{transform:translateY(-3px)}80%,100%{transform:none}}
+/* 카드 안 데이터가 잠기며 회색으로 */
+.gd-c .gd-co,.gd-c .gd-n,.gd-c .gd-st{animation:gd-gray 9s ease infinite}
+@keyframes gd-gray{0%,74%{filter:none;opacity:1}79%,95%{filter:grayscale(1);opacity:.55}100%{filter:none;opacity:1}}
+.gd-c.is-miss .is-warn{animation:gx-warn2 9s ease infinite}
+.gd-c.is-miss .is-late{animation:gx-late 9s ease infinite,gd-gray 9s ease infinite}
+.gd-c,.gd-c.is-miss{animation-name:none}
+.gd-c.is-miss{animation:gd-miss 9s ease infinite}
+/* 간격 줄이기 — 제목 아래 · 보안 칸 위 */
+#gate .gx{margin-top:clamp(28px,3vw,40px)}
+#gate .gs{margin-top:clamp(24px,2.6vw,36px)}
+@media (min-width:1100px){ #gate .gd{margin-top:-130px} }
+@media (prefers-reduced-motion:reduce){ .gd-lk{opacity:1;transform:none} .gd-c .gd-co,.gd-c .gd-n,.gd-c .gd-st{animation:none!important} }
