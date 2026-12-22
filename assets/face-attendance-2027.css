@@ -1395,3 +1395,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes mode-ring{from{--mp:0%}to{--mp:100%}}
 /* 하늘 판 위에서도 또렷한 체크 — 지금 쪽은 코발트 원에 흰 체크 */
 .mode-it.is-on .way-pts li::before{background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* ── 이렇게 조합해요 — 현장별 추천 카드가 옆으로 흐르는 마퀴(화면 폭 전체) ── */
+.ways-combo{display:block}
+.combo-h{font-size:15px;margin-bottom:14px}
+.combo-mq{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:4px 0 10px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.combo-track{list-style:none;margin:0;padding:0;display:flex;gap:16px;width:max-content;animation:combo-mq 60s linear infinite}
+.combo-mq:hover .combo-track,.combo-mq:focus-within .combo-track{animation-play-state:paused}
+@keyframes combo-mq{to{transform:translateX(calc(-50% - 8px))}}
+.cc{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:stretch;width:min(440px,84vw);padding:20px 20px 20px 24px;
+  background:#fff;border:1px solid var(--ice-200);border-radius:20px;box-shadow:0 10px 26px -18px rgba(7,53,122,.35)}
+.cc-t{display:flex;flex-direction:column;min-width:0}
+.cc-k{margin:0;font-size:13px;font-weight:700;color:var(--cobalt)}
+.cc-h{margin:4px 0 0;font-size:17px;font-weight:800;line-height:1.35;color:var(--navy);letter-spacing:-.02em}
+.cc-r{margin:12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.cc-c{padding:4px 10px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:800}
+.cc-r i{font-style:normal;color:var(--cobalt);font-weight:900;margin:0 2px}
+.cc-d{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--gray)}
+.cc-pic.ph{--ar:auto;aspect-ratio:auto;height:100%;min-height:132px;padding:8px;font-size:11.5px;line-height:1.4;text-align:center;border-radius:14px}
+.combo-n{margin-top:18px}
+@media (max-width:620px){.cc{grid-template-columns:minmax(0,1fr) 96px;padding:18px}.cc-pic.ph{min-height:110px}.cc-h{font-size:16px}}
+@media (prefers-reduced-motion:reduce){
+  .combo-track{animation:none}.combo-mq{overflow-x:auto;-webkit-mask:none;mask:none}
+  .combo-track .cc[aria-hidden="true"]{display:none}
+}
