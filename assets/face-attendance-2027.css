@@ -1329,3 +1329,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 데스크톱 — 그림 칸 아래 끝을 설명 목록 끝에 맞춤(그림 키 줄임) */
 @media (min-width:981px){#ways .mode-pic{min-height:calc(400px + var(--ways-head, 200px))}}
 @media (min-width:981px){#ways .mode-pic{min-height:calc(300px + var(--ways-head, 200px))}#ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{height:84%}}
+/* 그림자 — 기기 뒤가 아니라 기기 아래 바닥에 타원으로. 기기가 뜨면 작고 옅어지고, 내려오면 커지고 짙어짐 */
+.mode-pic .mode-img.is-app,.mode-pic .mode-img.is-dev,#ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{filter:none}
+.mode-pic::after{content:"";position:absolute;left:50%;bottom:1%;width:min(46%,240px);height:22px;margin-left:calc(min(46%,240px) / -2);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(7,53,122,.30),rgba(7,53,122,.12) 55%,transparent);filter:blur(2px);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .mode-pic .mode-img.is-app,.mode-pic .mode-img.is-dev{animation:dev-float2 4.2s ease-in-out infinite}
+  @keyframes dev-float2{0%,100%{translate:0 0}50%{translate:0 -14px}}
+  .mode-pic::after{animation:dev-shadow 4.2s ease-in-out infinite}
+  @keyframes dev-shadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.78);opacity:.55}}
+}
+/* 방식 섹션 — 헤더 · 스위치 그룹 · GPS 띠 · 조합 칩을 한 960px 칸으로 페이지 가운데에 */
+#ways .sec-head,#ways .mode,#ways .mode + .tip,#ways .ways-combo{max-width:960px;margin-left:auto;margin-right:auto}
+.tip-k{letter-spacing:.04em;font-weight:800}
