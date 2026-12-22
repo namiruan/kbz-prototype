@@ -1,4 +1,4 @@
-# 승인된 오브젝트(시계 · 세 방식 · 블록 · 방패 · 계약서 · 급여봉투)를 그 모델 · 재질 · 공용 조명(rig.py airy) 그대로 움직여 렌더한다.
+# 승인된 오브젝트(시계 · 세 방식 · 블록 · 방패 · 계약서 · 급여봉투 · 순환 섹션 cyc_*)를 그 모델 · 재질 · 공용 조명(rig.py airy) 그대로 움직여 렌더한다.
 # 쓰는 법: OBJ=clock python anim_obj.py -- 출력폴더/ 샘플수   (STILL=프레임 이면 한 장만)
 import bpy, math, os, sys, types
 from mathutils import Vector
@@ -7,7 +7,8 @@ import kit, rig
 OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
 FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
-          'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0)}[OBJ]
+          'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
+          'cyc_bars': (0, 0, .85), 'cyc_env': (0, 0, 1.0), 'cyc_doc': (0, 0, 1.1)}[OBJ]
 def s(t): return round(t * FPS)
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
@@ -48,7 +49,7 @@ sc = bpy.context.scene; objs = bpy.data.objects
 # 배경판은 빛 · 반사에는 그대로 쓰고 카메라에는 안 보이게. 바닥 그림자만 그림자 받이로 남기고 배경은 투명
 for o in STAGE: o.visible_camera = False; o.visible_shadow = False
 if not os.environ.get('NOSHADOW'):
-    bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, .002)); sh = bpy.context.object; sh.is_shadow_catcher = True
+    bpy.ops.mesh.primitive_plane_add(size=float(os.environ.get('CATCH', '6')), location=(0, 0, .002)); sh = bpy.context.object; sh.is_shadow_catcher = True
 sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'
 kids = lambda o: [c for c in objs if c.parent == o]
 
@@ -153,6 +154,39 @@ elif OBJ == 'pay':
     key(coin, s(1.6), location=c0)
     pop(coin, 1.0, base=tuple(coin.scale))
 
+elif OBJ == 'cyc_bars':
+    # 막대가 홈에서 차례로 솟는다 — 살짝 넘쳤다가 자리를 잡는다. 높이는 쉐이프 키 low(1 = 바닥, 음수 = 넘침)
+    for i in range(3):
+        o = objs['bar%d' % i]; kb = o.data.shape_keys.key_blocks['low']; kb.slider_min = -.2; t = .2 + i * .2
+        for tt, v in ((0, 1), (t, 1), (t + .42, -.06), (t + .58, .015), (t + .72, 0)):
+            kb.value = v; kb.keyframe_insert('value', frame=s(tt))
+        ease_all(o.data.shape_keys)
+elif OBJ == 'cyc_env':
+    # 내역서가 위에서 내려앉고 → 뒷면에서 이어진 뚜껑이 위 가장자리에서 접혀 앞으로 덮이고 → 봉투가 살짝 눌렸다 펴지고 → 보내기 배지
+    doc = objs['doc']; sheet = objs['sheet']; root = objs['cyc_env']; fold = sheet.modifiers['fold']
+    d0 = doc.location.copy()
+    key(doc, 0, location=(d0.x, d0.y, d0.z + 1.7)); key(doc, s(.12), location=(d0.x, d0.y, d0.z + 1.7))
+    key(doc, s(.72), location=(d0.x, d0.y, d0.z - .03)); key(doc, s(.84), location=d0)
+    ease_all(doc)
+    for tt, a in ((0, 0), (.78, 0), (1.24, -math.pi)):
+        fold.angle = a; fold.keyframe_insert('angle', frame=s(tt))
+    ease_all(sheet)
+    sc0 = tuple(root.scale)
+    key(root, s(1.2), scale=sc0); key(root, s(1.3), scale=(1.02, 1.02, .97)); key(root, s(1.44), scale=sc0)
+    pop(objs['seal'], 1.36, dur=.34)
+elif OBJ == 'cyc_doc':
+    # 제목 줄부터 왼쪽에서 써 나가듯 늘어나고(점은 톡), 다 쓰면 체크 배지가 돌며 붙는다
+    for name, t in (('row0', .15), ('dot1', .42), ('row1', .46), ('dot2', .62), ('row2', .66), ('dot3', .82), ('row3', .86)):
+        o = objs[name]
+        if name.startswith('dot'): pop(o, t, dur=.22); continue
+        for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .34, 1.03, 1), (t + .44, 1, 1)):
+            o.scale = (sx, 1, sz); o.keyframe_insert('scale', frame=s(tt))
+        ease_all(o)
+    b = objs['badge']; r0 = b.rotation_euler.copy()
+    pop(b, 1.2, dur=.4)
+    key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
+    ease_all(b, 'EASE_OUT')
+
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
 if not os.environ.get('CAMFIX'):
@@ -163,7 +197,7 @@ if not os.environ.get('CAMFIX'):
     SW = float(os.environ.get('SW', '44'))
     def campos(k):        # k 0→1
         az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
-        rr = R * (1.38 - .38 * k); e = el + math.radians(9) * (1 - k)
+        rr = R * (1.38 - .38 * k) * float(os.environ.get('ZOOM', '1')); e = el + math.radians(9) * (1 - k)
         return t + Vector((math.cos(az) * math.cos(e), math.sin(az) * math.cos(e), math.sin(e))) * rr
     for i in range(0, N + 1, 3):
         k = i / N; k = 1 - (1 - k) ** 2.2
