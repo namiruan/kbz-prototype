@@ -1456,3 +1456,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc-d{display:none}
 .cc-pic.ph{justify-content:center;align-items:flex-start;padding:22px 14px;text-align:center}
 @media (max-width:620px){.cc{width:184px;padding:14px;min-height:0}.cc-h{font-size:13.5px}}
+/* 조합 머리말 — 작은 소제목으로 TIP 과 떨어뜨림 */
+.ways-combo{margin-top:clamp(44px,5vw,64px)}
+.combo-h{margin:0 0 16px;font-size:clamp(18px,1.6vw,20px);font-weight:400;color:var(--navy);letter-spacing:-.02em}
+.combo-h b{font-weight:800}
