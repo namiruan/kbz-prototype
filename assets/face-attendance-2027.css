@@ -1446,3 +1446,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc-d{font-size:12.5px;color:#7E8BA0}
 .cc-pic.ph{opacity:.4}
 .combo-h{font-size:14px;font-weight:700;color:#5C6A80}
+/* 조합 마퀴 — TIP 띠(가로 판)와 다른 꼴: 세로 타일. 그림은 타일 전체(피사체 위쪽), 글은 아래 */
+.combo-track{gap:14px}
+.cc{width:216px;min-height:0;aspect-ratio:3/4;padding:16px;border-radius:22px;background:rgba(255,255,255,.4);display:flex;flex-direction:column;justify-content:flex-end}
+.cc-t{width:auto}
+.cc-k{font-size:11.5px}
+.cc-h{font-size:14px;line-height:1.4}
+.cc-r{margin-top:8px}
+.cc-d{display:none}
+.cc-pic.ph{justify-content:center;align-items:flex-start;padding:22px 14px;text-align:center}
+@media (max-width:620px){.cc{width:184px;padding:14px;min-height:0}.cc-h{font-size:13.5px}}
