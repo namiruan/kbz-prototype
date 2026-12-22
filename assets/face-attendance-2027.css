@@ -452,15 +452,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes bc-pa{0%,42%{opacity:0;transform:translateY(14px) scale(.94)}52%{opacity:1;transform:translateY(-3px) scale(1.02)}57%{transform:none}
   92%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.97)}}
 /* 라벨은 늘 둘 다 보인다. 지금 쪽만 진하고 다른 쪽은 옅다 */
-@keyframes bc-to{0%,40%{opacity:1}46%,94%{opacity:.35}100%{opacity:1}}
-@keyframes bc-tn{0%,44%{opacity:.35}52%,92%{opacity:1}98%,100%{opacity:.35}}
+@keyframes bc-to{0%,40%{opacity:1}46%,94%{opacity:.55}100%{opacity:1}}
+@keyframes bc-tn{0%,44%{opacity:.45}52%,92%{opacity:1}98%,100%{opacity:.45}}
 /* 움직임 줄이기 · 스크립트 없음: 김반장 화면으로 선다 */
 .bcs:not(.is-anim) .bc-pb,.bcs:not(.is-anim) .bc-x{animation:none;opacity:0}
-.bcs:not(.is-anim) .bc-t .is-old{animation:none;opacity:.35}
+.bcs:not(.is-anim) .bc-t .is-old{animation:none;opacity:.55}
 .bcs:not(.is-anim) .bc-pa,.bcs:not(.is-anim) .bc-t .is-new{animation:none;opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .bc-pb,.bc-x{animation:none !important;opacity:0}
-  .bc-t .is-old{animation:none !important;opacity:.35}
+  .bc-t .is-old{animation:none !important;opacity:.55}
   .bc-pa,.bc-t .is-new{animation:none !important;opacity:1;transform:none}
 }
 /* 전: 클립보드에 끼운 종이 출역 명부 — 손글씨 · 고친 자국 · 빈칸 */
@@ -552,3 +552,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .dsh-stat{grid-template-columns:repeat(2,1fr);row-gap:10px}
   .dsh-stat div:nth-child(3){border-left:0}
 }
+
+/* 카드 정리 — 칸을 나누지 않는다: 그림이 위, 그 아래 항목명과 '전 → 후' 한 줄 */
+.bc{display:flex;flex-direction:column;padding:10px 10px 24px;background:#fff}
+.bc-pic{order:1;margin:0;height:240px;border-radius:14px;background:linear-gradient(180deg,var(--ice-50),#E6F0FA)}
+.bc-k{order:2;padding:20px 14px 0;font-size:14px;font-weight:800;color:var(--gray)}
+.bc-k span{display:none}
+.bc-t{order:3;margin:6px 14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.bc-t i{display:none}
+.bc-t .is-old b{font-size:16px;font-weight:700}
+.bc-t .is-new{gap:10px}
+.bc-t .is-new::before{content:"";width:16px;height:16px;flex:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h11M11 6l4 4-4 4' fill='none' stroke='%2392C1E1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.bc-t .is-new b{font-size:21px}
+.bc .ui-gs{zoom:.66}
