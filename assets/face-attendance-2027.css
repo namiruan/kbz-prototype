@@ -1313,3 +1313,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 위치 · 반경 정보 카드 — 데스크톱 · 태블릿에선 보이고, 모바일에서만 뺌 */
 .mode + .tip .way-map .map-info,.way .mode + .tip .way-map .map-info{display:block}
 @media (max-width:620px){.mode + .tip .way-map .map-info,.way .mode + .tip .way-map .map-info{display:none}}
+/* 3D 휴대폰(단말기와 같은 각도) — 단말기와 같은 키 · 같은 그림자 · 같이 둥둥 */
+.mode-pic .mode-img.is-app{height:84%;filter:drop-shadow(0 26px 30px rgba(7,53,122,.22))}
+@media (prefers-reduced-motion:no-preference){.mode-pic .mode-img.is-app{animation:dev-float 4.2s ease-in-out infinite}}
+/* 데스크톱 — 그림 칸이 헤더 오른쪽 빈자리까지 위로 올라와 차지 */
+@media (min-width:981px){
+  #ways .mode{align-items:end}
+  #ways .mode-pic{margin-top:calc(-1 * var(--ways-head, 200px));min-height:calc(520px + var(--ways-head, 200px))}
+}
+@media (min-width:981px){
+  #ways .mode{align-items:start}
+  #ways .mode-pic{min-height:calc(480px + var(--ways-head, 200px))}
+  #ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{height:80%}
+}
