@@ -1704,3 +1704,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .po:last-child::after{bottom:50%}
 @media (max-width:860px){ .po:first-child::after{top:calc(var(--bus) * -1)} }
 .po::after,.po::before,.pipe-in::after{background:#5382B3}
+/* 고른 사람만 또렷하게 — 나머지 줄은 판 없이 흐리게(블러), 고른 줄만 흰 판 · 테두리로 떠오른다 */
+.rec-log{background:transparent;box-shadow:none;filter:blur(2.2px);opacity:.55;animation:rec-focus 14.4s ease infinite;animation-fill-mode:backwards}
+.rec-log:nth-of-type(3){animation-delay:4.8s}
+.rec-log:nth-of-type(4){animation-delay:9.6s}
+@keyframes rec-focus{
+  0%,2.4%{filter:blur(2.2px);opacity:.55;background:transparent;box-shadow:none;transform:none}
+  5%,30%{filter:none;opacity:1;background:#fff;box-shadow:0 0 0 1.5px #A9CBF2,0 10px 24px rgba(17,90,198,.16);transform:scale(1.04)}
+  33.4%,100%{filter:blur(2.2px);opacity:.55;background:transparent;box-shadow:none;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .rec-log{animation:none}
+  .rec-log:nth-of-type(2){filter:none;opacity:1;background:#fff;box-shadow:0 0 0 1.5px #A9CBF2,0 10px 24px rgba(17,90,198,.16)}
+}
