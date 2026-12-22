@@ -1871,3 +1871,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   15.5%{transform:scale(1.04)}
   19%,90%{box-shadow:0 0 0 2px #A9CBF2,0 12px 28px rgba(0,16,48,.35);transform:none}
   96%,100%{box-shadow:0 0 0 0 rgba(169,203,242,0)}}
+/* 데스크톱 — 결과 카드는 글 길이만큼, 두 칸 묶음은 페이지 가운데 */
+@media (min-width:861px){
+  .pipe{grid-template-columns:340px max-content;justify-content:center;max-width:none}
+  .pipe-out{width:max-content;max-width:520px}
+  .po,.po:nth-child(n){padding-right:32px}
+}
+/* 왼쪽 칸을 넓혀 외국인 이름이 잘리지 않게 */
+@media (min-width:861px){ .pipe{grid-template-columns:390px max-content} }
