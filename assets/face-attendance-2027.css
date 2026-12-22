@@ -891,3 +891,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gc-ring .gc-v em{line-height:1;margin-bottom:-2px}
 .gc-ring .gc-v b{line-height:.9}
 .gc-ring .gc-v{padding:4px 2px 0 0}
+.gc-say.wk-say{left:calc(50% - 14px);top:-16px}
