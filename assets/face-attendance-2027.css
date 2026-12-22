@@ -1361,3 +1361,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 두 기기를 비스듬히 눕힘 — transform · translate(둥둥) 과 따로 도는 rotate 속성 */
 .mode-pic .mode-img{rotate:12deg}
 @media (min-width:981px){#ways .mode-pic::after{right:96px}}
+/* 기기를 더 안으로 — 그림 칸 오른쪽에서 150px */
+@media (min-width:981px){
+  #ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{left:calc(100% - 150px)}
+  #ways .mode-pic::after{right:182px}
+}
+@media (min-width:981px){#ways .mode-pic::after{right:156px}}
