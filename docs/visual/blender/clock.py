@@ -1,10 +1,10 @@
 # 김반장 3D 파일럿 — 둥근 시계 (Blender Cycles)
-import bpy, math, sys, os
+import bpy, math, sys
 from mathutils import Vector
 
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '/tmp/clock.png'
 SAMPLES = int(sys.argv[sys.argv.index('--') + 2]) if '--' in sys.argv and len(sys.argv) > sys.argv.index('--') + 2 else 96
-FONT = os.path.join(os.environ.get('KBZ_FONT_DIR', 'Pretendard'), 'Pretendard-ExtraBold.otf')
+FONT = '/tmp/claude-0/s/526467462049/scratchpad/font/package/dist/public/static/Pretendard-ExtraBold.otf'
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -87,6 +87,9 @@ def rbox(size, loc, m, bevel=.04, rot=(0, 0, 0), parent=None):
     bpy.ops.object.transform_apply(scale=True)
     smooth(o, bevel, 8); return put(o, m, parent)
 
+def cone(r1, r2, d, loc, m, rot=(0, 0, 0), bevel=.02, parent=None):
+    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r1, radius2=r2, depth=d, location=loc, rotation=rot)
+    o = bpy.context.object; smooth(o, bevel, 6); return put(o, m, parent)
 def sphere(r, loc, m, scale=(1, 1, 1), parent=None):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, radius=r, location=loc)
     o = bpy.context.object; o.scale = scale
@@ -137,11 +140,11 @@ hand(.46, .1, M['deep'], math.radians(210), -.31)      # 시침 7시
 hand(.66, .075, M['deep'], 0, -.36)                    # 분침 12
 cyl(.085, .1, (0, -.4, 0), M['alu'], bevel=.03, parent=root)
 
-# 종 둘 + 손잡이 + 다리
+# 종 둘 + 손잡이
 for s in (-1, 1):
     b = sphere(.3, (.62 * s, .1, .9), M['lacquer'], scale=(1, 1, .72), parent=root); b.rotation_euler = (0, math.radians(32 * s), 0)
     sphere(.07, (.82 * s, .1, 1.08), M['alu'], parent=root)
-    f = cyl(.11, .14, (.55 * s, .06, -.98), M['rubber'], rot=(0, 0, 0), bevel=.05, parent=root); f.rotation_euler = (0, math.radians(-25 * s), 0)
+    # 다리는 두지 않는다 — 몸통만으로 선다
 bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.05, location=(0, .1, 1.08), rotation=(math.pi / 2, 0, 0), major_segments=64, minor_segments=16)
 h = bpy.context.object; [setattr(p, 'use_smooth', True) for p in h.data.polygons]; put(h, M['alu'], root)
 
