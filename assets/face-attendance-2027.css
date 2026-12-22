@@ -1460,3 +1460,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .ways-combo{margin-top:clamp(44px,5vw,64px)}
 .combo-h{margin:0 0 16px;font-size:clamp(18px,1.6vw,20px);font-weight:400;color:var(--navy);letter-spacing:-.02em}
 .combo-h b{font-weight:800}
+/* 데스크톱 — 제목을 마퀴 줄 왼쪽에 고정, 타일은 그 오른쪽에서 화면 끝까지 흐름 */
+.combo-s{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--gray)}
+.combo-hd{margin-bottom:16px}
+.combo-hd .combo-h{margin:0}
+@media (min-width:981px){
+  .ways-combo{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:center;gap:0}
+  .combo-hd{margin:0;padding-right:20px}
+  .combo-mq{width:auto;margin-left:0;margin-right:min(0px,calc((860px - 100vw)/2));
+    -webkit-mask:linear-gradient(90deg,transparent,#000 48px,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 48px,#000 92%,transparent)}
+  .combo-h{font-size:22px;line-height:1.35}
+}
+@media (max-width:980px){.combo-h br,.combo-s br{display:none}}
