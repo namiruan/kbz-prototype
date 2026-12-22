@@ -2219,3 +2219,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #gate .gd-n{font-size:18px}
 #gate .gd-st{grid-column:1;grid-row:3;justify-self:start;height:24px;padding:0 9px;font-size:12px}
 @media (max-width:860px){ #gate .gx{grid-template-columns:1fr} }
+/* 보안 칸 — 다시 3단(제목 · 항목 · 항목) */
+.gs{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr)}
+.gs-k{grid-column:auto;align-self:start}
+@media (max-width:860px){ .gs{grid-template-columns:1fr} }
