@@ -1942,3 +1942,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   60%{box-shadow:0 0 0 0 rgba(169,203,242,0)}
   61.7%,80%{filter:blur(1.2px);opacity:.62;transform:scale(.95);box-shadow:none}
   81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}}
+/* 아이브로우를 제목(26→42px)과 같은 비율로 — 폰에선 작게, 넓은 화면에선 조금 크게 */
+.eyebrow{font-size:clamp(14px,1.35vw,18px);margin-bottom:clamp(8px,1vw,14px);letter-spacing:-.01em}
