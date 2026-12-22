@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=204">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=205">
 </head>
 <body>
 
@@ -327,7 +327,19 @@
            B 누락 → 카톡 요청 → 보완 완료 → 고리에 '12월 마감' (9초 한 바퀴) -->
       <div class="gd" aria-hidden="true">
         <div class="gd-stage">
-          <img src="images/face-attendance/gate/sites.webp?v=1" alt="" width="760" height="540" loading="lazy">
+          <svg class="gd-links" viewBox="0 0 760 540" preserveAspectRatio="none">
+            <path id="gdl-a" class="gd-ln" d="M135 300 Q150 150 318 118"/>
+            <path id="gdl-b" class="gd-ln" d="M380 318 L380 168"/>
+            <path id="gdl-c" class="gd-ln" d="M630 360 Q620 150 444 112"/>
+            <circle class="gd-end" cx="135" cy="300" r="7"/><circle class="gd-end" cx="380" cy="318" r="7"/><circle class="gd-end" cx="630" cy="360" r="7"/>
+            <circle class="gd-pk" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0s"><mpath href="#gdl-a"/></animateMotion></circle>
+            <circle class="gd-pk" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-1.2s"><mpath href="#gdl-b"/></animateMotion></circle>
+            <circle class="gd-pk" r="6"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-.6s"><mpath href="#gdl-c"/></animateMotion></circle>
+          </svg>
+          <img class="gd-p is-a" src="images/face-attendance/gate/site-a.webp?v=1" alt="" width="243" height="223" loading="lazy">
+          <img class="gd-p is-b" src="images/face-attendance/gate/site-b.webp?v=1" alt="" width="230" height="208" loading="lazy">
+          <img class="gd-p is-c" src="images/face-attendance/gate/site-c.webp?v=1" alt="" width="244" height="179" loading="lazy">
+          <img class="gd-p is-hq" src="images/face-attendance/gate/hq.webp?v=1" alt="" width="155" height="147" loading="lazy">
           <span class="gd-hq"><b>원도급사</b>한곳에서 확인</span>
           <span class="gd-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="gd-shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>12월 마감</span>
           <span class="gd-kk"><i></i>보완 요청</span>

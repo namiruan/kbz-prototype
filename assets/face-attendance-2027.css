@@ -2156,3 +2156,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gd-hq{left:6%;top:9%;transform:none}
 .gd-cards{margin-top:-3%}
 @media (max-width:860px){ .gd-hq{left:2%;top:4%} }
+/* 디오라마를 요소별로 — 현장 셋 · 원도급사 고리를 따로 놓고, 잇는 선은 코드로 그려 흐르게 */
+.gd-stage{aspect-ratio:760/540}
+.gd-p{position:absolute;height:auto;display:block}
+.gd-p.is-a{left:2%;top:56.9%;width:32%;animation:gd-float 6s ease-in-out infinite}
+.gd-p.is-b{left:34.9%;top:60.6%;width:30.3%;animation:gd-float 6s ease-in-out -2s infinite,gd-shake 9s ease infinite}
+.gd-p.is-c{left:66.1%;top:65.7%;width:32.1%;animation:gd-float 6s ease-in-out -4s infinite}
+.gd-p.is-hq{left:39.9%;top:5%;width:20.4%;animation:gd-hq 9s ease infinite}
+@keyframes gd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* B 현장 — 누락이 뜨는 순간 살짝 흔들림 */
+@keyframes gd-shake{0%,13%{rotate:0deg}14.5%{rotate:-2.5deg}16%{rotate:2.5deg}17.5%{rotate:-1.5deg}19%,100%{rotate:0deg}}
+/* 원도급사 고리 — 데이터를 받을 때마다 살짝, 마감 때 크게 한 번 */
+@keyframes gd-hq{0%,70%{transform:none}73%{transform:scale(.9)}76%{transform:scale(1.1)}79%,100%{transform:none}}
+.gd-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gd-ln{fill:none;stroke:#8CC0F0;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 14;animation:gd-dash 1.2s linear infinite}
+@keyframes gd-dash{to{stroke-dashoffset:16}}
+.gd-end{fill:#8CC0F0}
+.gd-pk{fill:var(--royal);filter:drop-shadow(0 0 4px rgba(32,100,185,.5))}
+.gd-hq,.gd-lock,.gd-kk{z-index:2}
+@media (prefers-reduced-motion:reduce){ .gd-ln{animation:none} .gd-pk{display:none} .gd-p{animation:none!important} }
