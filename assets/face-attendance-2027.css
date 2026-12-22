@@ -2249,3 +2249,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #gate .gs{margin-top:clamp(24px,2.6vw,36px)}
 @media (min-width:1100px){ #gate .gd{margin-top:-130px} }
 @media (prefers-reduced-motion:reduce){ .gd-lk{opacity:1;transform:none} .gd-c .gd-co,.gd-c .gd-n,.gd-c .gd-st{animation:none!important} }
+/* 디오라마는 제목 쪽으로 끌어올리지 않고, 왼쪽 설명 목록과 세로 가운데를 맞춘다 */
+@media (min-width:1100px){ #gate .gd{margin-top:0} }
+#gate .gx{align-items:center}
