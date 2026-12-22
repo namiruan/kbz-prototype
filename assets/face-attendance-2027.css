@@ -454,3 +454,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .vs-kb{grid-template-columns:1fr}
   .ig-time,.ig-live{width:100%}
 }
+/* 왼쪽(수기)도 오른쪽과 같은 인포그래픽을 쓰되 회색 · 빈 값으로 — 좌우가 한 세트로 읽힌다 */
+.ig-face{width:64px;height:64px}
+.ig-ok{width:24px;height:24px;font-size:14px;right:-6px;top:-6px;bottom:auto}
+.vs-old .ig-time,.vs-old .ig-live{flex:none}
+.ig-time.is-old .ig-bar{background:#E6EAF0}
+.ig-time.is-old .ig-fill{width:62%;background:repeating-linear-gradient(90deg,#C9CFD9 0 8px,transparent 8px 13px)}
+.ig-time.is-old .ig-tl,.ig-time.is-old .ig-res{color:#9AA3B2}
+.ig-time.is-old .ig-res b{color:#B5BCC8}
+.ig-time.is-old .ig-res small{color:#9AA3B2}
+.ig-live.is-old{background:#F1F3F6}
+.ig-live.is-old .ig-live-h{color:#9AA3B2}
+.ig-live.is-old .ig-dot{background:#C9CFD9;box-shadow:0 0 0 4px rgba(201,207,217,.35)}
+.ig-live.is-old dt{color:#9AA3B2}
+.ig-live.is-old dd{color:#B5BCC8}
+@media (max-width:520px){ .vs-old{flex-direction:column;align-items:stretch} .vs-old .ig{align-self:flex-start} }
