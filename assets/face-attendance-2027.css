@@ -1580,3 +1580,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .po-v{justify-self:start}
 }
 @media (prefers-reduced-motion:reduce){ .pipe-out::after{display:none} .po{animation:none} }
+/* 단순하게 — 결과 카드는 이름 + 결과 하나, 기록 카드는 출근 · 퇴근 두 줄 */
+.po{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.pipe-out{gap:8px}
+.rec-t{grid-template-columns:1fr 1fr;gap:8px}
+.rec-t div{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px}
+.rec-t dd{font-size:22px;font-weight:800;letter-spacing:-.02em}
+@media (max-width:860px){ .po{padding:14px 16px} }
+@media (max-width:420px){ .po{grid-template-columns:minmax(0,1fr) auto} .po-v{justify-self:end} }
