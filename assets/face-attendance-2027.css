@@ -1344,3 +1344,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .tip-k{letter-spacing:.04em;font-weight:800}
 /* 헤더는 다른 섹션(수기 vs 김반장)과 같은 왼쪽 선 — 960px 칸 가운데 정렬은 본문에만 */
 #ways .sec-head{max-width:none;margin-left:0;margin-right:0}
+/* 스위치 그룹 · GPS 띠 · 조합 칩 — 860px 칸 */
+#ways .mode,#ways .mode + .tip,#ways .ways-combo{max-width:860px}
