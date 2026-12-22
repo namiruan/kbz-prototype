@@ -1367,3 +1367,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   #ways .mode-pic::after{right:182px}
 }
 @media (min-width:981px){#ways .mode-pic::after{right:156px}}
+/* 스위치 항목 프레임 — 지금 보는 쪽은 연한 하늘 판(흰 판 · 테두리인 TIP 띠와 다르게), 아랫변이 가로 진행 막대.
+   다른 쪽은 판 없이 글만 — 흐리게 지우지 않고 회색 글로 */
+.mode-list{gap:8px}
+.mode-it,.mode-it.is-on{padding:clamp(18px,2vw,22px) clamp(20px,2.2vw,26px) clamp(20px,2.2vw,24px);border-radius:18px;overflow:hidden;opacity:1;transition:background-color .4s ease}
+.mode-it{background:transparent}
+.mode-it.is-on{background:#E3EEFB}
+.mode-it:not(.is-on):hover{background:rgba(227,238,251,.5)}
+.mode-it:not(.is-on) .way-t .h3,.mode-it:not(.is-on) .way-l,.mode-it:not(.is-on) .way-l b,.mode-it:not(.is-on) .way-pts li{color:#8C98AA}
+.mode-it:not(.is-on) .way-pts li::before{opacity:.5}
+.mode-it::before,.mode-it::after{top:auto;bottom:0;left:0;right:0;width:auto;height:3px;border-radius:0}
+.mode-it::before{opacity:0}
+.mode-it.is-on::before{opacity:1;background:#C9DCF5}
+.mode-it::after{background:var(--cobalt);transform:scaleX(0);transform-origin:left}
+.mode-it.is-on::after{opacity:1;transform:scaleX(1)}
+.mode.is-tick .mode-it.is-on::after{animation:mode-bar-h 4s linear forwards}
+@keyframes mode-bar-h{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.mode-it{transition:none}}
