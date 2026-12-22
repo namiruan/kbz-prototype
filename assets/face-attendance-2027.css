@@ -1346,3 +1346,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #ways .sec-head{max-width:none;margin-left:0;margin-right:0}
 /* 스위치 그룹 · GPS 띠 · 조합 칩 — 860px 칸 */
 #ways .mode,#ways .mode + .tip,#ways .ways-combo{max-width:860px}
+/* 데스크톱 — 기기를 그림 칸 오른쪽 끝에 붙여, 기기 오른쪽 끝 = GPS 띠 오른쪽 끝 */
+@media (min-width:981px){
+  #ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{left:100%;transform:translate(-100%,calc(-50% + 24px)) scale(.96);transform-origin:right center}
+  #ways .mode-pic .mode-img.is-on{transform:translate(-100%,-50%) scale(1)}
+  #ways .mode-pic::after{left:auto;right:0;margin-left:0;transform-origin:center}
+}
+@media (min-width:981px){#ways .mode-pic::after{width:200px;right:-6px}}
