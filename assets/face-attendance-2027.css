@@ -393,28 +393,50 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .flow .step-n{color:var(--sky-200)}
 .flow .step.is-on .step-n{color:var(--cobalt)}
 
-/* ── 수기 명부 vs 김반장 — 항목마다 카드 한 장, 위는 수기(회색 · 작게), 아래는 김반장(파랑 · 크게) ── */
+/* ── 수기 명부 vs 김반장 — 항목마다 카드 한 장. 세 카드가 같은 틀 · 같은 높이로 선다 ──────── */
 .cv-sec{background:linear-gradient(180deg,#fff 0%,var(--ice-50) 100%)}
 .bcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
-.bc{display:flex;flex-direction:column;border-radius:22px;background:#fff;border:1px solid var(--ice-200);overflow:hidden;box-shadow:var(--shadow)}
-.bc-k{margin:0;padding:18px 22px 0;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.04em;color:var(--navy)}
+.bc{display:grid;grid-template-rows:auto auto 1fr;border-radius:20px;background:#fff;border:1px solid var(--ice-200);overflow:hidden;box-shadow:var(--shadow)}
+.bc-k{margin:0;padding:20px 22px 16px;display:flex;align-items:baseline;gap:8px;font-size:19px;font-weight:900;letter-spacing:-.04em;color:var(--navy)}
 .bc-k span{font-size:13px;font-weight:800;color:var(--sky)}
-.bc-b{padding:14px 22px 18px}
-.bc-a{position:relative;flex:1;padding:18px 22px 22px;background:linear-gradient(180deg,#EAF3FC,#DDEBF9)}
-.bc-a::before{content:"";position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px;border-radius:50%;
+.bc-b,.bc-a{padding:16px 20px 20px}
+.bc-b{border-top:1px solid #EEF0F3}
+.bc-a{position:relative;background:var(--ice-50);border-top:1px solid var(--ice-200)}
+.bc-a::before{content:"";position:absolute;left:50%;top:-12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;
   background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5.5 10.5L10 15l4.5-4.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat;
   box-shadow:0 0 0 4px #fff}
-.bc-t{margin:0 0 12px;display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.bc-t{margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.bc-t span{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:-.02em}
 .bc-t b{font-size:17px;font-weight:800;letter-spacing:-.035em}
-.bc-t.is-old{color:#9AA3B2}
-.bc-t.is-old b{color:#7C8596;text-decoration:line-through;text-decoration-color:#C1C7D1}
-.bc-t.is-new{color:var(--royal)}
-.bc-t.is-new b{font-size:20px;font-weight:900;color:var(--cobalt)}
-.bc-pic{display:grid;justify-items:center}
-.bc-b .pp{zoom:.66;width:100%;transform:rotate(-2deg);filter:grayscale(.2)}
-.bc-a .ui{zoom:.78;width:100%}
+.bc-t.is-old span{background:#EEF0F3;color:#7C8596}
+.bc-t.is-old b{color:#8A93A3;text-decoration:line-through;text-decoration-color:#C1C7D1;text-decoration-thickness:1.5px}
+.bc-t.is-new span{background:var(--cobalt);color:#fff}
+.bc-t.is-new b{color:var(--cobalt);font-size:18px;font-weight:900}
+/* 그림 칸: 전은 낮게 잘라 보이고, 후는 같은 높이에 가운데 */
+.bc-pic{position:relative;overflow:hidden;border-radius:12px}
+.bc-b .bc-pic{height:132px;background:#F4F6F9}
+.bc-b .bc-pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(transparent,#F4F6F9)}
+.bc-b .pp{zoom:.62;padding:0;margin:22px 24px 0;background:none;box-shadow:none;transform:rotate(-1.5deg);border-radius:0}
+.bc-b .pp-paper{box-shadow:0 2px 8px rgba(27,35,51,.08)}
+.bc-a .bc-pic{height:212px;display:grid;place-items:center;overflow:visible}
+.bc-a .ui{zoom:.74;width:100%;box-shadow:0 14px 30px rgba(7,53,122,.12),0 1px 3px rgba(7,53,122,.06)}
 .bc .uf-scan{display:none}
 .bc .ug-bar span{width:100%}
+.bc .ui-face{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 20px;text-align:left;padding:22px 26px}
+.bc .uf-cam{grid-row:1/3;width:120px;height:136px;margin:0}
+.bc .uf-cam svg{width:80px;height:80px}
+.bc .uf-c{inset:12px}
+.bc .uf-ok{margin:0;align-self:end}
+.bc .uf-who{align-self:start}
+.bc .ui-gs{padding:20px 24px}
+.bc .ug-t{margin-top:10px}
+.bc .ug-t div{padding:8px 0}
+.bc .ug-res{margin-top:10px}
+.bc .ug-res b{font-size:46px}
+.bc .dsh{background:#fff;padding:0}
+.bc .dsh-top{padding:20px 18px}
+.bc .dsh-stat dd{font-size:30px}
+.bc .dsh-stat .is-main dd{font-size:40px}
 /* 전: 클립보드에 끼운 종이 출역 명부 — 손글씨 · 고친 자국 · 빈칸 */
 .pp{position:relative;align-self:center;justify-self:center;width:min(100%,460px);padding:34px 18px 18px;border-radius:16px;
   background:linear-gradient(160deg,#C7CDD6,#AEB6C2);box-shadow:0 22px 44px rgba(27,35,51,.14);transform:rotate(-3deg)}
@@ -499,8 +521,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .dsh-stat{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dsh-c{margin-top:10px}
 .cv-note{margin:14px 0 0;text-align:right;font-size:12.5px;color:#8A93A3}
-@media (max-width:980px){ .bcs{grid-template-columns:1fr;max-width:520px;margin-inline:auto} }
+@media (max-width:980px){ .bcs{grid-template-columns:1fr;max-width:520px;margin-inline:auto} .bc-a .bc-pic{height:auto;min-height:190px} }
 @media (max-width:520px){
   .dsh-stat{grid-template-columns:repeat(2,1fr);row-gap:10px}
   .dsh-stat div:nth-child(3){border-left:0}
+}
+/* 세 카드의 김반장 화면을 같은 높이로 — 내용은 가운데 */
+@media (min-width:981px){
+  .bc-a .bc-pic{place-items:stretch}
+  .bc-a .ui{height:286px;display:grid;align-content:center}
+  .bc .ui-face{align-content:center}
 }
