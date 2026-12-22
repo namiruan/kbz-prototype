@@ -386,3 +386,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .fh-tag.is-dim{color:#9AA6B8;box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) rgba(30,70,140,.08)}
 .fh-tag.is-dim .fh-tag-i{background:#9ED9BC}
 
+
+/* 섹션 가운데 CTA — 흐름 중간에서 바로 소개서 · 상담으로 */
+.cta-row.is-c{justify-content:center;margin-top:clamp(28px,3.4vw,40px)}
+/* 흐름 단계: 번호를 위에 */
+.flow .step-n{color:var(--sky-200)}
+.flow .step.is-on .step-n{color:var(--cobalt)}
