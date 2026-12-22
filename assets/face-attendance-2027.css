@@ -1004,3 +1004,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .hp--ok{padding-top:31px}
 .hp-phone{position:relative;top:-18px}
 .hp-sum + .hc-id.wk-id{bottom:-8px}
+/* 현장 인원 수기 — 휴대폰을 판 세로 가운데로(근태 · 공수 수기 그림과 같은 기준), 말풍선도 함께 내린다 */
+.hp-phone{top:4px}
+.hp-say.wk-say.is-1{top:26px}
+.hp-say.wk-say.is-2{bottom:12px}
