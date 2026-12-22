@@ -2252,3 +2252,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 디오라마는 제목 쪽으로 끌어올리지 않고, 왼쪽 설명 목록과 세로 가운데를 맞춘다 */
 @media (min-width:1100px){ #gate .gd{margin-top:0} }
 #gate .gx{align-items:center}
+/* 디오라마를 왼쪽으로 더 넓게, 서브카피와 01 사이는 좁게 */
+#gate .gx{grid-template-columns:minmax(0,.72fr) minmax(0,1.38fr);margin-top:clamp(18px,2vw,28px)}
+@media (max-width:860px){ #gate .gx{grid-template-columns:1fr} }
+/* 01을 서브카피 쪽으로 — 목록은 위에 붙이고, 디오라마 칸을 조금 덜 넓게(02 첫 줄이 한 줄로 들어오게) */
+@media (min-width:861px){
+  #gate .gx{grid-template-columns:minmax(300px,.8fr) minmax(0,1.38fr);align-items:start}
+  #gate .gx-pts{padding-top:12px}
+}
