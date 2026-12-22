@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=202">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=204">
 </head>
 <body>
 
@@ -323,20 +323,21 @@
       <p class="lead">협력사가 올린 출퇴근을 바로 보고, 빠진 건 카톡으로 요청하고, 다 맞으면 그달 기록을 마감해요.</p>
     </div>
     <div class="gx">
-      <!-- 원도급사 화면 한 장: 협력사 현황 → 누락 요청 → 보완 → 월 마감이 한 바퀴 돈다(9초) -->
-      <div class="gx-ui" aria-hidden="true">
-        <div class="gx-h">
-          <p><b>협력사 출역 현황</b><span>12월 · 서울 마곡 A동</span></p>
-          <span class="gx-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="gx-shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><em>12월 마감</em></span>
+      <!-- 협력사 현장 디오라마: 세 현장이 원도급사(연결 고리)로 이어지고, 현장마다 정보 카드가 뜬다.
+           B 누락 → 카톡 요청 → 보완 완료 → 고리에 '12월 마감' (9초 한 바퀴) -->
+      <div class="gd" aria-hidden="true">
+        <div class="gd-stage">
+          <img src="images/face-attendance/gate/sites.webp?v=1" alt="" width="760" height="540" loading="lazy">
+          <span class="gd-hq"><b>원도급사</b>한곳에서 확인</span>
+          <span class="gd-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="gd-shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>12월 마감</span>
+          <span class="gd-kk"><i></i>보완 요청</span>
         </div>
-        <ul class="gx-rows">
-          <li class="gx-r"><span class="gx-co">협력사 A<small>철근콘크리트</small></span><span class="gx-n">24<small>명</small></span><span class="gx-st is-ok">확인</span></li>
-          <li class="gx-r is-miss"><span class="gx-co">협력사 B<small>전기</small></span><span class="gx-n">11<small>명</small></span>
-            <span class="gx-st is-warn">누락 2건</span><span class="gx-st is-req">카톡 요청</span><span class="gx-st is-ok is-late">보완 완료</span></li>
-          <li class="gx-r"><span class="gx-co">협력사 C<small>설비</small></span><span class="gx-n">8<small>명</small></span><span class="gx-st is-ok">확인</span></li>
+        <ul class="gd-cards">
+          <li class="gd-c"><span class="gd-co">협력사 A<small>골조</small></span><span class="gd-n">24<small>명</small></span><span class="gd-st is-ok">확인</span></li>
+          <li class="gd-c is-miss"><span class="gd-co">협력사 B<small>컨테이너 · 설비</small></span><span class="gd-n">11<small>명</small></span>
+            <span class="gd-st is-warn">누락 2건</span><span class="gd-st is-ok is-late">보완 완료</span></li>
+          <li class="gd-c"><span class="gd-co">협력사 C<small>도로 · 토목</small></span><span class="gd-n">8<small>명</small></span><span class="gd-st is-ok">확인</span></li>
         </ul>
-        <div class="gx-f"><span>총 투입 <b>43명</b></span><span class="gx-btn">12월 기록 마감</span></div>
-        <span class="gx-toast"><i></i>협력사 B에 카카오톡으로 보완 요청을 보냈어요</span>
       </div>
       <ol class="gx-pts">
         <li><b>전화 · 엑셀 취합 없이</b><span>협력사가 올린 출퇴근이 원도급사 화면에 바로 모여요</span></li>
