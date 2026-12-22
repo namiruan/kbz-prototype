@@ -443,8 +443,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .bc-t .is-old{animation-name:bc-to}
 .bc-t .is-new{animation-name:bc-tn}
 .bcs.is-play .bc-pb,.bcs.is-play .bc-pa,.bcs.is-play .bc-x,.bcs.is-play .bc-t > span{animation-play-state:running}
-.bc:nth-child(2) *{animation-delay:.5s}
-.bc:nth-child(3) *{animation-delay:1s}
+.bc:nth-child(2) *{animation-delay:0s}
+.bc:nth-child(3) *{animation-delay:0s}
 @keyframes bc-pb{0%,30%{opacity:1;transform:none;filter:none}
   40%{opacity:.5;transform:scale(.96);filter:grayscale(1) blur(1px)}46%{opacity:0;transform:scale(.9);filter:grayscale(1) blur(4px)}100%{opacity:0}}
 @keyframes bc-x{0%,24%{opacity:0;transform:scale(1.7) rotate(-12deg)}29%{opacity:1;transform:scale(.92) rotate(0)}32%{transform:scale(1)}
