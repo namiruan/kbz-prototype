@@ -1716,3 +1716,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .rec-log{animation:none}
   .rec-log:nth-of-type(2){filter:none;opacity:1;background:#fff;box-shadow:0 0 0 1.5px #A9CBF2,0 10px 24px rgba(17,90,198,.16)}
 }
+
+/* ===== 근로자 롤 — 판 없이 근로자 줄만. 4.8초마다 한 칸 올라가고, 가운데 줄만 또렷 · 위아래는 블러 ===== */
+.roll{--row:64px;--gap:10px;--step:calc(var(--row) + var(--gap));position:relative;height:calc(var(--step) * 3 - var(--gap));overflow:hidden;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.roll-track{display:flex;flex-direction:column;gap:var(--gap);animation:roll-up 24s cubic-bezier(.6,0,.2,1) infinite}
+.roll .rec-log,.roll .rec-log:nth-of-type(n){margin:0;height:var(--row);box-sizing:border-box;padding:0 16px;background:#fff;border-radius:12px;
+  box-shadow:none;filter:none;opacity:1;transform:none;animation:none}
+/* 위 · 아래 칸은 흐리게 덮는다 */
+.roll::before,.roll::after{content:"";position:absolute;left:0;right:0;height:var(--row);z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px);background:rgba(7,53,122,.42)}
+.roll::before{top:0}
+.roll::after{bottom:0}
+/* 가운데 칸 — 눌리는 순간 테두리가 켜진다(4.8초마다) */
+.roll-focus{position:absolute;left:0;right:0;top:var(--step);height:var(--row);border-radius:12px;pointer-events:none;z-index:2;
+  animation:roll-tap 4.8s ease infinite}
+@keyframes roll-tap{0%,10%{box-shadow:0 0 0 0 rgba(169,203,242,0);transform:none}
+  13%{transform:scale(.97)}
+  16%,90%{box-shadow:0 0 0 2px #A9CBF2,0 12px 28px rgba(0,16,48,.35);transform:none}
+  96%,100%{box-shadow:0 0 0 0 rgba(169,203,242,0)}}
+@keyframes roll-up{
+  0%{transform:translateY(0)}            1.7%,20%{transform:translateY(calc(var(--step) * -1))}
+  21.7%,40%{transform:translateY(calc(var(--step) * -2))}
+  41.7%,60%{transform:translateY(calc(var(--step) * -3))}
+  61.7%,80%{transform:translateY(calc(var(--step) * -4))}
+  81.7%,100%{transform:translateY(calc(var(--step) * -5))}}
+.pipe-in::after{top:calc(50% + 17px)}
+@media (max-width:420px){ .roll{--row:60px} .roll .rec-log{padding:0 12px} }
+@media (prefers-reduced-motion:reduce){ .roll-track{animation:none;transform:translateY(calc(var(--step) * -1))} .roll-focus{animation:none;box-shadow:0 0 0 2px #A9CBF2} }
+.roll{padding:0 6px;margin:0 -6px}
+.roll-focus{left:6px;right:6px}
