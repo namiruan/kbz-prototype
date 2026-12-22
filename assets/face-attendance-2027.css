@@ -651,3 +651,59 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .bc-t .is-old b{animation:none !important;color:#A4ACB9;background:none}
   .bc-t .is-new b{animation:none !important;color:var(--cobalt);background:#D6E6F8}
 }
+
+/* ── 01 근태 신뢰성 — 출퇴근관리 앱의 안전모 근로자 얼굴(face-attendance-app.css .scan--hat)을 옮겨 그린다 ──
+   수기: 가면 쓴 근로자 + 물음표 / 김반장: 맨얼굴을 꺾쇠가 잡고 레이저가 훑은 뒤 본인 확인 */
+.wk{position:relative;display:grid;justify-items:center}
+.wk svg{display:block;width:150px;height:auto;overflow:visible}
+.wk-plate{fill:#fff;filter:drop-shadow(0 4px 6px rgba(17,53,105,.22))}
+.wk-hat path:first-child{fill:#21497f;stroke:#4b82c4;stroke-width:1.2}
+.wk-hat-d{fill:none;stroke:rgba(255,255,255,.18);stroke-width:2;stroke-linecap:round}
+.wk-hat-b{fill:#16325c;stroke:#4b82c4;stroke-width:1.2;filter:drop-shadow(0 2.5px 2px rgba(10,24,48,.45))}
+.wk-face{fill:#457ed2}
+.wk-mouth,.wk-smile{fill:none;stroke:#457ed2;stroke-width:3.4;stroke-linecap:round}
+/* 가면 — 눈가를 덮는 검은 띠, 눈구멍만 뚫렸다 */
+.wk--mask .wk-plate{fill:#F1F3F6}
+.wk--mask .wk-face{fill:#9AA3B2}.wk--mask .wk-mouth{stroke:#9AA3B2}
+.wk-mask{fill:#3C4352}
+.wk-hole{fill:#F1F3F6}
+.wk-q{position:absolute;left:calc(50% + 46px);top:-4px;width:38px;height:38px;border-radius:50%;background:#7C8596;color:#fff;
+  font-size:24px;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px rgba(27,35,51,.18)}
+/* 김반장 — 꺾쇠 · 레이저 · 본인 확인 */
+.wk-cn{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-88px 0 0 -75px;z-index:2}
+.wk-cn i{position:absolute;width:24px;height:24px;border:0 solid #2064B9}
+.wk-cn i:nth-child(1){left:0;top:0;border-width:4px 0 0 4px;border-radius:8px 0 0 0}
+.wk-cn i:nth-child(2){right:0;top:0;border-width:4px 4px 0 0;border-radius:0 8px 0 0}
+.wk-cn i:nth-child(3){left:0;bottom:0;border-width:0 0 4px 4px;border-radius:0 0 0 8px}
+.wk-cn i:nth-child(4){right:0;bottom:0;border-width:0 4px 4px 0;border-radius:0 0 8px 0}
+.wk-beam{position:absolute;left:50%;top:0;width:150px;margin-left:-75px;height:2px;z-index:3;opacity:0;
+  background:linear-gradient(90deg,transparent,#5397CD 20%,#2BB673 50%,#5397CD 80%,transparent);box-shadow:0 0 10px rgba(43,182,115,.7)}
+.wk-id{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);z-index:3;margin:0;display:flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 8px 18px rgba(7,53,122,.16);font-size:14px;color:var(--gray)}
+.wk-id i{width:22px;height:22px;border-radius:50%;background:#2BB673;color:#fff;font-style:normal;font-size:12px;font-weight:900;display:grid;place-items:center}
+.wk-id b{color:var(--ink);font-weight:800}
+.wk-eyes{transform-box:fill-box;transform-origin:center}
+/* 한 바퀴 6초 — 카드 그림(bc-pb/bc-pa)과 같은 박자. 0–40% 수기, 44–96% 김반장 */
+.wk *,.wk-q,.wk-cn i,.wk-beam,.wk-id{animation-duration:6s;animation-iteration-count:infinite;animation-fill-mode:both;animation-play-state:paused}
+.bcs.is-play .wk *,.bcs.is-play .wk-q,.bcs.is-play .wk-cn i,.bcs.is-play .wk-beam,.bcs.is-play .wk-id{animation-play-state:running}
+.wk-q{animation-name:wk-q}
+.wk--mask svg{animation-name:wk-sway}
+.wk-beam{animation-name:wk-beam}
+.wk-cn i{animation-name:wk-cn}
+.wk-id{animation-name:wk-id}
+.wk-eyes{animation-name:wk-blink}
+@keyframes wk-q{0%,8%{opacity:0;transform:scale(.4) translateY(10px)}13%{opacity:1;transform:scale(1.15)}16%{transform:scale(1)}
+  22%{transform:translateY(-4px)}28%{transform:translateY(0)}34%{transform:translateY(-3px)}38%,100%{opacity:1;transform:none}}
+@keyframes wk-sway{0%,100%{transform:none}10%{transform:rotate(-3deg)}18%{transform:rotate(2deg)}26%{transform:rotate(-1deg)}32%{transform:none}}
+@keyframes wk-beam{0%,48%{opacity:0;transform:translateY(20px)}50%{opacity:1;transform:translateY(20px)}62%{opacity:1;transform:translateY(150px)}64%,100%{opacity:0;transform:translateY(150px)}}
+@keyframes wk-cn{0%,62%{border-color:#2064B9}64%,96%{border-color:#2BB673}100%{border-color:#2064B9}}
+@keyframes wk-id{0%,63%{opacity:0;transform:translate(-50%,8px) scale(.9)}68%{opacity:1;transform:translate(-50%,-2px) scale(1.04)}71%,94%{opacity:1;transform:translate(-50%,0)}98%,100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes wk-blink{0%,74%{transform:scaleY(1)}76%{transform:scaleY(.1)}79%,85%{transform:scaleY(1)}87%{transform:scaleY(.1)}90%,100%{transform:scaleY(1)}}
+.bcs:not(.is-anim) .wk *,.bcs:not(.is-anim) .wk-beam{animation:none}
+.bcs:not(.is-anim) .wk-cn i{animation:none;border-color:#2BB673}
+.bcs:not(.is-anim) .wk-id{animation:none;opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){
+  .wk *,.wk-q,.wk-beam{animation:none !important}
+  .wk-cn i{animation:none !important;border-color:#2BB673}
+  .wk-id{animation:none !important;opacity:1;transform:translateX(-50%)}
+}

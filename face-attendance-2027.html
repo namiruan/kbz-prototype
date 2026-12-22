@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=42">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=43">
 </head>
 <body>
 
@@ -48,24 +48,30 @@
         <p class="bc-k"><span>01</span>근태 신뢰성</p>
         <p class="bc-t"><span class="is-old"><i>수기 명부</i><b>대리출근 가능</b></span><span class="is-new"><i>김반장</i><b>대리출근 방지</b></span></p>
         <div class="bc-pic">
-          <div class="bc-pb"><div class="pp"><div class="pp-paper">
-          <p class="pp-h">출근 명부 <span>11/11</span></p>
-          <table class="pp-t">
-            <tr><th>성명</th><th>출근</th><th>서명</th></tr>
-            <tr><td>김○○</td><td>6:50</td><td><i class="pp-sig"></i></td></tr>
-            <tr class="is-dup"><td>박○○</td><td>6:51</td><td><i class="pp-sig"></i></td></tr>
-            <tr class="is-dup"><td>이○○</td><td>6:51</td><td><i class="pp-sig"></i></td></tr>
-            <tr><td>최○○</td><td>7:02</td><td><i class="pp-sig is-2"></i></td></tr>
-          </table>
-          <p class="pp-memo">같은 사람 글씨…?</p>
-        </div></div></div>
+          <!-- 수기: 가면 쓴 근로자 — 누군지 알 수 없어 물음표가 뜬다 -->
+          <div class="bc-pb"><div class="wk wk--mask">
+            <svg viewBox="-4 -8 80 84">
+              <circle class="wk-plate" cx="36" cy="38" r="27"/>
+              <g class="wk-hat"><path d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
+              <g class="wk-face"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/><path class="wk-mouth" d="M31 50h10"/></g>
+              <path class="wk-mask" d="M12 36Q14 31 22 32Q31 33 36 37Q41 33 50 32Q58 31 60 36Q61 44 52 46Q43 47 36 41Q29 47 20 46Q11 44 12 36Z"/>
+              <circle class="wk-hole" cx="26" cy="39" r="3.6"/><circle class="wk-hole" cx="46" cy="39" r="3.6"/>
+            </svg>
+            <span class="wk-q">?</span>
+          </div></div>
           <span class="bc-x"></span>
           <span class="bc-tag" aria-hidden="true"><em class="is-old">수기 명부</em><em class="is-new">김반장</em></span>
-          <div class="bc-pa"><div class="ui ui-face">
-          <div class="uf-cam"><span class="uf-c"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3.4"/><path d="M6 19c1.2-3.4 3.4-4.6 6-4.6s4.8 1.2 6 4.6"/></svg><span class="uf-scan"></span></div>
-          <p class="uf-ok"><i>✓</i>본인 인증 완료</p>
-          <p class="uf-who"><b>김○○</b> · 06:50 출근</p>
-        </div></div>
+          <!-- 김반장: 같은 근로자의 맨얼굴을 꺾쇠가 잡고, 레이저가 훑고, 눈을 깜빡이면 본인 확인 -->
+          <div class="bc-pa"><div class="wk wk--ok">
+            <span class="wk-cn"><i></i><i></i><i></i><i></i></span>
+            <svg viewBox="-4 -8 80 84">
+              <circle class="wk-plate" cx="36" cy="38" r="27"/>
+              <g class="wk-hat"><path d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
+              <g class="wk-face"><g class="wk-eyes"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="wk-smile" d="M28 48C31.5 52.5 40.5 52.5 44 48"/></g>
+            </svg>
+            <span class="wk-beam"></span>
+            <p class="wk-id"><i>✓</i><b>김○○</b> 본인 확인</p>
+          </div></div>
         </div>
       </article>
       <article class="bc">
