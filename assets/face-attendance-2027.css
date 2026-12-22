@@ -1308,3 +1308,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .mode + .tip .way-map .map-me i{width:20px;height:20px}
 .mode + .tip .way-map .map-me span{font-size:12.5px;padding:4px 10px;border-radius:8px}
 .mode + .tip .way-map .map-me i{width:24px;height:24px}
+/* 스위치 그룹 ~ GPS 띠를 좁은 폭으로 */
+#ways .mode,#ways .mode + .tip{max-width:960px}
+/* 위치 · 반경 정보 카드 — 데스크톱 · 태블릿에선 보이고, 모바일에서만 뺌 */
+.mode + .tip .way-map .map-info,.way .mode + .tip .way-map .map-info{display:block}
+@media (max-width:620px){.mode + .tip .way-map .map-info,.way .mode + .tip .way-map .map-info{display:none}}
