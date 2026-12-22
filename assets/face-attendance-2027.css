@@ -743,3 +743,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .wk-name{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:14.5px;color:var(--gray)}
 .wk-name b{color:var(--ink);font-weight:800}
 .wk--mask .wk-shadow{display:none}
+/* 수기: 이름 부르는 말풍선 셋이 차례로 — 누군지 모른다 */
+.wk-say{position:absolute;z-index:2;padding:7px 12px;border-radius:14px;background:#fff;color:#5B6170;font-size:14px;font-weight:700;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(27,35,51,.12);animation:wk-say 6s infinite both paused}
+.wk-say::after{content:"";position:absolute;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.wk-say.is-1{left:calc(50% - 150px);top:14px}.wk-say.is-1::after{right:14px;bottom:-4px}
+.wk-say.is-2{left:calc(50% + 58px);top:30px;animation-name:wk-say2}.wk-say.is-2::after{left:12px;bottom:-4px}
+.wk-say.is-3{left:calc(50% - 140px);top:116px;animation-name:wk-say3}.wk-say.is-3::after{right:-4px;top:12px}
+.bcs.is-play .wk-say{animation-play-state:running}
+@keyframes wk-say {0%,4%{opacity:0;transform:scale(.5) translateY(8px)}9%{opacity:1;transform:scale(1.08)}12%,38%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+@keyframes wk-say2{0%,12%{opacity:0;transform:scale(.5) translateY(8px)}17%{opacity:1;transform:scale(1.08)}20%,38%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+@keyframes wk-say3{0%,20%{opacity:0;transform:scale(.5) translateY(8px)}25%{opacity:1;transform:scale(1.08)}28%,38%{opacity:1;transform:none}44%,100%{opacity:0;transform:none}}
+.bcs:not(.is-anim) .wk-say{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.wk-say{animation:none !important}}
+/* 그림 판 — 수기일 때 옅은 회색, 김반장으로 넘어가면 블루 톤 */
+.bc-pic{animation:bc-bg 6s infinite both paused}
+.bcs.is-play .bc-pic{animation-play-state:running}
+@keyframes bc-bg{0%,38%{background:#F1F3F6}48%,92%{background:#D7E7FA}100%{background:#F1F3F6}}
+.bcs:not(.is-anim) .bc-pic{animation:none;background:#D7E7FA}
+@media (prefers-reduced-motion:reduce){.bc-pic{animation:none !important;background:#D7E7FA}}
