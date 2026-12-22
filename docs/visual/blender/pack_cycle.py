@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageChops
 from scipy.ndimage import gaussian_filter
 
-def restyle(im, tint=(38, 96, 182), pool_a=.45, contact=.55):
+def restyle(im, tint=(38, 96, 182), pool_a=.42, contact=.32):
     a = np.asarray(im.convert('RGBA')).astype(np.float32) / 255
     rgb, al = a[..., :3], a[..., 3]; H, W = al.shape; n = W / 640
     dark = 1 - np.clip((rgb.max(-1) - .1) / .2, 0, 1)                 # 물체는 밝다 — 어두운 픽셀이 그림자
@@ -24,7 +24,7 @@ def restyle(im, tint=(38, 96, 182), pool_a=.45, contact=.55):
         w = (xs.max() - xs.min()) * .62; h = w * .24
         pool = np.exp(-(((xx - cx - w * .08) / w) ** 2 + ((yy - cy) / h) ** 2) * 2.2)
         sh = np.maximum(sh, gaussian_filter(pool, 10 * n) * pool_a)
-    sh = np.clip(sh, 0, .55)
+    sh = np.clip(sh, 0, .42)
     t = np.array(tint, np.float32) / 255
     oa = O + sh * (1 - O)
     orgb = (rgb * O[..., None] + t * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
