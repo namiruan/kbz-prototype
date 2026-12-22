@@ -630,3 +630,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .bcs{--px:clamp(18px,2.2vw,30px);margin-inline:calc(var(--px) * -1)}
   .bc,.bc:first-child,.bc:last-child{padding-inline:var(--px)}
 }
+/* 위계: 주제(항목명)가 제목, 전 → 후는 그 아래 본문 크기 */
+.bc-k{padding-top:24px;font-size:21px;font-weight:900;letter-spacing:-.045em;color:var(--navy)}
+.bc-t{margin-top:12px;row-gap:1px}
+.bc-t i{font-size:11.5px}
+.bc-t .is-old b,.bc-t .is-new b{font-size:16.5px;letter-spacing:-.03em}
+.bc-t .is-old b{font-weight:600}
+.bc-t .is-new b{font-weight:800}
