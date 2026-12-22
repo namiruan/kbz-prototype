@@ -1041,3 +1041,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .way-pts li{position:relative;padding-left:24px;font-size:15px;line-height:1.5;color:var(--gray)}
 .way-pts li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%232064B9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 @media (min-width:981px){.way .way-l{min-height:calc(1.55em * 2)}}
+/* 제목 아래 한 줄은 크고 굵게 — 카드의 결론 */
+.way .way-l{margin-top:8px;font-size:clamp(19px,1.7vw,21px);line-height:1.4;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.way .way-l b{color:var(--cobalt);font-weight:900}
+@media (min-width:981px){.way .way-l{min-height:0}}
+/* 위계: 방식 이름은 작은 파란 라벨, 그 아래 한 줄이 카드의 큰 제목 */
+.way .way-t .h3{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--cobalt)}
+.way .way-l{margin-top:6px;font-size:clamp(21px,1.9vw,24px);line-height:1.35;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
+.way .way-l b{color:var(--cobalt);font-weight:900}
