@@ -2271,3 +2271,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 보완 요청 칩 — 점 대신 말풍선 아이콘 */
 .gd-kk i{display:none}
 .gd-kk svg{width:14px;height:14px;flex:none;fill:#191600}
+/* 마퀴 — JS 가 움직일 때는 CSS 흐름을 끄고, 끌기 · 선택 표시 */
+.combo-mq.is-js .combo-track{animation:none;will-change:transform}
+.combo-mq.is-js{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.combo-mq.is-js.is-drag{cursor:grabbing}
+.combo-mq.is-js img{pointer-events:none;-webkit-user-drag:none}
+.cc{transition:transform .25s ease,box-shadow .25s ease}
+.cc.is-picked{transform:translateY(-6px);box-shadow:0 0 0 2px var(--cobalt),0 14px 28px rgba(7,53,122,.16)}
+.cc.is-picked::after{content:"선택됨";position:absolute;right:10px;top:10px;z-index:2;padding:4px 9px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:11.5px;font-weight:700}
+.combo-mq.is-js{padding-top:12px}
