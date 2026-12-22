@@ -1746,3 +1746,51 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @media (prefers-reduced-motion:reduce){ .roll-track{animation:none;transform:translateY(calc(var(--step) * -1))} .roll-focus{animation:none;box-shadow:0 0 0 2px #A9CBF2} }
 .roll{padding:0 6px;margin:0 -6px}
 .roll-focus{left:6px;right:6px}
+
+/* 심도 — 창에 다섯 줄. 가운데는 또렷, 한 칸 떨어지면 조금, 두 칸 떨어지면 많이 흐리고 작게.
+   줄마다 같은 24초 길(먼 → 가까움 → 가운데 → 가까움 → 먼)을 걷되, 제 차례만큼 늦게(음수 지연) 출발한다 */
+.roll{--row:58px;height:calc(var(--step) * 5 - var(--gap));
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.roll::before,.roll::after{display:none}
+.roll-focus{top:calc(var(--step) * 2)}
+.roll .rec-log,.roll .rec-log:nth-of-type(n){animation:roll-depth 24s cubic-bezier(.6,0,.2,1) infinite;filter:blur(3px);opacity:.3;transform:scale(.9)}
+@keyframes roll-depth{
+  0%,20%{filter:blur(3px);opacity:.3;transform:scale(.9)}
+  21.7%,40%{filter:blur(1.2px);opacity:.62;transform:scale(.95)}
+  41.7%,60%{filter:blur(0);opacity:1;transform:scale(1)}
+  61.7%,80%{filter:blur(1.2px);opacity:.62;transform:scale(.95)}
+  81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9)}}
+.roll .rec-log:nth-child(1){animation-delay:-24.0s}
+.roll .rec-log:nth-child(2){animation-delay:-19.2s}
+.roll .rec-log:nth-child(3){animation-delay:-14.4s}
+.roll .rec-log:nth-child(4){animation-delay:-9.6s}
+.roll .rec-log:nth-child(5){animation-delay:-4.8s}
+.roll .rec-log:nth-child(6){animation-delay:0.0s}
+.roll .rec-log:nth-child(7){animation-delay:4.8s}
+.roll .rec-log:nth-child(8){animation-delay:9.6s}
+.roll .rec-log:nth-child(9){animation-delay:14.4s}
+.roll .rec-log:nth-child(10){animation-delay:19.2s}
+.roll .rec-log:nth-child(11){animation-delay:24.0s}
+.roll .rec-log:nth-child(12){animation-delay:28.8s}
+.roll .rec-log:nth-child(13){animation-delay:33.6s}
+.roll .rec-log:nth-child(14){animation-delay:38.4s}
+.roll .rec-log:nth-child(15){animation-delay:43.2s}
+@media (prefers-reduced-motion:reduce){
+  .roll .rec-log,.roll .rec-log:nth-of-type(n){animation:none}
+  .roll .rec-log:nth-child(5),.roll .rec-log:nth-child(7){filter:blur(1.2px);opacity:.62;transform:scale(.95)}
+  .roll .rec-log:nth-child(6){filter:none;opacity:1;transform:none}
+  .roll .rec-log:nth-child(4),.roll .rec-log:nth-child(8){filter:blur(3px);opacity:.3;transform:scale(.9)}
+}
+/* 결과 넷은 한 장의 카드 — 줄은 선으로만 나누고, 연결선은 근로자 줄에서 카드까지 한 줄 */
+.pipe-out{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;padding:4px 0}
+.po,.po:nth-child(n){border-radius:0;padding:12px 18px}
+.po + .po{border-top:1px solid rgba(255,255,255,.12)}
+.po::before,.po::after{display:none}
+.pipe-out::after{display:none}
+.pipe-in::after{display:block;top:calc(50% + 17px);right:calc(var(--bus) * -1);width:var(--bus);height:2px;background:#5382B3}
+@media (max-width:860px){
+  .pipe-out{padding:2px 0;margin-left:0}
+  .pipe-out,.pipe-out{padding-left:0}
+  .po,.po:nth-child(n){padding:12px 14px}
+  .pipe-in::after{display:block;right:auto;left:50%;top:auto;bottom:calc(var(--bus) * -1);width:2px;height:var(--bus)}
+}
