@@ -2200,3 +2200,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gs-i span{font-size:15px;line-height:1.6;color:var(--gray)}
 @media (max-width:860px){ .gs{grid-template-columns:1fr} }
 .gs-k{align-self:center}
+/* 보안 칸 — 제목은 위 한 줄, 두 항목을 넓게 나란히 (설명이 두 줄로 끝나게) */
+.gs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gs-k{grid-column:1/-1}
+.sec-head .lead{max-width:none}
+@media (max-width:860px){ .gs{grid-template-columns:1fr} }
