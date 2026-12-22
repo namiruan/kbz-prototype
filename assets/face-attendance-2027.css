@@ -2175,3 +2175,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gd-pk{fill:var(--royal);filter:drop-shadow(0 0 4px rgba(32,100,185,.5))}
 .gd-hq,.gd-lock,.gd-kk{z-index:2}
 @media (prefers-reduced-motion:reduce){ .gd-ln{animation:none} .gd-pk{display:none} .gd-p{animation:none!important} }
+/* 새 디오라마 요소(같은 카메라 · 같은 판 크기) 자리 — 세 현장 판 아래 끝을 한 줄에 */
+.gd-p.is-a{left:2%;top:57%;width:29.7%}
+.gd-p.is-b{left:35.3%;top:61.9%;width:29.2%}
+.gd-p.is-c{left:67.1%;top:61.9%;width:30.8%}
+.gd-p.is-hq{left:41.1%;top:3.7%;width:17.8%}
+.gd-lock{left:62%;top:9%}
+/* 오른쪽 설명은 움직이지 않는다 — 번호는 한 가지 색으로 고정 */
+.gx-pts li::before,.gx-pts li:nth-child(n)::before{animation:none;background:var(--ice);color:var(--royal)}
+/* 설명은 왼쪽, 디오라마 카드는 오른쪽 */
+.gx{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.gx-pts{order:-1}
+@media (max-width:860px){ .gx{grid-template-columns:1fr} }
