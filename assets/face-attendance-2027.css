@@ -1302,3 +1302,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .mode + .tip .way-map .map-me{left:22%;top:60%}
 .mode + .tip .way-map .map-me span{font-size:11.5px;padding:3px 8px}
 @media (max-width:620px){.mode + .tip .way-pic.way-map{-webkit-mask:linear-gradient(180deg,transparent,#000 18%);mask:linear-gradient(180deg,transparent,#000 18%)}.mode + .tip .way-map .map-me{left:12%}}
+/* GPS 띠 — 정보 카드는 빼고, 내 위치 점은 크게 */
+.mode + .tip .way-map .map-info,.way .mode + .tip .way-map .map-info{display:none}
+.mode + .tip .way-map .map-me{gap:7px}
+.mode + .tip .way-map .map-me i{width:20px;height:20px}
+.mode + .tip .way-map .map-me span{font-size:12.5px;padding:4px 10px;border-radius:8px}
+.mode + .tip .way-map .map-me i{width:24px;height:24px}
