@@ -1487,3 +1487,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc-t{display:flex;flex-direction:column}
 .cc-r{order:-1;margin:0 0 10px}
 .cc-pic.ph{align-items:flex-end;padding:16px 14px}
+/* 타일을 작게 — 그림 자리는 아래 절반 정도면 충분 */
+.cc{width:188px;aspect-ratio:4/5;padding:14px}
+.combo-track{gap:12px}
+@media (max-width:620px){.cc{width:164px;padding:12px}}
+@media (max-width:620px){.cc-h{font-size:13px;letter-spacing:-.03em}}
+@media (max-width:620px){.cc{width:170px}}
+.cc-c{padding:2px 7px}.cc-r{gap:2px;flex-wrap:nowrap}.cc-r i{margin:0 1px}
