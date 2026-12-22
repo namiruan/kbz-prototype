@@ -2011,3 +2011,85 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 롤 좌우 여유 — 가운데 줄이 1.06배로 튈 때 양옆이 잘리지 않게(칸 밖으로 18px 넓히고 같은 만큼 안쪽 여백) */
 .roll{padding:0 18px;margin:0 -18px}
 @media (max-width:420px){ .roll{padding:0 14px;margin:0 -14px} }
+
+/* ===== 출입관제(#gate) v2 — 원도급사 화면 한 장이 일하는 모습 + 후킹 세 줄 ===== */
+.gx{margin-top:clamp(36px,4.4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.gx-ui{position:relative;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(7,53,122,.14),0 2px 6px rgba(7,53,122,.06);border:1px solid var(--ice-200)}
+.gx-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 16px;border-bottom:1px solid #EDF2F8}
+.gx-h p{margin:0;display:grid;gap:2px}
+.gx-h b{font-size:18px;font-weight:800;color:var(--navy)}
+.gx-h p span{font-size:13px;color:var(--gray)}
+.gx-lock{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:#F2F4F7;color:#8A93A3;font-size:13px;font-weight:700;animation:gx-lockbg 9s ease infinite}
+.gx-lock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.gx-shackle{transform-origin:16px 11px;animation:gx-shackle 9s ease infinite}
+.gx-lock em{font-style:normal}
+@keyframes gx-lockbg{0%,74%{background:#F2F4F7;color:#8A93A3}77%,95%{background:var(--cobalt);color:#fff}100%{background:#F2F4F7;color:#8A93A3}}
+@keyframes gx-shackle{0%,74%{transform:translateY(-3px) rotate(-18deg)}77%,95%{transform:none}100%{transform:translateY(-3px) rotate(-18deg)}}
+.gx-rows{margin:0;padding:6px 0;list-style:none}
+.gx-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px 100px;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #F1F4F8}
+.gx-co{display:grid;font-size:16px;font-weight:700;color:var(--ink)}
+.gx-co small{font-size:12.5px;font-weight:500;color:var(--gray)}
+.gx-n{font-size:20px;font-weight:800;color:var(--navy);text-align:right}
+.gx-n small{font-size:13px;font-weight:600;margin-left:1px}
+.gx-st{grid-column:3;grid-row:1;justify-self:end;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.gx-st.is-ok{background:#E8F1FC;color:var(--royal)}
+.gx-st.is-ok::before{content:"✓";font-weight:900}
+.gx-st.is-warn{background:#FDECEC;color:#C8372D}
+.gx-st.is-req{background:#FEE500;color:#191600}
+.gx-r.is-miss{animation:gx-rowbg 9s ease infinite;border-radius:10px}
+@keyframes gx-rowbg{0%,14%{background:transparent}18%,40%{background:#FFF7F6}46%,100%{background:transparent}}
+.gx-r.is-miss .is-warn{animation:gx-warn 9s ease infinite}
+.gx-r.is-miss .is-req{animation:gx-req 9s ease infinite}
+.gx-r.is-miss .is-late{animation:gx-late 9s ease infinite}
+@keyframes gx-warn{0%,12%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.12)}18%,28%{opacity:1;transform:none}31%,100%{opacity:0;transform:scale(.9)}}
+@keyframes gx-req{0%,28%{opacity:0;transform:scale(.9)}31%,33%{opacity:1;transform:none}35%{transform:scale(.9)}37%,42%{opacity:1;transform:none}45%,100%{opacity:0}}
+@keyframes gx-late{0%,44%{opacity:0;transform:scale(.8)}47%{opacity:1;transform:scale(1.12)}50%,95%{opacity:1;transform:none}100%{opacity:0}}
+/* 처음엔 B 행 상태가 없다가 경고가 뜬다 — 처음 2칸은 빈 상태 */
+.gx-f{display:flex;align-items:center;justify-content:space-between;padding:16px 4px 2px;font-size:14px;color:var(--gray)}
+.gx-f b{font-size:17px;color:var(--navy);margin-left:4px}
+.gx-btn{padding:9px 16px;border-radius:10px;background:var(--cobalt);color:#fff;font-size:14px;font-weight:700;animation:gx-btn 9s ease infinite}
+@keyframes gx-btn{0%,66%{transform:none;opacity:1}69%{transform:scale(.92)}72%{transform:none}76%,95%{opacity:.35}100%{opacity:1}}
+.gx-toast{position:absolute;left:50%;bottom:-18px;transform:translate(-50%,8px);display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;box-shadow:0 10px 24px rgba(0,16,48,.25);animation:gx-toast 9s ease infinite}
+.gx-toast i{width:16px;height:16px;border-radius:5px;background:#FEE500}
+@keyframes gx-toast{0%,34%{opacity:0;transform:translate(-50%,8px)}37%,46%{opacity:1;transform:translate(-50%,0)}50%,100%{opacity:0;transform:translate(-50%,8px)}}
+/* 후킹 세 줄 — 화면에서 지금 일어나는 일과 같은 순서로 켜진다 */
+.gx-pts{margin:0;padding:0;list-style:none;display:grid;gap:clamp(22px,2.6vw,32px);counter-reset:gx}
+.gx-pts li{position:relative;padding-left:52px;display:grid;gap:4px;counter-increment:gx}
+.gx-pts li::before{content:counter(gx,decimal-leading-zero);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--ice);color:var(--royal);animation:gx-pt 9s ease infinite}
+.gx-pts li:nth-child(2)::before{animation-name:gx-pt2}
+.gx-pts li:nth-child(3)::before{animation-name:gx-pt3}
+@keyframes gx-pt{0%,30%{background:var(--cobalt);color:#fff}34%,100%{background:var(--ice);color:var(--royal)}}
+@keyframes gx-pt2{0%,30%{background:var(--ice);color:var(--royal)}33%,60%{background:var(--cobalt);color:#fff}64%,100%{background:var(--ice);color:var(--royal)}}
+@keyframes gx-pt3{0%,64%{background:var(--ice);color:var(--royal)}67%,96%{background:var(--cobalt);color:#fff}100%{background:var(--ice);color:var(--royal)}}
+.gx-pts b{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.gx-pts span{font-size:16px;color:var(--gray);line-height:1.6}
+.gx-note{margin:clamp(40px,4.4vw,56px) 0 0;padding-top:20px;border-top:1px solid var(--ice-200);display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--gray)}
+.gx-note b{color:var(--navy);font-weight:800}
+@media (max-width:860px){
+  .gx{grid-template-columns:1fr}
+  .gx-ui{padding:18px}
+  .gx-r{grid-template-columns:minmax(0,1fr) 52px 92px;gap:8px}
+  .gx-toast{font-size:12px;padding:9px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gx-ui *,.gx-pts li::before{animation:none!important}
+  .gx-r.is-miss .is-warn,.gx-r.is-miss .is-req,.gx-toast{opacity:0}
+  .gx-r.is-miss .is-late{opacity:1}
+}
+/* "어, 출입관제도 되네" — 익숙한 출퇴근관리 옆에 출입관제가 톡 하고 더해진다(화면에 들어올 때 한 번) */
+.addon{margin:0 0 clamp(12px,1.4vw,18px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.addon span{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;font-size:clamp(14px,1.3vw,16px);font-weight:700}
+.ad-a{background:var(--ice);color:var(--royal)}
+.addon i{font-style:normal;font-size:20px;font-weight:800;color:var(--sky)}
+.ad-b{position:relative;background:var(--cobalt);color:#fff;box-shadow:0 8px 20px rgba(0,66,153,.25)}
+.ad-b::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(32,100,185,.45);opacity:0}
+.lead b{color:var(--navy);font-weight:800}
+@supports (animation-timeline:view()){
+  .addon i,.ad-b{animation:ad-pop linear both;animation-timeline:view();animation-range:entry 40% cover 32%}
+  .ad-b::after{animation:ad-ring linear both;animation-timeline:view();animation-range:cover 26% cover 40%}
+  .addon i{animation-range:entry 30% cover 26%}
+}
+@keyframes ad-pop{0%{opacity:0;transform:translateX(-14px) scale(.7)}70%{opacity:1;transform:translateX(0) scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes ad-ring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){ .addon i,.ad-b,.ad-b::after{animation:none!important;opacity:1} .ad-b::after{opacity:0} }
+@media (max-width:860px){ .gx{row-gap:52px} }
