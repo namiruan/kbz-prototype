@@ -1230,3 +1230,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .tip-t{padding:20px 20px 6px}
   .tip .way-pic.way-map{min-height:140px;-webkit-mask:linear-gradient(180deg,transparent,#000 35%);mask:linear-gradient(180deg,transparent,#000 35%)}
 }
+/* 넘김 표시 — 켜진 설명 아래 가는 막대가 4초 동안 차오르면 다음으로 */
+.mode-it{position:relative;overflow:hidden}
+.mode-it::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cobalt);transform:scaleX(0);transform-origin:left;opacity:0}
+.mode.is-tick .mode-it.is-on::after{opacity:1;animation:mode-bar 4s linear forwards}
+.mode-it::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ice-200);opacity:0;transition:opacity .3s}
+.mode.is-tick .mode-it.is-on::before{opacity:1}
+@keyframes mode-bar{to{transform:scaleX(1)}}
+/* 그림을 크게 */
+@media (min-width:981px){
+  .mode-pic{min-height:480px}
+  .mode-pic .mode-img.is-app{width:46%;top:0}
+  .mode-pic .mode-img.is-dev{width:33%;top:1%}
+}
+@media (min-width:621px) and (max-width:980px){.mode-pic{aspect-ratio:4/3}.mode-pic .mode-img.is-app{width:38%;top:2%}.mode-pic .mode-img.is-dev{width:27%;top:3%}}
+@media (max-width:620px){.mode-pic{aspect-ratio:1/1}.mode-pic .mode-img.is-app{width:46%;top:2%}.mode-pic .mode-img.is-dev{width:34%;top:3%}}
