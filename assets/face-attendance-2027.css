@@ -892,3 +892,60 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .gc-ring .gc-v b{line-height:.9}
 .gc-ring .gc-v{padding:4px 2px 0 0}
 .gc-say.wk-say{left:calc(50% - 14px);top:-16px}
+
+/* ── 03 현장 인원 — 근태 · 공수와 같은 결 ──
+   수기: 근로자 셋이 들고 나서 '근무 중 ? 명', '몇 명이더라…' / 김반장: 사람마다 ✓ 가 붙고 근무 중 0 → 125 명이 저절로 */
+@property --hc-n{syntax:'<integer>';inherits:false;initial-value:125}
+.hc{position:relative;display:grid;justify-items:center;align-content:start;width:100%;height:190px;padding-top:16px}
+.hc-row{display:flex;gap:6px;height:66px;align-items:flex-end}
+.hc-p{position:relative;display:block;width:62px}
+.hc-h{display:block;width:100%;height:auto;overflow:visible}
+.hc-f{fill:#457ed2}.hc-m{fill:none;stroke:#457ed2;stroke-width:3.4;stroke-linecap:round}
+.hc--old .hc-f{fill:#7C8596}.hc--old .hc-m{stroke:#7C8596}
+.hc-n{margin:14px 0 0;display:flex;align-items:baseline;gap:5px;line-height:1}
+.hc-n em{font-style:normal;font-size:13px;font-weight:700;color:var(--gray);margin-right:3px}
+.hc-n b{font-size:40px;font-weight:900;letter-spacing:-.04em;color:var(--cobalt);font-variant-numeric:tabular-nums}
+.hc-n i{font-style:normal;font-size:15px;font-weight:800;color:var(--navy)}
+.hc--old .hc-n b{color:#8A93A3}.hc--old .hc-n i{color:#8A93A3}
+.hc-cnt{--hc-n:125;counter-reset:hc var(--hc-n)}
+.hc-cnt::after{content:counter(hc)}
+.hc-ck{position:absolute;right:-2px;top:2px;width:20px;height:20px;border-radius:50%;background:#2BB673;color:#fff;font-style:normal;font-size:11px;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 3px 6px rgba(43,182,115,.35);opacity:0}
+.hc-say.wk-say{left:calc(50% + 34px);right:auto;top:-10px}
+.hc-say.wk-say::after{left:auto;right:12px;top:auto;bottom:-4px}
+.hc-id.wk-id{position:absolute;left:0;right:0;bottom:-4px;width:max-content;margin:0 auto;transform:none}
+/* 박자 */
+.hc-p,.hc-ck,.hc-cnt,.hc-id,.hc-say,.hc--old .hc-n b{animation-duration:6s;animation-iteration-count:infinite;animation-fill-mode:both;animation-play-state:paused}
+.bcs.is-play :is(.hc-p,.hc-ck,.hc-cnt,.hc-id,.hc-say,.hc--old .hc-n b){animation-play-state:running}
+.hc--old .hc-p.is-1{animation-name:hc-o1}.hc--old .hc-p.is-2{animation-name:hc-o2}.hc--old .hc-p.is-3{animation-name:hc-o3}
+@keyframes hc-o1{0%,4%{transform:none;opacity:1}12%{transform:translateX(-26px);opacity:0}20%{transform:translateX(-26px);opacity:0}28%,100%{transform:none;opacity:1}}
+@keyframes hc-o2{0%,10%{transform:none}16%{transform:translateY(-8px)}22%{transform:none}30%{transform:translateY(-6px)}36%,100%{transform:none}}
+@keyframes hc-o3{0%{transform:translateX(26px);opacity:0}8%,20%{transform:none;opacity:1}28%{transform:translateX(26px);opacity:0}34%,100%{transform:none;opacity:1}}
+.hc--old .hc-n b{animation-name:hc-q}
+@keyframes hc-q{0%,100%{transform:none}10%,26%{transform:scale(1.15)}14%,30%{transform:none}}
+.hc-say{animation-name:gc-say}
+.hc--ok .hc-p{animation-name:hc-in}
+.hc--ok .hc-p.is-2{animation-name:hc-in2}.hc--ok .hc-p.is-3{animation-name:hc-in3}
+@keyframes hc-in {0%,46%{transform:translateY(10px);opacity:0}50%,96%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes hc-in2{0%,48%{transform:translateY(10px);opacity:0}52%,96%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes hc-in3{0%,50%{transform:translateY(10px);opacity:0}54%,96%{transform:none;opacity:1}100%{opacity:0}}
+.hc-ck{animation-name:hc-ck1}
+.hc-p.is-2 .hc-ck{animation-name:hc-ck2}.hc-p.is-3 .hc-ck{animation-name:hc-ck3}
+@keyframes hc-ck1{0%,53%{opacity:0;transform:scale(.3)}56%{opacity:1;transform:scale(1.2)}58%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes hc-ck2{0%,57%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.2)}62%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+@keyframes hc-ck3{0%,61%{opacity:0;transform:scale(.3)}64%{opacity:1;transform:scale(1.2)}66%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+.hc-cnt{animation-name:hc-cnt;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+@keyframes hc-cnt{0%,50%{--hc-n:0}66%,100%{--hc-n:125}}
+.hc-id{animation-name:gc-id}
+.bcs:not(.is-anim) :is(.hc-p,.hc-ck,.hc-cnt,.hc-id,.hc-say,.hc--old .hc-n b){animation:none}
+.bcs:not(.is-anim) .hc-ck{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  :is(.hc-p,.hc-ck,.hc-cnt,.hc-id,.hc-say,.hc--old .hc-n b){animation:none !important}
+  .hc-ck{opacity:1}
+}
+/* 시각 보정 — 세 카드 그림의 중심을 근태 꺾쇠 중심(판 위 98px)에 맞추고, 공수 원은 조금 더 위로 */
+.gc--ok .gc-ring{position:relative;top:-16px}
+.hc{top:-4px}
+.hc-id.wk-id{bottom:-8px}
+.hc-say.wk-say{left:calc(50% + 48px);top:-20px}
+.hc-say.wk-say{left:calc(50% + 26px);top:-22px}

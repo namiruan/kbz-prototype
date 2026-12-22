@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=65">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=69">
 </head>
 <body>
 
@@ -111,27 +111,19 @@
         <p class="bc-k"><span>03</span>현장 인원</p>
         <p class="bc-t"><span class="is-old"><i>수기 명부</i><b>파악 불가</b></span><span class="is-new"><i>김반장</i><b>실시간 파악</b></span></p>
         <div class="bc-pic">
-          <div class="bc-pb"><div class="pp"><div class="pp-paper">
-          <p class="pp-h">현장 인원 <span>11/11 오전</span></p>
-          <p class="pp-l">월출역 &nbsp; <s>|||| ||||</s> |||| ||</p>
-          <p class="pp-l">한빛빌딩 &nbsp; ?</p>
-          <p class="pp-l">영진아파트 &nbsp; 전화 확인 중…</p>
-          <p class="pp-l is-calc">합계 &nbsp; ? 명</p>
-          <p class="pp-memo">지금 몇 명 일하고 있지?</p>
-        </div></div></div>
-          <span class="bc-x"></span>
-          <span class="bc-tag" aria-hidden="true"><em class="is-old">수기 명부</em><em class="is-new">김반장</em></span>
-          <div class="bc-pa"><div class="ui dsh">
-          <div class="dsh-top">
-            <p class="dsh-d">‹ 2026-11-11 (수) › <span class="dsh-today">오늘</span> <small>08:05 기준</small></p>
-            <dl class="dsh-stat">
-              <div><dt>출근</dt><dd>128</dd></div>
-              <div><dt>퇴근</dt><dd>3</dd></div>
-              <div class="is-main"><dt>근무 중</dt><dd>125</dd></div>
-              <div><dt>진행 중 현장</dt><dd>12<small>곳</small></dd></div>
-            </dl>
-          </div>
-                  </div></div>
+          <!-- 수기: 근로자가 오가서 몇 명인지 셀 수 없다 -->
+          <div class="bc-pb"><div class="hc hc--old">
+            <div class="hc-row"><span class="hc-p is-1"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M31 51Q36 49 41 51"/></svg></span><span class="hc-p is-2"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M31 51Q36 49 41 51"/></svg></span><span class="hc-p is-3"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M31 51Q36 49 41 51"/></svg></span></div>
+            <p class="hc-n"><em>근무 중</em><b>?</b><i>명</i></p>
+            <span class="wk-say hc-say">몇 명이더라…</span>
+          </div></div>
+          <span class="bc-x is-none"></span>
+          <!-- 김반장: 출근 인증한 사람마다 체크가 붙고 인원이 저절로 올라간다 -->
+          <div class="bc-pa"><div class="hc hc--ok">
+            <div class="hc-row"><span class="hc-p is-1"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M28 48C31.5 52.5 40.5 52.5 44 48"/></svg><i class="hc-ck">✓</i></span><span class="hc-p is-2"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M28 48C31.5 52.5 40.5 52.5 44 48"/></svg><i class="hc-ck">✓</i></span><span class="hc-p is-3"><svg class="hc-h " viewBox="-4 -8 80 84"><circle class="wk-plate" cx="36" cy="38" r="27"/><g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g><g class="hc-f"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="hc-m" d="M28 48C31.5 52.5 40.5 52.5 44 48"/></svg><i class="hc-ck">✓</i></span></div>
+            <p class="hc-n"><em>근무 중</em><b class="hc-cnt"></b><i>명</i></p>
+            <p class="wk-id hc-id"><i>✓</i>실시간으로 <b>자동 집계</b></p>
+          </div></div>
         </div>
       </article>
     </div>
