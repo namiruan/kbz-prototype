@@ -2281,3 +2281,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc.is-picked::after{content:"선택됨";position:absolute;right:10px;top:10px;z-index:2;padding:4px 9px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:11.5px;font-weight:700}
 .combo-mq.is-js{padding-top:12px}
 .cc.is-picked::after{content:none}
+/* 선택된 타일 그림자가 잘리지 않게 마퀴 아래 여유(겉 간격은 그대로) */
+.combo-mq.is-js{padding-bottom:36px;margin-bottom:-26px}
