@@ -1080,3 +1080,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* .way p 의 글 크기 · 여백이 지도 글자에 걸리지 않게 */
 .way .way-map .map-info{margin:0;font-size:3.6cqw;line-height:1.45;color:var(--ink)}
 .way .way-map .map-me{margin:0}
+/* 내 위치 — Figma 원본 꼴: 검은 점 + 옅은 회색 고리, 검은 알약에 흰 글자. 반경 원과 한 덩어리로 판 가운데 */
+.way .way-map .map-me{left:14%;top:55%;transform:translateY(-50%);gap:1.4cqw}
+.way-map .map-me i{box-sizing:border-box;width:5.6cqw;height:5.6cqw;border:0;border-radius:50%;
+  background:radial-gradient(circle,#1A1F2B 0 34%,#fff 36% 52%,#C9CFD8 54% 100%);box-shadow:none}
+.way-map .map-me span{padding:1cqw 2.6cqw;border-radius:2.6cqw;background:#1A1F2B;color:#fff;font-size:3.4cqw;font-weight:700;letter-spacing:-.02em}
+/* 단말기 — 앱 카드처럼 윗부분(카메라 · 화면)이 보이고 아래는 판에서 잘린다 */
+.way-dev img{width:40%;top:10%}
