@@ -6,7 +6,8 @@
  *   신고 대행: 내역서가 봉투에 들어가고, 뒷면에서 이어진 뚜껑이 위 가장자리에서 접혀 덮이고, 보내기 배지가 붙는다
  *   고지서 검증: 서류 줄이 왼쪽부터 써지고, 파란 체크 배지가 돌며 붙는다
  * 프레임은 67장(30fps · 2.2초)을 10×7칸 판 한 장으로 묶었다. 다 돌면 같은 마지막 모습의 큰 정지 그림으로 바꿔 또렷하게 선다.
- * 단계(cyc:step)가 바뀌면 앞 오브젝트가 살짝 가라앉으며 사라지고, 새 오브젝트가 처음부터 재생된다.
+ * 다 돈 뒤에도 멈추지 않고 렌더 끝의 카메라 속도를 이어받아 천천히 계속 다가간다.
+ * 단계(cyc:step)가 바뀌면 앞 오브젝트는 그 움직임을 이어 가며 사라지고, 새 오브젝트가 겹쳐 처음부터 재생된다.
  * 움직임 줄이기면 지금 단계의 정지 그림만 선다. 그림을 못 불러오면 아무것도 그리지 않는다.
  * ?cyt=초 를 붙이면 재생 중 그 시각에 멈춘다(검수용).
  */
@@ -101,8 +102,11 @@ void main(){
 
 
 function init() {
-  const DIR = 'images/card-reader/cycle/', V = '?v=1';
-  const SPR = { cols: 10, rows: 7, n: 67, fps: 30 };
+  const DIR = 'images/card-reader/cycle/', V = '?v=2';
+  const SPR = { cols: 10, rows: 7, n: 67, fps: 30 }, END = (SPR.n - 1) / SPR.fps;
+  // 렌더는 카메라가 다가가는 속도를 다 죽이지 않고 끝난다(anim_obj.py TAIL=.15 → 끝 속도 .38 × .15 / 2.2 ≈ 2.6%/초).
+  // 다 돈 뒤에는 그 속도를 이어받아 천천히 계속 다가간다 — 점점 느려지되 멈추지 않는다(TAU 초 시상수)
+  const DRIFT = .026, TAU = 2.6, FADE = .55;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = /[?&]cyt=([\d.]+)/.exec(location.search), fixT = q ? parseFloat(q[1]) : null;
   // 한 단계 = 판(움직이는 동안) + 정지 그림(다 돈 뒤). 같은 자리에 겹쳐 둔다
@@ -114,40 +118,47 @@ function init() {
     box.append(spr, img); host.appendChild(box);
     // 판을 미리 풀어 둔다 — 처음 재생 때 비어 보이지 않게
     const pre = new Image(); pre.src = DIR + n + '-sheet.webp' + V;
-    return { box, spr, ready: pre.decode ? pre.decode().catch(() => {}) : Promise.resolve() };
+    return { box, spr, t0: null, off: null, ready: pre.decode ? pre.decode().catch(() => {}) : Promise.resolve() };
   });
 
   const onRow = () => Math.max(0, [...document.querySelectorAll('.cyc-row')].findIndex((r) => r.classList.contains('is-on')));
-  let cur = -1, t0 = 0, raf = 0, live = false;
+  let cur = -1, raf = 0;
 
-  function frame(s, t) {
+  function paint(s, t) {
     const f = Math.min(SPR.n - 1, Math.max(0, Math.floor(t * SPR.fps)));
     s.spr.style.backgroundPosition = (f % SPR.cols / (SPR.cols - 1) * 100).toFixed(3) + '% ' + (Math.floor(f / SPR.cols) / (SPR.rows - 1) * 100).toFixed(3) + '%';
     s.box.classList.toggle('is-done', f === SPR.n - 1);   // 다 돌면 정지 그림으로
-    return f === SPR.n - 1;
+    const d = Math.max(0, t - END);                         // 다 돈 뒤 지난 시간 — 그만큼 천천히 더 다가간다
+    s.box.style.transform = d > 0 ? 'scale(' + (1 + DRIFT * TAU * (1 - Math.exp(-d / TAU))).toFixed(4) + ')' : '';
   }
   function tick(now) {
     raf = 0;
-    if (cur < 0) return;
-    const done = frame(shots[cur], fixT != null ? fixT : (now - t0) / 1000);
-    if (!done && fixT == null) raf = requestAnimationFrame(tick);
+    let more = false;
+    shots.forEach((s) => {
+      if (s.t0 == null) return;
+      if (s.off != null && now - s.off > FADE * 1000) { s.t0 = s.off = null; return; }   // 다 사라졌다
+      paint(s, fixT != null ? fixT : (now - s.t0) / 1000);
+      more = true;
+    });
+    if (more && fixT == null) raf = requestAnimationFrame(tick);
   }
+  function loop() { if (!raf) raf = requestAnimationFrame(tick); }
   function show(i) {
     if (i === cur) return;
-    shots.forEach((s, k) => { s.box.classList.toggle('is-off', k === cur); s.box.classList.toggle('is-on', k === i); });
+    const now = performance.now();
+    // 앞 단계는 움직임을 이어 가며 사라지고, 새 단계는 그와 겹쳐 처음부터 재생된다
+    if (cur >= 0) { shots[cur].off = now; shots[cur].box.classList.replace('is-on', 'is-off'); }
     cur = i;
     const s = shots[i];
-    cancelAnimationFrame(raf); raf = 0;
-    if (reduce) { frame(s, 99); return; }
-    frame(s, 0);
-    s.ready.then(() => { if (cur === i) { t0 = performance.now(); raf = requestAnimationFrame(tick); } });
+    s.box.classList.remove('is-off'); s.box.classList.add('is-on'); s.off = null;
+    if (reduce) { paint(s, END); return; }
+    s.t0 = now + 1e9; paint(s, 0);
+    s.ready.then(() => { if (cur === i) { s.t0 = performance.now(); loop(); } });
+    loop();
   }
 
-  cyc.addEventListener('cyc:step', (e) => { if (live) show(e.detail); });
+  cyc.addEventListener('cyc:step', (e) => show(e.detail));
   // 처음 보일 때 지금 단계부터 재생한다
-  new IntersectionObserver((es) => {
-    live = es[0].isIntersecting;
-    if (live && cur < 0) show(onRow());
-  }).observe(host);
+  new IntersectionObserver((es) => { if (es[0].isIntersecting && cur < 0) show(onRow()); }).observe(host);
   host.classList.add('is-3d');
 }

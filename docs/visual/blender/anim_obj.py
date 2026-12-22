@@ -8,7 +8,7 @@ OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
 FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
           'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
-          'cyc_bars': (0, 0, .85), 'cyc_env': (0, 0, 1.0), 'cyc_doc': (0, 0, 1.1)}[OBJ]
+          'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95)}[OBJ]
 def s(t): return round(t * FPS)
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
@@ -195,13 +195,23 @@ if not os.environ.get('CAMFIX'):
     con = cam.constraints.new('TRACK_TO'); con.target = tg; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
     v = Vector(cam.location) - t; R = v.length; az0 = math.atan2(v.y, v.x); el = math.asin(v.z / R)
     SW = float(os.environ.get('SW', '44'))
-    def campos(k):        # k 0→1
+    # TAIL: 다가가기(거리)만 끝에서 이만큼의 속도를 남긴다(0 이면 멈춘다). 웹이 그 속도를 이어받아 계속 천천히 다가간다
+    #   (card-reader-2027-symbol.js 의 DRIFT — 끝 속도 = .38 × TAIL / DUR, 배율/초). 돌기 · 높이는 그대로 멈춘다
+    TAIL = float(os.environ.get('TAIL', '0'))
+    def campos(k, kd):    # k 돌기 · 높이, kd 거리 — 둘 다 0→1
         az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
-        rr = R * (1.38 - .38 * k) * float(os.environ.get('ZOOM', '1')); e = el + math.radians(9) * (1 - k)
+        rr = R * (1.38 - .38 * kd) * float(os.environ.get('ZOOM', '1')); e = el + math.radians(9) * (1 - k)
         return t + Vector((math.cos(az) * math.cos(e), math.sin(az) * math.cos(e), math.sin(e))) * rr
-    for i in range(0, N + 1, 3):
-        k = i / N; k = 1 - (1 - k) ** 2.2
-        cam.location = campos(k); cam.keyframe_insert('location', frame=i)
+    step = 1 if TAIL else 3
+    for i in range(0, N + 1, step):
+        x = i / N; k = 1 - (1 - x) ** 2.2
+        cam.location = campos(k, TAIL * x + (1 - TAIL) * k); cam.keyframe_insert('location', frame=i)
+    if TAIL:   # 매 프레임 키를 곧은 선으로 잇는다 — 베지어면 마지막 키에서 속도가 0 이 된다
+        for l in cam.animation_data.action.layers:
+            for st in l.strips:
+                for cb in st.channelbags:
+                    for fc in cb.fcurves:
+                        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     cam.data.dof.focus_object = tg
 
 sc.frame_start = 0; sc.frame_end = N; sc.render.fps = FPS

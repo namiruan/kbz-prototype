@@ -1,4 +1,4 @@
-# 순환 ② 출역 집계 — 흰 받침의 홈에서 막대 셋이 차례로 솟는다(옅은 하늘 → 하늘 → 파랑). 모두 무광
+# 순환 ② 출역 집계 — 떠 있는 흰 받침의 홈에서 막대 셋이 차례로 솟는다(옅은 하늘 → 하늘 → 파랑). 모두 무광
 #   card-reader-2027.html 순환 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_bars
 #   막대는 윗면이 평평한 각기둥(모서리만 굴림) — 둥근 머리면 그래프로 읽히지 않는다
 #   높이는 쉐이프 키 'low'(윗면이 바닥까지 내려간 모양)로 바꾼다. 굴림(베벨)은 그 뒤에 걸려, 자라는 동안에도 모서리가 찌그러지지 않는다
@@ -11,7 +11,7 @@ M = materials()
 M['mwhite'] = tex(mat('mwhite', '#F7F9FC', .62, 0, .5, sss=.12), 'grain')       # 받침 — 무광 흰색
 M['mpale'] = tex(mat('mpale', '#C8DDF6', .62, 0, .5, sss=.06), 'grain')         # 옅은 하늘 — 무광
 M['mgroove'] = mat('mgroove', '#C9D8EC', .7, 0, .5)                            # 홈 바닥 — 그늘진 회청
-root = empty('cyc_bars', (0, 0, 0), (0, 0, math.radians(-20)))
+root = empty('cyc_bars', (0, 0, .5), (0, 0, math.radians(-20)))   # 바닥에서 떠 있다 — 그림자만 바닥에 진다
 TOP = .3
 rbox((2.5, 1.25, TOP), (0, 0, TOP / 2), M['mwhite'], .14, parent=root)         # 받침
 S, B = .5, .09                                                                 # 막대 한 변 · 굴림
