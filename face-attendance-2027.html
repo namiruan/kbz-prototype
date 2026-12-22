@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=89">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=90">
 </head>
 <body>
 
@@ -135,10 +135,10 @@
 <section class="sec sec-ice" id="ways">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">단말기가 없어도 바로 시작해요</p>
-      <h2 class="h2">현장에 맞게 고르는<br><b>세 가지 출퇴근 방식</b></h2>
+      <p class="eyebrow">따로 써도, 함께 써도 돼요</p>
+      <h2 class="h2">현장에 맞게<br><b>조합하는 출퇴근 방식</b></h2>
     </div>
-    <div class="ways">
+    <div class="ways is-combo">
       <article class="way">
         <div class="way-pic"><img src="images/face-attendance/ways/app.webp?v=1" alt="김반장 앱 출퇴근 관리 화면 — 출근 07:03 · 퇴근 17:31" width="1026" height="1880" loading="lazy"></div>
         <div>
@@ -147,8 +147,19 @@
           <ul class="way-pts"><li>설치할 장비가 없어요</li><li>근로자가 QR코드로 정보를 직접 등록해요</li></ul>
         </div>
       </article>
+      <span class="ways-plus" aria-hidden="true">+</span>
       <article class="way">
-        <div class="way-pic way-map" role="img" aria-label="출퇴근 범위 지도 — 현장 반경 500m, 내 위치는 869m 떨어져 범위 밖">
+        <div class="way-pic way-dev"><img src="images/face-attendance/ways/terminal.webp?v=1" alt="안면인식 단말기 UBio X Face Pro" width="930" height="2000" loading="lazy"></div>
+        <div>
+          <div class="way-t"><h3 class="h3">안면인식 단말기</h3></div>
+          <p class="way-l"><b>휴대폰 없어도</b> 출근 인증 가능</p>
+          <ul class="way-pts"><li>출입구 단말기에 얼굴만 비추면 돼요</li><li>사진 · 영상으로 하는 부정 인증을 막아요</li></ul>
+        </div>
+      </article>
+    </div>
+    <!-- GPS 는 고르는 방식이 아니라 켜고 끄는 옵션 -->
+    <article class="way way-opt">
+      <div class="way-pic way-map" role="img" aria-label="출퇴근 범위 지도 — 현장 반경 500m, 내 위치는 869m 떨어져 범위 밖">
           <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="300" height="200" fill="#EEF4FC"/>
             <g fill="#DCE8F7">
@@ -166,22 +177,18 @@
           <p class="map-info"><b>위치</b> : 현장 1<br><b>거리</b> : 869m / <b>반경</b> : 500m</p>
           <p class="map-me"><i></i><span>내 위치</span></p>
         </div>
-        <div>
-          <div class="way-t"><h3 class="h3">GPS 출퇴근</h3></div>
-          <p class="way-l"><b>현장 안에서만</b> 찍히는 출퇴근</p>
+      <div class="opt-body">
+        <div class="way-t"><h3 class="h3">GPS 출퇴근</h3><span class="opt-tag">옵션</span></div>
+        <p class="way-l"><b>현장 안에서만</b> 찍히는 출퇴근</p>
           <ul class="way-pts"><li>출퇴근 범위를 현장마다 정해요</li><li>현장 밖 대리 · 허위 출퇴근을 막아요</li></ul>
-        </div>
-      </article>
-      <article class="way">
-        <div class="way-pic way-dev"><img src="images/face-attendance/ways/terminal.webp?v=1" alt="안면인식 단말기 UBio X Face Pro" width="930" height="2000" loading="lazy"></div>
-        <div>
-          <div class="way-t"><h3 class="h3">안면인식 단말기</h3></div>
-          <p class="way-l"><b>휴대폰 없어도</b> 출근 인증 가능</p>
-          <ul class="way-pts"><li>출입구 단말기에 얼굴만 비추면 돼요</li><li>사진 · 영상으로 하는 부정 인증을 막아요</li></ul>
-        </div>
-      </article>
+      </div>
+      <div class="opt-sw" aria-hidden="true"><span class="sw is-on"><i></i></span><em>켜고 끌 수 있어요</em></div>
+    </article>
+    <div class="ways-combo">
+      <p class="combo-h">이렇게 조합해요</p>
+      <ul class="combo-list"><li>앱만</li><li>단말기만</li><li>앱 <i>+</i> 단말기</li><li><i>+</i> GPS 켜기</li></ul>
+      <p class="combo-n">어떻게 조합해도 <b>출퇴근 기록은 공수 · 4대보험 · 급여 정산까지 이어져요.</b></p>
     </div>
-    <p class="ways-note">하나만 써도, 함께 써도 <b>출퇴근 기록은 공수 · 4대보험 · 급여 정산까지 이어져요.</b></p>
   </div>
 </section>
 
