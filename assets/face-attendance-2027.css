@@ -1512,3 +1512,71 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc-art.is-6{width:100%}
 .cc-art.is-4{width:100%}
 .cc-art.is-1,.cc-art.is-3{width:100%}
+
+/* ===== 기록 → 정산 파이프 — 확정된 기록 한 장이 네 갈래 결과로 ===== */
+#settle .sec-head{margin-bottom:clamp(28px,3.6vw,44px)}
+.pipe{--bus:44px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:0 var(--bus);align-items:center;max-width:960px;margin-inline:auto}
+.pipe-k{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--sky-200)}
+.rec{position:relative;padding:20px 20px 18px;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 18px 40px rgba(0,16,48,.28)}
+.rec-av{position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--ice-200);overflow:hidden}
+.rec-av::before{content:"";position:absolute;left:50%;top:9px;width:14px;height:14px;border-radius:50%;background:var(--sky);transform:translateX(-50%)}
+.rec-av::after{content:"";position:absolute;left:50%;bottom:-8px;width:26px;height:20px;border-radius:13px 13px 0 0;background:var(--sky);transform:translateX(-50%)}
+.rec-nm{margin:0 0 14px 52px;min-height:40px;display:flex;flex-direction:column;justify-content:center;font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.rec-nm span{font-size:13.5px;font-weight:500;color:var(--gray)}
+.rec-t{margin:0;display:grid;gap:6px}
+.rec-t div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:var(--ice)}
+.rec-t dt{font-size:14.5px;color:var(--gray)}
+.rec-t dd{margin:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.rec-t .is-ok{background:var(--navy)}
+.rec-t .is-ok dt{color:rgba(255,255,255,.78)}
+.rec-t .is-ok dd{color:#fff}
+.rec-st{position:absolute;right:16px;top:20px;padding:4px 10px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:13px;font-weight:700}
+
+/* 오른쪽 결과 — 왼쪽 세로 버스선에서 가지가 하나씩 */
+.pipe-out{position:relative;margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pipe-out::before{content:"";position:absolute;left:calc(var(--bus) * -.5);top:34px;bottom:34px;width:2px;background:rgba(146,193,225,.35);border-radius:2px}
+.pipe-in{position:relative}
+.pipe-in::after{content:"";position:absolute;right:calc(var(--bus) * -.5);top:calc(50% + 12px);width:calc(var(--bus) * .5);height:2px;background:rgba(146,193,225,.35)}
+.po{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.po::before{content:"";position:absolute;left:calc(var(--bus) * -.5 - 1px);top:50%;width:calc(var(--bus) * .5);height:2px;background:rgba(146,193,225,.35)}
+.po-n{font-size:13px;font-weight:800;color:var(--sky-200);font-variant-numeric:tabular-nums}
+.po-t{margin:0;display:flex;flex-direction:column;line-height:1.4}
+.po-t b{font-size:17.5px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.po-t span{font-size:14.5px;color:rgba(255,255,255,.7)}
+.po-v{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.po-v.is-num{padding:2px 4px;background:none;gap:3px;align-items:baseline;font-size:13px;color:var(--sky-200)}
+.po-v.is-num b{font-size:30px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1}
+.po-kt{width:16px;height:14px;border-radius:50%;background:#FEE500;position:relative}
+.po-kt::after{content:"";position:absolute;left:3px;bottom:-2px;border:3px solid transparent;border-top-color:#FEE500;transform:rotate(30deg)}
+
+/* 흐름 — 버스선을 타고 빛 점이 내려가며 결과가 차례로 켜진다 (5.6초 한 바퀴) */
+.pipe-out::after{content:"";position:absolute;left:calc(var(--bus) * -.5 - 4px);top:34px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(146,193,225,.25);
+  animation:pipe-dot 5.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes pipe-dot{0%{top:34px;opacity:0}6%{opacity:1}70%{top:calc(100% - 44px);opacity:1}80%,100%{top:calc(100% - 44px);opacity:0}}
+.po{animation:po-on 5.6s ease infinite}
+.po:nth-child(2){animation-delay:1.1s}
+.po:nth-child(3){animation-delay:2.2s}
+.po:nth-child(4){animation-delay:3.3s}
+@keyframes po-on{0%,100%{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+  8%,30%{background:rgba(255,255,255,.14);border-color:rgba(146,193,225,.75)}}
+#settle .cta-row{max-width:960px;margin-inline:auto;margin-top:clamp(28px,3.4vw,40px)}
+
+@media (max-width:860px){
+  .pipe{--bus:28px;grid-template-columns:1fr;gap:var(--bus) 0;max-width:520px}
+  .pipe-in::after{right:auto;left:13px;top:auto;bottom:calc(var(--bus) * -1);width:2px;height:var(--bus)}
+  .pipe-out{padding-left:var(--bus)}
+  .pipe-out::before{left:13px;top:calc(var(--bus) * -1);bottom:34px}
+  .po::before{left:calc(var(--bus) * -1 + 13px);width:calc(var(--bus) - 13px)}
+  .pipe-out::after{left:9px}
+  .po{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:14px 14px}
+  .po-n{display:none}
+  .po-t b{font-size:16.5px}
+  .po-t span{font-size:13.5px}
+  #settle .cta-row{max-width:520px}
+}
+@media (max-width:420px){
+  .po{grid-template-columns:1fr}
+  .po-v{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){ .pipe-out::after{display:none} .po{animation:none} }
