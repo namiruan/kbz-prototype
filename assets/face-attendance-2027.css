@@ -870,3 +870,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .bcs:not(.is-anim) .gc-arc{stroke-dashoffset:0}.bcs:not(.is-anim) .gc-brk{opacity:1}
 @media (prefers-reduced-motion:reduce){.gc-arc,.gc-brk{animation:none !important}.gc-arc{stroke-dashoffset:0}.gc-brk{opacity:1}}
 @keyframes gc-arc{0%,48%{stroke-dashoffset:100;opacity:0}49%{opacity:1;stroke-dashoffset:99}63%,96%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:100;opacity:0}}
+/* 말풍선 꼬리는 바깥(부르는 사람 쪽)으로 */
+.wk-say.is-1::after{right:auto;left:12px;top:auto;bottom:-4px}
+.wk-say.is-2::after{left:auto;right:12px;top:auto;bottom:-4px}
+.wk-say.is-3::after{top:auto;bottom:-4px}
+.gc-say.wk-say::after{left:auto;right:12px}
+/* 글이 위, 그림이 아래 */
+.bc-k{order:1;padding-top:0}
+.bc-t{order:2}
+.bc-pic{order:3;margin-top:20px}
