@@ -762,3 +762,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes bc-bg{0%,38%{background:#F1F3F6}48%,92%{background:#D7E7FA}100%{background:#F1F3F6}}
 .bcs:not(.is-anim) .bc-pic{animation:none;background:#D7E7FA}
 @media (prefers-reduced-motion:reduce){.bc-pic{animation:none !important;background:#D7E7FA}}
+/* 가운데 맞춤 — 이름표를 걷었으니 위 여백도 걷는다. 말풍선은 좌우 대칭(위 둘 · 아래 가운데) */
+.bc-pic{padding-top:0}
+.wk-say.is-1{left:auto;right:calc(50% + 62px);top:22px}
+.wk-say.is-2{left:calc(50% + 62px);top:22px}
+.wk-say.is-3{left:50%;top:auto;bottom:-2px;margin-left:-38px}
+.wk-say.is-3::after{right:auto;left:50%;margin-left:-5px;top:-4px}
+.wk-say.is-1::after{right:12px}
+.wk{top:-13px}
