@@ -1656,3 +1656,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @media (max-width:860px){ .po,.po:nth-child(n){padding-left:12px;gap:10px} .po-c{width:22px;height:22px} .po-c::after{left:6px;top:2.5px} }
 @media (prefers-reduced-motion:reduce){ .po,.po:nth-child(n){animation:none;background:rgba(146,193,225,.1)} .po-c{animation:none;background:#fff;border-color:#fff} .po-c::after{animation:none;transform:rotate(45deg)} }
 .po,.po-c,.po-t b,.po-img{animation-fill-mode:backwards}
+
+/* 확정된 출퇴근 기록 — 현장소장 앱 「이력」 화면 조각 그대로 (assets/face-attendance-app.css 의 .log) */
+.rec{padding:14px;border-radius:18px;background:#EDF3FB;box-shadow:0 18px 40px rgba(0,16,48,.28)}
+.rec-site{padding:16px 16px;border-radius:12px;background:rgba(255,255,255,.75);color:#33363d;font-size:16px;letter-spacing:-.02em}
+.rec-site b{font-weight:700}
+.rec-log{margin-top:10px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;background:#fff;box-shadow:0 1px 4px rgba(19,20,22,.12);animation:rec-tap 4.8s ease infinite}
+.rec-nm{flex:1;min-width:0;font-size:16px;font-weight:600;color:#33363d;letter-spacing:-.02em;white-space:nowrap}
+.rec-p{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.rec-p:first-of-type{padding-left:14px;border-left:1px solid rgba(19,20,22,.15)}
+.rec-b{height:22px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;background:#e6e8ea;color:#33363d;font-size:12.5px;font-weight:700}
+.rec-b.is-in{background:#dce8f9;color:#115ac6}
+.rec-tm{min-width:8ch;text-align:center;font-size:15px;font-weight:600;color:#33363d;font-variant-numeric:tabular-nums}
+@keyframes rec-tap{0%,10%{transform:none;box-shadow:0 1px 4px rgba(19,20,22,.12)}13%{transform:scale(.97)}16%{transform:none;box-shadow:0 0 0 3px #115ac6}22%,100%{box-shadow:0 1px 4px rgba(19,20,22,.12)}}
+.po-t span{display:block}
+@media (max-width:420px){ .rec-log{gap:8px;padding:12px} .rec-p:first-of-type{padding-left:10px} .rec-tm{font-size:14px} }
+@media (prefers-reduced-motion:reduce){ .rec-log{animation:none} }
+.rec-log .rec-nm{margin:0;min-height:0;display:block;text-align:left}
+.rec-p:first-of-type{padding-left:0;border-left:0}
+.rec-nm + .rec-p{padding-left:14px;border-left:1px solid rgba(19,20,22,.15)}
+@media (max-width:420px){ .rec-nm + .rec-p{padding-left:10px} }

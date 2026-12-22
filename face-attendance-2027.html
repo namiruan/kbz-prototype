@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=170">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=173">
 </head>
 <body>
 
@@ -203,20 +203,19 @@
       <div class="pipe-in">
         <p class="pipe-k">확정된 출퇴근 기록</p>
         <div class="rec">
-          <span class="rec-av" aria-hidden="true"></span>
-          <p class="rec-nm">김○○<span>형틀목공</span></p>
-          <dl class="rec-t">
-            <div><dt>출근</dt><dd>07:00</dd></div>
-            <div><dt>퇴근</dt><dd>17:00</dd></div>
-          </dl>
-          <span class="rec-st">확정</span>
+          <div class="rec-site"><b>서울 마곡 A동 신축공사</b></div>
+          <div class="rec-log">
+            <span class="rec-nm">홍길동</span>
+            <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:05:19</span></span>
+            <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:32:08</span></span>
+          </div>
         </div>
       </div>
       <ol class="pipe-out">
-        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>근로계약서</b></p><img class="po-img" src="images/face-attendance/settle/sign.webp?v=1" alt="서명된 근로계약서" width="320" height="320" loading="lazy"></li>
-        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>공수 산정</b></p><img class="po-img" src="images/face-attendance/settle/clock.webp?v=1" alt="공수 시계" width="320" height="320" loading="lazy"></li>
-        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>4대보험 신고</b></p><img class="po-img" src="images/face-attendance/settle/shield.webp?v=1" alt="체크 표시가 있는 4대보험 방패" width="320" height="320" loading="lazy"></li>
-        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>급여 · 임금명세서</b></p><img class="po-img" src="images/face-attendance/settle/pay.webp?v=1" alt="임금명세서 종이비행기와 동전" width="320" height="320" loading="lazy"></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>근로계약서</b><span>미체결 근로자에게 카카오톡 서명 요청</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>공수 산정</b><span>인정 출퇴근 · 휴게시간 반영해 자동 산정</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>4대보험 신고</b><span>이번 달 신고 대상자 자동 분류</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>급여 · 임금명세서</b><span>지급액 자동 계산, 카카오톡으로 한 번에 발송</span></p></li>
       </ol>
     </div>
     <div class="cta-row">
