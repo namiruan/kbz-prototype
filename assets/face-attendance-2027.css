@@ -886,3 +886,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* ✓ 문구 높이를 카드마다 같게 — 근태 카드의 자리(판 위에서 194px)에 맞춘다 */
 .gc-id.wk-id{position:absolute;left:0;right:0;bottom:-4px;width:max-content;margin:0 auto}
 .gc--ok .gc-ring{margin-top:-20px}
+/* 원 안 '공수'와 '1.0' 을 붙여 한 덩어리로, 원 한가운데에 */
+.gc-ring .gc-v{gap:0;align-content:center}
+.gc-ring .gc-v em{line-height:1;margin-bottom:-2px}
+.gc-ring .gc-v b{line-height:.9}
+.gc-ring .gc-v{padding:4px 2px 0 0}
