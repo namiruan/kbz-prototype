@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=26">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=27">
 </head>
 <body>
 
@@ -35,54 +35,80 @@
 
 <!-- 히어로 아래는 소개서(261217 초안)에서 걸리는 정보만 흐름대로: 문제 → 방식 → 정산까지 → 하도급 → 신뢰 → 질문 → 연락 -->
 
-<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5 · 9쪽) — 스위치로 같은 자리의 전후를 바꿔 본다.
-     오른쪽은 소개서 9쪽 「요약」 화면을 줄여 옮긴 것. 스위치는 face-attendance-2027-ba.js 가 돌린다 ===== -->
-<section class="sec cv-sec" data-ba="after">
+<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5 · 9쪽)
+     세 항목(근태 · 공수 · 인원)을 차례로 돌며, 항목마다 오른쪽 그림이 수기 → 김반장으로 바뀐다.
+     왼쪽 비교 표는 고정. 지금 보이는 줄과 열만 진해진다. 돌리는 것은 face-attendance-2027-ba.js ===== -->
+<section class="sec cv-sec" data-i="0" data-ba="before">
   <div class="wrap cv">
     <div class="cv-copy">
       <p class="eyebrow">수기 명부 vs 김반장 출퇴근 관리</p>
       <h2 class="h2">같은 출퇴근 기록,<br><b>다른 결과!</b></h2>
-      <!-- 비교 내용은 고정. 스위치는 어느 쪽이 켜졌는지(오른쪽 그림 · 강조)만 바꾼다. 스위치 두 칸이 아래 두 열의 머리 -->
       <div class="cv-cmp">
-        <div class="cv-hd">
-          <span></span>
-          <div class="ba-sw" role="group" aria-label="비교 화면 바꾸기">
-            <button type="button" class="ba-b" data-to="before" aria-pressed="false">수기 명부</button>
-            <button type="button" class="ba-b" data-to="after" aria-pressed="true">김반장</button>
-            <span class="ba-knob" aria-hidden="true"></span>
-          </div>
-        </div>
+        <div class="cv-hd" aria-hidden="true"><span></span><span class="cv-h is-old">수기 명부</span><span class="cv-h is-new">김반장</span></div>
         <ul class="cv-list">
-          <li><span class="cv-k">근태 신뢰성</span><span class="cv-old">대리출근 가능</span><span class="cv-new">대리출근 방지</span></li>
-          <li><span class="cv-k">공수 계산</span><span class="cv-old">손으로 계산</span><span class="cv-new">자동 산출</span></li>
-          <li><span class="cv-k">현장 인원</span><span class="cv-old">파악 불가</span><span class="cv-new">실시간 파악</span></li>
+          <li data-i="0"><button type="button" class="cv-row"><span class="cv-k">근태 신뢰성</span><span class="cv-old">대리출근 가능</span><span class="cv-new">대리출근 방지</span></button><span class="cv-prog" aria-hidden="true"></span></li>
+          <li data-i="1"><button type="button" class="cv-row"><span class="cv-k">공수 계산</span><span class="cv-old">손으로 계산</span><span class="cv-new">자동 산출</span></button><span class="cv-prog" aria-hidden="true"></span></li>
+          <li data-i="2"><button type="button" class="cv-row"><span class="cv-k">현장 인원</span><span class="cv-old">파악 불가</span><span class="cv-new">실시간 파악</span></button><span class="cv-prog" aria-hidden="true"></span></li>
         </ul>
       </div>
     </div>
 
     <div class="ba-stage" aria-hidden="true">
-      <!-- 전: 종이 출역 명부 — 김반장 화면과 같은 자리에 같은 항목이 비어 있다 -->
-      <div class="ba-before">
-        <div class="pp">
-          <span class="pp-clip"></span>
-          <div class="pp-paper">
-            <p class="pp-h">출역 명부 <span>11/11</span></p>
-            <table class="pp-t">
-              <tr><th>성명</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
-              <tr><td>김○○</td><td><s>6:40</s> 6:50</td><td></td><td><i class="pp-sig"></i></td></tr>
-              <tr><td>박○○</td><td>7:00</td><td>5:1?</td><td><i class="pp-sig is-2"></i></td></tr>
-              <tr><td>이○○</td><td></td><td></td><td></td></tr>
-              <tr><td>최○○</td><td>7시쯤</td><td></td><td><i class="pp-sig"></i></td></tr>
-              <tr><td><s>정○○</s></td><td>?</td><td></td><td></td></tr>
-              <tr><td></td><td></td><td></td><td></td></tr>
-            </table>
-            <p class="pp-memo">공수는 퇴근 후 따로 계산…</p>
-          </div>
-        </div>
+      <p class="ba-pill"><span class="is-b">수기 명부</span><span class="is-a">김반장</span></p>
+
+      <!-- ① 근태 신뢰성 -->
+      <div class="sc" data-i="0">
+        <div class="sc-b"><div class="pp"><span class="pp-clip"></span><div class="pp-paper">
+          <p class="pp-h">출근 명부 <span>11/11</span></p>
+          <table class="pp-t">
+            <tr><th>성명</th><th>출근</th><th>서명</th></tr>
+            <tr><td>김○○</td><td>6:50</td><td><i class="pp-sig"></i></td></tr>
+            <tr class="is-dup"><td>박○○</td><td>6:51</td><td><i class="pp-sig"></i></td></tr>
+            <tr class="is-dup"><td>이○○</td><td>6:51</td><td><i class="pp-sig"></i></td></tr>
+            <tr><td>최○○</td><td>7:02</td><td><i class="pp-sig is-2"></i></td></tr>
+          </table>
+          <p class="pp-memo">같은 사람 글씨…?</p>
+        </div></div></div>
+        <div class="sc-a"><div class="ui ui-face">
+          <div class="uf-cam"><span class="uf-c"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3.4"/><path d="M6 19c1.2-3.4 3.4-4.6 6-4.6s4.8 1.2 6 4.6"/></svg><span class="uf-scan"></span></div>
+          <p class="uf-ok"><i>✓</i>본인 인증 완료</p>
+          <p class="uf-who"><b>김○○</b> · 06:50 출근</p>
+        </div></div>
       </div>
-      <!-- 후: 소개서 9쪽 「요약」 화면 -->
-      <div class="ba-after">
-        <div class="dsh">
+
+      <!-- ② 공수 계산 -->
+      <div class="sc" data-i="1">
+        <div class="sc-b"><div class="pp"><span class="pp-clip"></span><div class="pp-paper">
+          <p class="pp-h">박○○ <span>11/11</span></p>
+          <p class="pp-l">출근 6:53 &nbsp; 퇴근 5:1?</p>
+          <p class="pp-l">휴게 1시간 … 점심 + ?</p>
+          <p class="pp-l is-calc"><s>10h 20m</s> − 1h = 9.3h ?</p>
+          <p class="pp-l is-calc">공수 <s>1.1</s> <s>1.2</s> ?</p>
+          <p class="pp-memo">퇴근 후 다시 계산…</p>
+        </div></div></div>
+        <div class="sc-a"><div class="ui ui-gs">
+          <p class="ug-h"><b>박○○</b> · 2026-11-11</p>
+          <dl class="ug-t">
+            <div><dt>출근 인증</dt><dd>06:53 <span>→ 07:00 인정</span></dd></div>
+            <div><dt>퇴근 인증</dt><dd>17:00</dd></div>
+            <div><dt>휴게시간</dt><dd>1시간</dd></div>
+          </dl>
+          <div class="ug-bar"><span></span></div>
+          <p class="ug-res">공수 <b>1.0</b> <small>자동 산출</small></p>
+        </div></div>
+      </div>
+
+      <!-- ③ 현장 인원 -->
+      <div class="sc" data-i="2">
+        <div class="sc-b"><div class="pp"><span class="pp-clip"></span><div class="pp-paper">
+          <p class="pp-h">현장 인원 <span>11/11 오전</span></p>
+          <p class="pp-l">월출역 &nbsp; <s>|||| ||||</s> |||| ||</p>
+          <p class="pp-l">한빛빌딩 &nbsp; ?</p>
+          <p class="pp-l">영진아파트 &nbsp; 전화 확인 중…</p>
+          <p class="pp-l is-calc">합계 &nbsp; ? 명</p>
+          <p class="pp-memo">지금 몇 명 일하고 있지?</p>
+        </div></div></div>
+        <div class="sc-a"><div class="ui dsh">
           <div class="dsh-top">
             <p class="dsh-d">‹ 2026-11-11 (수) › <span class="dsh-today">오늘</span> <small>08:05 기준</small></p>
             <dl class="dsh-stat">
@@ -90,22 +116,14 @@
               <div><dt>퇴근</dt><dd>3</dd></div>
               <div class="is-main"><dt>근무 중</dt><dd>125</dd></div>
               <div><dt>진행 중 현장</dt><dd>12<small>곳</small></dd></div>
-              <div class="is-alert"><dt>확인할 일</dt><dd>4<small>가지</small></dd></div>
             </dl>
           </div>
-          <div class="dsh-cards">
-            <div class="dsh-c">
-              <p class="dsh-ch"><span>주근로시간 임박 · 초과</span> <span class="dsh-tag">초과 1 · 임박 3명</span></p>
-              <p class="dsh-r"><span>월출역 신축공사 <em>초과1</em></span><b>1명</b><span class="dsh-btn">알림톡</span></p>
-              <p class="dsh-r"><span>한빛빌딩 리모델링 <em class="is-w">임박2</em></span><b>2명</b><span class="dsh-btn">알림톡</span></p>
-            </div>
-            <div class="dsh-c">
-              <p class="dsh-ch"><span>퇴근 누락</span> <span class="dsh-tag">3명</span></p>
-              <p class="dsh-r"><span>영진아파트 설비공사</span><b>2명</b><span class="dsh-btn">퇴근 입력</span></p>
-              <p class="dsh-r"><span>월출역 신축공사</span><b>1명</b><span class="dsh-btn">퇴근 입력</span></p>
-            </div>
+          <div class="dsh-c">
+            <p class="dsh-ch"><span>퇴근 누락</span> <span class="dsh-tag">3명</span></p>
+            <p class="dsh-r"><span>영진아파트 설비공사</span><b>2명</b><span class="dsh-btn">퇴근 입력</span></p>
+            <p class="dsh-r"><span>월출역 신축공사</span><b>1명</b><span class="dsh-btn">퇴근 입력</span></p>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
   </div>
@@ -255,6 +273,6 @@
 </footer>
 
 <script src="assets/face-attendance-2027-hero.js?v=27" defer></script>
-<script src="assets/face-attendance-2027-ba.js?v=1" defer></script>
+<script src="assets/face-attendance-2027-ba.js?v=2" defer></script>
 </body>
 </html>
