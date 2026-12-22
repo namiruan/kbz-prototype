@@ -1509,3 +1509,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 2번(GPS)은 원판이 타일 양끝 · 아래까지 차도록 그림을 타일 전체 폭으로 — 사람 크기는 다른 타일과 같게 잘라 둠 */
 .cc-art.is-2{width:100%}
 .cc-art.is-5{width:100%}
+.cc-art.is-6{width:100%}
