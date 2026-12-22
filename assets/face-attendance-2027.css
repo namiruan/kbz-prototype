@@ -1930,3 +1930,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* 화살표 줄 양 끝을 부드럽게 */
 @media (min-width:861px){ .roll-wrap::after{-webkit-mask:linear-gradient(90deg,transparent 0,#000 30%,#000 85%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 30%,#000 85%,transparent 100%)} }
 @media (max-width:860px){ .pipe-in::after{-webkit-mask:linear-gradient(180deg,transparent 0,#000 30%,#000 80%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 30%,#000 80%,transparent 100%)} }
+/* 바운스 더 빠르고 리듬 있게 — 꾹(0.15s) → 통(0.15s) → 살짝 되튐 → 제자리, 합 0.6초 */
+@keyframes roll-depth{
+  0%,20%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}
+  21.7%,40%{filter:blur(1.2px);opacity:.62;transform:scale(.95);box-shadow:none}
+  41.7%{filter:blur(0);opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(169,203,242,0);animation-timing-function:ease-in}
+  42.3%{transform:scale(.92);box-shadow:0 0 0 2px #A9CBF2;animation-timing-function:ease-out}
+  42.95%{transform:scale(1.06);box-shadow:0 0 0 2px #A9CBF2,0 16px 32px rgba(0,16,48,.4);animation-timing-function:ease-in-out}
+  43.55%{transform:scale(.985)}
+  44.2%,58.5%{filter:blur(0);opacity:1;transform:scale(1);box-shadow:0 0 0 2px #A9CBF2,0 12px 28px rgba(0,16,48,.35)}
+  60%{box-shadow:0 0 0 0 rgba(169,203,242,0)}
+  61.7%,80%{filter:blur(1.2px);opacity:.62;transform:scale(.95);box-shadow:none}
+  81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}}
