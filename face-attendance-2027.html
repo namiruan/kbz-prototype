@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=51">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=54">
 </head>
 <body>
 
@@ -86,26 +86,25 @@
         <p class="bc-k"><span>02</span>공수 계산</p>
         <p class="bc-t"><span class="is-old"><i>수기 명부</i><b>손으로 계산</b></span><span class="is-new"><i>김반장</i><b>자동 산출</b></span></p>
         <div class="bc-pic">
-          <div class="bc-pb"><div class="pp"><div class="pp-paper">
-          <p class="pp-h">박○○ <span>11/11</span></p>
-          <p class="pp-l">출근 6:53 &nbsp; 퇴근 5:1?</p>
-          <p class="pp-l">휴게 1시간 … 점심 + ?</p>
-          <p class="pp-l is-calc"><s>10h 20m</s> − 1h = 9.3h ?</p>
-          <p class="pp-l is-calc">공수 <s>1.1</s> <s>1.2</s> ?</p>
-          <p class="pp-memo">퇴근 후 다시 계산…</p>
-        </div></div></div>
-          <span class="bc-x"></span>
-          <span class="bc-tag" aria-hidden="true"><em class="is-old">수기 명부</em><em class="is-new">김반장</em></span>
-          <div class="bc-pa"><div class="ui ui-gs">
-          <p class="ug-h"><b>박○○</b> · 2026-11-11</p>
-          <dl class="ug-t">
-            <div><dt>출근 인증</dt><dd>06:53 <span>→ 07:00 인정</span></dd></div>
-            <div><dt>퇴근 인증</dt><dd>17:00</dd></div>
-            <div><dt>휴게시간</dt><dd>1시간</dd></div>
-          </dl>
-          <div class="ug-bar"><span></span></div>
-          <p class="ug-res">공수 <b>1.0</b> <small>자동 산출</small></p>
-        </div></div>
+          <!-- 수기: 계산기를 두드리다 지우다 — 숫자가 맞지 않는다 -->
+          <div class="bc-pb"><div class="gc gc--calc">
+            <div class="gc-calc">
+              <div class="gc-lcd"><span class="is-1">17 − 6.53</span><span class="is-2">10.47 − 1</span><span class="is-3">9.47 ÷ 8</span><span class="is-4">1.18<i>?</i></span><span class="is-5">1.2<i>?</i></span></div>
+              <div class="gc-keys"><i></i><i></i><i></i><i class="is-op"></i><i></i><i class="is-p1"></i><i></i><i class="is-op"></i><i></i><i></i><i class="is-p2"></i><i class="is-op"></i><i class="is-del"></i><i></i><i class="is-p3"></i><i class="is-eq"></i></div>
+            </div>
+            <span class="wk-say gc-say">또 틀렸네…</span>
+          </div></div>
+          <span class="bc-x is-none"></span>
+          <!-- 김반장: 출퇴근 막대가 차오르고 공수가 저절로 나온다 -->
+          <div class="bc-pa"><div class="gc gc--ok">
+            <div class="gc-tl">
+              <p class="gc-t is-in"><s>06:53</s> <b>07:00</b><em>출근</em></p>
+              <p class="gc-t is-out"><b>17:00</b><em>퇴근</em></p>
+              <div class="gc-bar"><span class="gc-fill"></span><span class="gc-rest">휴게 1시간</span></div>
+            </div>
+            <p class="gc-v"><em>공수</em><b>1.0</b></p>
+            <p class="wk-id gc-id"><i>✓</i>출퇴근 기록으로 <b>자동 산출</b></p>
+          </div></div>
         </div>
       </article>
       <article class="bc">

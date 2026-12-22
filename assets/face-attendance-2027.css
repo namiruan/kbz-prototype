@@ -770,3 +770,78 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .wk-say.is-3::after{right:auto;left:50%;margin-left:-5px;top:-4px}
 .wk-say.is-1::after{right:12px}
 .wk{top:-13px}
+
+/* ── 02 공수 계산 — 근태 카드와 같은 결: 판 위에 그림만, 수기는 회색 · 김반장은 파랑 ──
+   수기: 계산기에 식을 치고 지우고 다시 친다 / 김반장: 출퇴근 막대가 차고 공수 1.0 이 저절로 */
+.gc{position:relative;display:grid;place-items:center;width:100%;height:190px;top:-6px}
+.gc-calc{width:136px;padding:12px 12px 14px;border-radius:20px;background:linear-gradient(160deg,#F4F6F9 0%,#DCE2EA 100%);
+  box-shadow:0 12px 22px rgba(27,35,51,.16),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(27,35,51,.08)}
+.gc-lcd{position:relative;height:38px;border-radius:9px;background:linear-gradient(180deg,#C7D0DC,#D6DDE6);box-shadow:inset 0 2px 3px rgba(27,35,51,.18);overflow:hidden}
+.gc-lcd span{position:absolute;right:9px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:16px;font-weight:800;color:#3C4352;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;opacity:0;clip-path:inset(0 0 0 100%)}
+.gc-lcd span i{font-style:normal;color:#7C8596;margin-left:2px}
+.gc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.gc-keys i{height:17px;border-radius:6px;background:#fff;box-shadow:0 2px 0 rgba(27,35,51,.12)}
+.gc-keys i.is-op{background:#C8D0DB}
+.gc-keys i.is-del{background:#AEB7C4}
+.gc-keys i.is-eq{background:#7C8596}
+.gc-say.wk-say{right:calc(50% - 150px);left:auto;top:18px}
+.gc-say.wk-say::after{left:12px;right:auto;bottom:-4px}
+/* 김반장 */
+.gc-tl{position:relative;width:236px;padding-top:30px}
+.gc-t{position:absolute;top:0;margin:0;display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:13px;color:var(--gray)}
+.gc-t b{font-size:16px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.gc-t s{color:#9AA3B2;font-size:12.5px}
+.gc-t em{font-style:normal;font-size:12px}
+.gc-t.is-in{left:0}.gc-t.is-out{right:0}
+.gc-bar{position:relative;height:14px;border-radius:7px;background:#fff;box-shadow:inset 0 1px 2px rgba(7,53,122,.12)}
+.gc-fill{position:absolute;inset:0;border-radius:7px;background:linear-gradient(90deg,#5397CD,#2064B9);transform-origin:left;transform:scaleX(0)}
+.gc-rest{position:absolute;left:48%;width:10%;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.85) 0 3px,rgba(255,255,255,.35) 3px 6px);
+  font-size:0}
+.gc-rest::after{content:"휴게 1시간";position:absolute;left:50%;top:20px;transform:translateX(-50%);white-space:nowrap;font-size:11.5px;color:var(--gray)}
+.gc-v{margin:30px 0 0;display:flex;align-items:baseline;gap:6px}
+.gc-v em{font-style:normal;font-size:14px;font-weight:700;color:var(--gray)}
+.gc-v b{font-size:46px;line-height:1;font-weight:900;letter-spacing:-.04em;color:var(--cobalt)}
+.gc-id.wk-id{position:static;transform:none;margin-top:10px}
+/* 박자 — 6초 한 바퀴, 0–40% 수기 · 44–96% 김반장 */
+.gc-lcd span,.gc-keys i,.gc-say,.gc-fill,.gc-v,.gc-id,.gc-t,.gc-rest{animation-duration:6s;animation-iteration-count:infinite;animation-fill-mode:both;animation-play-state:paused;animation-timing-function:linear}
+.bcs.is-play :is(.gc-lcd span,.gc-keys i,.gc-say,.gc-fill,.gc-v,.gc-id,.gc-t,.gc-rest){animation-play-state:running}
+.gc-lcd .is-1{animation-name:gc-l1}.gc-lcd .is-2{animation-name:gc-l2}.gc-lcd .is-3{animation-name:gc-l3}.gc-lcd .is-4{animation-name:gc-l4}.gc-lcd .is-5{animation-name:gc-l5}
+@keyframes gc-l1{0%{opacity:1;clip-path:inset(0 0 0 100%)}5%{clip-path:inset(0 0 0 0)}7%{opacity:1;clip-path:inset(0 0 0 0)}9%{opacity:1;clip-path:inset(0 0 0 100%)}9.1%,100%{opacity:0}}
+@keyframes gc-l2{0%,9%{opacity:0}9.1%{opacity:1;clip-path:inset(0 0 0 100%)}14%{clip-path:inset(0 0 0 0)}16%{opacity:1;clip-path:inset(0 0 0 0)}17.5%{opacity:1;clip-path:inset(0 0 0 100%)}17.6%,100%{opacity:0}}
+@keyframes gc-l3{0%,17.5%{opacity:0}17.6%{opacity:1;clip-path:inset(0 0 0 100%)}22%{clip-path:inset(0 0 0 0)}24%{opacity:1;clip-path:inset(0 0 0 0)}25.5%{opacity:1;clip-path:inset(0 0 0 100%)}25.6%,100%{opacity:0}}
+@keyframes gc-l4{0%,25.5%{opacity:0}25.6%{opacity:1;clip-path:inset(0 0 0 100%)}28%{clip-path:inset(0 0 0 0)}31%{opacity:1;clip-path:inset(0 0 0 0)}32.5%{opacity:1;clip-path:inset(0 0 0 100%)}32.6%,100%{opacity:0}}
+@keyframes gc-l5{0%,32.5%{opacity:0}32.6%{opacity:1;clip-path:inset(0 0 0 100%)}35%{clip-path:inset(0 0 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.gc-keys .is-p1{animation-name:gc-k1}.gc-keys .is-p2{animation-name:gc-k2}.gc-keys .is-p3{animation-name:gc-k3}.gc-keys .is-del{animation-name:gc-kd}.gc-keys .is-eq{animation-name:gc-ke}
+@keyframes gc-k1{0%,1%,3%,11%,13%,100%{transform:none;filter:none}2%,12%{transform:translateY(2px);filter:brightness(.85)}}
+@keyframes gc-k2{0%,4%,6%,19%,21%,27%,29%,100%{transform:none;filter:none}5%,20%,28%{transform:translateY(2px);filter:brightness(.85)}}
+@keyframes gc-k3{0%,13.5%,15.5%,33.5%,35.5%,100%{transform:none;filter:none}14.5%,34.5%{transform:translateY(2px);filter:brightness(.85)}}
+@keyframes gc-kd{0%,7.5%,9.5%,15.5%,17.5%,23.5%,25.5%,30.5%,32.5%,100%{transform:none;filter:none}8.5%,16.5%,24.5%,31.5%{transform:translateY(2px);filter:brightness(.8)}}
+@keyframes gc-ke{0%,6%,8%,22.5%,24.5%,100%{transform:none;filter:none}7%,23.5%{transform:translateY(2px);filter:brightness(.8)}}
+.gc-say{animation-name:gc-say}
+@keyframes gc-say{0%,30%{opacity:0;transform:scale(.5) translateY(8px)}34%{opacity:1;transform:scale(1.08)}37%,39%{opacity:1;transform:none}44%,100%{opacity:0}}
+.gc-t{animation-name:gc-t}
+@keyframes gc-t{0%,46%{opacity:0;transform:translateY(6px)}50%,96%{opacity:1;transform:none}100%{opacity:0}}
+.gc-fill{animation-name:gc-fill;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@keyframes gc-fill{0%,50%{transform:scaleX(0)}62%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.gc-rest{animation-name:gc-t}
+.gc-v{animation-name:gc-v}
+@keyframes gc-v{0%,62%{opacity:0;transform:scale(.6)}66%{opacity:1;transform:scale(1.12)}69%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+.gc-id{animation-name:gc-id}
+@keyframes gc-id{0%,66%{opacity:0;transform:translateY(8px)}70%,95%{opacity:1;transform:none}99%,100%{opacity:0}}
+.bcs:not(.is-anim) :is(.gc-lcd span,.gc-keys i,.gc-say,.gc-fill,.gc-v,.gc-id,.gc-t,.gc-rest){animation:none}
+.bcs:not(.is-anim) .gc-lcd .is-5{opacity:1;clip-path:none}
+.bcs:not(.is-anim) .gc-fill{transform:none}
+@media (prefers-reduced-motion:reduce){
+  :is(.gc-lcd span,.gc-keys i,.gc-say,.gc-fill,.gc-v,.gc-id,.gc-t,.gc-rest){animation:none !important}
+  .gc-lcd .is-5{opacity:1;clip-path:none}
+  .gc-fill{transform:none}
+}
+/* 아래 말풍선 · 본인 확인 글자를 인물에서 띄운다 */
+.wk{top:-22px}
+.wk-id{bottom:-26px}
+.wk-say.is-3{bottom:-24px}
+.gc-v{margin-top:24px}
+.gc-v b{font-size:42px}
+.gc-id.wk-id{margin-top:14px}
+.gc{top:0}
