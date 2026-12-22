@@ -1476,3 +1476,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 /* '현장별 추천 조합' 은 섹션 헤더와 같은 왼쪽 선 — 960/860 칸을 풀고, 마퀴는 화면 오른쪽 끝까지 */
 #ways .ways-combo{max-width:none;margin-left:0;margin-right:0}
 @media (min-width:981px){#ways .combo-mq{margin-right:calc(-1 * max(24px,(100vw - 1072px) / 2))}}
+/* 추천 조합 줄은 한 톤 짙은 하늘 띠 위에 — TIP 쪽 바탕과 구분. 띠는 화면 폭 전체, 섹션 끝까지 */
+#ways .ways-combo{position:relative;isolation:isolate;margin-top:clamp(64px,7vw,96px)}
+#ways .ways-combo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(-1 * clamp(40px,4.5vw,56px));bottom:calc(-1 * clamp(56px,7vw,90px));background:#E4EFFA}
+#ways{overflow-x:clip}
