@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=22">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=23">
 </head>
 <body>
 
@@ -35,42 +35,72 @@
 
 <!-- 히어로 아래는 소개서(261217 초안)에서 걸리는 정보만 흐름대로: 문제 → 방식 → 정산까지 → 하도급 → 신뢰 → 질문 → 연락 -->
 
-<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5쪽) — 왼쪽은 짧은 대비 목록, 오른쪽은 큰 숫자 하나가 주인공인 현황 카드 ===== -->
-<section class="sec cv-sec">
+<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5 · 9쪽) — 스위치로 같은 자리의 전후를 바꿔 본다.
+     오른쪽은 소개서 9쪽 「요약」 화면을 줄여 옮긴 것. 스위치는 face-attendance-2027-ba.js 가 돌린다 ===== -->
+<section class="sec cv-sec" data-ba="after">
   <div class="wrap cv">
     <div class="cv-copy">
       <p class="eyebrow">수기 명부 vs 김반장 출퇴근 관리</p>
       <h2 class="h2">같은 출퇴근 기록,<br><b>다른 결과!</b></h2>
+      <div class="ba-sw" role="group" aria-label="비교 화면 바꾸기">
+        <button type="button" class="ba-b" data-to="before" aria-pressed="false">수기 명부</button>
+        <button type="button" class="ba-b" data-to="after" aria-pressed="true">김반장</button>
+        <span class="ba-knob" aria-hidden="true"></span>
+      </div>
       <ul class="cv-list">
-        <li><span class="cv-k">근태 신뢰성</span><span class="cv-old">대리출근 확인 불가</span><span class="cv-new">얼굴 인증으로 방지</span></li>
-        <li><span class="cv-k">공수 계산</span><span class="cv-old">수동 계산</span><span class="cv-new">자동 산출</span></li>
-        <li><span class="cv-k">현장 인원</span><span class="cv-old">파악 불가</span><span class="cv-new">실시간 파악</span></li>
+        <li><span class="cv-k">근태 신뢰성</span><span class="cv-v"><span class="cv-old">대리출근 확인 불가</span><span class="cv-new">얼굴 인증으로 방지</span></span></li>
+        <li><span class="cv-k">공수 계산</span><span class="cv-v"><span class="cv-old">손으로 계산</span><span class="cv-new">자동 산출</span></span></li>
+        <li><span class="cv-k">현장 인원</span><span class="cv-v"><span class="cv-old">파악 불가</span><span class="cv-new">실시간 파악</span></span></li>
       </ul>
     </div>
 
-    <div class="cv-vis" aria-hidden="true">
-      <div class="cv-paper">
-        <span class="cv-paper-t">수기 명부</span>
-        <i></i><i></i><i></i><i></i><i></i><i></i>
-        <span class="cv-q is-1">?</span><span class="cv-q is-2">?</span>
-      </div>
-      <div class="cv-dash">
-        <p class="cv-live"><span class="cv-dot"></span>실시간 현황 · 오늘</p>
-        <p class="cv-big"><b>125</b><small>명 근무 중</small></p>
-        <p class="cv-sub">출근 <b>128</b><span>·</span>퇴근 <b>3</b></p>
-        <div class="cv-row">
-          <span class="cv-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 3-4 5-4s4 1 5 4"/></svg></span>
-          <div class="cv-tl">
-            <p class="cv-tl-h"><b>홍길동</b> 얼굴 인증 출근 <em>✓</em></p>
-            <div class="cv-bar"><span></span></div>
-            <p class="cv-tl-t"><span>07:00</span><span>17:00</span></p>
-          </div>
-          <p class="cv-gs">공수<b>1.0</b><small>자동 산출</small></p>
+    <div class="ba-stage" aria-hidden="true">
+      <!-- 전: 종이 출역 명부 — 김반장 화면과 같은 자리에 같은 항목이 비어 있다 -->
+      <div class="ba-before">
+        <div class="pp">
+          <p class="pp-h">출역 명부 <span>11 / 11</span></p>
+          <div class="pp-stat"><span>출근 <b>?</b></span><span>퇴근 <b>?</b></span><span>근무 중 <b>?</b></span></div>
+          <table class="pp-t">
+            <tr><th>성명</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
+            <tr><td>김○○</td><td>6:5?</td><td></td><td><i class="pp-sig"></i></td></tr>
+            <tr><td>박○○</td><td>7:00</td><td>?</td><td><i class="pp-sig"></i></td></tr>
+            <tr><td>이○○</td><td></td><td></td><td></td></tr>
+            <tr><td>최○○</td><td>7:1?</td><td></td><td><i class="pp-sig is-2"></i></td></tr>
+            <tr><td>정○○</td><td>?</td><td></td><td></td></tr>
+          </table>
+          <p class="pp-calc">공수 = ( 퇴근 − 출근 − 휴게 ) ÷ 8 &nbsp;…&nbsp; <b>?</b></p>
         </div>
       </div>
-      <p class="cv-note">예시 화면</p>
+      <!-- 후: 소개서 9쪽 「요약」 화면 -->
+      <div class="ba-after">
+        <div class="dsh">
+          <div class="dsh-top">
+            <p class="dsh-d">‹ 2026-11-11 (수) › <span class="dsh-today">오늘</span> <small>08:05 기준</small></p>
+            <dl class="dsh-stat">
+              <div><dt>출근</dt><dd>128</dd></div>
+              <div><dt>퇴근</dt><dd>3</dd></div>
+              <div class="is-main"><dt>근무 중</dt><dd>125</dd></div>
+              <div><dt>진행 중 현장</dt><dd>12<small>곳</small></dd></div>
+              <div class="is-alert"><dt>확인할 일</dt><dd>4<small>가지</small></dd></div>
+            </dl>
+          </div>
+          <div class="dsh-cards">
+            <div class="dsh-c">
+              <p class="dsh-ch">주근로시간 임박 · 초과 <span class="dsh-tag">초과 1 · 임박 3명</span></p>
+              <p class="dsh-r"><span>월출역 신축공사 <em>초과1</em></span><b>1명</b><span class="dsh-btn">알림톡</span></p>
+              <p class="dsh-r"><span>한빛빌딩 리모델링 <em class="is-w">임박2</em></span><b>2명</b><span class="dsh-btn">알림톡</span></p>
+            </div>
+            <div class="dsh-c">
+              <p class="dsh-ch">퇴근 누락 <span class="dsh-tag">3명</span></p>
+              <p class="dsh-r"><span>영진아파트 설비공사</span><b>2명</b><span class="dsh-btn">퇴근 입력</span></p>
+              <p class="dsh-r"><span>월출역 신축공사</span><b>1명</b><span class="dsh-btn">퇴근 입력</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+  <p class="wrap cv-note">가상 데이터로 구성한 예시 화면입니다.</p>
 </section>
 
 <!-- ===== 2. 세 가지 방식 (소개서 4 · 6 · 7 · 8쪽) ===== -->
@@ -216,5 +246,6 @@
 </footer>
 
 <script src="assets/face-attendance-2027-hero.js?v=27" defer></script>
+<script src="assets/face-attendance-2027-ba.js?v=1" defer></script>
 </body>
 </html>
