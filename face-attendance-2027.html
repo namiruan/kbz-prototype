@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=21">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=22">
 </head>
 <body>
 
@@ -35,92 +35,40 @@
 
 <!-- 히어로 아래는 소개서(261217 초안)에서 걸리는 정보만 흐름대로: 문제 → 방식 → 정산까지 → 하도급 → 신뢰 → 질문 → 연락 -->
 
-<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5쪽) ===== -->
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head is-c">
+<!-- ===== 1. 수기 명부 vs 김반장 (소개서 5쪽) — 왼쪽은 짧은 대비 목록, 오른쪽은 큰 숫자 하나가 주인공인 현황 카드 ===== -->
+<section class="sec cv-sec">
+  <div class="wrap cv">
+    <div class="cv-copy">
       <p class="eyebrow">수기 명부 vs 김반장 출퇴근 관리</p>
       <h2 class="h2">같은 출퇴근 기록,<br><b>다른 결과!</b></h2>
+      <ul class="cv-list">
+        <li><span class="cv-k">근태 신뢰성</span><span class="cv-old">대리출근 확인 불가</span><span class="cv-new">얼굴 인증으로 방지</span></li>
+        <li><span class="cv-k">공수 계산</span><span class="cv-old">수동 계산</span><span class="cv-new">자동 산출</span></li>
+        <li><span class="cv-k">현장 인원</span><span class="cv-old">파악 불가</span><span class="cv-new">실시간 파악</span></li>
+      </ul>
     </div>
-    <!-- 회색(수기) vs 파랑(김반장). 김반장 칸이 크고 진하게 앞으로 나온다. 칸마다 작은 인포그래픽 -->
-    <div class="vs">
-      <div class="vs-head" aria-hidden="true">
-        <span class="vs-h is-old">수기 명부 작성</span>
-        <span class="vs-badge">VS</span>
-        <span class="vs-h is-kb">김반장 출퇴근 관리</span>
-      </div>
 
-      <div class="vs-row">
-        <h3 class="vs-k">근태 신뢰성</h3>
-        <div class="vs-old">
-          <div class="ig ig-old" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="46" rx="4"/><path d="M24 10v-3h16v3"/><path d="M21 24h22M21 32h14M21 40h18"/><path d="M38 44c3-4 6 4 9 0" stroke-width="2"/></svg>
-            <span class="ig-q">?</span>
+    <div class="cv-vis" aria-hidden="true">
+      <div class="cv-paper">
+        <span class="cv-paper-t">수기 명부</span>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <span class="cv-q is-1">?</span><span class="cv-q is-2">?</span>
+      </div>
+      <div class="cv-dash">
+        <p class="cv-live"><span class="cv-dot"></span>실시간 현황 · 오늘</p>
+        <p class="cv-big"><b>125</b><small>명 근무 중</small></p>
+        <p class="cv-sub">출근 <b>128</b><span>·</span>퇴근 <b>3</b></p>
+        <div class="cv-row">
+          <span class="cv-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 3-4 5-4s4 1 5 4"/></svg></span>
+          <div class="cv-tl">
+            <p class="cv-tl-h"><b>홍길동</b> 얼굴 인증 출근 <em>✓</em></p>
+            <div class="cv-bar"><span></span></div>
+            <p class="cv-tl-t"><span>07:00</span><span>17:00</span></p>
           </div>
-          <ul class="chips is-old"><li>출퇴근 정보 <b>오기재 · 누락</b></li><li>대리출근 <b>확인 불가</b></li></ul>
-        </div>
-        <div class="vs-kb">
-          <div class="ig ig-face" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V12a4 4 0 0 1 4-4h8M44 8h8a4 4 0 0 1 4 4v8M56 44v8a4 4 0 0 1-4 4h-8M20 56h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="28" r="9"/><path d="M18 50c2-8 8-12 14-12s12 4 14 12"/></svg>
-            <span class="ig-ok">✓</span>
-          </div>
-          <ul class="chips">
-            <li>얼굴 인증으로 <b>대리출근 방지</b></li>
-            <li>GPS 범위 안에서만 <b>출퇴근 등록</b></li>
-          </ul>
+          <p class="cv-gs">공수<b>1.0</b><small>자동 산출</small></p>
         </div>
       </div>
-
-      <div class="vs-row">
-        <h3 class="vs-k">공수 계산</h3>
-        <div class="vs-old">
-          <div class="ig-time is-old" aria-hidden="true">
-            <div class="ig-bar"><span class="ig-fill"></span></div>
-            <div class="ig-tl"><span>출근 ?</span><span>퇴근 ?</span></div>
-            <p class="ig-res">공수 <b>?</b> <small>수동 계산</small></p>
-          </div>
-          <ul class="chips is-old"><li>근무시간 · 공수 <b>수동 계산</b></li></ul>
-        </div>
-        <div class="vs-kb">
-          <div class="ig-time" aria-hidden="true">
-            <div class="ig-bar"><span class="ig-fill"></span></div>
-            <div class="ig-tl"><span>07:00 출근</span><span>17:00 퇴근</span></div>
-            <p class="ig-res">공수 <b>1.0</b> <small>자동 산출</small></p>
-          </div>
-          <ul class="chips">
-            <li>근무시간 · 공수 <b>자동 산출</b></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="vs-row">
-        <h3 class="vs-k">현장 인원</h3>
-        <div class="vs-old">
-          <div class="ig-live is-old" aria-hidden="true">
-            <p class="ig-live-h"><span class="ig-dot"></span>현황 확인 불가</p>
-            <dl>
-              <div><dt>출근</dt><dd>?</dd></div>
-              <div><dt>퇴근</dt><dd>?</dd></div>
-              <div><dt>근무 중</dt><dd>?</dd></div>
-            </dl>
-          </div>
-          <ul class="chips is-old"><li>현장 인원 <b>파악 불가</b></li></ul>
-        </div>
-        <div class="vs-kb">
-          <div class="ig-live" aria-hidden="true">
-            <p class="ig-live-h"><span class="ig-dot"></span>실시간 현황</p>
-            <dl>
-              <div><dt>출근</dt><dd>128</dd></div>
-              <div><dt>퇴근</dt><dd>3</dd></div>
-              <div><dt>근무 중</dt><dd>125</dd></div>
-            </dl>
-          </div>
-          <ul class="chips">
-            <li>현장 인원 <b>실시간 파악</b></li>
-          </ul>
-        </div>
-      </div>
-      <p class="vs-note">실시간 현황 숫자는 예시예요.</p>
+      <p class="cv-note">예시 화면</p>
     </div>
   </div>
 </section>
