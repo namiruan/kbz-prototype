@@ -1326,3 +1326,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   #ways .mode-pic{min-height:calc(480px + var(--ways-head, 200px))}
   #ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{height:80%}
 }
+/* 데스크톱 — 그림 칸 아래 끝을 설명 목록 끝에 맞춤(그림 키 줄임) */
+@media (min-width:981px){#ways .mode-pic{min-height:calc(400px + var(--ways-head, 200px))}}
+@media (min-width:981px){#ways .mode-pic{min-height:calc(300px + var(--ways-head, 200px))}#ways .mode-pic .mode-img.is-app,#ways .mode-pic .mode-img.is-dev{height:84%}}
