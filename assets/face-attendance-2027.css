@@ -1824,3 +1824,50 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .pipe-res > .pipe-k{margin-bottom:10px}
 @media (max-width:860px){ .po,.po:nth-child(n){padding:13px 16px;gap:12px} .po-c{width:24px;height:24px} .po-c::after{left:7px;top:3.2px} }
 @media (prefers-reduced-motion:reduce){ .po-t b{animation:none;color:var(--navy)} .po-c{animation:none;background:var(--cobalt);border-color:var(--cobalt)} }
+/* 근로자 줄 — 현장소장 앱 .log 치수 그대로(줄 64 · 안쪽 8/10 · 이름 17/600 · 뱃지 24 높이 13/600 · 시각 15/600 · 꺾쇠 16) */
+.roll{--row:64px}
+.roll .rec-log,.roll .rec-log:nth-of-type(n){padding:8px 10px;gap:6px;border-radius:10px}
+.roll .rec-nm{margin-left:4px;font-size:17px;font-weight:600;letter-spacing:-.43px;line-height:22px;overflow:hidden;text-overflow:ellipsis}
+.roll .rec-p{gap:4px}
+.roll .rec-nm + .rec-p{margin-left:6px;padding-left:12px;border-left:1px solid rgba(19,20,22,.15)}
+.roll .rec-p + .rec-p{margin-left:6px}
+.roll .rec-b{height:24px;padding:0 10px;font-size:13px;font-weight:600;letter-spacing:-.08px}
+.roll .rec-tm{min-width:8ch;font-size:15px;font-weight:600;letter-spacing:-.23px;line-height:20px}
+.rec-go{flex:none;width:16px;height:16px;margin-left:12px;color:#33363d}
+.roll-focus{border-radius:10px}
+@media (max-width:420px){ .roll{--row:64px} .roll .rec-log{padding:8px 10px} .roll .rec-tm{font-size:15px} }
+/* 근로자 줄을 칸 가운데에 — 바깥 여백 꼼수를 걷고, 줄 폭을 칸 폭에 맞춤 */
+.roll{margin:0;padding:0 8px;box-sizing:border-box}
+.roll .rec-log,.roll .rec-log:nth-of-type(n){width:100%}
+.roll-focus{left:8px;right:8px}
+/* 체크 — 원 정가운데, 굵게 */
+.po-c{width:28px;height:28px;box-sizing:border-box}
+.po-c::after,.po-c::after{left:50%;top:50%;width:7px;height:13px;border-width:0 3.2px 3.2px 0;border-radius:1px;transform-origin:50% 50%;animation-name:pc-tick2}
+@keyframes pc-tick2{0%,17%{transform:translate(-50%,-62%) rotate(45deg) scale(0)}20%,92%{transform:translate(-50%,-62%) rotate(45deg) scale(1)}97%,100%{transform:translate(-50%,-62%) rotate(45deg) scale(0)}}
+@media (max-width:860px){ .po-c{width:26px;height:26px} .po-c::after{left:50%;top:50%;width:6.5px;height:12px;border-width:0 3px 3px 0} }
+@media (prefers-reduced-motion:reduce){ .po-c::after{animation:none;transform:translate(-50%,-62%) rotate(45deg)} }
+/* 칸 폭 넘침 막기 — 긴 이름은 줄여 보이고, 줄 · 칸이 칸 폭 안에서 줄어든다 */
+.pipe-in,.pipe-res,.roll-wrap,.roll,.roll-track{min-width:0}
+.roll .rec-log{min-width:0}
+.roll .rec-nm{flex:1 1 0;min-width:0;white-space:nowrap}
+.roll .rec-p{flex:none}
+@media (max-width:420px){
+  .roll .rec-nm + .rec-p{margin-left:4px;padding-left:10px}
+  .roll .rec-p + .rec-p{margin-left:2px}
+  .rec-go{margin-left:6px}
+}
+/* 가운데 온 줄 — 눌린 듯 한 번 튄다(꾹 → 통 → 제자리), 테두리도 같이 */
+@keyframes roll-depth{
+  0%,20%{filter:blur(3px);opacity:.3;transform:scale(.9)}
+  21.7%,40%{filter:blur(1.2px);opacity:.62;transform:scale(.95)}
+  41.7%{filter:blur(0);opacity:1;transform:scale(1)}
+  43.4%{transform:scale(.94)}
+  45.2%{transform:scale(1.04)}
+  47%,60%{filter:blur(0);opacity:1;transform:scale(1)}
+  61.7%,80%{filter:blur(1.2px);opacity:.62;transform:scale(.95)}
+  81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9)}}
+@keyframes roll-tap{0%,8.5%{box-shadow:0 0 0 0 rgba(169,203,242,0);transform:none}
+  12%{transform:scale(.94);box-shadow:0 0 0 2px #A9CBF2}
+  15.5%{transform:scale(1.04)}
+  19%,90%{box-shadow:0 0 0 2px #A9CBF2,0 12px 28px rgba(0,16,48,.35);transform:none}
+  96%,100%{box-shadow:0 0 0 0 rgba(169,203,242,0)}}
