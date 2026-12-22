@@ -1482,3 +1482,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 #ways{overflow-x:clip}
 .cc-h{margin-top:0}
 .cc-h{white-space:nowrap}
+/* 타일 순서: 조합 칩 → 문장 → 그림(아래). 글은 위, 그림 피사체는 아래쪽 */
+.cc{justify-content:flex-start}
+.cc-t{display:flex;flex-direction:column}
+.cc-r{order:-1;margin:0 0 10px}
+.cc-pic.ph{align-items:flex-end;padding:16px 14px}
