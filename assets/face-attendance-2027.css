@@ -1635,3 +1635,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes pt-done{0%,17%{color:rgba(255,255,255,.45)}19%,92%{color:#fff}97%,100%{color:rgba(255,255,255,.45)}}
 @media (max-width:860px){ .po,.po:nth-child(n){padding:8px 2px 8px 16px} }
 @media (prefers-reduced-motion:reduce){ .po-t b{animation:none} }
+/* 오브젝트를 줄 높이 안에 들어오게 작게 */
+.po{min-height:64px}
+.po-img{width:52px;height:52px;margin:0 6px 0 0}
+@media (max-width:860px){ .po{min-height:58px} .po-img{width:46px;height:46px} }
+/* 완료 표시 — 앞의 빈 원이 ✓ 로 채워지고, 줄 바탕이 옅게 깔린다 */
+.po,.po:nth-child(n){grid-template-columns:auto minmax(0,1fr) auto;gap:12px;animation:po-fill 4.8s ease infinite}
+.po:nth-child(2){animation-delay:.14s}
+.po:nth-child(3){animation-delay:.28s}
+.po:nth-child(4){animation-delay:.42s}
+@keyframes po-fill{0%,17%{background:transparent}19%{background:rgba(146,193,225,.22)}24%,92%{background:rgba(146,193,225,.1)}97%,100%{background:transparent}}
+.po-c{position:relative;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.3);box-sizing:border-box;animation:pc-done 4.8s ease infinite;animation-delay:inherit}
+.po:nth-child(2) .po-c{animation-delay:.14s}
+.po:nth-child(3) .po-c{animation-delay:.28s}
+.po:nth-child(4) .po-c{animation-delay:.42s}
+.po-c::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid var(--navy);border-width:0 2.4px 2.4px 0;transform:rotate(45deg) scale(0);transform-origin:60% 60%;animation:inherit;animation-name:pc-tick}
+@keyframes pc-done{0%,17%{background:transparent;border-color:rgba(255,255,255,.3);transform:none}19%{background:#fff;border-color:#fff;transform:scale(1.2)}22%,92%{background:#fff;border-color:#fff;transform:none}97%,100%{background:transparent;border-color:rgba(255,255,255,.3)}}
+@keyframes pc-tick{0%,17%{transform:rotate(45deg) scale(0)}20%,92%{transform:rotate(45deg) scale(1)}97%,100%{transform:rotate(45deg) scale(0)}}
+.po,.po:nth-child(n){padding-left:16px;border-radius:10px}
+@media (max-width:860px){ .po,.po:nth-child(n){padding-left:12px;gap:10px} .po-c{width:22px;height:22px} .po-c::after{left:6px;top:2.5px} }
+@media (prefers-reduced-motion:reduce){ .po,.po:nth-child(n){animation:none;background:rgba(146,193,225,.1)} .po-c{animation:none;background:#fff;border-color:#fff} .po-c::after{animation:none;transform:rotate(45deg)} }
+.po,.po-c,.po-t b,.po-img{animation-fill-mode:backwards}
