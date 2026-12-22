@@ -1794,3 +1794,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .po,.po:nth-child(n){padding:12px 14px}
   .pipe-in::after{display:block;right:auto;left:50%;top:auto;bottom:calc(var(--bus) * -1);width:2px;height:var(--bus)}
 }
+/* 두 영역의 쓸모 — 무엇에서 · 무엇을 */
+.pipe-k{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.82)}
+.pipe-k b{padding:3px 10px;border-radius:999px;background:rgba(146,193,225,.2);color:#fff;font-size:13px;font-weight:700}
+.pipe-res{min-width:0}
+/* 두 라벨을 같은 높이에 — 라벨 줄 · 내용 줄을 두 칸이 나눠 쓴다(subgrid). 연결선은 내용 줄 가운데 */
+@media (min-width:861px){
+  .pipe{grid-template-rows:auto auto;align-items:stretch}
+  .pipe-in,.pipe-res{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-items:center}
+  .pipe-in > .pipe-k,.pipe-res > .pipe-k{align-self:end}
+  .pipe-in::after{display:none}
+  .roll-wrap{position:relative}
+  .roll-wrap::after{content:"";position:absolute;top:50%;right:calc(var(--bus) * -1);width:var(--bus);height:2px;background:#5382B3}
+}
+
+/* 결과 카드 다시 — 김반장 3.0 화면처럼 흰 판 한 장. 줄 바탕 깜빡임은 빼고, 앞 원과 이름 색만 바뀐다 */
+.pipe-out{background:#fff;border:0;border-radius:16px;padding:6px 0;box-shadow:0 18px 40px rgba(0,16,48,.28)}
+.po,.po:nth-child(n){background:none;animation:none;padding:14px 22px;gap:14px}
+.po + .po{border-top:1px solid #E8EEF5}
+.po-t b{font-size:17px;color:var(--navy);animation:pt-done2 4.8s ease infinite;animation-fill-mode:backwards}
+.po-t span{font-size:14.5px;color:var(--gray)}
+@keyframes pt-done2{0%,17%{color:#9AA4B2}19%,92%{color:var(--navy)}97%,100%{color:#9AA4B2}}
+.po-c{width:26px;height:26px;border:2px solid #D5E7F2;animation-name:pc-done2}
+.po-c::after{left:7.5px;top:3.6px;border-color:#fff}
+@keyframes pc-done2{0%,17%{background:#fff;border-color:#D5E7F2;transform:none}
+  19%{background:var(--cobalt);border-color:var(--cobalt);transform:scale(1.18)}
+  22%,92%{background:var(--cobalt);border-color:var(--cobalt);transform:none}
+  97%,100%{background:#fff;border-color:#D5E7F2}}
+.pipe-res > .pipe-k{margin-bottom:10px}
+@media (max-width:860px){ .po,.po:nth-child(n){padding:13px 16px;gap:12px} .po-c{width:24px;height:24px} .po-c::after{left:7px;top:3.2px} }
+@media (prefers-reduced-motion:reduce){ .po-t b{animation:none;color:var(--navy)} .po-c{animation:none;background:var(--cobalt);border-color:var(--cobalt)} }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=182">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=185">
 </head>
 <body>
 
@@ -201,8 +201,9 @@
     <!-- 출퇴근 기록 한 줄이 네 가지 결과로 갈라져 나간다 -->
     <div class="pipe">
       <div class="pipe-in">
-        <p class="pipe-k">오늘의 출퇴근 기록</p>
+        <p class="pipe-k"><b>현장소장 앱</b> 현장에서 출퇴근 기록</p>
         <!-- 근로자 줄이 한 칸씩 올라가며, 가운데 온 사람이 눌릴 때마다 네 결과가 다시 이어진다 -->
+        <div class="roll-wrap">
         <div class="roll">
           <div class="roll-track">
             <div class="rec-log">
@@ -283,13 +284,17 @@
           </div>
           <span class="roll-focus" aria-hidden="true"></span>
         </div>
+        </div>
       </div>
+      <div class="pipe-res">
+        <p class="pipe-k"><b>김반장 3.0</b> 클릭 한 번에 나머지 처리</p>
       <ol class="pipe-out">
         <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>근로계약서</b><span>미체결 근로자에게 카카오톡 서명 요청</span></p></li>
         <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>공수 산정</b><span>인정 출퇴근 · 휴게시간 반영해 자동 산정</span></p></li>
         <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>4대보험 신고</b><span>이번 달 신고 대상자 자동 분류</span></p></li>
         <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>급여 · 임금명세서</b><span>지급액 자동 계산, 카카오톡으로 한 번에 발송</span></p></li>
       </ol>
+      </div>
     </div>
     <div class="cta-row">
       <a class="btn btn-white" href="files/face-attendance-brochure.pdf?v=261217b" download="김반장_안면인식_출퇴근관리_소개서.pdf">소개서 다운로드</a>
