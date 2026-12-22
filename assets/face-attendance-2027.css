@@ -1588,3 +1588,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .rec-t dd{font-size:22px;font-weight:800;letter-spacing:-.02em}
 @media (max-width:860px){ .po{padding:14px 16px} }
 @media (max-width:420px){ .po{grid-template-columns:minmax(0,1fr) auto} .po-v{justify-self:end} }
+
+/* 빠르게 한 번에 — '확정'을 누르면 0.6초 안에 네 결과가 연달아 완료(✓)되고, 잠시 그대로 둔 뒤 다시 (4.8초 한 바퀴) */
+.pipe-out::after{animation:pipe-dot2 4.8s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes pipe-dot2{0%,14%{top:34px;opacity:0}16%{opacity:1}28%{top:calc(100% - 44px);opacity:1}32%,100%{top:calc(100% - 44px);opacity:0}}
+.rec-st{animation:rec-press 4.8s ease infinite}
+@keyframes rec-press{0%,10%{transform:none;box-shadow:0 0 0 0 rgba(0,66,153,.4)}13%{transform:scale(.9)}16%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(0,66,153,0)}20%,100%{transform:none;box-shadow:0 0 0 0 rgba(0,66,153,0)}}
+.po{animation:po-done 4.8s ease infinite}
+.po:nth-child(1){animation-delay:0s}
+.po:nth-child(2){animation-delay:.14s}
+.po:nth-child(3){animation-delay:.28s}
+.po:nth-child(4){animation-delay:.42s}
+@keyframes po-done{0%,17%{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+  19%{background:rgba(255,255,255,.22);border-color:#fff}
+  24%,92%{background:rgba(255,255,255,.12);border-color:rgba(146,193,225,.6)}
+  97%,100%{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}}
+.po-v{opacity:.35;animation:pv-done 4.8s ease infinite;animation-delay:inherit}
+.po:nth-child(2) .po-v{animation-delay:.14s}
+.po:nth-child(3) .po-v{animation-delay:.28s}
+.po:nth-child(4) .po-v{animation-delay:.42s}
+@keyframes pv-done{0%,17%{opacity:.3;transform:none}19%{opacity:1;transform:scale(1.08)}22%,92%{opacity:1;transform:none}97%,100%{opacity:.3}}
+.po-ck{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:#fff}
+.po-ck::after{content:"";position:absolute;left:6px;top:3.5px;width:4.5px;height:8px;border:solid var(--cobalt);border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.po-v.is-num .po-ck{align-self:center;margin-right:4px}
+@media (prefers-reduced-motion:reduce){ .rec-st,.po,.po-v{animation:none} .po-v{opacity:1} }
+/* 완료 전에는 결과를 감췄다가 ✓ 와 함께 튀어나오게 */
+@keyframes pv-done{0%,17%{opacity:0;transform:scale(.7)}19%{opacity:1;transform:scale(1.1)}22%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:scale(.9)}}
+.po-v{opacity:0}
+@media (prefers-reduced-motion:reduce){ .po-v{opacity:1} }
