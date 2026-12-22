@@ -731,3 +731,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .wk-beam{background:linear-gradient(90deg,transparent,rgba(43,182,115,.6) 18%,#2BB673 50%,rgba(43,182,115,.6) 82%,transparent);box-shadow:0 0 10px rgba(43,182,115,.6)}
 .wk-beam::after{background:linear-gradient(to top,rgba(43,182,115,.14),transparent)}
 .wk-id{padding:0;background:none;box-shadow:none;bottom:-6px;font-size:14.5px}
+/* 가면은 남의 얼굴(콧수염)을 그린 막대 가면 — 내 얼굴 앞에 들고 있다 */
+.wk-stick{fill:#8A93A3}
+.wk-fake .wk-mask{fill:url(#wkMask);stroke:#B9C2CF;stroke-width:1;filter:drop-shadow(0 3px 3px rgba(27,35,51,.25))}
+.wk-fk{fill:#6B7383}
+.wk-fk-m{fill:none;stroke:#6B7383;stroke-width:2.4;stroke-linecap:round}
+.wk--mask .wk-real{fill:#457ed2}
+/* 수기: 가면 대신 — 명부 이름은 김○○, 온 사람은 다른 얼굴 */
+.wk--mask .wk-other{fill:#7C8596}
+.wk--mask .wk-other-m{stroke:#7C8596}
+.wk-name{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:14.5px;color:var(--gray)}
+.wk-name b{color:var(--ink);font-weight:800}
+.wk--mask .wk-shadow{display:none}
