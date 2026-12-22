@@ -1195,3 +1195,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .mode-pic{min-height:0;aspect-ratio:16/10}
 }
 @media (max-width:620px){.mode-pic{aspect-ratio:4/3}.mode-pic .mode-img.is-app{width:44%}.mode-pic .mode-img.is-dev{width:31%}}
+/* 그림은 오른쪽, 판 바탕 없이 — 설명 두 개가 왼쪽 */
+.mode{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.mode-pic{order:2;background:none;border-radius:0;overflow:visible}
+.mode-list{order:1}
+@media (max-width:980px){.mode-pic{order:0}.mode-list{order:1}}
+@media (max-width:980px){.mode{grid-template-columns:1fr}}
+@media (max-width:620px){.mode-pic .mode-img.is-app{width:33%;top:4%}.mode-pic .mode-img.is-dev{width:28%;top:4%}}
+@media (min-width:621px) and (max-width:980px){.mode-pic .mode-img.is-app{width:30%;top:4%}.mode-pic .mode-img.is-dev{width:21%;top:4%}}
+@media (min-width:981px){.mode-pic .mode-img.is-app{width:34%;top:3%}.mode-pic .mode-img.is-dev{width:25%;top:4%}}
