@@ -1616,3 +1616,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 @keyframes pv-done{0%,17%{opacity:0;transform:scale(.7)}19%{opacity:1;transform:scale(1.1)}22%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:scale(.9)}}
 .po-v{opacity:0}
 @media (prefers-reduced-motion:reduce){ .po-v{opacity:1} }
+/* 결과는 히어로의 3D 오브젝트로 — 완료되는 순간 튀어나온다 */
+.po{padding:8px 12px 8px 20px;min-height:76px}
+.po-img{display:block;width:72px;height:72px;margin:-6px 0;object-fit:contain;opacity:0;animation:pv-done 4.8s ease infinite}
+.po:nth-child(2) .po-img{animation-delay:.14s}
+.po:nth-child(3) .po-img{animation-delay:.28s}
+.po:nth-child(4) .po-img{animation-delay:.42s}
+@media (max-width:860px){ .po{padding:6px 10px 6px 16px;min-height:68px} .po-img{width:64px;height:64px} }
+@media (prefers-reduced-motion:reduce){ .po-img{animation:none;opacity:1} }
+/* 결과를 카드로 나누지 않고 선으로만 구분 (수기 vs 김반장 섹션과 같은 방식) */
+.pipe-out{gap:0}
+.po,.po:nth-child(n){background:none;border:0;border-radius:0;animation:none;padding:10px 4px 10px 20px}
+.po + .po{border-top:1px solid rgba(255,255,255,.16)}
+.po-t b{transition:none;animation:pt-done 4.8s ease infinite}
+.po:nth-child(2) .po-t b{animation-delay:.14s}
+.po:nth-child(3) .po-t b{animation-delay:.28s}
+.po:nth-child(4) .po-t b{animation-delay:.42s}
+@keyframes pt-done{0%,17%{color:rgba(255,255,255,.45)}19%,92%{color:#fff}97%,100%{color:rgba(255,255,255,.45)}}
+@media (max-width:860px){ .po,.po:nth-child(n){padding:8px 2px 8px 16px} }
+@media (prefers-reduced-motion:reduce){ .po-t b{animation:none} }
