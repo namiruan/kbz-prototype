@@ -1008,3 +1008,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .hp-phone{top:4px}
 .hp-say.wk-say.is-1{top:26px}
 .hp-say.wk-say.is-2{bottom:12px}
+/* 원형 바는 시계 방향으로 한 줄로 찬다 — 07–12시(일) → 12–13시(휴게, 옅은 칸) → 13–17시(일). 휴게가 나중에 덧칠되지 않는다 */
+.gc-a1,.gc-a2,.gc-a3{fill:none;stroke-width:12;stroke-linecap:butt;animation:6s infinite both paused linear}
+.gc-a1,.gc-a3{stroke:#2064B9}.gc-a2{stroke:#A9C8EE}
+.gc-a1{stroke-dasharray:0 100}
+.gc-a2{stroke-dasharray:0 50 0 100}
+.gc-a3{stroke-dasharray:0 60 0 100}
+.bcs.is-play :is(.gc-a1,.gc-a2,.gc-a3){animation-play-state:running}
+.gc-a1{animation-name:gc-a1}.gc-a2{animation-name:gc-a2}.gc-a3{animation-name:gc-a3}
+@keyframes gc-a1{0%,49%{stroke-dasharray:0 100;opacity:0}49.1%{opacity:1}55%,96%{stroke-dasharray:50 100;opacity:1}100%{stroke-dasharray:50 100;opacity:0}}
+@keyframes gc-a2{0%,55%{stroke-dasharray:0 50 0 100;opacity:0}55.1%{opacity:1}56.5%,96%{stroke-dasharray:0 50 10 100;opacity:1}100%{stroke-dasharray:0 50 10 100;opacity:0}}
+@keyframes gc-a3{0%,56.5%{stroke-dasharray:0 60 0 100;opacity:0}56.6%{opacity:1}63%,96%{stroke-dasharray:0 60 40 100;opacity:1}100%{stroke-dasharray:0 60 40 100;opacity:0}}
+.bcs:not(.is-anim) :is(.gc-a1,.gc-a2,.gc-a3){animation:none}
+.bcs:not(.is-anim) .gc-a1{stroke-dasharray:50 100}.bcs:not(.is-anim) .gc-a2{stroke-dasharray:0 50 10 100}.bcs:not(.is-anim) .gc-a3{stroke-dasharray:0 60 40 100}
+@media (prefers-reduced-motion:reduce){
+  :is(.gc-a1,.gc-a2,.gc-a3){animation:none !important}
+  .gc-a1{stroke-dasharray:50 100}.gc-a2{stroke-dasharray:0 50 10 100}.gc-a3{stroke-dasharray:0 60 40 100}
+}
