@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=94">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=95">
 </head>
 <body>
 
@@ -139,27 +139,20 @@
       <h2 class="h2">현장에 맞게<br><b>조합하는 출퇴근 방식</b></h2>
     </div>
     <div class="mode">
-      <div class="mode-sw" role="tablist" aria-label="출퇴근 방식">
-        <span class="mode-k" aria-hidden="true"></span>
-        <button type="button" role="tab" id="mode-t-app" aria-controls="mode-app" aria-selected="true">앱 안면인식</button>
-        <button type="button" role="tab" id="mode-t-dev" aria-controls="mode-dev" aria-selected="false">안면인식 단말기</button>
+      <div class="mode-pic way-pic" aria-hidden="false">
+        <img class="mode-img is-app is-on" src="images/face-attendance/ways/app.webp?v=1" alt="김반장 앱 출퇴근 관리 화면 — 출근 07:03 · 퇴근 17:31" width="1026" height="1880" loading="lazy">
+        <img class="mode-img is-dev" src="images/face-attendance/ways/terminal.webp?v=1" alt="안면인식 단말기 UBio X Face Pro" width="930" height="2000" loading="lazy">
       </div>
-      <div class="mode-ps">
-      <article class="way mode-p is-on" id="mode-app" role="tabpanel" aria-labelledby="mode-t-app">
-          <div class="way-pic"><img src="images/face-attendance/ways/app.webp?v=1" alt="김반장 앱 출퇴근 관리 화면 — 출근 07:03 · 퇴근 17:31" width="1026" height="1880" loading="lazy"></div>
-          <div>
-            <div class="way-t"><h3 class="h3">앱 안면인식</h3></div>
+      <div class="mode-list">
+        <article class="mode-it is-on" tabindex="0" data-i="0">
+          <div class="way-t"><h3 class="h3">앱 안면인식</h3></div>
             <p class="way-l"><b>휴대폰 하나로</b> 출퇴근 끝</p>
             <ul class="way-pts"><li>설치할 장비가 없어요</li><li>근로자가 QR코드로 정보를 직접 등록해요</li></ul>
-          </div>
         </article>
-      <article class="way mode-p" id="mode-dev" role="tabpanel" aria-labelledby="mode-t-dev" hidden>
-          <div class="way-pic way-dev"><img src="images/face-attendance/ways/terminal.webp?v=1" alt="안면인식 단말기 UBio X Face Pro" width="930" height="2000" loading="lazy"></div>
-          <div>
-            <div class="way-t"><h3 class="h3">안면인식 단말기</h3></div>
+        <article class="mode-it" tabindex="0" data-i="1">
+          <div class="way-t"><h3 class="h3">안면인식 단말기</h3></div>
             <p class="way-l"><b>휴대폰 없어도</b> 출근 인증 가능</p>
             <ul class="way-pts"><li>출입구 단말기에 얼굴만 비추면 돼요</li><li>사진 · 영상으로 하는 부정 인증을 막아요</li></ul>
-          </div>
         </article>
       </div>
     </div>
@@ -297,6 +290,6 @@
 
 <script src="assets/face-attendance-2027-hero.js?v=27" defer></script>
 <script src="assets/face-attendance-2027-cv.js?v=1" defer></script>
-<script src="assets/face-attendance-2027-ways.js?v=1" defer></script>
+<script src="assets/face-attendance-2027-ways.js?v=2" defer></script>
 </body>
 </html>

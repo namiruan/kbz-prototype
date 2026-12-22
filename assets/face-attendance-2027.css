@@ -1173,3 +1173,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .mode-p .way-dev img{width:27%}
 .mode-p .way-t{display:none}
 .mode-p .way-l{margin-top:0}
+
+/* ── 그림 한 장이 스위치 — 왼쪽 그림(앱 ↔ 단말기), 오른쪽 두 설명 중 지금 쪽이 켜짐 ── */
+.mode{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(14px,2vw,22px);align-items:stretch;justify-items:stretch}
+.mode-pic{margin:0;aspect-ratio:auto;min-height:340px;border-radius:var(--radius)}
+.mode-pic .mode-img{opacity:0;transform:translate(-50%,24px) scale(.96);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.mode-pic .mode-img.is-on{opacity:1;transform:translate(-50%,0) scale(1)}
+.mode-pic .mode-img.is-app{width:38%;top:9%}
+.mode-pic .mode-img.is-dev{width:27%;top:7%}
+.mode-list{display:grid;gap:clamp(12px,1.4vw,16px)}
+.mode-it{padding:clamp(18px,2vw,24px);border:1px solid var(--ice-200);border-radius:var(--radius);background:rgba(255,255,255,.55);cursor:pointer;
+  opacity:.55;transition:opacity .4s,background .4s,border-color .4s,box-shadow .4s}
+.mode-it.is-on{opacity:1;background:#fff;border-color:var(--cobalt);box-shadow:0 10px 24px rgba(7,53,122,.1)}
+.mode-it:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.mode-it .way-t .h3{font-size:15px;font-weight:700;color:var(--cobalt)}
+.mode-it .way-l{margin:6px 0 0;font-size:clamp(19px,1.8vw,22px);letter-spacing:-.04em;line-height:1.35;font-weight:400;color:var(--navy)}
+.mode-it .way-l b{font-weight:900;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.mode-pic .mode-img,.mode-it{transition:none}}
+@media (max-width:980px){
+  .mode{grid-template-columns:1fr}
+  .mode-pic{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:620px){.mode-pic{aspect-ratio:4/3}.mode-pic .mode-img.is-app{width:44%}.mode-pic .mode-img.is-dev{width:31%}}
