@@ -1944,3 +1944,70 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}}
 /* 아이브로우를 제목(26→42px)과 같은 비율로 — 폰에선 작게, 넓은 화면에선 조금 크게 */
 .eyebrow{font-size:clamp(14px,1.35vw,18px);margin-bottom:clamp(8px,1vw,14px);letter-spacing:-.01em}
+
+/* ===== 출입관제(#gate) — 역할 나눔 + 매월 흐름 ===== */
+.svc-b{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:.8em;font-weight:700;vertical-align:.1em}
+.gate{margin-top:clamp(36px,4.4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.cyc{background:#fff;border:1px solid var(--ice-200);border-radius:var(--radius);padding:clamp(22px,2.6vw,32px)}
+.role-k{margin:0 0 12px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:var(--navy)}
+.role-k span{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ice);color:var(--royal)}
+.role-top .role-k span{background:var(--cobalt);color:#fff}
+.role-l{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.role-l li{position:relative;padding-left:22px;font-size:15.5px;color:var(--ink)}
+.role-l li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--ice);box-shadow:inset 0 0 0 3px var(--royal)}
+.role-top{padding:18px 20px;border-radius:14px;background:var(--ice-50);border:1.5px solid var(--royal)}
+/* 가운데 연결 — 위로 '공유', 아래로 '보기 전용' */
+.role-link{position:relative;height:84px;display:flex;justify-content:center;align-items:center;gap:56px}
+.role-link::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;
+  background:repeating-linear-gradient(180deg,var(--sky-200) 0 6px,transparent 6px 11px);animation:rl-flow 1.2s linear infinite}
+@keyframes rl-flow{to{background-position:0 -11px}}
+.rl-up,.rl-dn{position:relative;font-size:13px;font-weight:600;color:var(--royal);white-space:nowrap}
+.rl-up::before{content:"↑ ";font-weight:800}
+.rl-dn::before{content:"↓ ";font-weight:800}
+.role-subs{padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--ice-200)}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sub{padding:10px 6px;border-radius:10px;background:var(--ice);text-align:center;font-size:14px;font-weight:700;color:var(--navy)}
+.role-l.is-row{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}
+.role-l.is-row li{font-size:14.5px}
+/* 매월 흐름 — 세로 단계, 하나씩 차례로 켜짐(8초 한 바퀴) */
+.cyc{display:flex;flex-direction:column}
+.cyc-k{margin:0 0 18px;font-size:18px;font-weight:800;color:var(--navy)}
+.cyc-l{position:relative;margin:0;padding:0;list-style:none;display:grid;gap:18px;flex:1;align-content:space-between}
+.cyc-l::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--ice-200)}
+.cy{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center}
+.cy-n{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;
+  background:#fff;color:var(--sky);box-shadow:inset 0 0 0 2px var(--ice-200);animation:cy-n 8s ease infinite}
+.cy p{margin:0;display:grid;gap:2px}
+.cy b{font-size:17px;font-weight:800;color:var(--navy);animation:cy-b 8s ease infinite}
+.cy span{font-size:14.5px;color:var(--gray);line-height:1.5}
+.cy:nth-child(2) .cy-n,.cy:nth-child(2) b{animation-delay:1.6s}
+.cy:nth-child(3) .cy-n,.cy:nth-child(3) b{animation-delay:3.2s}
+.cy:nth-child(4) .cy-n,.cy:nth-child(4) b{animation-delay:4.8s}
+@keyframes cy-n{0%{background:#fff;color:var(--sky);box-shadow:inset 0 0 0 2px var(--ice-200);transform:none}
+  3%{transform:scale(1.14)}6%{background:var(--cobalt);color:#fff;box-shadow:0 0 0 6px rgba(32,100,185,.14);transform:none}
+  20%{box-shadow:0 0 0 0 rgba(32,100,185,0)}
+  20%,78%{background:var(--cobalt);color:#fff}
+  86%,100%{background:#fff;color:var(--sky);box-shadow:inset 0 0 0 2px var(--ice-200)}}
+@keyframes cy-b{0%{color:#9AA4B2}5%,78%{color:var(--navy)}86%,100%{color:#9AA4B2}}
+.cy .cy-n,.cy b{animation-fill-mode:backwards}
+.cyc-loop{margin:20px 0 0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--royal)}
+.cyc-loop svg{width:18px;height:18px;animation:loop-spin 8s ease infinite}
+@keyframes loop-spin{0%,70%{transform:none}80%,100%{transform:rotate(-360deg)}}
+@media (max-width:860px){
+  .gate{grid-template-columns:1fr}
+  .role-link{gap:28px;height:76px}
+  .rl-up,.rl-dn{font-size:12.5px}
+  .role-l.is-row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .cy-n,.cy b,.cyc-loop svg,.role-link::before{animation:none}
+  .cy-n{background:var(--cobalt);color:#fff;box-shadow:none}
+}
+/* 기존 .roles(다른 섹션)와 이름이 겹쳐 g-roles 로. 바깥 판 없이 — 카드 안 카드가 되지 않게 */
+.g-roles{display:flex;flex-direction:column}
+.g-roles .role-top,.g-roles .role-subs{padding:clamp(20px,2.4vw,26px)}
+.role-subs{flex:1}
+.cyc{border-radius:14px}
+/* 롤 좌우 여유 — 가운데 줄이 1.06배로 튈 때 양옆이 잘리지 않게(칸 밖으로 18px 넓히고 같은 만큼 안쪽 여백) */
+.roll{padding:0 18px;margin:0 -18px}
+@media (max-width:420px){ .roll{padding:0 14px;margin:0 -14px} }
