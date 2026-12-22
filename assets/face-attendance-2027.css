@@ -407,8 +407,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .vs-row + .vs-row .vs-k,.vs-row + .vs-row .vs-old{border-top:1px solid var(--ice-200)}
 .vs-k{margin:0;display:flex;align-items:center;font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
 .vs-old{display:flex;align-items:center;gap:16px;padding:22px 6px;color:#8A93A3}
-.vs-old p{margin:0;font-size:15.5px;line-height:1.6;color:#8A93A3}
-.vs-old p b{color:#5B6170;font-weight:700}
+.vs-old > p{margin:0;font-size:15.5px;line-height:1.6;color:#8A93A3}
+.vs-old > p b{color:#5B6170;font-weight:700}
 .vs-kb{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;padding:22px clamp(18px,2.2vw,28px);
   background:linear-gradient(180deg,#0B4AA8,var(--cobalt));color:#fff}
 .vs-row + .vs-row .vs-kb{border-top:1px solid rgba(255,255,255,.14)}
@@ -469,3 +469,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .ig-live.is-old dt{color:#9AA3B2}
 .ig-live.is-old dd{color:#B5BCC8}
 @media (max-width:520px){ .vs-old{flex-direction:column;align-items:stretch} .vs-old .ig{align-self:flex-start} }
+/* 좌우 문구를 같은 칩 꼴 · 같은 말 틀(대상 + 결과)로 — 왼쪽은 회색 */
+.vs-old .chips{flex:1;min-width:0}
+.chips.is-old li{background:#F1F3F6;color:#8A93A3}
+.chips.is-old b{color:#5B6170;font-weight:700}
+.chips b{white-space:nowrap}
+.vs-old .ig-time,.vs-old .ig-live{width:clamp(130px,12vw,150px)}
+@media (max-width:520px){ .vs-old .ig-time,.vs-old .ig-live{width:100%} }
