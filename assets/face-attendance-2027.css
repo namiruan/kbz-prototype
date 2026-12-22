@@ -424,20 +424,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .ba-before,.ba-after{grid-area:1/1;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s}
 [data-ba="after"] .ba-before{opacity:0;transform:rotate(-4deg) scale(.94);filter:blur(2px)}
 [data-ba="before"] .ba-after{opacity:0;transform:translateY(16px) scale(.97)}
-/* 전: 종이 명부 */
-.pp{height:100%;padding:clamp(20px,2.4vw,28px);border-radius:18px;background:#F7F8FA;border:1px solid #E3E7EE;color:#7C8596;
-  box-shadow:0 18px 40px rgba(27,35,51,.07)}
-.pp-h{margin:0;display:flex;justify-content:space-between;font-size:16px;font-weight:800;color:#5B6170}
-.pp-h span{font-weight:500;color:#9AA3B2}
-.pp-stat{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:14px 0;border-top:1px dashed #D3D8E0;border-bottom:1px dashed #D3D8E0;text-align:center;font-size:13px}
-.pp-stat b{display:block;font-size:30px;font-weight:900;color:#C1C7D1;line-height:1.2}
-.pp-t{width:100%;margin-top:12px;border-collapse:collapse;font-size:14px}
-.pp-t th{padding:6px 4px;border-bottom:1.5px solid #D3D8E0;text-align:left;font-weight:700;color:#8A93A3}
-.pp-t td{height:34px;padding:0 4px;border-bottom:1px solid #E6E9EE;font-style:italic;color:#7C8596}
-.pp-sig{display:block;width:46px;height:14px;border-bottom:2px solid #A9B1BE;border-radius:0 0 60% 40%;transform:rotate(-6deg)}
-.pp-sig.is-2{width:34px;transform:rotate(4deg)}
-.pp-calc{margin:14px 0 0;font-size:13.5px;color:#9AA3B2}
-.pp-calc b{color:#B5BCC8;font-size:18px}
+/* 전: 클립보드에 끼운 종이 출역 명부 — 손글씨 · 고친 자국 · 빈칸 */
+.pp{position:relative;align-self:center;justify-self:center;width:min(100%,460px);padding:34px 18px 18px;border-radius:16px;
+  background:linear-gradient(160deg,#C7CDD6,#AEB6C2);box-shadow:0 22px 44px rgba(27,35,51,.14);transform:rotate(-3deg)}
+.pp-clip{position:absolute;left:50%;top:-12px;width:112px;height:34px;margin-left:-56px;border-radius:8px;
+  background:linear-gradient(180deg,#E7EAEF,#B9C0CA);box-shadow:0 3px 6px rgba(27,35,51,.18)}
+.pp-clip::after{content:"";position:absolute;left:50%;top:9px;width:30px;height:8px;margin-left:-15px;border-radius:4px;background:#8F98A6}
+.pp-paper{padding:20px 20px 18px;border-radius:4px;background:#FCFCFA;color:#4A5160;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,#E3E8EF 33px 34px);background-position:0 56px;
+  box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pp-h{margin:0 0 10px;font-size:17px;font-weight:800;color:#3C4352}
+.pp-h span{margin-left:8px;font-style:italic;font-weight:600;color:#6B7383}
+.pp-t{width:100%;border-collapse:collapse;font-size:15px}
+.pp-t th{padding:4px;border-bottom:1.5px solid #9AA3B2;text-align:left;font-size:13px;font-weight:700;color:#6B7383}
+.pp-t td{height:34px;padding:0 4px;font-style:italic;font-weight:600;color:#3E4E6E;white-space:nowrap}
+.pp-t tr:nth-child(odd) td{transform:rotate(-.6deg)}
+.pp-t s{color:#9AA3B2;text-decoration-thickness:2px;margin-right:3px}
+.pp-sig{display:block;width:46px;height:14px;border-bottom:2px solid #5A6B8C;border-radius:0 0 60% 40%;transform:rotate(-6deg)}
+.pp-sig.is-2{width:34px;transform:rotate(5deg)}
+.pp-memo{margin:10px 0 0;font-size:14px;font-style:italic;font-weight:600;color:#7C8596;transform:rotate(-1.2deg)}
 /* 후: 김반장 요약 화면(소개서 9쪽) */
 .dsh{padding:clamp(14px,1.6vw,18px);border-radius:20px;background:#EEF2F7;box-shadow:0 30px 60px rgba(7,53,122,.16),0 2px 6px rgba(7,53,122,.06)}
 .dsh-top{padding:14px 18px 16px;border-radius:14px;background:#fff}

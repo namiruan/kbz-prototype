@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=23">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=24">
 </head>
 <body>
 
@@ -58,17 +58,20 @@
       <!-- 전: 종이 출역 명부 — 김반장 화면과 같은 자리에 같은 항목이 비어 있다 -->
       <div class="ba-before">
         <div class="pp">
-          <p class="pp-h">출역 명부 <span>11 / 11</span></p>
-          <div class="pp-stat"><span>출근 <b>?</b></span><span>퇴근 <b>?</b></span><span>근무 중 <b>?</b></span></div>
-          <table class="pp-t">
-            <tr><th>성명</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
-            <tr><td>김○○</td><td>6:5?</td><td></td><td><i class="pp-sig"></i></td></tr>
-            <tr><td>박○○</td><td>7:00</td><td>?</td><td><i class="pp-sig"></i></td></tr>
-            <tr><td>이○○</td><td></td><td></td><td></td></tr>
-            <tr><td>최○○</td><td>7:1?</td><td></td><td><i class="pp-sig is-2"></i></td></tr>
-            <tr><td>정○○</td><td>?</td><td></td><td></td></tr>
-          </table>
-          <p class="pp-calc">공수 = ( 퇴근 − 출근 − 휴게 ) ÷ 8 &nbsp;…&nbsp; <b>?</b></p>
+          <span class="pp-clip"></span>
+          <div class="pp-paper">
+            <p class="pp-h">출역 명부 <span>11/11</span></p>
+            <table class="pp-t">
+              <tr><th>성명</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
+              <tr><td>김○○</td><td><s>6:40</s> 6:50</td><td></td><td><i class="pp-sig"></i></td></tr>
+              <tr><td>박○○</td><td>7:00</td><td>5:1?</td><td><i class="pp-sig is-2"></i></td></tr>
+              <tr><td>이○○</td><td></td><td></td><td></td></tr>
+              <tr><td>최○○</td><td>7시쯤</td><td></td><td><i class="pp-sig"></i></td></tr>
+              <tr><td><s>정○○</s></td><td>?</td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td></tr>
+            </table>
+            <p class="pp-memo">공수는 퇴근 후 따로 계산…</p>
+          </div>
         </div>
       </div>
       <!-- 후: 소개서 9쪽 「요약」 화면 -->
