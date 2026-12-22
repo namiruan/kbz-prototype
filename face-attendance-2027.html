@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=43">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=44">
 </head>
 <body>
 
@@ -50,23 +50,34 @@
         <div class="bc-pic">
           <!-- 수기: 가면 쓴 근로자 — 누군지 알 수 없어 물음표가 뜬다 -->
           <div class="bc-pb"><div class="wk wk--mask">
+            <span class="wk-shadow"></span>
             <svg viewBox="-4 -8 80 84">
+              <defs>
+                <linearGradient id="wkPlate" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#DCE6F3"/></linearGradient>
+                <linearGradient id="wkHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C5A96"/><stop offset="1" stop-color="#1D4277"/></linearGradient>
+                <linearGradient id="wkMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5466"/><stop offset="1" stop-color="#262C38"/></linearGradient>
+              </defs>
               <circle class="wk-plate" cx="36" cy="38" r="27"/>
-              <g class="wk-hat"><path d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
-              <g class="wk-face"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/><path class="wk-mouth" d="M31 50h10"/></g>
-              <path class="wk-mask" d="M12 36Q14 31 22 32Q31 33 36 37Q41 33 50 32Q58 31 60 36Q61 44 52 46Q43 47 36 41Q29 47 20 46Q11 44 12 36Z"/>
-              <circle class="wk-hole" cx="26" cy="39" r="3.6"/><circle class="wk-hole" cx="46" cy="39" r="3.6"/>
+              <g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
+              <path class="wk-mouth" d="M31 51h10"/>
+              <path class="wk-strap" d="M10 38Q8 36 9.5 33M62 38Q64 36 62.5 33"/>
+              <path class="wk-mask" d="M10 37.5Q11 31 20 31Q30 31.5 36 36Q42 31.5 52 31Q61 31 62 37.5Q62.5 45.5 52.5 47Q42 47.5 36 42Q30 47.5 19.5 47Q9.5 45.5 10 37.5Z"/>
+              <path class="wk-mask-hi" d="M15 34.5Q20 32.6 27 33.4"/>
+              <ellipse class="wk-hole" cx="25" cy="39" rx="5" ry="3.8"/><ellipse class="wk-hole" cx="47" cy="39" rx="5" ry="3.8"/>
+              <circle class="wk-pupil" cx="25.5" cy="39.3" r="2"/><circle class="wk-pupil" cx="46.5" cy="39.3" r="2"/>
             </svg>
             <span class="wk-q">?</span>
           </div></div>
           <span class="bc-x"></span>
           <span class="bc-tag" aria-hidden="true"><em class="is-old">수기 명부</em><em class="is-new">김반장</em></span>
-          <!-- 김반장: 같은 근로자의 맨얼굴을 꺾쇠가 잡고, 레이저가 훑고, 눈을 깜빡이면 본인 확인 -->
+          <!-- 김반장: 카메라 화면 — 맨얼굴을 꺾쇠가 잡고, 레이저가 훑고, 눈을 깜빡이면 본인 확인 -->
           <div class="bc-pa"><div class="wk wk--ok">
-            <span class="wk-cn"><i></i><i></i><i></i><i></i></span>
-            <svg viewBox="-4 -8 80 84">
+            <span class="wk-cam"></span>
+            <svg class="wk-cn" viewBox="0 0 100 100"><path d="M6 28V12a6 6 0 0 1 6-6h16M72 6h16a6 6 0 0 1 6 6v16M94 72v16a6 6 0 0 1-6 6H72M28 94H12a6 6 0 0 1-6-6V72"/></svg>
+            <svg class="wk-cn is-ok" viewBox="0 0 100 100"><path d="M6 28V12a6 6 0 0 1 6-6h16M72 6h16a6 6 0 0 1 6 6v16M94 72v16a6 6 0 0 1-6 6H72M28 94H12a6 6 0 0 1-6-6V72"/></svg>
+            <svg class="wk-man" viewBox="-4 -8 80 84">
               <circle class="wk-plate" cx="36" cy="38" r="27"/>
-              <g class="wk-hat"><path d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
+              <g class="wk-hat"><path class="wk-hat-s" d="M3 29A33 33 0 0 1 69 29Z"/><path class="wk-hat-hi" d="M12 18A26 26 0 0 1 30 6"/><path class="wk-hat-d" d="M28 4V27M44 4V27"/><rect class="wk-hat-b" x="1.5" y="26" width="69" height="6" rx="3"/></g>
               <g class="wk-face"><g class="wk-eyes"><circle cx="27" cy="40" r="3.2"/><circle cx="45" cy="40" r="3.2"/></g><path class="wk-smile" d="M28 48C31.5 52.5 40.5 52.5 44 48"/></g>
             </svg>
             <span class="wk-beam"></span>
