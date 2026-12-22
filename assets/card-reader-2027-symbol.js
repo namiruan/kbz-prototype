@@ -102,7 +102,7 @@ void main(){
 
 
 function init() {
-  const DIR = 'images/card-reader/cycle/', V = '?v=2';
+  const DIR = 'images/card-reader/cycle/', V = '?v=3';
   const SPR = { cols: 10, rows: 7, n: 67, fps: 30 }, END = (SPR.n - 1) / SPR.fps;
   // 렌더는 카메라가 다가가는 속도를 다 죽이지 않고 끝난다(anim_obj.py TAIL=.15 → 끝 속도 .38 × .15 / 2.2 ≈ 2.6%/초).
   // 다 돈 뒤에는 그 속도를 이어받아 천천히 계속 다가간다 — 점점 느려지되 멈추지 않는다(TAU 초 시상수)

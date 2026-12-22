@@ -418,9 +418,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-shot.is-on{opacity:1;visibility:visible;transition:opacity .4s ease-out}
 .cyc-shot.is-off{visibility:visible;opacity:0;transition:opacity .55s ease-in-out,visibility 0s .55s}
 .cyc-spr{position:absolute;inset:0;background-size:1000% 700%;background-repeat:no-repeat}
-.cyc-still{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.cyc-still{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}   /* 판(작은 칸) → 큰 정지 그림: 겹쳐 바꿔 선명도가 툭 튀지 않게 */
 .cyc-shot.is-done .cyc-still{opacity:1}
-.cyc-shot.is-done .cyc-spr{visibility:hidden}
+.cyc-shot.is-done .cyc-spr{visibility:hidden;transition:visibility 0s .3s}
 
 @media (max-width:900px){
   .cyc-grid{grid-template-columns:1fr}
