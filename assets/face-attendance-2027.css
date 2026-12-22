@@ -1879,3 +1879,54 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 }
 /* 왼쪽 칸을 넓혀 외국인 이름이 잘리지 않게 */
 @media (min-width:861px){ .pipe{grid-template-columns:390px max-content} }
+/* 선택 테두리를 줄 자체에 — 따로 놀던 덮개(.roll-focus)를 걷고, 바운스와 같은 키프레임에서 함께 켜진다 */
+.roll-focus{display:none}
+@keyframes roll-depth{
+  0%,20%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}
+  21.7%,40%{filter:blur(1.2px);opacity:.62;transform:scale(.95);box-shadow:none}
+  41.7%{filter:blur(0);opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(169,203,242,0)}
+  43.4%{transform:scale(.94);box-shadow:0 0 0 2px #A9CBF2}
+  45.2%{transform:scale(1.04);box-shadow:0 0 0 2px #A9CBF2,0 14px 30px rgba(0,16,48,.38)}
+  47%,58.5%{filter:blur(0);opacity:1;transform:scale(1);box-shadow:0 0 0 2px #A9CBF2,0 12px 28px rgba(0,16,48,.35)}
+  60%{box-shadow:0 0 0 0 rgba(169,203,242,0)}
+  61.7%,80%{filter:blur(1.2px);opacity:.62;transform:scale(.95);box-shadow:none}
+  81.7%,100%{filter:blur(3px);opacity:.3;transform:scale(.9);box-shadow:none}}
+/* 가운데 줄에 테두리 그림자가 잘리지 않게 위아래 여유 */
+.roll .rec-log{position:relative}
+
+/* 연결선 — 가운데 줄 오른쪽 끝에서 결과 카드까지 한 줄. 양 끝 점, 선택될 때 빛이 한 번 흘러간다 */
+@media (min-width:861px){
+  .roll{position:relative;z-index:1}
+  .roll-wrap::after{right:calc(var(--bus) * -1);width:calc(var(--bus) + 8px);height:2px;margin-top:-1px;z-index:0;
+    background:linear-gradient(90deg,transparent 0,#fff 50%,transparent 100%) -60px 0/40px 100% no-repeat,rgba(146,193,225,.55);
+    animation:link-flow 4.8s ease-in-out infinite}
+  .roll-wrap::before{content:"";position:absolute;top:50%;right:calc(var(--bus) * -1 - 4px);width:8px;height:8px;margin-top:-4px;border-radius:50%;
+    background:#A9CBF2;box-shadow:0 0 0 4px rgba(169,203,242,.18);z-index:2;animation:link-dot 4.8s ease infinite}
+}
+@keyframes link-flow{0%,9%{background-position:-60px 0,0 0}17%{background-position:calc(100% + 60px) 0,0 0}100%{background-position:calc(100% + 60px) 0,0 0}}
+@keyframes link-dot{0%,15%{transform:scale(1);background:#A9CBF2}18%{transform:scale(1.5);background:#fff}24%,100%{transform:scale(1);background:#A9CBF2}}
+@media (max-width:860px){
+  .pipe-in::after{background:linear-gradient(180deg,transparent 0,#fff 50%,transparent 100%) 0 -40px/100% 30px no-repeat,rgba(146,193,225,.55);animation:link-flow-v 4.8s ease-in-out infinite}
+}
+@keyframes link-flow-v{0%,9%{background-position:0 -40px,0 0}17%,100%{background-position:0 calc(100% + 40px),0 0}}
+@media (prefers-reduced-motion:reduce){ .roll-wrap::after,.roll-wrap::before,.pipe-in::after{animation:none}
+  .roll .rec-log:nth-child(6){box-shadow:0 0 0 2px #A9CBF2} }
+/* 연결선 → 데이터를 보내는 화살표 줄(›››). 늘 흐르고, 근로자가 선택되면 밝고 빠르게 흘러간다 */
+@media (min-width:861px){
+  .roll-wrap::before{display:none}
+  .roll-wrap::after{right:calc(var(--bus) * -1 + 2px);width:calc(var(--bus) + 4px);height:12px;margin-top:-6px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M3.5 2.5 8 6l-4.5 3.5' fill='none' stroke='%23A9CBF2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/12px 12px repeat-x;
+    animation:arrow-run .6s linear infinite,arrow-glow 4.8s ease infinite}
+}
+@media (max-width:860px){
+  .pipe-in::after{left:50%;width:12px;margin-left:-6px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2.5 3.5 6 8l3.5-4.5' fill='none' stroke='%23A9CBF2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/12px 12px repeat-y;
+    animation:arrow-run-v .6s linear infinite,arrow-glow 4.8s ease infinite}
+}
+@keyframes arrow-run{from{background-position:0 0}to{background-position:12px 0}}
+@keyframes arrow-run-v{from{background-position:0 0}to{background-position:0 12px}}
+@keyframes arrow-glow{0%,8%{opacity:.45;filter:none}12%,20%{opacity:1;filter:drop-shadow(0 0 4px rgba(169,203,242,.9))}30%,100%{opacity:.45;filter:none}}
+@media (prefers-reduced-motion:reduce){ .roll-wrap::after,.pipe-in::after{animation:none;opacity:.8} }
+/* 화살표 줄 양 끝을 부드럽게 */
+@media (min-width:861px){ .roll-wrap::after{-webkit-mask:linear-gradient(90deg,transparent 0,#000 30%,#000 85%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 30%,#000 85%,transparent 100%)} }
+@media (max-width:860px){ .pipe-in::after{-webkit-mask:linear-gradient(180deg,transparent 0,#000 30%,#000 80%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 30%,#000 80%,transparent 100%)} }
