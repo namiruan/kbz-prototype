@@ -19,12 +19,12 @@
   var K = .82, OX = 150, OY = -10;                       // 원본 그림(1024px) → 무대
   function P(x, y) { return [OX + x * K, OY + y * K]; }
   var LOOP = 10.2;
-  var SCAN0 = 1.0, SCAN1 = 2.0, OK0 = 2.1, OK1 = 9.5;
+  var SCAN0 = 1.0, SCAN1 = 2.0, OK0 = 2.1, OK1 = 9.75;
   // 카메라 [시각, 화면 가운데에 올 무대 자리 x, y, 배율, 기울기(도)] — 마지막 값이 처음 값과 같아 이음매가 없다
   // 짧게 열고 바로 화면 속 얼굴 칸으로 밀고 들어가, 인증 뒤 한 번에 넓게 빠져나와 손 둘레를 보여 주고, 다시 화면으로
   // 밀고 들어가기 · 빠져나오기는 짧고 세게(지수 곡선), 그 사이는 천천히 흐른다
   var CAM = [[0, 585, 395, 1.14, -1.5], [.75, 548, 288, 1.92, .8], [2.75, 542, 270, 2.2, .6],
-    [3.25, 560, 405, .92, -1.4], [8.3, 574, 398, .99, 1.1], [9.5, 550, 300, 1.62, .3],
+    [3.25, 560, 405, .92, -1.4], [8.3, 574, 398, .99, 1.1], [9.2, 562, 392, 1.03, .4], [9.8, 550, 300, 1.62, .3],
     [LOOP, 585, 395, 1.14, -1.5]];
   // 층마다 깊이 — 가까운 것일수록 카메라를 따라 더 크게 움직인다
   var DEPTH = { back: .74, phone: 1, obj: 1.06, front: 1.45 };
@@ -37,7 +37,10 @@
   var PH = [540, 300];                                   // 선이 나가는 휴대폰 가운데
   var SPR = { cols: 10, rows: 7, n: 67, fps: 30 };       // 오브젝트 판: 400×320 칸, 67장(2.2초)
   var DONE = 1.0;                                        // 시작부터 이름표가 '완료' 로 바뀌기까지
-  var OUT0 = 9.05;                                       // 모두 물러나기 시작하는 시각
+  var OUT0 = 8.5;                                       // 모두 휴대폰으로 빨려 들기 시작하는 시각
+  var SUCK = .5, STAG = .07;                             // 한 개가 빨려 드는 시간 · 순서대로 어긋나는 간격
+  // 빨려 들기 — 잠깐 바깥으로 물러섰다가(예비 동작) 점점 빨라지며 휴대폰 가운데로. 0 → 1, 앞부분은 음수
+  function suck(x) { return x <= 0 ? 0 : x < .28 ? -.14 * Math.sin(x / .28 * Math.PI) : x >= 1 ? 1 : Math.pow((x - .28) / .72, 2.6); }
 
   function div(c) { var d = document.createElement('div'); d.className = c; return d; }
   function img(c, src) { var i = document.createElement('img'); i.className = c; i.src = DIR + src; i.alt = ''; return i; }
@@ -158,6 +161,11 @@
     var hx = 4 * Math.sin(t * hw * 3) + 1.6 * Math.sin(t * hw * 11 + 1) + .7 * Math.sin(t * hw * 19 + 2),
       hy = 5 * Math.sin(t * hw * 2 + .6) + 1.4 * Math.sin(t * hw * 13 + .4) + .6 * Math.sin(t * hw * 23 + 1.3),
       hr = 1.1 * Math.sin(t * hw * 2 + 1.9) + .35 * Math.sin(t * hw * 9 + .7);
+    // 일이 하나씩 휴대폰에 빨려 들어올 때마다 폰이 툭 밀리고 화면이 번쩍인다
+    var hit = 0;
+    for (var k = 0; k < 4; k++) { var ha = t - (OUT0 + k * STAG + SUCK * .97); if (ha > 0 && ha < .3) hit = Math.max(hit, Math.sin(Math.min(1, ha / .3) * Math.PI) * (1 - ha / .3 * .4)); }
+    hy += 7 * hit; hr += 1.2 * hit;
+    if (hit > 0) { glow.style.opacity = Math.max(+glow.style.opacity || 0, hit * .9).toFixed(3); glow.style.transform = 'scale(' + (1 + hit * .1).toFixed(3) + ')'; }
     hand._bx = scr._bx = hx; hand._by = scr._by = hy; hand._r = scr._r = hr;
     // 전면 카메라: 폰이 오른쪽으로 가면 얼굴은 화면에서 왼쪽으로 · 폰이 기울면 얼굴은 반대로 기운다
     face.style.transform = 'translate(' + (-hx * 3).toFixed(2) + 'px,' + (-hy * 2.6).toFixed(2) + 'px) rotate(' + (-hr * 1.4).toFixed(3) + 'deg) scale(1.1)';
@@ -166,30 +174,32 @@
     BLINK.forEach(function (b0) { var d = t - b0; if (d >= 0 && d < .22) bo = Math.max(bo, d < .06 ? d / .06 : d < .1 ? 1 : 1 - (d - .1) / .12); });
     blink.style.opacity = bo.toFixed(3);
     // 손 둘레의 일 — 튀어나와 제 움직임(판)을 한 번 하고, 이름표가 처리 중 → ✓ 완료. 끝에는 모두 휴대폰 쪽으로 물러난다
-    var back = ease((t - OUT0) / .5), fin = ease((t - FIN) / .3);
+    var back = ease((t - OUT0) / (SUCK + STAG * 3)), fin = ease((t - FIN) / .3);
     jobs.forEach(function (j, i) {
-      var d = t - j.t0, alive = d >= 0 && t < OUT0 + .55;
+      var d = t - j.t0, alive = d >= 0 && t < OUT0 + SUCK + STAG * 3 + .05;
+      var sx = (t - OUT0 - i * STAG) / SUCK, sk = suck(sx), skp = Math.max(0, sk);   // 이 일의 빨려 들기
       var nextOn = i < jobs.length - 1 && t >= jobs[i + 1].t0;   // 다음 일이 시작됐으면 이 일은 뒤로 물러선다
       var dim = nextOn ? ease((t - jobs[i + 1].t0) / .3) * (1 - fin) : 0;
       if (!alive || d < .22) { j.n.style.opacity = 0; return; }
       var e = d - .22, pk = Math.min(1, e / .34), pop = e < .34 ? ease(pk) * (1 + .18 * Math.sin(pk * Math.PI)) : 1;
-      var fp = fin > 0 && fin < 1 ? 1 + .08 * Math.sin(fin * Math.PI) : 1;   // 마지막에 모두 함께 한 번 들썩
-      j.n.style.opacity = (Math.min(1, e / .1) * (1 - back)).toFixed(3);
+      var fp = fin > 0 && fin < 1 ? 1 + .16 * Math.sin(fin * Math.PI) * (1 - fin * .5) : 1;   // 마지막에 모두 함께 크게 한 번 들썩
+      j.n.style.opacity = (Math.min(1, e / .1) * (1 - ease((sx - .78) / .22))).toFixed(3);
       j.tag.classList.toggle('is-dim', dim > .5);
       var f = Math.min(SPR.n - 1, Math.floor(e * SPR.fps)), col = f % SPR.cols, row = Math.floor(f / SPR.cols);
       j.spr.style.backgroundPosition = (col / (SPR.cols - 1) * 100).toFixed(3) + '% ' + (row / (SPR.rows - 1) * 100).toFixed(3) + '%';
-      j.spr.style.transform = 'scale(' + (j.k * pop * fp * (1 - dim * .14) * (1 - back * .6)).toFixed(3) + ')';
+      j.spr.style.transform = 'scale(' + (j.k * pop * fp * (1 - dim * .14) * (1 - skp * .82) * (1 - Math.min(0, sk) * .6)).toFixed(3) + ') rotate(' + (skp * (i % 2 ? -40 : 40)).toFixed(1) + 'deg)';
       // 비활성: 투명하게 하지 않는다(뒤 링이 비친다) — 색을 빼고 대비를 낮춰 바탕 쪽으로 물린다
-      j.spr.style.filter = dim > .01 ? 'saturate(' + (1 - dim * .75).toFixed(3) + ') contrast(' + (1 - dim * .45).toFixed(3) + ') brightness(' + (1 + dim * .18).toFixed(3) + ')' : '';
+      var mb = skp > 0 && skp < 1 ? 7 * skp * (1 - skp) * 4 * U : 0;   // 빨려 드는 동안의 움직임 번짐
+      j.spr.style.filter = (dim > .01 ? 'saturate(' + (1 - dim * .75).toFixed(3) + ') contrast(' + (1 - dim * .45).toFixed(3) + ') brightness(' + (1 + dim * .18).toFixed(3) + ')' : '') + (mb > .2 ? ' blur(' + mb.toFixed(1) + 'px)' : '');
       // 이름표: 나오자마자 게이지가 차고(처리 중), 다 차면 ✓ 완료
       var tg = ease((e - .05) / .2);
-      j.tag.style.opacity = tg.toFixed(3);
+      j.tag.style.opacity = (tg * (1 - ease(sx / .3))).toFixed(3);   // 이름표는 예비 동작 동안 먼저 사라진다
       j.tag.classList.toggle('is-done', d >= DONE);
       var dp = d >= DONE ? Math.min(1, (d - DONE) / .3) : 0;
       j.tag.style.transform = 'translate(-50%,' + ((1 - tg) * 10).toFixed(1) + 'px) scale(' + ((1 + .1 * Math.sin(dp * Math.PI)) * (1 - dim * .1)).toFixed(3) + ')';
       // 둥실 — 휴대폰 쪽으로 물러날 때는 끌려 들어간다
-      j.n._bx = (PH[0] - JOBS[i][2]) * back * .55;
-      j.n._by = 6 * Math.sin(t * hw * 3 + j.ph) + (PH[1] - JOBS[i][3]) * back * .55;
+      j.n._bx = (PH[0] - JOBS[i][2]) * sk;
+      j.n._by = 6 * Math.sin(t * hw * 3 + j.ph) * (1 - skp) + (PH[1] - JOBS[i][3]) * sk;
     });
     // 진행 링: 일마다 제 칸(1/4)을 처리 시간 동안 시계 방향으로 채우고, 끝난 칸은 초록으로 가라앉는다
     var ringOn = ease((t - (STEP0 - .25)) / .3) * (1 - back);
