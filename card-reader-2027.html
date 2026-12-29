@@ -23,7 +23,7 @@
 </div>
 
 <!-- ===== 히어로 ===== -->
-<section class="hero">
+<section data-track-section="hero" class="hero">
   <!-- 오른쪽(좁은 폭에서는 아래)의 지도 점검 장면. 도시 지도 위에 크기와 모양이 제각각인 현장이
        흩어져 있고, 지도가 위아래 · 좌우로 움직이며 확대 창 아래로 현장을 하나씩 데려와
        단말기 없는 현장을 골라낸다. 설명 글 없이 그림만으로 읽히게 한다. card-reader-2027-hero.js 가
@@ -36,15 +36,15 @@
     <h1 class="h1">2027년 1월 8일부터,<br><b>단말기 없으면 과태료</b></h1>
     <p class="lead"><b>우리 현장에 맞는 단말기부터 퇴직공제 신고까지,</b><br>김반장에서 한 번에 처리하세요.</p>
     <div class="cta-row">
-      <a class="btn btn-fill" href="quote.html">견적받기</a>
-      <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
+      <a data-track="cta_quote" data-track-pos="hero" class="btn btn-fill" href="quote.html">견적받기</a>
+      <a data-track="cta_diagnose" data-track-pos="hero" class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
     </div>
   </div>
   <p class="sr">지도가 이리저리 움직이며 여러 현장을 확대 창으로 차례로 들여다보는 애니메이션입니다. 단말기가 없는 현장에서는 확대 창이 흔들린 뒤 경고 표시가 붙고, 단말기가 있는 현장에는 확인 표시가 붙습니다.</p>
 </section>
 
 <!-- 적용 대상 — 결론(단말기 필수)을 먼저, 그 현장의 조건을 뒤에 -->
-<section class="gate-band" aria-labelledby="gateTitle">
+<section data-track-section="target" class="gate-band" aria-labelledby="gateTitle">
   <div class="wrap gate">
     <div class="gate-head">
       <p class="eyebrow">적용 대상</p>
@@ -60,7 +60,7 @@
 </section>
 
 <!-- ===== 과태료 — 무엇을 어기면(왼쪽), 얼마나 커지는지(오른쪽 계단) ===== -->
-<section class="sec on-navy">
+<section data-track-section="penalty" class="sec on-navy">
   <div class="wrap">
     <div class="fine">
       <div class="fine-head">
@@ -85,12 +85,12 @@
 </section>
 
 <!-- ===== 단말기 고르기 — 왼쪽 질문 셋에 답하면 오른쪽에서 맞는 단말기가 켜진다. 탭으로 셋을 넘겨 볼 수도 있다 ===== -->
-<section class="sec sec-ice" id="diagnose">
+<section data-track-section="diagnose" class="sec sec-ice" id="diagnose">
   <div class="wrap pk">
     <div class="pk-side">
       <p class="eyebrow">우리 현장 단말기 찾기</p>
       <h2 class="h2" id="pkTitle">현장 상황에 따라<br><b>알맞은 단말기를 선택하세요</b></h2>
-      <form class="qs" id="diag">
+      <form data-track="form_diagnose" data-track-pos="diagnose" class="qs" id="diag">
           <div class="q">
             <span class="q-n" aria-hidden="true">1</span>
             <span class="qt" id="qt-gate">출입구를 두고 상시 통제하나요?</span>
@@ -119,29 +119,29 @@
     </div>
     <div class="pk-main" id="diagRes" data-view="W400" aria-live="polite">
       <div class="pk-tabs" role="tablist" aria-label="단말기 세 종류">
-          <button type="button" class="pk-tab" role="tab" id="tab-W400" aria-controls="dv-W400" data-id="W400"><span>벽부형</span></button>
-          <button type="button" class="pk-tab" role="tab" id="tab-T900" aria-controls="dv-T900" data-id="T900"><span>휴대형</span></button>
-          <button type="button" class="pk-tab" role="tab" id="tab-M400" aria-controls="dv-M400" data-id="M400"><span>이동형</span></button>
+          <button data-track="tab_device" data-track-pos="diagnose" data-track-label="W400" type="button" class="pk-tab" role="tab" id="tab-W400" aria-controls="dv-W400" data-id="W400"><span>벽부형</span></button>
+          <button data-track="tab_device" data-track-pos="diagnose" data-track-label="T900" type="button" class="pk-tab" role="tab" id="tab-T900" aria-controls="dv-T900" data-id="T900"><span>휴대형</span></button>
+          <button data-track="tab_device" data-track-pos="diagnose" data-track-label="M400" type="button" class="pk-tab" role="tab" id="tab-M400" aria-controls="dv-M400" data-id="M400"><span>이동형</span></button>
       </div>
         <div class="dv" role="tabpanel" id="dv-W400" aria-labelledby="tab-W400" data-id="W400">
           <span class="dv-pic"><img class="dev dev-wall" src="images/card-reader/wall.png" alt="벽부형 단말기" width="700" height="700" loading="lazy"></span>
           <div class="dv-body">
             <dl class="dv-spec"><div><dt>사용 방식</dt><dd>출입구 벽에 고정</dd></div><div><dt>맞는 현장</dt><dd>출입구가 한 곳이고 상시 통제하는 현장</dd></div><div><dt>설치 공사</dt><dd>필요</dd></div><div><dt>공급 방식</dt><dd>임대</dd></div><div><dt>통신 요금제</dt><dd>별도</dd></div></dl>
-            <a class="btn btn-fill dv-btn" href="quote.html?dev=W400">견적받기</a>
+            <a data-track="cta_quote" data-track-pos="diagnose" data-track-label="W400" class="btn btn-fill dv-btn" href="quote.html?dev=W400">견적받기</a>
           </div>
         </div>
         <div class="dv" role="tabpanel" id="dv-T900" aria-labelledby="tab-T900" data-id="T900">
           <span class="dv-pic"><img class="dev dev-hand" src="images/card-reader/mobile.png" alt="휴대형 단말기" width="700" height="700" loading="lazy"></span>
           <div class="dv-body">
             <dl class="dv-spec"><div><dt>사용 방식</dt><dd>관리자가 들고 다니며 사용</dd></div><div><dt>맞는 현장</dt><dd>출입구가 없거나 작업 구역이 여러 곳인 현장</dd></div><div><dt>설치 공사</dt><dd>없음</dd></div><div><dt>공급 방식</dt><dd>임대 · 구매</dd></div><div><dt>통신 요금제</dt><dd>별도</dd></div></dl>
-            <a class="btn btn-fill dv-btn" href="quote.html?dev=T900">견적받기</a>
+            <a data-track="cta_quote" data-track-pos="diagnose" data-track-label="T900" class="btn btn-fill dv-btn" href="quote.html?dev=T900">견적받기</a>
           </div>
         </div>
         <div class="dv" role="tabpanel" id="dv-M400" aria-labelledby="tab-M400" data-id="M400">
           <span class="dv-pic"><img class="dev dev-case" src="images/card-reader/portable.png" alt="이동형 단말기" width="700" height="700" loading="lazy"></span>
           <div class="dv-body">
             <dl class="dv-spec"><div><dt>사용 방식</dt><dd>케이스째 옮겨 가며 사용</dd></div><div><dt>맞는 현장</dt><dd>현장을 자주 옮기는 공사</dd></div><div><dt>설치 공사</dt><dd>없음</dd></div><div><dt>공급 방식</dt><dd>임대</dd></div><div><dt>통신 요금제</dt><dd>포함</dd></div></dl>
-            <a class="btn btn-fill dv-btn" href="quote.html?dev=M400">견적받기</a>
+            <a data-track="cta_quote" data-track-pos="diagnose" data-track-label="M400" class="btn btn-fill dv-btn" href="quote.html?dev=M400">견적받기</a>
           </div>
         </div>
     </div>
@@ -149,7 +149,7 @@
 </section>
 
 <!-- ===== 김반장은 여기까지 ===== -->
-<section class="sec cyc-sec">
+<section data-track-section="cycle" class="sec cyc-sec">
   <div class="wrap">
     <!-- 왼쪽: 제목과 단계 목록(근로자가 찍기 → 김반장이 매달 하는 세 일). 오른쪽: 김반장 3D(무광 클레이, Blender 렌더) 오브젝트 — 단계마다 그 일의 모양(막대 · 봉투 · 서류)이
          움직인다(card-reader-2027-symbol.js). 스크립트가 지금 단계(.is-on)를 목록에 옮기고, 한 바퀴마다 1단계가 「찍힌다」(.is-tap) -->
@@ -164,9 +164,9 @@
           </div>
           <span class="cyc-feed" aria-hidden="true"></span>
           <ol class="cyc-rows" aria-label="김반장이 매달 하는 일">
-          <li class="cyc-row is-kb" data-k="0"><button type="button" class="cyc-rb" aria-pressed="true"><span class="cyc-rn">2</span><span class="cyc-rx"><span class="cyc-rt">출역 집계<span class="cyc-f is-kb">김반장 3.0</span></span><span class="cyc-rd">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
-          <li class="cyc-row is-pr" data-k="1"><button type="button" class="cyc-rb" aria-pressed="false"><span class="cyc-rn">3</span><span class="cyc-rx"><span class="cyc-rt">신고 대행<span class="cyc-f is-pr">김반장 프리미엄</span></span><span class="cyc-rd">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
-          <li class="cyc-row is-pr" data-k="2"><button type="button" class="cyc-rb" aria-pressed="false"><span class="cyc-rn">4</span><span class="cyc-rx"><span class="cyc-rt">고지서 검증<span class="cyc-f is-pr">김반장 프리미엄</span></span><span class="cyc-rd">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
+          <li class="cyc-row is-kb" data-k="0"><button data-track="tab_cycle" data-track-pos="cycle" data-track-label="2" type="button" class="cyc-rb" aria-pressed="true"><span class="cyc-rn">2</span><span class="cyc-rx"><span class="cyc-rt">출역 집계<span class="cyc-f is-kb">김반장 3.0</span></span><span class="cyc-rd">현장 출역과 맞춰 근로내역을 정리해요.</span></span></button></li>
+          <li class="cyc-row is-pr" data-k="1"><button data-track="tab_cycle" data-track-pos="cycle" data-track-label="3" type="button" class="cyc-rb" aria-pressed="false"><span class="cyc-rn">3</span><span class="cyc-rx"><span class="cyc-rt">신고 대행<span class="cyc-f is-pr">김반장 프리미엄</span></span><span class="cyc-rd">퇴직공제 근로내역을 대신 신고해 드려요.</span></span></button></li>
+          <li class="cyc-row is-pr" data-k="2"><button data-track="tab_cycle" data-track-pos="cycle" data-track-label="4" type="button" class="cyc-rb" aria-pressed="false"><span class="cyc-rn">4</span><span class="cyc-rx"><span class="cyc-rt">고지서 검증<span class="cyc-f is-pr">김반장 프리미엄</span></span><span class="cyc-rd">4대보험·퇴직공제 고지서를 검증해 드려요.</span></span></button></li>
           </ol>
         </div>
       </div>
@@ -189,20 +189,20 @@
 </section>
 
 <!-- ===== 자주 묻는 질문 ===== -->
-<section class="sec faq-sec">
+<section data-track-section="faq" class="sec faq-sec">
   <div class="wrap">
     <p class="eyebrow">단말기 계약 전에</p>
     <h2 class="h2"><b>자주 묻는 질문</b></h2>
     <div class="qa">
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="1" class="qa-i">
         <summary>다른 업체 단말기와 무엇이 다른가요?</summary>
         <p>김반장 단말기도 건설근로자공제회 지정 인증을 받은 제품입니다. 차이는 단말기 다음 단계에 있습니다. 김반장 서비스와 함께 이용하시면 단말기에 찍힌 기록을 현장 출역과 맞춰 보고, 거기서 산출한 근로내역으로 퇴직공제 신고까지 이어서 처리해 드립니다. 담당자가 출역을 따로 맞춰 보거나 신고에 드는 공수를 줄일 수 있습니다.</p>
       </details>
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="2" class="qa-i">
         <summary>구매할 수도 있나요?</summary>
         <p>휴대형은 구매하실 수 있습니다. 벽부형과 이동형은 임대로만 제공합니다. 공제회가 단말기 정보관리 권한을 유통사에만 주고 있어, 구매하시더라도 현장을 옮길 때마다 등록을 따로 요청하셔야 하기 때문입니다.</p>
       </details>
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="3" class="qa-i">
         <summary>공사가 중지되거나 일찍 준공되면 어떻게 하나요?</summary>
         <p>공사 중지나 조기 준공은 사유를 확인할 수 있는 증빙서류를 제출하시면 위약금 없이 해지하실 수 있습니다. 사용하신 기간만큼 임대료를 다시 계산해 차액만 정산합니다. 증빙 없이 중도 해지하시면 위약금과 차액이 함께 청구됩니다. 준공 전 철거도 가능하지만, 공제회 원칙은 준공 시 철거이므로 그에 따른 책임은 사업장에 있습니다.</p>
       </details>
@@ -211,7 +211,7 @@
 </section>
 
 <!-- ===== 마무리 — 전화 상담(엔딩과 하단 연락처를 하나로) ===== -->
-<footer class="on-navy call" id="call">
+<footer data-track-section="call" class="on-navy call" id="call">
   <div class="sec call-body">
     <div class="wrap">
       <div class="call-grid">
@@ -219,11 +219,11 @@
           <p class="eyebrow">단말기 선택이 어려울 땐</p>
           <h2 class="h2"><b>전화 상담</b>으로<br>도와드릴게요</h2>
           <div class="cta-row">
-            <a class="btn btn-white" href="quote.html">견적받기</a>
-            <a class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
+            <a data-track="cta_quote" data-track-pos="footer" class="btn btn-white" href="quote.html">견적받기</a>
+            <a data-track="cta_diagnose" data-track-pos="footer" class="btn btn-line" href="#diagnose">우리 현장 단말기 찾기</a>
           </div>
         </div>
-        <a class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
+        <a data-track="cta_call" data-track-pos="footer" class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
       </div>
       <div class="call-foot">
         <p class="foot-tag">4대보험 · 퇴직공제 해결사 &nbsp;|&nbsp; <b>김반장</b> 프리미엄</p>
@@ -235,18 +235,18 @@
 
 <!-- 커피쿠폰 이벤트 — 화면 오른쪽 아래에 떠 있는 동그란 배지. 아이스 아메리카노를 크게, 아래에 짧은 문구. 누르면 견적받기와 같다(넓은 화면은 견적 모달), ×로 닫는다 -->
 <div class="evf" id="evFloat">
-  <a class="evf-a" href="quote.html" aria-label="계약 시 커피 쿠폰 증정 — 견적받기">
+  <a data-track="cta_quote" data-track-pos="float" data-track-label="event" class="evf-a" href="quote.html" aria-label="계약 시 커피 쿠폰 증정 — 견적받기">
     <img class="evf-img" src="images/card-reader/iced-americano.webp" alt="" width="380" height="359">
     <span class="evf-t">계약 시 커피 쿠폰 증정!</span>
   </a>
-  <button type="button" class="evf-x" id="evFloatX" aria-label="이벤트 안내 닫기">
+  <button data-track="close_float" data-track-pos="float" data-track-label="event" type="button" class="evf-x" id="evFloatX" aria-label="이벤트 안내 닫기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
   </button>
 </div>
 
 <!-- 견적신청 모달 — 넓은 화면에서만 견적받기 링크를 여기에 띄운다. 링크 href 는 그대로라 스크립트가 없거나 좁은 화면이면 견적 화면으로 이동한다 -->
 <dialog class="qm" id="quoteModal" aria-label="전자카드 단말기 견적신청">
-  <button type="button" class="qm-x" id="quoteModalClose" aria-label="닫기">
+  <button data-track="close_modal" data-track-pos="modal" data-track-label="quote" type="button" class="qm-x" id="quoteModalClose" aria-label="닫기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
   <iframe id="quoteFrame" title="전자카드 단말기 견적신청" src="about:blank"></iframe>

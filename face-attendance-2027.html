@@ -15,15 +15,15 @@
 <body>
 
 <!-- ===== 히어로 (소개서 1쪽) ===== -->
-<section class="hero">
+<section data-track-section="hero" class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">출역부, 아직 손으로 맞추고 계신가요?</p>
       <h1 class="h1">얼굴 한 번 찍으면<br><b>급여 정산까지 끝</b></h1>
       <p class="lead"><b>단말기 · 앱 · GPS 로 등록한 출퇴근이</b><br>공수 · 4대보험 · 임금명세서까지 한 번에 해결해요.</p>
       <div class="cta-row">
-        <a class="btn btn-fill" href="files/face-attendance-brochure.pdf?v=261217b" download="김반장_안면인식_출퇴근관리_소개서.pdf">소개서 다운로드</a>
-        <a class="btn btn-line" href="#">상담 예약</a>
+        <a data-track="cta_brochure" data-track-pos="hero" class="btn btn-fill" href="files/face-attendance-brochure.pdf?v=261217b" download="김반장_안면인식_출퇴근관리_소개서.pdf">소개서 다운로드</a>
+        <a data-track="cta_consult" data-track-pos="hero" class="btn btn-line" href="#">상담 예약</a>
       </div>
     </div>
     <!-- 근로자가 큰 휴대폰 앞에서 얼굴 인증을 받는다. 인물은 그대로 두고 face-attendance-2027-hero.js 가
@@ -38,7 +38,7 @@
 
 <!-- ===== 1. 수기 명부 vs 김반장 (소개서 5 · 9 · 11쪽) — 카드마다 수기를 잠깐 보이고 ✕, 김반장 화면으로 바뀐다.
      보일 때만 돈다(face-attendance-2027-cv.js). 움직임 줄이기면 김반장 화면으로 선다 ===== -->
-<section class="sec cv-sec">
+<section data-track-section="compare" class="sec cv-sec">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">수기 명부 vs 김반장 출퇴근 관리</p>
@@ -132,7 +132,7 @@
 </section>
 
 <!-- ===== 2. 세 가지 방식 (소개서 4 · 6 · 7 · 8쪽) ===== -->
-<section class="sec sec-ice" id="ways">
+<section data-track-section="ways" class="sec sec-ice" id="ways">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">따로 써도, 함께 써도 돼요</p>
@@ -144,16 +144,16 @@
         <img class="mode-img is-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="안면인식 단말기 UBio X Face Pro" width="924" height="2000" loading="lazy">
       </div>
       <div class="mode-list">
-        <article class="mode-it is-on" tabindex="0" data-i="0">
+        <article data-track="tab_way" data-track-pos="ways" data-track-label="app" class="mode-it is-on" tabindex="0" data-i="0">
           <div class="way-t"><h3 class="h3">앱 안면인식</h3></div>
             <p class="way-l"><b>휴대폰 하나로</b> 출퇴근 끝</p>
             <ul class="way-pts"><li>설치할 장비가 없어요</li><li>근로자가 QR코드로 정보를 직접 등록해요</li></ul>
         </article>
-        <article class="mode-it" tabindex="0" data-i="1">
+        <article data-track="tab_way" data-track-pos="ways" data-track-label="terminal" class="mode-it" tabindex="0" data-i="1">
           <div class="way-t"><h3 class="h3">안면인식 단말기</h3></div>
             <p class="way-l"><b>휴대폰 없어도</b> 출근 인증 가능</p>
             <ul class="way-pts"><li>출입구 단말기에 얼굴만 비추면 돼요</li><li>사진 · 영상으로 하는 부정 인증을 막아요</li></ul>
-            <a class="way-more" href="face-attendance.html">자세히 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+            <a data-track="link_detail" data-track-pos="ways" data-track-label="terminal" class="way-more" href="face-attendance.html">자세히 보기<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
         </article>
       </div>
     </div>
@@ -176,25 +176,25 @@
     <div class="ways-combo">
       <div class="combo-hd"><p class="combo-h">현장별 <br><b>추천 조합</b></p><p class="combo-s">우리 현장에 맞는 <br>조합을 찾아보세요</p></div>
       <div class="combo-mq"><ul class="combo-track">
-        <li class="cc"><div class="cc-t"><p class="cc-h">바로 시작해야 하는<br>작은 현장</p><p class="cc-r"><span class="cc-c">앱</span></p><p class="cc-d">설치할 장비가 없어 오늘 바로 시작해요</p></div><div class="cc-art is-1"><img src="images/face-attendance/combo/c1.webp?v=16" alt="작은 현장 입구의 QR 안내판을 근로자가 휴대폰으로 찍어 바로 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc"><div class="cc-t"><p class="cc-h">담장 · 출입구가 없는<br>도로 · 조경 현장</p><p class="cc-r"><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">현장 반경 안에서만 출퇴근이 등록돼요</p></div><div class="cc-art is-2"><img src="images/face-attendance/combo/c2.webp?v=17" alt="현장 위치 반경 안에서 근로자가 휴대폰으로 출근을 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">바로 시작해야 하는<br>작은 현장</p><p class="cc-r"><span class="cc-c">앱</span></p><p class="cc-d">설치할 장비가 없어 오늘 바로 시작해요</p></div><div class="cc-art is-1"><img src="images/face-attendance/combo/c1.webp?v=16" alt="작은 현장 입구의 QR 안내판을 근로자가 휴대폰으로 찍어 바로 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">담장 · 출입구가 없는<br>도로 · 조경 현장</p><p class="cc-r"><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">현장 반경 안에서만 출퇴근이 등록돼요</p></div><div class="cc-art is-2"><img src="images/face-attendance/combo/c2.webp?v=17" alt="현장 위치 반경 안에서 근로자가 휴대폰으로 출근을 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
-        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="1" class="cc"><div class="cc-t"><p class="cc-h">바로 시작해야 하는<br>작은 현장</p><p class="cc-r"><span class="cc-c">앱</span></p><p class="cc-d">설치할 장비가 없어 오늘 바로 시작해요</p></div><div class="cc-art is-1"><img src="images/face-attendance/combo/c1.webp?v=16" alt="작은 현장 입구의 QR 안내판을 근로자가 휴대폰으로 찍어 바로 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="2" class="cc"><div class="cc-t"><p class="cc-h">담장 · 출입구가 없는<br>도로 · 조경 현장</p><p class="cc-r"><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">현장 반경 안에서만 출퇴근이 등록돼요</p></div><div class="cc-art is-2"><img src="images/face-attendance/combo/c2.webp?v=17" alt="현장 위치 반경 안에서 근로자가 휴대폰으로 출근을 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="3" class="cc"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="4" class="cc"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="5" class="cc"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="6" class="cc"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="1" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">바로 시작해야 하는<br>작은 현장</p><p class="cc-r"><span class="cc-c">앱</span></p><p class="cc-d">설치할 장비가 없어 오늘 바로 시작해요</p></div><div class="cc-art is-1"><img src="images/face-attendance/combo/c1.webp?v=16" alt="작은 현장 입구의 QR 안내판을 근로자가 휴대폰으로 찍어 바로 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="2" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">담장 · 출입구가 없는<br>도로 · 조경 현장</p><p class="cc-r"><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">현장 반경 안에서만 출퇴근이 등록돼요</p></div><div class="cc-art is-2"><img src="images/face-attendance/combo/c2.webp?v=17" alt="현장 위치 반경 안에서 근로자가 휴대폰으로 출근을 등록하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="3" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="4" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="5" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li data-track="tile_combo" data-track-pos="ways" data-track-label="6" class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
       </ul></div>
     </div>
   </div>
 </section>
 
 <!-- ===== 3. 기록부터 정산까지 (소개서 11 · 12 · 13쪽) — 히어로 순서와 같게 ===== -->
-<section class="sec on-navy" id="settle">
+<section data-track-section="settle" class="sec on-navy" id="settle">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">어떤 방식으로 기록해도</p>
@@ -317,7 +317,7 @@
 </section>
 
 <!-- ===== 4. 출입관제 (소개서 14 · 15쪽) ===== -->
-<section class="sec" id="gate">
+<section data-track-section="gate" class="sec" id="gate">
   <div class="wrap">
     <div class="sec-head">
       <p class="addon" aria-label="출퇴근관리에 출입관제까지"><span class="ad-a">출퇴근관리</span><i aria-hidden="true">+</i><span class="ad-b">출입관제</span></p>
@@ -372,7 +372,7 @@
 </section>
 
 <!-- ===== 5. 실적 ===== -->
-<section class="sec sec-ice">
+<section data-track-section="stats" class="sec sec-ice">
   <div class="wrap">
     <h2 class="stats-h">출퇴근관리도 김반장인<br><b>이유가 있습니다</b></h2>
     <div class="stats">
@@ -384,22 +384,22 @@
 </section>
 
 <!-- ===== 6. 자주 묻는 질문 — 소개서 내용에서만 뽑았다 ===== -->
-<section class="sec">
+<section data-track-section="faq" class="sec">
   <div class="wrap">
     <div class="sec-head is-c">
       <p class="eyebrow">도입 전에</p>
       <h2 class="h2"><b>자주 묻는 질문</b></h2>
     </div>
     <div class="qa">
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="1" class="qa-i">
         <summary>여러 현장을 오가는 근로자는 어떻게 관리하나요?</summary>
         <p>현장마다 흩어진 근로시간을 합쳐서 주 최대 근로시간이 다가오면 알림톡으로 미리 알려 드려요. 근로일수도 합쳐 계산하니 국민연금 소급 부과 걱정도 덜 수 있어요.</p>
       </details>
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="2" class="qa-i">
         <summary>외국인 근로자 4대보험도 같이 해결할 수 있나요?</summary>
         <p>네. 체류자격에 맞춰 고용보험 적용 여부를 자동으로 판별해 드려요. 이번 달 취득 · 상실 신고 대상자도 알아서 분류돼요.</p>
       </details>
-      <details class="qa-i">
+      <details data-track="faq_toggle" data-track-pos="faq" data-track-label="3" class="qa-i">
         <summary>근로자 휴대폰 말고 현장소장 폰으로만 찍을 수 있나요?</summary>
         <p>네, 그렇게 설정할 수 있어요. 현장소장이 근로자 얼굴을 차례로 비추면 여러 명의 출퇴근이 한 번에 등록돼요.</p>
       </details>
@@ -408,7 +408,7 @@
 </section>
 
 <!-- ===== 마무리 (16쪽) ===== -->
-<footer class="on-navy call" id="call">
+<footer data-track-section="call" class="on-navy call" id="call">
   <div class="sec">
     <div class="wrap">
       <div class="call-grid">
@@ -416,11 +416,11 @@
           <p class="eyebrow">출퇴근부터 4대보험 신고까지</p>
           <h2 class="h2">현장은 출퇴근만 찍으세요,<br><b>노무는 김반장이 해결합니다</b></h2>
           <div class="cta-row">
-            <a class="btn btn-white" href="files/face-attendance-brochure.pdf?v=261217b" download="김반장_안면인식_출퇴근관리_소개서.pdf">소개서 다운로드</a>
-            <a class="btn btn-line" href="#">상담 예약</a>
+            <a data-track="cta_brochure" data-track-pos="footer" class="btn btn-white" href="files/face-attendance-brochure.pdf?v=261217b" download="김반장_안면인식_출퇴근관리_소개서.pdf">소개서 다운로드</a>
+            <a data-track="cta_consult" data-track-pos="footer" class="btn btn-line" href="#">상담 예약</a>
           </div>
         </div>
-        <a class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
+        <a data-track="cta_call" data-track-pos="footer" class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
       </div>
       <div class="call-foot">
         <p class="foot-tag">건설 현장 · 노무관리 통합 플랫폼 &nbsp;|&nbsp; <b>김반장</b></p>
