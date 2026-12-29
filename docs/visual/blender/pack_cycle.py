@@ -1,31 +1,53 @@
 # 순환 섹션 오브젝트 프레임을 웹용으로 묶는다
-#   <이름>-sheet.webp — 480px 로 렌더한 67장을 칸 400×400 으로 줄여 10×7칸 판 한 장(재생 중)
-#   <이름>.webp       — 마지막 프레임만 1280px · 샘플 64 로 따로 렌더한 것(프레임폴더/hi/, 다 돈 뒤 서는 또렷한 정지 그림)
-#   폰 레티나에서 무대가 620px 이라, 정지 그림이 작으면 늘어나 흐려진다
-# 그림자: 렌더된 검은 그림자(그림자 받이)는 바닥 자리를 알려 주는 맞닿음 그림자로만 조금 남기고,
-#   그 자리에 물체 폭만큼 넓게 번지는 푸른 웅덩이를 더한다 — 파란 바탕 위에서 회색으로 탁해지지 않게 바탕 계열 파랑으로 칠한다
+#   <이름>.mp4  — 1024px 로 렌더한 67장(30fps). 투명 배경을 담으려고 한 화면을 위아래로 나눈다:
+#                 위 1024×1024 = 색(알파를 곱해 둔 색 — 빈 곳이 검정이라 압축 번짐이 없다), 아래 1024×1024 = 알파(회색).
+#                 페이지(card-reader-2027-symbol.js)가 WebGL 로 둘을 합쳐 그린다. H.264 라 아이폰 사파리에서도 하드웨어로 풀린다
+#   <이름>.webp — 마지막 프레임만 1280px · 샘플 64 로 따로 렌더한 것(정지 그림). 영상을 못 틀 때(저전력 모드 · 움직임 줄이기 · WebGL 없음) 선다
+#   예전에는 판(스프라이트) 한 장에 프레임을 묶었는데, 폰 메모리 때문에 칸을 400px 로 줄여야 해서 움직이는 동안 흐렸다
+# 그림자: 렌더된 검은 그림자(그림자 받이)는 조명 쪽으로 밀려 물체 옆에 따로 덩어리져 보이므로 쓰지 않고, 바닥 높이를 잡는 데만 쓴다.
+#   그 자리 · 물체 가로 가운데에 안쪽(짙고 좁게)과 바깥(옅고 넓게) 두 겹 타원을 바탕 계열 파랑으로 칠한다 — 파란 바탕 위에서 회색으로 탁해지지 않게.
+#   자리 · 폭은 프레임마다 재면 그림자가 떨려서, 앞뒤 프레임과 이어 부드럽게 한다(smooth)
 # 그림자 받이 판의 가장자리가 옅은 선으로 남지 않게, 가장자리 8% 를 알파로 서서히 지운다
-# 쓰는 법: python pack_cycle.py 프레임폴더   (anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 렌더한 폴더. numpy · scipy 필요)
-import sys, os
+# 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
+#   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
+#   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=66 으로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
+#   numpy · scipy · ffmpeg 필요
+import sys, os, subprocess, tempfile
 import numpy as np
 from PIL import Image, ImageChops
 from scipy.ndimage import gaussian_filter
 
-def restyle(im, tint=(38, 96, 182), pool_a=.42, contact=.32):
+TINT = np.array((38, 96, 182), np.float32) / 255
+def split(im):
     a = np.asarray(im.convert('RGBA')).astype(np.float32) / 255
-    rgb, al = a[..., :3], a[..., 3]; H, W = al.shape; n = W / 640
+    rgb, al = a[..., :3], a[..., 3]
     dark = 1 - np.clip((rgb.max(-1) - .1) / .2, 0, 1)                 # 물체는 밝다 — 어두운 픽셀이 그림자
-    S = al * dark; O = al * (1 - dark)
-    sh = gaussian_filter(S, 3 * n) * contact * 1.6                    # 맞닿음 그림자 — 조금 부드럽게
+    return rgb, al * (1 - dark), al * dark
+def measure(im):
+    rgb, O, S = split(im); H, W = O.shape
     ys, xs = np.nonzero(O > .5)
-    if len(xs) and S.sum() > 1:
+    if not len(xs) or S.sum() < 1: return None
+    yy = np.arange(H)[:, None]
+    cy = (S * yy).sum() / S.sum()                                     # 바닥 그림자의 높이
+    return np.array([(xs.min() + xs.max()) / 2, max(cy, ys.max() * .985), (xs.max() - xs.min())]) / W
+def smooth(ms, k=4):
+    idx = [i for i, m in enumerate(ms) if m is not None]
+    if not idx: return ms
+    arr = np.array([ms[i] if ms[i] is not None else ms[min(idx, key=lambda j: abs(j - i))] for i in range(len(ms))])
+    out = arr.copy()
+    for i in range(len(arr)):
+        lo, hi = max(0, i - k), min(len(arr), i + k + 1); out[i] = arr[lo:hi].mean(0)
+    return list(out)
+def restyle(im, m, inner=.34, outer=.2):
+    rgb, O, S = split(im); H, W = O.shape
+    sh = np.zeros_like(O)
+    if m is not None:
+        cx, cy, w = m * W
         yy, xx = np.mgrid[0:H, 0:W]
-        cy = (S * yy).sum() / S.sum(); cx = (S * xx).sum() / S.sum()   # 바닥 그림자의 무게중심 = 웅덩이 자리
-        w = (xs.max() - xs.min()) * .62; h = w * .24
-        pool = np.exp(-(((xx - cx - w * .08) / w) ** 2 + ((yy - cy) / h) ** 2) * 2.2)
-        sh = np.maximum(sh, gaussian_filter(pool, 10 * n) * pool_a)
-    sh = np.clip(sh, 0, .42)
-    t = np.array(tint, np.float32) / 255
+        def ell(rx, ry): return np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2))
+        sh = np.clip(ell(w * .3, w * .05) * inner + ell(w * .46, w * .11) * outer, 0, .5)
+        sh = gaussian_filter(sh, W / 160)
+    t = TINT
     oa = O + sh * (1 - O)
     orgb = (rgb * O[..., None] + t * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
     return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
@@ -43,14 +65,23 @@ MASKS = {}
 def masked(im):
     if im.width not in MASKS: MASKS[im.width] = edge_mask(im.width)
     im.putalpha(ImageChops.multiply(im.getchannel('A'), MASKS[im.width])); return im
+HI = sys.argv[2] if len(sys.argv) > 2 else None
 for obj, name in (('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')):
     fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))[:67]
     if len(fr) < 67: print(name, '프레임 부족', len(fr)); continue
-    C = 400; sh = Image.new('RGBA', (C * 10, C * 7), (0, 0, 0, 0))
-    hi = os.path.join(SRC, 'hi', obj + '_66.png')
-    masked(restyle(Image.open(hi))).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
-    for i, f in enumerate(fr):
-        im = masked(restyle(Image.open(os.path.join(SRC, f))))
-        sh.paste(im.resize((C, C), Image.LANCZOS), ((i % 10) * C, (i // 10) * C))
-    sh.save(os.path.join(OUT, name + '-sheet.webp'), quality=82, method=6, alpha_quality=90)
-    print(name, len(fr), os.path.getsize(os.path.join(OUT, name + '-sheet.webp')) // 1024, 'KB')
+    ims = [Image.open(os.path.join(SRC, f)) for f in fr]
+    ms = smooth([measure(im) for im in ims])
+    if HI and os.path.exists(os.path.join(HI, obj + '_66.png')):
+        masked(restyle(Image.open(os.path.join(HI, obj + '_66.png')), ms[-1])).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
+    with tempfile.TemporaryDirectory() as td:
+        for i, f in enumerate(fr):
+            im = masked(restyle(ims[i], ms[i]))
+            a = np.asarray(im).astype(np.float32) / 255
+            col = a[..., :3] * a[..., 3:4]                              # 알파를 곱한 색
+            alp = np.repeat(a[..., 3:4], 3, axis=2)
+            Image.fromarray((np.vstack([col, alp]) * 255 + .5).clip(0, 255).astype(np.uint8), 'RGB').save(os.path.join(td, '%03d.png' % i))
+        out = os.path.join(OUT, name + '.mp4')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', os.path.join(td, '%03d.png'),
+                        '-c:v', 'libx264', '-profile:v', 'high', '-crf', '16', '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                        '-tune', 'animation', '-movflags', '+faststart', '-an', out], check=True)
+    print(name, len(fr), os.path.getsize(out) // 1024, 'KB')

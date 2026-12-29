@@ -215,7 +215,7 @@ if not os.environ.get('CAMFIX'):
     cam.data.dof.focus_object = tg
 
 sc.frame_start = 0; sc.frame_end = N; sc.render.fps = FPS
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = float(os.environ.get('MBLUR', '.5'))
 sc.render.resolution_x, sc.render.resolution_y = [int(v) for v in os.environ.get('RES', '800x640').split('x')]
 sc.render.use_persistent_data = OBJ != 'clock';   # 시계: 흔들림이 끝난 다음 프레임에서 유리가 묵은 움직임 정보를 물고 한 장 어둡게 나온다(51→52) — 끈다
 sc.cycles.max_bounces = 4; sc.cycles.adaptive_threshold = .03
