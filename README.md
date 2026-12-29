@@ -12,7 +12,7 @@ face-attendance-worker.html                                        앱 화면 �
 manifest.webmanifest · images/app-icon/                            근로자 앱을 홈 화면에 놓을 때
 safe-check.html · safe-check-b.html                                기기가 창을 어디에 놓는지 재는 쪽지(홈 화면에 따로 놓고 연다)
 login.html · face-attendance-review.html · index.html
-face-attendance.html                                               안면인식 단말기 소개페이지(2027 틀 · 견적은 face-quote.html)
+face-attendance.html                                               안면인식 단말기 소개페이지(견적은 face-quote.html)
 assets/                                                            화면 쪽 CSS·JS
 ```
 
@@ -35,10 +35,9 @@ iOS 스케일(17/22 · 22/28)이라 웹 토큰의 높이 체계와 맞지 않는
 **폭은 `sm`·`md` 뿐이다** — 앱이라 데스크톱에서 잴 것이 없다. 크롬 파일은 고치지 않고,
 크롬이 읽는 값(`ProtoChrome.COMPARE` · 처음 열리는 폭)만 켜기 전에 바꾼다.
 
-`face-attendance.html`(안면인식 단말기 소개)은 `face-attendance-2027.html` 과 같은
-틀이다 — `assets/face-attendance-2027.css` 를 그대로 부르고, 이 장에만 있는 것
-(히어로 단말기 그림 · 기능 셋 · 견적 모달)만 `assets/face-attendance.css` 에 둔다.
-2027 CSS 를 고치면 두 화면의 `?v=` 를 모두 올린다.
+`face-attendance.html`(안면인식 단말기 소개)은 단말기 한 가지만 다룬다. 색 · 글꼴은
+`face-attendance-2027.html` 과 같은 브랜드 값이지만, 그 장과 겹쳐 보이지 않게 구역
+모양을 따로 짰다 — 2027 CSS 를 부르지 않고 `assets/face-attendance.css` 하나만 쓴다.
 
 견적받기는 `face-quote.html` 로 간다. 넓은 화면(861px~)에서는
 `assets/face-attendance.js` 가 같은 화면을 모달로 띄운다.
