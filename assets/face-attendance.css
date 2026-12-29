@@ -148,8 +148,29 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-fs-chip.is-ok{right:auto;width:64%;left:6%}
 .fd-fs-chip.is-ok i{position:relative;background:var(--cobalt)}
 .fd-fs-chip.is-ok i::after{content:"";position:absolute;left:9px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
-.fd-fs-log{position:absolute;inset:0;display:flex;flex-direction:column;padding:11% 10%;background:linear-gradient(180deg,#F1FAFD,#fff);color:var(--navy)}
+.fd-fs-reg,.fd-fs-log{position:absolute;inset:0;display:flex;flex-direction:column;padding:11% 10%;background:linear-gradient(180deg,#F1FAFD,#fff);color:var(--navy)}
 .fd-fs-tag{font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--royal)}
+.fd-reg{margin:9% 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.fd-reg li{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#fff;
+  box-shadow:0 1px 0 var(--ice-200) inset,0 6px 16px -10px rgba(4,31,74,.3);font-size:12px;color:var(--gray)}
+.fd-reg li b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.fd-reg-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ice);color:var(--cobalt)}
+.fd-reg-ic svg{width:22px;height:22px}
+.fd-reg-ic.is-face{overflow:hidden;border-radius:50%;background:#dfe8f2}
+.fd-reg-ic.is-face img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.6)}
+.fd-reg-ck{width:22px;height:22px;border-radius:50%;background:var(--cobalt);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='11'/%3E%3C/svg%3E");
+  position:relative}
+.fd-reg-ck::after{content:"";position:absolute;left:7px;top:5px;width:5px;height:9px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}
+.fd-fs-ok{align-self:center;margin-top:auto;padding:10px 16px;border-radius:999px;background:var(--cobalt);color:#fff;font-size:12.5px;font-weight:700}
+/* 03 — 본인 얼굴 통과(1초) → 사원증 사진이 들어와 막힘(3.2초부터) */
+.fd-auth-fake{position:absolute;inset:0;opacity:0}
+.fd-fs.is-on .fd-auth-fake{animation:fdFake .5s 3.2s ease both}
+@keyframes fdFake{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fd-auth-fake>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fd-fs.is-on .fd-auth-fake .fd-fs-brk{animation-delay:3.7s}
+.fd-auth-fake .fd-fs-chip{opacity:0;transform:translateY(10px)}
+.fd-fs.is-on .fd-auth-fake .fd-fs-chip{animation:fdPop .55s cubic-bezier(.2,.8,.25,1) 4.2s both}
 .fd-fs-log ul{margin:9% 0 0;padding:0;list-style:none}
 .fd-fs-log li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px;padding:11px 2px;border-bottom:1px solid var(--ice-200);font-size:12px;color:var(--gray)}
 .fd-fs-log li b{font-size:14px;color:var(--ink)}
@@ -167,7 +188,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-flow-list li.is-on p{margin-top:8px;opacity:1;max-height:5em;transition-delay:0s,0s,.12s}
 .fd-flow-list li:hover b{color:var(--navy)}
 .fd-fl-bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--cobalt)}
-.fd-flow.is-tick li.is-on .fd-fl-bar{animation:fdBar 4s linear forwards}
+.fd-flow.is-tick li.is-on .fd-fl-bar{animation:fdBar var(--dur,4s) linear forwards}
 .fd-flow:not(.is-tick) li.is-on .fd-fl-bar{width:100%}
 @keyframes fdBar{to{width:100%}}
 @media (prefers-reduced-motion:reduce){.fd-fs,.fd-fs *{animation:none!important;transition:none!important;transform:none!important}.fd-fs .fd-pop,.fd-fs .fd-fs-brk{opacity:1}}
