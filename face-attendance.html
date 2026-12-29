@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=50">
+<link rel="stylesheet" href="assets/face-attendance.css?v=52">
 </head>
 <body>
 
@@ -60,70 +60,70 @@
 
 <!-- ===== 출입구에서 이렇게 — 등록부터 기록까지 네 단계 (소개서 6 · 8쪽).
      히어로의 단말기 화면을 이어 받아, 고른 단계의 화면을 왼쪽에 보여 준다(4초마다 저절로 · 누르면 멈춤) ===== -->
-<section class="fd-sec fd-flow-sec">
+<section class="fd-sec fd-day-sec">
   <div class="fd-wrap">
-    <div class="fd-head">
-      <p class="fd-eye">근로자 등록부터 출근 기록까지</p>
-      <h2 class="fd-h2">근로자 등록,<br><b>현장에서 빠르게</b></h2>
+    <div class="fd-head is-c">
+      <p class="fd-eye">근로자의 하루</p>
+      <h2 class="fd-h2">등록부터 정산까지,<br><b>하루가 이렇게 흘러가요</b></h2>
     </div>
-    <div class="fd-flow">
-      <div class="fd-flow-dev" aria-hidden="true">
-        <div class="fd-flow-scr">
-          <!-- 01 등록 — 근로자 휴대폰으로 현장 QR -->
-          <div class="fd-fs is-on" data-s="0">
-            <div class="fd-qrs">
-              <img src="images/face-attendance/terminal/reg-qr.webp?v=12" alt="" loading="lazy" decoding="async">
-              <img class="fd-qrs-brk" src="images/face-attendance/terminal/reg-qr-brk.webp?v=3" alt="" loading="lazy" decoding="async">
-              <img class="fd-qrs-phq" src="images/face-attendance/terminal/reg-ph-q.webp?v=2" alt="" loading="lazy" decoding="async">
-              <img class="fd-qrs-phok" src="images/face-attendance/terminal/reg-ph-ok.webp?v=2" alt="" loading="lazy" decoding="async">
-              <span class="fd-fs-chip is-ok fd-pop" style="--d:1.9s"><i></i><span><b>현장 QR 인식</b>휴대폰에 등록 화면이 바로 열려요</span></span>
-            </div>
-          </div>
-          <!-- 02 휴대폰으로 등록 — QR 접속 → 얼굴 촬영 → 이름 · 직종, 차례로 체크 -->
-          <div class="fd-fs" data-s="1">
-            <div class="fd-fs-reg">
-              <span class="fd-fs-tag fd-pop" style="--d:0s">휴대폰 등록 화면</span>
-              <ol class="fd-reg">
-                <li class="fd-pop" style="--d:.25s"><span class="fd-reg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg></span><span><b>현장 QR 접속</b>근로자 휴대폰으로</span><i class="fd-reg-ck"></i></li>
-                <li class="fd-pop" style="--d:.75s"><span class="fd-reg-ic is-face"><img src="images/face-attendance/terminal/cam-face.webp?v=3" alt="" loading="lazy" decoding="async"></span><span><b>얼굴 촬영</b>정면 한 장이면 끝</span><i class="fd-reg-ck"></i></li>
-                <li class="fd-pop" style="--d:1.25s"><span class="fd-reg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.8-5.5 7-5.5s6 2 7 5.5"/></svg></span><span><b>이름 · 직종 입력</b>내 · 외국인 모두</span><i class="fd-reg-ck"></i></li>
-              </ol>
-              <span class="fd-fs-ok fd-pop" style="--d:1.8s">김○○ · 형틀목수 등록 완료</span>
-            </div>
-          </div>
-          <!-- 03 단말기 인증 — 본인 얼굴은 통과, 이어서 사원증 사진은 막힌다 (6초) -->
-          <div class="fd-fs" data-s="2">
-            <img src="images/face-attendance/terminal/cam-face.webp?v=3" alt="" loading="lazy" decoding="async">
-            <svg class="fd-fs-brk" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M4 30V4h26M70 4h26v26M96 70v26H70M30 96H4V70"/></svg>
-            <span class="fd-fs-chip is-ok fd-pop fd-auth-ok" style="--d:1s"><i></i><span><b>김○○ 님 출근</b>07:02 · 본인 확인</span></span>
-            <div class="fd-auth-fake">
-              <img src="images/face-attendance/terminal/cam-badge.webp?v=3" alt="" loading="lazy" decoding="async">
-              <svg class="fd-fs-brk is-no" viewBox="0 0 100 100" fill="none" stroke="#FF4D55" stroke-width="3"><path d="M4 30V4h26M70 4h26v26M96 70v26H70M30 96H4V70"/></svg>
-              <span class="fd-fs-chip is-no"><i>!</i><span><b>인증 실패</b>사진은 통과할 수 없어요</span></span>
-            </div>
-          </div>
-          <!-- 04 기록 — 김반장 3.0 출근 명단에 쌓인다 -->
-          <div class="fd-fs" data-s="3">
-            <div class="fd-fs-log">
-              <span class="fd-fs-tag fd-pop" style="--d:0s">오늘 출근 · 김반장 3.0</span>
-              <ul>
-                <li class="fd-pop" style="--d:.2s"><b>김○○</b><span>형틀목수</span><em>07:02</em></li>
-                <li class="fd-pop" style="--d:.45s"><b>이○○</b><span>철근공</span><em>07:03</em></li>
-                <li class="fd-pop" style="--d:.7s"><b>박○○</b><span>전기공</span><em>07:05</em></li>
-                <li class="fd-pop" style="--d:.95s"><b>Nguyen</b><span>보통인부</span><em>07:06</em></li>
-              </ul>
-              <span class="fd-fs-sum fd-pop" style="--d:1.3s">출근 <b>32</b>명 · 미출근 3명</span>
-            </div>
+    <ol class="fd-day" id="fdDay">
+      <li class="fd-dy">
+        <div class="fd-dy-t"><b>06:40</b><span>첫 출근 날</span></div>
+        <div class="fd-dy-c">
+          <h3>현장 QR로 등록</h3>
+          <p>컨테이너에 붙은 현장 QR을 휴대폰으로 찍고, 얼굴과 이름 · 직종을 넣으면 끝이에요.</p>
+          <div class="fd-ui fd-ui-reg" aria-hidden="true">
+            <span><i class="is-qr"></i>현장 QR 접속</span>
+            <span><i class="is-face"></i>얼굴 촬영</span>
+            <span><i class="is-id"></i>이름 · 직종 입력</span>
           </div>
         </div>
-      </div>
-      <ol class="fd-flow-list">
-        <li class="is-on" tabindex="0" role="button" aria-current="true"><span class="fd-fl-n">01</span><div><b>현장에서 바로 등록</b><p>컨테이너에 붙여 둔 현장 QR을 근로자가 각자 휴대폰으로 찍어요.</p></div><i class="fd-fl-bar"></i></li>
-        <li tabindex="0" role="button" aria-current="false"><span class="fd-fl-n">02</span><div><b>휴대폰으로 얼굴 · 정보 등록</b><p>열린 화면에서 얼굴을 찍고 이름 · 직종을 넣으면 끝이에요. 내 · 외국인 모두 돼요.</p></div><i class="fd-fl-bar"></i></li>
-        <li tabindex="0" role="button" aria-current="false" data-dur="6500"><span class="fd-fl-n">03</span><div><b>단말기에 얼굴 비추면 본인만 통과</b><p>출근할 때 얼굴만 비추면 되고, 사진 · 영상으로 하는 부정 인증은 막아요.</p></div><i class="fd-fl-bar"></i></li>
-        <li tabindex="0" role="button" aria-current="false"><span class="fd-fl-n">04</span><div><b>출퇴근 시간 기록</b><p>인증한 시간이 김반장 3.0 출근 명단에 바로 쌓여요.</p></div><i class="fd-fl-bar"></i></li>
-      </ol>
-    </div>
+      </li>
+      <li class="fd-dy">
+        <div class="fd-dy-t"><b>07:02</b><span>출근</span></div>
+        <div class="fd-dy-c">
+          <h3>단말기에 얼굴만 비추면 출근</h3>
+          <p>휴대폰을 꺼낼 필요 없이, 출입구 단말기 앞에 서면 1초 안에 기록돼요.</p>
+          <div class="fd-ui fd-ui-toast is-ok" aria-hidden="true">
+            <img src="images/face-attendance/terminal/cam-face.webp?v=1" alt="" loading="lazy" decoding="async">
+            <span><b>김○○ 님 출근</b>07:02 · 본인 확인</span><i></i>
+          </div>
+        </div>
+      </li>
+      <li class="fd-dy">
+        <div class="fd-dy-t"><b>07:05</b><span>대리 출근 시도</span></div>
+        <div class="fd-dy-c">
+          <h3>사진 · 영상은 통과하지 못해요</h3>
+          <p>사원증 사진이나 휴대폰 화면을 들이밀어도 실제 얼굴이 아니면 막아요.</p>
+          <div class="fd-ui fd-ui-toast is-no" aria-hidden="true">
+            <img src="images/face-attendance/terminal/cam-badge.webp?v=1" alt="" loading="lazy" decoding="async">
+            <span><b>인증 실패</b>실제 얼굴이 아니에요</span><i></i>
+          </div>
+        </div>
+      </li>
+      <li class="fd-dy">
+        <div class="fd-dy-t"><b>19:10</b><span>퇴근</span></div>
+        <div class="fd-dy-c">
+          <h3>퇴근도 얼굴 한 번</h3>
+          <p>퇴근 시간까지 찍혀서, 그날 일한 시간이 바로 나와요.</p>
+          <div class="fd-ui fd-ui-bar" aria-hidden="true">
+            <span><b>07:02</b>출근</span><i><em></em></i><span><b>19:10</b>퇴근</span>
+          </div>
+        </div>
+      </li>
+      <li class="fd-dy">
+        <div class="fd-dy-t"><b>월말</b><span>정산</span></div>
+        <div class="fd-dy-c">
+          <h3>공수가 저절로 정리돼요</h3>
+          <p>쌓인 출퇴근 기록이 김반장 3.0에서 공수 · 노무비로 바로 이어져요.</p>
+          <div class="fd-ui fd-ui-sum" aria-hidden="true">
+            <span><b>김○○</b>형틀목수<em>22.5공수</em></span>
+            <span><b>이○○</b>철근공<em>21.0공수</em></span>
+            <span><b>Nguyen</b>보통인부<em>23.0공수</em></span>
+          </div>
+        </div>
+      </li>
+    </ol>
     <p class="fd-note">등록이 어려운 근로자는 현장소장이 앱에서 대신 등록할 수 있어요. 내 · 외국인 모두 지원해요.</p>
   </div>
 </section>
@@ -234,6 +234,6 @@
 
 <script src="assets/face-attendance.js?v=2" defer></script>
 <script src="assets/face-attendance-hero.js?v=29" defer></script>
-<script src="assets/face-attendance-flow.js?v=4" defer></script>
+<script src="assets/face-attendance-day.js?v=1" defer></script>
 </body>
 </html>
