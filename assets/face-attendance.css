@@ -125,19 +125,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy.is-on .fd-dy-c{opacity:1;transform:none}
 .fd-dy-c h3{margin:0;font-size:clamp(19px,2vw,22px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
 .fd-dy-c p{margin:6px 0 0;font-size:16px;color:var(--gray)}
-.fd-day-sec .fd-note{margin-top:28px}
+.fd-day-sec .fd-sub{margin-top:18px}
+/* ── 수기 명부 vs 안면인식 — 회색 칸 · 파란 칸 비교 (소개서 2쪽) ── */
+.fd-vs{display:grid;gap:10px}
+.fd-vs-r{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fd-vs-r>*{margin:0;padding:20px 22px;border-radius:14px;font-size:16px;line-height:1.6}
+.fd-vs-r>b{display:flex;align-items:center;background:#fff;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.fd-vs-r>p:nth-child(2){background:#fff;color:#8A93A3}
+.fd-vs-r>p:nth-child(3){background:var(--cobalt);color:#fff;font-weight:700}
+.fd-vs-r.is-h>span{padding:6px 22px;font-size:14px;font-weight:800;color:#8A93A3}
+.fd-vs-r.is-h>span:last-child{color:var(--cobalt)}
+@media (max-width:760px){
+  .fd-vs-r{grid-template-columns:1fr 1fr}
+  .fd-vs-r>b{grid-column:1/-1;padding:4px 2px 0;background:none}
+  .fd-vs-r.is-h>span:first-child{display:none}
+  .fd-vs-r>*{padding:16px;font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
 .fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
 
 /* ── 맞는 현장 — 왼쪽 제목, 오른쪽 줄 목록 ── */
 .fd-fit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .fd-fit .fd-head{margin:0}
-.fd-fit-list{border-top:2px solid var(--navy)}
-.fd-fit-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--ice-200)}
-.fd-fit-n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--royal);
-  font-size:17px;font-weight:800;color:var(--royal)}
-.fd-fit-list b{display:block;font-size:clamp(19px,1.8vw,22px);font-weight:800;letter-spacing:-.035em;color:var(--navy)}
-.fd-fit-list p{margin:6px 0 0;font-size:16px;color:var(--gray)}
 
 /* ── 기록 → 노무 사슬 ── */
 .fd-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:980px;margin:0 auto}
