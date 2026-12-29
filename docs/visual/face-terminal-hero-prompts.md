@@ -311,7 +311,7 @@ Gemini API 가 402(결제 필요)로 막혀 Figma `generate_image`(gemini-3.1-fl
 
 ### 2구역 01 — 컨테이너 벽 QR 을 찍는 근로자 (Figma AI 1장)
 
-`images/face-attendance/terminal/reg-qr.webp` (928×1152). gemini-3.1-flash-image, 1번에 통과.
+`images/face-attendance/terminal/reg-qr.webp` (1024×1280). 첫 장(gemini-3.1-flash-image)은 질감이 거칠어 gpt-image-2.5-sunburst 로 다시 1장. 노란 크레인은 파란 톤 회색으로 보정.
 프롬프트 요지: 브랜드 3D 클레이 스타일, 하늘색 안전모 · 코발트 셔츠 · 흰 조끼 근로자가 뒤에서 본 3/4 각도로
 휴대폰을 들어 컨테이너 골강판 벽에 붙은 흰 A4 안내문을 찍는다. 안내문은 위에 빈 코발트 띠, 가운데 빈 흰 사각형, 글자 없음.
 안내문 띠 · QR · 휴대폰 화면은 HTML 로 얹었다(자리: 띠 306–616 × 139–214, 사각형 341–582 × 247–534,
