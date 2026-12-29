@@ -204,3 +204,13 @@ Edit this image: same 3D character, same pose, same framing, same expression, sa
 ```
 Edit this image: same 3D character, same pose, same framing, same expression, same size in frame, same soft 3D clay illustration style, but on a rainy day at the construction site. He wears a clear, slightly bluish transparent rain poncho over his vest (the vest still visible through it), raindrops beading on the hard hat and poncho. Background: overcast grey-blue sky, softly blurred wet site with light rain streaks. Soft diffuse light. Face clearly visible and friendly. Blue monotone palette. No text, no logos, no UI overlays.
 ```
+
+## 고침 — 실내 벽을 컨테이너답게 (2026-12-29, 생성 1장)
+
+이음매를 지운 흰 패널 벽이 하늘색 그라데이션처럼 보였다. `shot-in` 을 편집해 골이 또렷한 샌드위치 패널,
+오른쪽 패널 이음매, 바닥 걸레받이를 넣었다. 단말기 · 스위치 자리는 그대로인지 겹쳐 확인.
+
+```
+Edit this photograph so it clearly reads as the inside wall of a Korean construction site container office (a prefab site office), not a plain smooth wall. Keep the camera, framing, the black face recognition terminal and the white light switch with its grey conduit exactly where they are and exactly the same size.
+Make the wall itself a white steel sandwich panel with clearly visible fine vertical corrugated ribs across the whole wall, panel joints as thin vertical aluminium strips only to the right of the switch and at the far right, a horizontal steel floor trim along the very bottom edge with a hint of the dark grey vinyl floor, slight real-world wear (faint scuffs, a few screw heads on the trim). Cool fluorescent ceiling light from above, gentle falloff toward the bottom, the terminal casting its soft short shadow as now. The left half of the wall stays calm and evenly lit (only the fine ribs, no strips, no objects), because a headline sits there. Photorealistic. No people, no text, no posters, no new objects on the wall.
+```

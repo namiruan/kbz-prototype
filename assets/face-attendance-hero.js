@@ -35,7 +35,7 @@
   out = layers[1].L; night = layers[2].L; rain = layers[3].L;
   var LOOP = 14, START = [0, 4, 8], DUR = [4, 4, 6], WX = 2;   // WX — 날씨 하나의 길이
 
-  /* 사진 배치 — 넓은 화면에서는 단말기 오른쪽 여백이 글 왼쪽 여백과 같게, 좁은 화면에서는 단말기를 가운데에.
+  /* 사진 배치 — 넓은 화면에서는 글 + 단말기 한 덩어리를 가운데에, 좁은 화면에서는 단말기를 글 아래 가운데에.
      사진(두 장 같은 배치)의 object-position 을 px 로 정하고, 같은 값으로 화면 자리를 둔다. 창 크기가 바뀔 때만. */
   var DL = 1995, DR = 2417, DT = 329, DB = 1192, copy = $('.fd-hero-copy'), gapEl = $('.fd-gap'),
       wideQ = window.matchMedia('(min-width:981px)');
@@ -44,12 +44,22 @@
     if (!cw || !ch) return;
     var wide = wideQ.matches, sr = shot.getBoundingClientRect(), k, ox, oy;
     if (wide) {
-      var gap = copy.getBoundingClientRect().left - sr.left;
-      k = Math.max(cw / IW, ch / IH, (cw - gap) / DR);              // 아주 넓은 화면 — 사진을 키워 그 자리에 닿게
-      ox = Math.min(0, Math.max(cw - IW * k, (cw - gap) - DR * k));
+      /* 글과 단말기를 한 덩어리로 보고 화면 가운데에 — 둘 사이는 gp, 좌우 여백은 같다.
+         글은 transform 으로 옮긴다(글 폭은 가장 긴 줄). 사진이 모자라면 조금 키운다. */
+      copy.style.transform = '';
+      var cr = copy.getBoundingClientRect(), cwid = cr.width, gp = Math.min(160, Math.max(72, cw * .07)), R;
+      k = Math.max(cw / IW, ch / IH);
+      for (var it = 0; it < 2; it++) {
+        R = (cw + cwid + gp + (DR - DL) * k) / 2;                    // 단말기 오른쪽 끝
+        k = Math.max(k, (cw - R) / (IW - DR));
+      }
+      ox = Math.min(0, Math.max(cw - IW * k, R - DR * k));
       oy = (ch - IH * k) / 2;
+      var L = (ox + DR * k) - (DR - DL) * k - gp - cwid;             // 글 왼쪽 끝
+      copy.style.transform = 'translateX(' + (L - (cr.left - sr.left)).toFixed(1) + 'px)';
     } else {
       /* 좁은 화면 — 단말기가 글과 기능 셋 사이 자리(.fd-gap)에 꽉 차게, 가로 가운데 */
+      copy.style.transform = '';
       var g = gapEl.getBoundingClientRect(), gt = g.top - sr.top, gh = g.height;
       k = Math.max(gh * .9 / (DB - DT), cw / IW);
       ox = Math.min(0, Math.max(cw - IW * k, cw / 2 - (DL + DR) / 2 * k));

@@ -24,7 +24,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-h1{margin:0;font-size:clamp(38px,5.4vw,66px);font-weight:300;line-height:1.16;letter-spacing:-.045em;color:var(--navy)}
 .fd-h1 b{font-weight:900}
 /* 히어로 셋째 줄 — 장면마다 바뀌는 말. 줄 높이 한 칸에 겹쳐 두고 JS 가 아래에서 올려 보낸다. 글 뒤를 덮는 바탕은 두지 않는다 */
-.fd-rot{position:relative;display:inline-block;width:100%;height:1.16em;vertical-align:top;font-weight:800;color:var(--royal)}
+.fd-rot{position:relative;display:block;width:max-content;height:1.16em;font-weight:800;color:var(--royal)}
+.fd-rot-size{visibility:hidden;font-weight:inherit;white-space:nowrap}          /* 가장 긴 말로 폭을 잡아 둔다 */
 .fd-rot>span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
 .fd-h2{margin:0;font-size:clamp(26px,3.3vw,40px);font-weight:300;line-height:1.28;letter-spacing:-.04em}
 .fd-h2 b{font-weight:800}
@@ -62,7 +63,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
 .fd-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;
   min-height:clamp(620px,54vw,780px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,4vw,56px)}
-.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center}
+.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center;justify-self:start;width:max-content;max-width:100%}
 .fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
   font-size:14px;font-weight:700;color:#fff}
 .fd-lead{margin:22px 0 0;font-size:clamp(17px,1.6vw,19px);color:#3E4656}
