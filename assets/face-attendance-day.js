@@ -25,21 +25,20 @@
   update();
 })();
 
-/* 수기 명부 vs 안면인식 — 화면에 들어오면 한 번 켜고(.is-in), 현장 인원 숫자를 센다 */
+/* 수기 명부 → 김반장 — 화면에 들어오면 한 번 켜고(.is-in), 현장 인원 숫자를 센다 */
 (function () {
   var box = document.getElementById('fdCmp');
   if (!box) return;
   var num = document.getElementById('fdCmpN'), TARGET = 23;
   function run() {
     box.classList.add('is-in');
-    if (!num) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { num.textContent = TARGET; return; }
-    var t0 = performance.now();
+    if (!num || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var t0 = performance.now() + 500;
     (function step(t) {
-      var k = Math.min(1, (t - t0) / 1100);
+      var k = Math.max(0, Math.min(1, (t - t0) / 1000));
       num.textContent = Math.round(TARGET * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(step);
-    })(t0);
+    })(performance.now());
   }
   if (!('IntersectionObserver' in window)) { run(); return; }
   var io = new IntersectionObserver(function (es) {

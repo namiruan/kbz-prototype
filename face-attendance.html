@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=62">
+<link rel="stylesheet" href="assets/face-attendance.css?v=63">
 </head>
 <body>
 
@@ -95,38 +95,26 @@
       <p class="fd-eye">기존 방식의 한계와 안면인식기의 장점</p>
       <h2 class="fd-h2">건설현장 출퇴근 관리,<br><b>어떤 방식이 가장 효율적일까요?</b></h2>
     </div>
-    <div class="fd-cmp" id="fdCmp">
-      <!-- 수기 명부 — 종이 명부에 빈칸 · 두 번 적힌 이름 · 손 계산 -->
-      <figure class="fd-cmp-c is-old">
-        <figcaption>수기 명부 작성</figcaption>
-        <div class="fd-paper" aria-hidden="true">
-          <p class="fd-paper-h">출 근 명 부 <span>____년 __월 __일</span></p>
-          <table>
-            <tr><th>이름</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
-            <tr><td>김○○</td><td>7:0<s>5</s>2</td><td>17:3?</td><td><i class="sg"></i></td></tr>
-            <tr class="is-miss"><td>이○○</td><td></td><td></td><td><span class="fd-mk">누락</span></td></tr>
-            <tr><td>박○○</td><td>7:10</td><td>17:30</td><td><i class="sg"></i></td></tr>
-            <tr class="is-dup"><td>박○○</td><td>7:12</td><td>17:30</td><td><i class="sg is-b"></i><span class="fd-mk is-2">대리출근?</span></td></tr>
-            <tr><td>최○○</td><td>7:0?</td><td></td><td><i class="sg"></i></td></tr>
-          </table>
-          <span class="fd-calc">공수 = 손 계산</span>
-        </div>
-        <ul class="fd-cmp-t"><li>오기재 · 누락 발생</li><li>대리출근 가능성</li><li>공수 수동 계산</li></ul>
-      </figure>
-      <!-- 김반장 — 얼굴 인증 명단이 저절로 쌓이고 공수가 채워진다 -->
-      <figure class="fd-cmp-c is-new">
-        <figcaption>김반장 안면인식 출퇴근</figcaption>
-        <div class="fd-app" aria-hidden="true">
-          <div class="fd-app-h"><span><i></i>실시간 현장 인원</span><b><em id="fdCmpN">0</em>명</b></div>
-          <ul class="fd-app-l">
-            <li style="--d:.1s"><img src="images/face-attendance/terminal/cam-face.webp?v=1" alt=""><b>김○○</b><span>07:02</span><i>얼굴 인증</i><em>1.0공수</em></li>
-            <li style="--d:.35s"><u>이</u><b>이○○</b><span>07:05</span><i>얼굴 인증</i><em>1.0공수</em></li>
-            <li style="--d:.6s"><u>박</u><b>박○○</b><span>07:10</span><i>얼굴 인증</i><em>1.0공수</em></li>
-            <li style="--d:.85s"><u>최</u><b>최○○</b><span>07:11</span><i>얼굴 인증</i><em>1.0공수</em></li>
-          </ul>
-        </div>
-        <ul class="fd-cmp-t"><li>대리출근 원천 방지</li><li>공수 자동 산출</li><li>실시간 인원 파악</li></ul>
-      </figure>
+    <div class="fd-ba" id="fdCmp">
+      <div class="fd-ba-h" aria-hidden="true"><span></span><b>수기 명부</b><i></i><b class="is-new">김반장 안면인식</b></div>
+      <div class="fd-ba-r" style="--d:0.00s">
+        <p class="fd-ba-k">근태의 신뢰성</p>
+        <div class="fd-ba-c is-old"><span class="v"><s>박○○</s><s>박○○</s></span><p>같은 이름이 두 번, 대리출근 가능</p></div>
+        <i class="fd-ba-a" aria-hidden="true"></i>
+        <div class="fd-ba-c is-new"><span class="v"><i class="ok"></i>박○○</span><p>본인 얼굴만 통과, 대리출근 원천 방지</p></div>
+      </div>
+      <div class="fd-ba-r" style="--d:0.15s">
+        <p class="fd-ba-k">업무 효율성</p>
+        <div class="fd-ba-c is-old"><span class="v"><q>?</q><small>공수</small></span><p>근무시간 · 공수 수동 계산</p></div>
+        <i class="fd-ba-a" aria-hidden="true"></i>
+        <div class="fd-ba-c is-new"><span class="v">1.0<small>공수</small></span><p>근무시간 · 공수 자동 산출</p></div>
+      </div>
+      <div class="fd-ba-r" style="--d:0.30s">
+        <p class="fd-ba-k">현장과의 연동성</p>
+        <div class="fd-ba-c is-old"><span class="v"><q>?</q><small>명</small></span><p>실시간 현장 인원 파악 불가</p></div>
+        <i class="fd-ba-a" aria-hidden="true"></i>
+        <div class="fd-ba-c is-new"><span class="v"><em id="fdCmpN">23</em><small>명</small></span><p>실시간 현장 인원 파악 가능</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -225,6 +213,6 @@
 
 <script src="assets/face-attendance.js?v=2" defer></script>
 <script src="assets/face-attendance-hero.js?v=29" defer></script>
-<script src="assets/face-attendance-day.js?v=2" defer></script>
+<script src="assets/face-attendance-day.js?v=3" defer></script>
 </body>
 </html>

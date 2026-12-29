@@ -126,63 +126,43 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy-c h3{margin:0;font-size:clamp(19px,2vw,22px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
 .fd-dy-c p{margin:6px 0 0;font-size:16px;color:var(--gray)}
 .fd-day-sec .fd-sub{margin-top:18px}
-/* ── 수기 명부 vs 안면인식 — 누르지 않아도 두 화면을 나란히. 화면에 들어오면(.is-in) 왼쪽엔 표시가, 오른쪽엔 명단이 차례로 ── */
-.fd-cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px)}
-.fd-cmp-c{margin:0;display:flex;flex-direction:column;gap:18px}
-.fd-cmp-c figcaption{font-size:17px;font-weight:800;letter-spacing:-.02em;color:#8A93A3}
-.fd-cmp-c.is-new figcaption{color:var(--cobalt)}
-.fd-cmp-t{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.fd-cmp-t li{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;background:#fff;color:#8A93A3;border:1px solid #E1E6EC}
-.is-new .fd-cmp-t li{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-/* 종이 명부 */
-.fd-paper{position:relative;flex:1;padding:26px 26px 64px;border-radius:6px;background:#FBFBF8;
-  box-shadow:0 1px 0 #E6E6E0,0 18px 36px -24px rgba(27,35,51,.35);transform:rotate(-1deg)}
-.fd-paper-h{margin:0 0 14px;font-size:17px;font-weight:800;letter-spacing:.2em;color:#4A4F5A}
-.fd-paper-h span{margin-left:8px;font-size:12px;font-weight:400;letter-spacing:0;color:#9AA0AA}
-.fd-paper table{width:100%;border-collapse:collapse;font-size:15px}
-.fd-paper th{padding:6px 8px;font-size:12px;font-weight:700;color:#8A8F98;border-bottom:1.5px solid #9AA0AA;text-align:left}
-.fd-paper td{height:38px;padding:0 8px;border-bottom:1px solid #DADCD6;color:#3B4250;font-weight:500;font-style:italic;letter-spacing:.02em}
-.fd-paper td s{color:#9AA0AA}
-.fd-paper .is-dup td{color:#566070;font-weight:400}
-.sg{display:inline-block;width:38px;height:12px;border-bottom:1.5px solid #5B6170;border-radius:0 0 60% 40%;transform:skewX(-20deg)}
-.sg.is-b{width:30px;border-radius:0 0 40% 60%;transform:skewX(20deg)}
-.fd-mk{position:absolute;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#C93636;background:#fff;border:1.5px solid #E7A3A3;
-  opacity:0;transform:scale(.8);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
-.fd-paper td:last-child{position:relative}
-.fd-paper .fd-mk{right:0;top:50%;margin-top:-12px;font-style:normal}
-.fd-mk.is-2{transition-delay:.35s}
-.fd-paper tr.is-miss td,.fd-paper tr.is-dup td{transition:background .4s}
-.fd-cmp.is-in .fd-mk{opacity:1;transform:none}
-.fd-cmp.is-in .fd-paper tr.is-miss td,.fd-cmp.is-in .fd-paper tr.is-dup td{background:rgba(224,72,72,.07)}
-.fd-calc{position:absolute;left:26px;bottom:20px;font-size:13px;font-style:italic;color:#8A8F98;border-bottom:1px dashed #B5B9C0}
-/* 김반장 명단 화면 */
-.fd-app{flex:1;padding:20px;border-radius:20px;background:#fff;box-shadow:0 0 0 2px var(--cobalt),0 22px 44px -26px rgba(0,66,153,.45)}
-.fd-app-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:var(--ice-50);margin-bottom:12px}
-.fd-app-h span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--navy)}
-.fd-app-h span i{width:8px;height:8px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px rgba(0,66,153,.15)}
-.fd-app-h b{font-size:26px;font-weight:800;color:var(--cobalt);letter-spacing:-.02em}
-.fd-app-h b em{font-style:normal}
-.fd-app-l{margin:0;padding:0;list-style:none}
-.fd-app-l li{display:grid;grid-template-columns:36px auto 1fr auto auto;align-items:center;gap:10px;height:56px;padding:0 6px;border-bottom:1px solid #EEF2F6;
-  font-size:15px;opacity:0;transform:translateY(10px);transition:opacity .4s ease var(--d),transform .5s cubic-bezier(.2,.75,.25,1) var(--d)}
-.fd-app-l li:last-child{border-bottom:0}
-.fd-cmp.is-in .fd-app-l li{opacity:1;transform:none}
-.fd-app-l img,.fd-app-l u{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 25%}
-.fd-app-l u{display:grid;place-items:center;text-decoration:none;font-size:14px;font-weight:800;color:var(--royal);background:var(--ice)}
-.fd-app-l b{color:var(--navy)}
-.fd-app-l span{color:#8A93A3;font-size:14px}
-.fd-app-l i{font-style:normal;font-size:12px;font-weight:700;color:var(--cobalt);padding:3px 8px 3px 22px;border-radius:999px;background:var(--ice-50) no-repeat 7px 50%/11px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23004299' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.fd-app-l em{font-style:normal;font-weight:800;color:var(--cobalt)}
+/* ── 수기 명부 → 김반장 — 항목마다 한 줄에 전(회색) · 화살표 · 후(코발트). 크게 보이는 값 하나로 차이를 보인다 ── */
+.fd-ba{display:grid;gap:14px}
+.fd-ba-h,.fd-ba-r{display:grid;grid-template-columns:150px minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch;gap:14px}
+.fd-ba-h b{font-size:16px;font-weight:800;color:#8A93A3;padding:0 4px}
+.fd-ba-h b.is-new{color:var(--cobalt)}
+.fd-ba-k{margin:0;align-self:center;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.fd-ba-c{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:22px 26px;border-radius:18px;min-height:128px;box-sizing:border-box}
+.fd-ba-c.is-old{background:#fff;border:1px solid #E1E6EC}
+.fd-ba-c.is-new{background:var(--cobalt);color:#fff;box-shadow:0 18px 36px -22px rgba(0,66,153,.6)}
+.fd-ba-c p{margin:0;font-size:15px;font-weight:600}
+.fd-ba-c.is-old p{color:#8A93A3}
+.fd-ba-c.is-new p{color:rgba(255,255,255,.85)}
+.fd-ba-c .v{display:flex;align-items:center;gap:10px;font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.fd-ba-c.is-old .v{color:#A4AAB4}
+.fd-ba-c .v small{font-size:.55em;font-weight:700;margin-left:2px}
+.fd-ba-c .v s{text-decoration:none;font-size:.8em;padding:2px 10px;border-radius:8px;background:#F2F4F7}
+.fd-ba-c .v q{quotes:none;color:#C93636}
+.fd-ba-c .v em{font-style:normal}
+.fd-ba-c .v .ok{width:30px;height:30px;border-radius:50%;background:#fff no-repeat center/16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='%23004299' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.fd-ba-a{align-self:center;width:44px;height:44px;border-radius:50%;background:#fff no-repeat center/18px;box-shadow:0 4px 12px -4px rgba(7,53,122,.25);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9M8.5 4l4 4-4 4' fill='none' stroke='%23004299' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* 화면에 들어오면 줄마다 후(코발트) 칸이 오른쪽으로 밀려 들어온다 */
+.fd-ba-c.is-new{opacity:0;transform:translateX(-18px);transition:opacity .45s ease calc(var(--d) + .2s),transform .6s cubic-bezier(.2,.75,.25,1) calc(var(--d) + .2s)}
+.fd-ba-a{opacity:0;transition:opacity .3s ease var(--d)}
+.fd-ba.is-in .fd-ba-c.is-new,.fd-ba.is-in .fd-ba-a{opacity:1;transform:none}
 @media (max-width:760px){
-  .fd-cmp{grid-template-columns:1fr;gap:36px}
-  .fd-paper{padding:20px 18px 56px}
-  .fd-app{padding:14px}
-  .fd-app-l li{grid-template-columns:32px auto 1fr auto;gap:8px;font-size:14px}
-  .fd-app-l img,.fd-app-l u{width:32px;height:32px}
-  .fd-app-l i{display:none}
+  .fd-ba{gap:26px}
+  .fd-ba-h{display:none}
+  .fd-ba-r{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px}
+  .fd-ba-k{grid-column:1/-1;font-size:15px}
+  .fd-ba-c{padding:16px 14px;min-height:112px;border-radius:14px}
+  .fd-ba-c .v{font-size:22px;gap:6px;flex-wrap:wrap}
+  .fd-ba-c p{font-size:13px}
+  .fd-ba-a{width:30px;height:30px;background-size:13px}
 }
-@media (prefers-reduced-motion:reduce){.fd-mk,.fd-app-l li{transition:none}}
+@media (prefers-reduced-motion:reduce){.fd-ba-c.is-new,.fd-ba-a{transition:none;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
 .fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
 
