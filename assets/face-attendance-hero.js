@@ -12,7 +12,7 @@
   var scr = $('.fd-scr'), brk = $('.fd-brk'), scan = $('.fd-scan'),
       feed = $('.fd-feed'), blink = $('.fd-blink'), glare = $('.fd-glare i'),
       real = $('.fd-id.is-real'), seen = $('.fd-seen'), seenId = $('.fd-id.is-seen'), seenBrk = $('.fd-id-brk'),
-      out = $('.fd-bg.is-out'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
+      out = $('.fd-bg.is-out'), shIn = $('.fd-wallshade.is-in'), shOut = $('.fd-wallshade.is-out'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
       calls = stage.querySelectorAll('.fd-call li');
   var LOOP = 12, PH = 4;
@@ -75,10 +75,12 @@
     /* 장면 2 — 배경이 실외로 바뀌고, 햇빛 줄기가 단말기를 가로지른다 */
     var o = k === 2 ? win(p, .05, 3.55, .45) : 0;
     out.style.opacity = o.toFixed(3);
+    shOut.style.opacity = o.toFixed(3);
+    shIn.style.opacity = (1 - o).toFixed(3);
     plOut.style.opacity = o.toFixed(3);
     plIn.style.opacity = (1 - o).toFixed(3);
     if (k === 2) {
-      glare.style.opacity = win(p, .5, 2.3, .3).toFixed(3);
+      glare.style.opacity = (win(p, .5, 2.3, .3) * .65).toFixed(3);
       glare.style.transform = 'translateX(' + (-110 + clamp((p - .4) / 2.1) * 300).toFixed(1) + '%)';
     } else glare.style.opacity = '0';
   }

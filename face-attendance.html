@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=11">
+<link rel="stylesheet" href="assets/face-attendance.css?v=12">
 </head>
 <body>
 
@@ -38,8 +38,8 @@
     <div class="fd-hero-dev">
       <p class="fd-place" aria-hidden="true"><b class="is-in">실내</b><b class="is-out">실외</b></p>
       <div class="fd-rig" aria-hidden="true">
-        <span class="fd-wallshade"></span>
         <div class="fd-body">
+          <span class="fd-wallshade is-in"></span><span class="fd-wallshade is-out"></span>
           <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
           <div class="fd-scr">
             <div class="fd-feed">
@@ -208,6 +208,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=8" defer></script>
+<script src="assets/face-attendance-hero.js?v=9" defer></script>
 </body>
 </html>
