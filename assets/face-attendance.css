@@ -276,3 +276,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-day.is-grp::after{display:none}
 .fd-day.is-grp .fd-dy.is-on::before{border-color:#C9DDF2;background:#fff;box-shadow:none}
 .fd-day.is-grp .fd-dy.is-cur::before{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 6px rgba(0,66,153,.12)}
+/* 한 흐름 — 카드 대신 판 없는 글 목록. 바로 위 비교 섹션(판)과 겹쳐 보이지 않게, 글과 선만 남긴다.
+   두 항목 사이는 얇은 세로선, 지금 묶음은 진하게 · 나머지는 옅은 회색 */
+.fd-dy-g{gap:0}
+.fd-dy-g .fd-dy-c,.fd-day.is-grp .fd-dy:last-child .fd-dy-c{padding:4px 24px 4px 0;border:0;border-radius:0;background:none}
+.fd-dy-g .fd-dy-c + .fd-dy-c{padding:4px 0 4px 24px;border-left:1px solid #D9E6F4}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{box-shadow:none}
+.fd-day.is-grp .fd-dy .fd-dy-c,.fd-day.is-grp .fd-dy.is-on .fd-dy-c{opacity:1;filter:none}
+.fd-day.is-grp .fd-dy .fd-dy-c h3,.fd-day.is-grp .fd-dy:last-child .fd-dy-c h3{color:#A9B6C6;transition:color .45s ease}
+.fd-day.is-grp .fd-dy .fd-dy-c p,.fd-day.is-grp .fd-dy:last-child .fd-dy-c p{color:#B9C3CF;transition:color .45s ease}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c h3{color:var(--navy)}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c p{color:var(--gray)}
+.fd-dy-g .fd-dy-c h3{font-size:clamp(18px,1.8vw,20px)}
+.fd-dy-t{margin-bottom:12px}
+@media (max-width:620px){
+  .fd-dy-g{gap:14px}
+  .fd-dy-g .fd-dy-c,.fd-dy-g .fd-dy-c + .fd-dy-c,.fd-day.is-grp .fd-dy:last-child .fd-dy-c{padding:0;border-left:0}
+}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:4px 0 4px 24px;border-left:1px solid #D9E6F4}
+@media (max-width:620px){ .fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:0;border-left:0} }
