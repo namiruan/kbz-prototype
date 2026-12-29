@@ -34,14 +34,14 @@
 
   /* 사진 배치 — 넓은 화면에서는 글 + 단말기 한 덩어리를 가운데에, 좁은 화면에서는 단말기를 글 아래 가운데에.
      사진(두 장 같은 배치)의 object-position 을 px 로 정하고, 같은 값으로 화면 자리를 둔다. 창 크기가 바뀔 때만. */
-  /* 넓은 화면(3584×1536 가로 사진)과 좁은 화면(1400×2508 세로 사진) — 단말기는 두 사진에서 같은 크기 */
+  /* 넓은 화면(3584×1536 가로 사진)과 좁은 화면(2200×2508 세로 사진, 좌우는 벽을 거울로 이어 넓힘) — 단말기는 두 사진에서 같은 크기 */
   var GEO = {
     wide:   { IW: 3584, IH: 1536, DL: 1995, DR: 2417, DT: 329, DB: 1192, SX: 2064, SY: 499 },
-    narrow: { IW: 1400, IH: 2508, DL: 489, DR: 911, DT: 1263, DB: 2126, SX: 558, SY: 1433 }
+    narrow: { IW: 2200, IH: 2508, DL: 889, DR: 1311, DT: 1263, DB: 2126, SX: 958, SY: 1433 }
   };
   var DL, DR, DT, DB;
   var copy = $('.fd-hero-copy'), gapEl = $('.fd-gap'),
-      wideQ = window.matchMedia('(min-width:981px)');
+      wideQ = window.matchMedia('(min-width:641px)');
   function place() {
     var cw = shot.clientWidth, ch = shot.clientHeight;
     if (!cw || !ch) return;
