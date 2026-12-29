@@ -247,3 +247,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media (prefers-reduced-motion:reduce){ .fd-dy-art{transition:none} .fd-dy-art img{animation:none} }
 .fd-dy-art.is-two .fd-spr{width:70%;margin:0 -13%}
 .fd-dy-art.is-two .fd-spr:last-child{margin-top:10%}
+
+/* 한 흐름 — 카드는 지금 묶음만 또렷하게(.is-cur). 지나간 묶음의 점 · 칩은 켜진 채로 */
+.fd-day.is-grp .fd-dy .fd-dy-c,.fd-day.is-grp .fd-dy.is-on .fd-dy-c{opacity:.38;transform:none;filter:saturate(.6)}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{opacity:1;filter:none}
+.fd-day.is-grp .fd-dy-c{transition:opacity .45s ease,filter .45s ease,box-shadow .45s ease}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{box-shadow:0 14px 30px rgba(7,53,122,.1)}
+.fd-day.is-grp .fd-dy:not(.is-cur) .fd-dy-t b{background:var(--ice-50);color:var(--sky)}
+/* 왼쪽 오브젝트 — 제목 아래, 섹션 안에서 따라 내려온다. 화면 높이에 맞춰 줄여 처음부터 다 보이게 */
+.fd-dy-stage{aspect-ratio:auto;max-width:none;display:flex;justify-content:center;margin-top:clamp(8px,2vh,24px)}
+.fd-sym{position:relative;width:min(100%,420px,calc(100vh - 360px));aspect-ratio:1}
+.fd-sym .cyc-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fd-sym .cyc-vid{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.fd-sym .cyc-still{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease-out}
+.fd-sym .cyc-still.is-on{opacity:1}
+.fd-sym .cyc-still.is-off{opacity:0;transition:opacity .55s ease-in-out}
+.fd-dy-art{display:none}
+@media (max-width:860px){ .fd-dy-stage{display:none} }
+@media (prefers-reduced-motion:reduce){ .fd-sym .cyc-still,.fd-sym .cyc-still.is-off{transition:none} }
+/* 제목은 두 칸 위로 — 오브젝트가 첫 묶음과 같은 높이에서 시작해, 스크롤 전부터 보인다.
+   오브젝트 칸은 화면 가운데쯤에 붙어 따라 내려온다 */
+.fd-day-sec .fd-fit{row-gap:clamp(28px,3.4vw,44px)}
+.fd-dy-head{grid-column:1/-1}
+.fd-dy-side{position:sticky;top:calc(50vh - min(210px,(100vh - 140px) / 2))}
+.fd-dy-stage{margin-top:0}
+.fd-sym{width:min(100%,420px,calc(100vh - 140px))}

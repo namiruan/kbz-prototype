@@ -8,7 +8,7 @@ OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
 FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
           'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
-          'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95)}[OBJ]
+          'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95), 'cyc_face': (0, 0, .95), 'cyc_crew': (0, 0, .95), 'cyc_slip': (0, 0, .9)}[OBJ]
 def s(t): return round(t * FPS)
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
@@ -186,6 +186,42 @@ elif OBJ == 'cyc_doc':
     pop(b, 1.2, dur=.4)
     key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
     ease_all(b, 'EASE_OUT')
+
+elif OBJ == 'cyc_face':
+    # 얼굴이 톡 떠오르고 → 스캔 모서리 넷이 바깥에서 차례로 조여 들어 얼굴을 잡고 → 체크 배지가 돌며 붙는다
+    pop(objs['face'], .12, dur=.36)
+    for i in range(4):
+        o = objs['br%d' % i]; l0 = o.location.copy(); t0 = .38 + i * .07
+        out = l0 * 1.0; out.x *= 1.55; out.z = (l0.z - .02) * 1.55 + .02
+        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t0) - 1))
+        o.scale = (1, 1, 1); o.keyframe_insert('scale', frame=s(t0 + .12))
+        key(o, max(0, s(t0) - 1), location=out); key(o, s(t0 + .42), location=(l0.x * .96, l0.y, (l0.z - .02) * .96 + .02)); key(o, s(t0 + .56), location=l0)
+        ease_all(o, 'EASE_OUT')
+    b = objs['badge']; r0 = b.rotation_euler.copy()
+    pop(b, 1.2, dur=.4)
+    key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
+    ease_all(b, 'EASE_OUT')
+
+elif OBJ == 'cyc_crew':
+    # 근로자 셋이 자리에서 차례로 솟아 살짝 튀었다가 서고 → 체크 배지가 돌며 붙는다
+    for i in range(3):
+        o = objs['man%d' % i]; t = .18 + i * .2
+        for tt, z in ((0, 0), (t, 0), (t + .36, 1.08), (t + .5, .97), (t + .62, 1)):
+            o.scale = (1 if z else .001, 1 if z else .001, max(z, .001)); o.keyframe_insert('scale', frame=s(tt))
+        ease_all(o)
+    b = objs['badge']; r0 = b.rotation_euler.copy()
+    pop(b, 1.2, dur=.4)
+    key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
+    ease_all(b, 'EASE_OUT')
+elif OBJ == 'cyc_slip':
+    # 명세서 줄이 왼쪽부터 써지고 → 동전이 위에서 하나씩 떨어져 쌓인다(마지막에 살짝 눌림)
+    for name, t in (('row0', .1), ('row1', .32), ('row2', .44), ('row3', .56), ('sum', .72)):
+        o = objs[name]
+        for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .3, 1.03, 1), (t + .4, 1, 1)):
+            o.scale = (sx, 1, sz); o.keyframe_insert('scale', frame=s(tt))
+        ease_all(o)
+    for i in range(3):
+        drop(objs['coin%d' % i], .95 + i * .18, h=1.6, dur=.3)
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)

@@ -11,6 +11,7 @@
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
 #   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=66 으로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
+#   안면인식 단말기 장: OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
 import numpy as np
@@ -52,7 +53,7 @@ def restyle(im, m, inner=.34, outer=.2):
     orgb = (rgb * O[..., None] + t * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
     return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 SRC = sys.argv[1]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../images/card-reader/cycle')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../' + os.environ.get('OUTDIR', 'images/card-reader/cycle'))
 os.makedirs(OUT, exist_ok=True)
 def edge_mask(n):
     m = Image.new('L', (n, n)); px = m.load(); e = n * .08
@@ -66,7 +67,9 @@ def masked(im):
     if im.width not in MASKS: MASKS[im.width] = edge_mask(im.width)
     im.putalpha(ImageChops.multiply(im.getchannel('A'), MASKS[im.width])); return im
 HI = sys.argv[2] if len(sys.argv) > 2 else None
-for obj, name in (('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')):
+# OBJS="cyc_face:face,cyc_crew:crew" 처럼 주면 그 오브젝트만 묶는다(OUTDIR 로 내보낼 곳 — 안면인식 단말기 장은 images/face-attendance/flow)
+PAIRS = [tuple(x.split(':')) for x in os.environ['OBJS'].split(',')] if os.environ.get('OBJS') else [('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')]
+for obj, name in PAIRS:
     fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))[:67]
     if len(fr) < 67: print(name, '프레임 부족', len(fr)); continue
     ims = [Image.open(os.path.join(SRC, f)) for f in fr]
