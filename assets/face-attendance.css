@@ -55,6 +55,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-sec.is-ice{background:var(--ice-50)}
 .fd-sec.is-navy{background:var(--navy);color:#fff}
 .fd-sec.is-navy .fd-eye{color:var(--sky-200)}
+.fd-sec.is-navy .fd-sub{color:rgba(255,255,255,.78)}
 
 /* ── 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 ──
    넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽에 글.
@@ -154,16 +155,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-chain-s{max-width:620px;margin:28px auto 0;text-align:center;font-size:16px;color:var(--gray)}
 
 /* ── 도입 조건 ── */
-.fd-terms{margin:0;border-top:1px solid rgba(255,255,255,.22)}
-.fd-terms>div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.fd-terms dt{font-size:15px;font-weight:700;color:var(--sky-200)}
-.fd-terms dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.fd-terms dd b{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.03em}
-.fd-terms dd ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.fd-terms dd li{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13.5px;font-weight:600;color:rgba(255,255,255,.82)}
 /* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
-.fd-quote-t{margin:0 0 14px;font-size:16.5px;color:#fff}
 .fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff}
 
 /* ── 자주 묻는 질문 — 왼쪽 제목, 오른쪽 목록 ── */
@@ -202,9 +195,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 @media (max-width:620px){
   .fd-cta .fd-btn{flex:1 1 0;padding:0 16px}
-  .fd-terms>div{grid-template-columns:1fr;gap:8px;padding:18px 0}
-  .fd-terms dd{gap:8px}
-  .fd-terms dd b{flex-basis:100%;font-size:19px}
   .fd-quote-f{border-radius:16px}
   .fd-end-card{grid-template-columns:1fr}
   .fd-end-dev{display:none}
