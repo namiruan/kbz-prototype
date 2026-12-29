@@ -19,14 +19,20 @@
   var IW = 3584, IH = 1536, SX = 2064, SY = 499, SW = 283, SH = 491;
   var LOOP = 12, PH = 4;
 
-  /* 사진 배치를 따라 화면 자리를 둔다 — object-fit:cover · object-position 계산 */
+  /* 사진 배치 — 넓은 화면에서는 단말기 오른쪽 여백이 글 왼쪽 여백과 같게, 좁은 화면에서는 단말기를 가운데에.
+     사진(두 장 같은 배치)의 object-position 을 px 로 정하고, 같은 값으로 화면 자리를 둔다. 창 크기가 바뀔 때만. */
+  var DL = 1995, DR = 2417, copy = $('.fd-hero-copy'), wideQ = window.matchMedia('(min-width:981px)');
   function place() {
     var cw = shot.clientWidth, ch = shot.clientHeight;
     if (!cw || !ch) return;
-    var k = Math.max(cw / IW, ch / IH), iw = IW * k, ih = IH * k;
-    var pos = getComputedStyle(img).objectPosition.split(' ');
-    var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50') / 100;
-    var ox = (cw - iw) * px, oy = (ch - ih) * py;
+    var wide = wideQ.matches, gap = copy.getBoundingClientRect().left - shot.getBoundingClientRect().left;
+    var k = Math.max(cw / IW, ch / IH);
+    if (wide) k = Math.max(k, (cw - gap) / DR);                    // 아주 넓은 화면 — 사진을 키워 그 자리에 닿게
+    var iw = IW * k, ih = IH * k, ox;
+    ox = wide ? (cw - gap) - DR * k : cw / 2 - (DL + DR) / 2 * k;
+    ox = Math.min(0, Math.max(cw - iw, ox));
+    var oy = (ch - ih) / 2, pos = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
+    img.style.objectPosition = pos; out.style.objectPosition = pos;
     scr.style.left = (ox + SX * k).toFixed(1) + 'px';
     scr.style.top = (oy + SY * k).toFixed(1) + 'px';
     scr.style.width = (SW * k).toFixed(1) + 'px';
