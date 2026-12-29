@@ -1,0 +1,38 @@
+/* face-attendance.html — 안면인식 단말기 소개 */
+(function () {
+  /* ── 견적신청 — 이용요금 아래(#quote)에 face-quote.html 을 끼운다. estimate.js 의 mount() 와 같은 짜임.
+     화면 가까이 오면 한 번만 싣고, 안쪽 body 높이에 맞춰 틀을 늘린다(안쪽에 스크롤 창이 생기지 않게) ── */
+  var fr = document.getElementById('quoteFrame');
+  if (!fr || !fr.dataset.src) return;
+  function fresh(src) {                       // 프로토타입 뷰어의 _t 를 안쪽까지 물려준다
+    var t = (new URLSearchParams(location.search)).get('_t');
+    return t ? src + (src.indexOf('?') < 0 ? '?' : '&') + '_t=' + t : src;
+  }
+  function fit() {
+    try {
+      var d = fr.contentDocument;
+      if (!d || !d.body) return;
+      fr.style.minHeight = '0';
+      fr.style.height = Math.ceil(d.body.getBoundingClientRect().height) + 'px';
+    } catch (e) {}
+  }
+  fr.addEventListener('load', function () {
+    var d;
+    try { d = fr.contentDocument; } catch (e) { return; }
+    if (!d || !d.body) return;
+    d.body.classList.add('is-panel');           // 머리말(q-hero)은 이 장의 이용요금 제목이 대신한다
+    var home = d.getElementById('btnHome');     // '메인으로/닫기'는 모달에서 온 버튼 — 여기엔 닫을 것이 없다
+    if (home) home.hidden = true;
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
+  });
+  function mount() { if (!fr.getAttribute('src')) fr.setAttribute('src', fresh(fr.dataset.src)); }
+  if (location.hash === '#quote' || !('IntersectionObserver' in window)) { mount(); return; }
+  var io = new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { mount(); io.disconnect(); }
+  }, { rootMargin: '800px 0px' });
+  io.observe(fr);
+  document.addEventListener('click', function (e) {   // 견적받기 → 아래로 내려가는 길에 미리 싣는다
+    if (e.target.closest && e.target.closest('a[href="#quote"]')) mount();
+  });
+})();
