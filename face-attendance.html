@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=6">
+<link rel="stylesheet" href="assets/face-attendance.css?v=9">
 </head>
 <body>
 
@@ -27,13 +27,17 @@
       </div>
       <p class="fd-free"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.3l2.6 2.6L12 5.4"/></svg></i>12개월 이상 계약 시 <b>설치비 무료</b></p>
     </div>
-    <!-- 단말기가 떠서 천천히 돈다. 오른쪽 기능 셋 중 하나씩 켜지며 화면이 그 일을 해 보인다 —
-         얼굴 인증 → 사진 위조 차단 → 빛이 바뀌어도 인증 (12초 한 바퀴, face-attendance-hero.js).
-         스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
+    <!-- 벽에 설치된 단말기. 기능 셋 중 하나씩 켜지며 화면이 그 일을 해 보인다 —
+         얼굴 인증 → 카메라에 사원증을 들이대면 차단 → 배경이 실외로 바뀌어도 인증
+         (12초 한 바퀴, face-attendance-hero.js). 스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
     <div class="fd-hero-dev" id="fdStage">
-      <span class="fd-glow" aria-hidden="true"></span>
-      <span class="fd-floor" aria-hidden="true"><i class="fd-ring"></i><i class="fd-shade"></i></span>
-      <div class="fd-rig" aria-hidden="true">
+      <div class="fd-scene" aria-hidden="true">
+        <!-- 배경 둘 — 실내(밝은 벽 패널 · 천장 조명)와 실외(콘크리트 벽 · 하늘 · 햇빛). CSS 로만 그린다 -->
+        <div class="fd-bg is-in"><i class="fd-in-light"></i><i class="fd-in-base"></i></div>
+        <div class="fd-bg is-out"><i class="fd-out-sky"></i><i class="fd-out-wall"></i><i class="fd-out-sun"></i></div>
+        <p class="fd-place"><b class="is-in">실내</b><b class="is-out">실외</b></p>
+      <div class="fd-rig">
+        <span class="fd-wallshade"></span>
         <div class="fd-body">
           <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
           <div class="fd-scr">
@@ -42,21 +46,42 @@
               <img class="fd-blink" src="images/face-attendance/hero/cam-feed-blink.webp" alt="" width="780" height="1716" decoding="sync">
             </div>
             <svg class="fd-brk-svg" viewBox="0 0 100 100"><g class="fd-brk" fill="none" stroke-linecap="round"><path d="M3 23V3h20M97 23V3H77M3 77v20h20M97 77v20H77"/></g></svg>
+            <!-- 위조 장면 — 카메라에 비친 사원증. 빨간 틀이 사원증 속 사진을 잡는다 -->
+            <div class="fd-seen">
+              <div class="fd-id is-seen">
+              <i class="fd-id-hole"></i>
+              <p class="fd-id-co">○○건설</p>
+              <span class="fd-id-ph"><img src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync"></span>
+              <p class="fd-id-nm">김○○</p>
+              <p class="fd-id-rl">형틀목수</p>
+              <i class="fd-id-bar"></i>
+              <svg class="fd-id-brk" viewBox="0 0 100 100"><path d="M3 25V3h22M97 25V3H75M3 75v22h22M97 75v22H75"/></svg>
+            </div>
+            </div>
             <span class="fd-scan"></span>
             <p class="fd-res is-ok"><i>✓</i><span>출근 07:02</span></p>
             <p class="fd-res is-no"><i>!</i><span>사진 인증 차단</span></p>
-            <p class="fd-res is-lt"><i>✓</i><span>조명 변화도 인증</span></p>
+            <p class="fd-res is-lt"><i>✓</i><span>실외에서도 인증</span></p>
           </div>
           <span class="fd-glare"><i></i></span>
+          <!-- 위조 장면 — 카메라(두 렌즈 사이) 앞에 갖다 댄 사원증 -->
+          <div class="fd-id is-real">
+                <i class="fd-id-hole"></i>
+                <p class="fd-id-co">○○건설</p>
+                <span class="fd-id-ph"><img src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync"></span>
+                <p class="fd-id-nm">김○○</p>
+                <p class="fd-id-rl">형틀목수</p>
+                <i class="fd-id-bar"></i>
+              </div>
         </div>
-        <div class="fd-photo"><img src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync"></div>
+      </div>
       </div>
       <ul class="fd-call" aria-label="단말기 기능">
         <li class="is-1"><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
         <li class="is-2"><b>위조 얼굴 차단</b><span>Liveness Detection</span></li>
-        <li class="is-3"><b>실내 · 외 대응</b><span>조명이 바뀌어도 안정적으로</span></li>
+        <li class="is-3"><b>실내 · 외 대응</b><span>밖에서도 안정적으로</span></li>
       </ul>
-      <p class="sr">단말기가 공중에 떠서 천천히 도는 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 사진을 들이대면 차단하고, 빛이 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
+      <p class="sr">벽에 설치된 단말기 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 카메라에 사원증 사진을 들이대면 차단하고, 배경이 실외로 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
     </div>
   </div>
 </section>
@@ -183,6 +208,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=4" defer></script>
+<script src="assets/face-attendance-hero.js?v=6" defer></script>
 </body>
 </html>
