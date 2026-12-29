@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>안면인식 출퇴근관리 단말기 | 김반장</title>
-<meta name="theme-color" content="#ECE7DF">
+<meta name="theme-color" content="#EFEBE6">
 <meta name="description" content="현장 출입구에 두는 Ubio X Face Pro 안면인식 단말기. 휴대폰 없이 얼굴만 비추면 출근이 등록되고, 그 기록이 공수·근로계약서·임금명세서까지 이어집니다. 12개월 이상 계약 시 설치비 무료.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=14">
+<link rel="stylesheet" href="assets/face-attendance.css?v=15">
 </head>
 <body>
 
-<!-- ===== 히어로 — 벽에 실물 크기로 설치된 단말기와 그 확대 창 (소개서 4 · 8쪽) =====
-     벽 사진 둘(실내 출입구 · 실외 현장)에 단말기가 같은 자리 · 같은 크기로 들어 있다(약 22cm, 중심 1.45m).
-     사진은 단말기 자리를 무대 기준점에 맞춰 깔아 히어로 전체를 덮는다 (docs/visual/face-terminal-hero-prompts.md) -->
+<!-- ===== 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 (소개서 4 · 8쪽) =====
+     사진 둘(실내 · 실외)에서 단말기는 같은 자리 · 같은 크기다. 옆의 스위치(8.6cm)가 손바닥만 한 크기를 알려 준다.
+     인증 장면은 사진 속 단말기 화면 자리(.fd-scr)에서 돈다. 자리는 face-attendance-hero.js 가 사진 배치에서 잰다.
+     사진 출처: docs/visual/face-terminal-hero-prompts.md -->
 <section class="fd-hero" id="fdStage">
   <div class="fd-wrap fd-hero-in">
     <div class="fd-hero-copy">
@@ -29,64 +30,28 @@
       </div>
       <p class="fd-free"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.3l2.6 2.6L12 5.4"/></svg></i>12개월 이상 계약 시 <b>설치비 무료</b></p>
     </div>
-    <!-- 벽에 설치된 단말기. 기능 셋 중 하나씩 켜지며 화면이 그 일을 해 보인다 —
-         얼굴 인증 → 카메라에 사원증을 들이대면 차단 → 배경이 실외로 바뀌어도 인증
-         (12초 한 바퀴, face-attendance-hero.js). 스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
-    <div class="fd-hero-dev">
-      <div class="fd-photo is-in" aria-hidden="true"><img src="images/face-attendance/terminal/wall-in.webp?v=2" alt="" width="2752" height="1536" decoding="sync"></div>
-      <div class="fd-photo is-out" aria-hidden="true"><img src="images/face-attendance/terminal/wall-out.webp?v=2" alt="" width="2752" height="1536" decoding="sync"></div>
-      <div class="fd-geo" aria-hidden="true">
-        <p class="fd-place"><b class="is-in">실내</b><b class="is-out">실외</b></p>
-        <span class="fd-spot"></span>
-        <p class="fd-size">손바닥보다 조금 큰 크기</p>
-        <span class="fd-beam"></span>
-      <!-- 확대 창 — 단말기 앞면(카메라부터 화면 아래까지)만 크게. 장면은 이 안에서 돈다 -->
-      <div class="fd-zoom">
-        <div class="fd-body">
-          <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
-          <div class="fd-scr">
-            <div class="fd-feed">
-              <img class="fd-cam" src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync">
-              <img class="fd-blink" src="images/face-attendance/hero/cam-feed-blink.webp" alt="" width="780" height="1716" decoding="sync">
-            </div>
-            <svg class="fd-brk-svg" viewBox="0 0 100 100"><g class="fd-brk" fill="none" stroke-linecap="round"><path d="M3 23V3h20M97 23V3H77M3 77v20h20M97 77v20H77"/></g></svg>
-            <!-- 위조 장면 — 카메라에 비친 사원증. 빨간 틀이 사원증 속 사진을 잡는다 -->
-            <div class="fd-seen">
-              <div class="fd-id is-seen">
-              <i class="fd-id-hole"></i>
-              <p class="fd-id-co">○○건설</p>
-              <span class="fd-id-ph"><img src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync"></span>
-              <p class="fd-id-nm">김○○</p>
-              <p class="fd-id-rl">형틀목수</p>
-              <i class="fd-id-bar"></i>
-              <svg class="fd-id-brk" viewBox="0 0 100 100"><path d="M3 25V3h22M97 25V3H75M3 75v22h22M97 75v22H75"/></svg>
-            </div>
-            </div>
-            <span class="fd-scan"></span>
-            <p class="fd-res is-ok"><i>✓</i><span>출근 07:02</span></p>
-            <p class="fd-res is-no"><i>!</i><span>사진 인증 차단</span></p>
-            <p class="fd-res is-lt"><i>✓</i><span>실외에서도 인증</span></p>
-          </div>
-          <span class="fd-glare"><i></i></span>
-          <!-- 위조 장면 — 카메라(두 렌즈 사이) 앞에 갖다 댄 사원증 -->
-          <div class="fd-id is-real">
-                <i class="fd-id-hole"></i>
-                <p class="fd-id-co">○○건설</p>
-                <span class="fd-id-ph"><img src="images/face-attendance/hero/cam-feed.webp" alt="" width="780" height="1716" decoding="sync"></span>
-                <p class="fd-id-nm">김○○</p>
-                <p class="fd-id-rl">형틀목수</p>
-                <i class="fd-id-bar"></i>
-              </div>
-        </div>
+    <!-- 제품 사진 + 화면 속 장면. 넓은 화면에서는 히어로 전체 바탕, 좁은 화면에서는 글 아래 한 칸 -->
+    <div class="fd-shot" aria-hidden="true">
+      <img class="fd-shot-img is-in" src="images/face-attendance/terminal/shot-in.webp" alt="" width="2688" height="1152" decoding="sync">
+      <img class="fd-shot-img is-out" src="images/face-attendance/terminal/shot-out.webp" alt="" width="2688" height="1152" decoding="sync">
+      <div class="fd-scr">
+        <img class="fd-cam is-face" src="images/face-attendance/terminal/cam-face.webp" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-blink" src="images/face-attendance/terminal/cam-blink.webp" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-badge" src="images/face-attendance/terminal/cam-badge.webp" alt="" width="864" height="1548" decoding="sync">
+        <svg class="fd-brk is-face" viewBox="0 0 100 100"><path d="M2 22V2h20M98 22V2H78M2 78v20h20M98 78v20H78"/></svg>
+        <svg class="fd-brk is-card" viewBox="0 0 100 100"><path d="M2 22V2h20M98 22V2H78M2 78v20h20M98 78v20H78"/></svg>
+        <span class="fd-scan"></span>
+        <p class="fd-res is-ok"><i>✓</i><span><b>김○○ 님</b>출근 07:02</span></p>
+        <p class="fd-res is-no"><i>!</i><span><b>인증 실패</b>실제 얼굴이 아니에요</span></p>
+        <p class="fd-res is-lt"><i>✓</i><span><b>김○○ 님</b>출근 07:04</span></p>
       </div>
-      </div>
-      <ul class="fd-call" aria-label="단말기 기능">
-        <li class="is-1"><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
-        <li class="is-2"><b>위조 얼굴 차단</b><span>Liveness Detection</span></li>
-        <li class="is-3"><b>실내 · 외 대응</b><span>밖에서도 안정적으로</span></li>
-      </ul>
-      <p class="sr">벽에 설치된 손바닥만 한 단말기와 그 확대 화면 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 카메라에 사원증 사진을 들이대면 차단하고, 배경이 실외로 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
     </div>
+    <ol class="fd-feats" aria-label="단말기 기능">
+      <li><i class="fd-feat-bar"><i></i></i><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
+      <li><i class="fd-feat-bar"><i></i></i><b>위조 얼굴 차단</b><span>사진 · 영상은 통과 못 해요</span></li>
+      <li><i class="fd-feat-bar"><i></i></i><b>실내 · 외 대응</b><span>햇빛 아래서도 안정적으로</span></li>
+    </ol>
+    <p class="sr">벽에 설치된 단말기 화면에서 근로자 얼굴을 인증해 출근을 기록하고, 사원증 사진을 들이대면 막고, 실외 벽에서도 인증하는 모습을 차례로 보여 줍니다.</p>
   </div>
 </section>
 
@@ -212,6 +177,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=10" defer></script>
+<script src="assets/face-attendance-hero.js?v=11" defer></script>
 </body>
 </html>

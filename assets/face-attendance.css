@@ -50,17 +50,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-sec.is-navy{background:var(--navy);color:#fff}
 .fd-sec.is-navy .fd-eye{color:var(--sky-200)}
 
-/* ── 히어로 — 벽에 실물 크기로 설치된 단말기와 그 확대 창 ──
-   벽 사진(.fd-photo)은 무대(.fd-hero-dev) 기준점 --ax · --ay 에 사진 속 단말기 중심(가로 57.99% · 세로 45.12%)을
-   맞춰 깐다. 사진 높이는 무대 높이의 --ph 배. 사진 속 단말기 높이는 사진 높이의 1/13.714 (112px / 1536px).
-   그래서 무대 높이 대비 단말기 높이 --dh = --ph / 13.714 (cqh). 사진은 히어로 전체를 덮고, 글 뒤는 옅게 밝힌다.
-   무대에 container-type 을 두면 사진이 글 위로 올라오므로, 크기 단위(cqw · cqh)는 안쪽 .fd-geo 에서만 쓴다 */
-.fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#E9E4DC}
-.fd-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;
-  gap:clamp(24px,4vw,56px);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(72px,9vw,120px)}
-.fd-hero-copy{position:relative}
-.fd-hero-copy::before{content:"";position:absolute;z-index:-1;top:-300px;bottom:-300px;left:-100vw;right:-60px;pointer-events:none;
-  background:linear-gradient(90deg,rgba(250,248,244,.72) 0%,rgba(250,248,244,.6) calc(100% - 260px),rgba(250,248,244,0) 100%)}
+/* ── 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 ──
+   넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽 위에 글, 왼쪽 아래에 기능 셋.
+   좁은 화면: 글 → 사진 한 칸 → 기능 셋.
+   사진은 object-fit:cover 로 깔고, 화면 자리(.fd-scr)는 face-attendance-hero.js 가
+   사진 배치(object-position)에서 계산해 px 로 둔다 — 창 크기가 바뀔 때만. */
+.fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
+.fd-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;
+  min-height:clamp(620px,54vw,780px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,4vw,56px)}
+.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1}
 .fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
   font-size:14px;font-weight:700;color:#fff}
 .fd-lead{margin:22px 0 0;font-size:clamp(17px,1.6vw,19px);color:#3E4656}
@@ -68,94 +66,45 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-free b{color:var(--navy)}
 .fd-free i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff}
 .fd-free svg{width:14px;height:14px}
-.fd-hero-dev{position:relative;height:clamp(460px,50vw,600px);--ax:15%;--ay:46%;--ph:200%}
-.fd-photo{position:absolute;z-index:-2;left:var(--ax);top:var(--ay);height:var(--ph);aspect-ratio:2752/1536;
-  transform:translate(-57.99%,-45.12%);will-change:opacity}
-.fd-photo img{display:block;width:100%;height:100%}
-.fd-photo.is-out{opacity:0}
-/* 기하 — 무대와 같은 상자. 단말기 자리 표시 · 빛 고깔 · 확대 창 · 실내/실외 표시 */
-.fd-geo{position:absolute;inset:0;container-type:size;
-  --dh:calc(var(--phn) * 1cqh / 13.714);--dw:calc(var(--dh) / 2);
-  --zh:84cqh;--zw:calc(var(--zh) * 760 / 1470);--zt:3cqh;--zl:calc(97cqw - var(--zw))}
-.fd-hero-dev{--phn:200}
-.fd-spot{position:absolute;left:calc(var(--ax) - var(--dw) / 2 - 5px);top:calc(var(--ay) - var(--dh) / 2 - 5px);
-  width:calc(var(--dw) + 10px);height:calc(var(--dh) + 10px);border-radius:8px;border:2px solid #fff;
-  box-shadow:0 0 0 4px rgba(0,66,153,.25),0 6px 18px rgba(0,20,60,.25)}
-.fd-size{position:absolute;left:var(--ax);top:calc(var(--ay) + var(--dh) / 2 + 14px);margin:0;transform:translateX(-50%);white-space:nowrap;
-  padding:4px 10px;border-radius:999px;background:rgba(7,30,72,.78);font-size:12px;font-weight:700;letter-spacing:-.03em;color:#fff}
-.fd-beam{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.18));
-  clip-path:polygon(calc(var(--ax) + var(--dw) / 2 + 5px) calc(var(--ay) - var(--dh) / 2 - 5px),var(--zl) var(--zt),
-    var(--zl) calc(var(--zt) + var(--zh)),calc(var(--ax) + var(--dw) / 2 + 5px) calc(var(--ay) + var(--dh) / 2 + 5px))}
-.fd-zoom{position:absolute;left:var(--zl);top:var(--zt);width:var(--zw);height:var(--zh);overflow:hidden;
-  border-radius:18px;background:#05070C;box-shadow:0 0 0 3px #fff,0 24px 50px -10px rgba(0,15,45,.5)}
-/* 확대 창 안 — 단말기 그림(924×2000)의 앞면 가로 40~800px · 세로 90~1560px 만 보인다 */
-.fd-body{position:absolute;left:-5.26%;top:-6.12%;width:121.58%;aspect-ratio:924/2000}
-.fd-dev{position:absolute;inset:0;width:100%;height:100%}
-.fd-place{position:absolute;left:var(--ax);top:calc(var(--ay) - var(--dh) / 2 - 46px);z-index:3;margin:0 0 0 -32px;height:28px;width:64px}
-.fd-place b{position:absolute;inset:0;display:grid;place-items:center;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.02em;
-  background:rgba(255,255,255,.92);color:var(--navy);box-shadow:0 4px 12px rgba(0,10,30,.15);will-change:opacity}
-.fd-place .is-out{opacity:0;background:var(--navy);color:#fff}
-/* 화면 — 그림의 검은 화면 자리 */
-/* 그림에서 잰 화면 자리: 가로 131~702px · 세로 388~1503px (924×2000 중). 화면은 곧은 사각형이다 */
-.fd-scr{position:absolute;left:14.2%;top:19.4%;width:61.8%;height:55.8%;border-radius:.6%;overflow:hidden;
-  background:radial-gradient(90% 70% at 50% 40%,#0B2550 0%,#040B1C 80%);opacity:0;will-change:opacity}
-/* 카메라 화면 — 근로자 얼굴(2027 히어로와 같은 그림). 눈 감은 짝을 겹쳐 깜빡임을 보인다 */
-.fd-feed{position:absolute;inset:0}
-.fd-feed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.fd-blink{opacity:0}
-/* 인증 틀 — 얼굴 둘레의 정사각형. 화면 비율로 늘이지 않는다 */
-.fd-brk-svg{position:absolute;left:12%;top:25%;width:76%;height:auto;aspect-ratio:1;overflow:visible}
-.fd-brk{stroke:#fff;stroke-width:4;will-change:transform;filter:drop-shadow(0 0 3px rgba(0,66,153,.55))}
-.fd-scr.is-no .fd-brk{stroke:#FF5D63;filter:none}
-.fd-scan{position:absolute;left:10%;right:10%;top:0;height:16%;opacity:0;will-change:transform,opacity;
-  background:linear-gradient(180deg,rgba(95,208,255,0) 0%,rgba(95,208,255,.35) 85%,#5FD0FF 100%)}
-.fd-res{position:absolute;left:5%;right:5%;bottom:6%;display:flex;align-items:center;justify-content:center;gap:5%;margin:0;padding:5% 4%;
-  border-radius:999px;background:#fff;opacity:0;will-change:transform,opacity;
-  font-size:clamp(9px,.95vw,12.5px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
-.fd-res i{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:var(--cobalt)}
-.fd-res b{color:var(--navy)}
-.fd-res.is-no{color:#C62F36}
+
+.fd-shot{position:absolute;inset:0;z-index:0;overflow:hidden}
+.fd-shot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.fd-shot-img.is-out{opacity:0;will-change:opacity}
+/* 글 뒤 — 실외 콘크리트 결이 글을 흐리지 않게 왼쪽만 옅게 밝힌다 */
+.fd-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(242,239,234,.62) 0%,rgba(242,239,234,.45) 34%,rgba(242,239,234,0) 56%)}
+/* 화면 — 사진 속 단말기 화면 자리. 실제 화면처럼 모서리를 아주 조금 굴리고 유리 반사를 얹는다 */
+.fd-scr{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:2px;background:#06080D;container-type:inline-size}
+.fd-scr::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 35%)}
+.fd-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:opacity}
+.fd-cam.is-blink,.fd-cam.is-badge{opacity:0}
+/* 인증 틀 — 얼굴 둘레 정사각형(사진 속 얼굴 중심 가로 50% · 세로 41%), 사원증 사진 둘레 */
+.fd-brk{position:absolute;width:58%;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;will-change:transform,opacity}
+.fd-brk.is-face{left:21%;top:22%}
+.fd-brk.is-card{left:33%;top:33.5%;width:34%;stroke:#FF4D55;opacity:0}
+.fd-scan{position:absolute;left:14%;right:14%;top:0;height:12%;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(95,208,255,0) 0%,rgba(95,208,255,.28) 85%,rgba(170,232,255,.95) 100%)}
+.fd-res{position:absolute;left:6%;right:6%;bottom:5%;display:flex;align-items:center;gap:5cqw;margin:0;padding:4.5cqw 5cqw;
+  border-radius:4cqw;background:rgba(255,255,255,.94);box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);opacity:0;will-change:transform,opacity;
+  font-size:6.4cqw;line-height:1.3;letter-spacing:-.03em;color:var(--gray)}
+.fd-res i{flex:none;display:grid;place-items:center;width:12cqw;height:12cqw;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:#1FA463}
+.fd-res span{display:flex;flex-direction:column}
+.fd-res b{font-size:7.6cqw;font-weight:800;color:var(--ink)}
+.fd-res span{white-space:nowrap}
 .fd-res.is-no i{background:#E5484D}
-/* 빛줄기 — 단말기 모양으로 오린 층 안에서 띠 하나만 옮긴다 */
-.fd-glare{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:inset(0 9.6% 0 0);
-  -webkit-mask:url("../images/face-attendance/ways/terminal.webp?v=2") center/100% 100% no-repeat;
-  mask:url("../images/face-attendance/ways/terminal.webp?v=2") center/100% 100% no-repeat}
-.fd-glare i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;opacity:0;will-change:transform,opacity;
-  background:linear-gradient(100deg,rgba(255,236,190,0) 0%,rgba(255,236,190,.55) 45%,rgba(255,255,255,.75) 50%,rgba(255,236,190,0) 100%)}
-/* 위조 시도 — 사진 한 장. 화면보다 앞(translateZ)에 뜬다 */
-/* 위조 시도 — 사원증. 같은 모양을 둘 쓴다: 카메라 앞에 갖다 댄 실물(.is-real)과
-   화면에 비친 모습(.is-seen). 글자 크기는 카드 폭(cqw)에 맞춰 함께 줄고 는다 */
-.fd-id{position:absolute;container-type:inline-size;aspect-ratio:54/86;border-radius:6%/3.8%;overflow:visible;
-  background:#fff;text-align:center;color:var(--ink);opacity:0;will-change:transform,opacity}
-.fd-id::before{content:"";position:absolute;left:0;right:0;top:0;height:27%;border-radius:6cqw 6cqw 0 0;background:linear-gradient(160deg,var(--royal),var(--cobalt))}
-.fd-id-hole{position:absolute;left:38%;top:4.5%;width:24%;height:3.6%;border-radius:99px;background:#0B2A5C}
-.fd-id-co{position:relative;margin:14% 0 0;font-size:10.5cqw;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1}
-.fd-id-ph{position:relative;display:block;width:52%;aspect-ratio:3/4;margin:9% auto 0;overflow:hidden;border-radius:4cqw;background:#DCE7F3}
-.fd-id-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
-.fd-id-nm{margin:7% 0 0;font-size:12.5cqw;font-weight:900;letter-spacing:-.03em;line-height:1.1;color:var(--navy)}
-.fd-id-rl{margin:2% 0 0;font-size:8.5cqw;font-weight:600;line-height:1.2;color:var(--gray)}
-.fd-id-bar{position:absolute;left:22%;right:22%;bottom:4.5%;height:4.5%;
-  background:repeating-linear-gradient(90deg,#1B2333 0 1.2cqw,transparent 1.2cqw 2cqw,#1B2333 2cqw 2.6cqw,transparent 2.6cqw 4cqw)}
-/* 실물 — 두 렌즈 사이(그림 가로 45% · 세로 10%) 앞에 뜬다. 목걸이 줄이 위로 빠진다 */
-.fd-id.is-real{left:26%;top:-2%;width:38%;box-shadow:0 2.4cqw 5cqw rgba(0,10,30,.45)}
-.fd-id.is-real::after{content:"";position:absolute;left:41%;bottom:94%;width:18%;height:120%;
-  background:linear-gradient(90deg,#163E7A 0 38%,transparent 38% 62%,#163E7A 62%);
-  -webkit-mask:linear-gradient(0deg,#000 60%,transparent);mask:linear-gradient(0deg,#000 60%,transparent)}
-/* 화면에 비친 모습 — 카메라 바탕 위에 크게, 조금 흐리고 비스듬히 */
-.fd-seen{position:absolute;inset:0;opacity:0;will-change:opacity;
-  background:radial-gradient(80% 60% at 50% 40%,#EEF3FA 0%,#C9D7E8 100%)}
-.fd-id.is-seen{left:5%;top:2%;width:90%;opacity:1;box-shadow:0 2cqw 6cqw rgba(7,26,60,.25);filter:saturate(.85) blur(.3px);will-change:transform}
-.fd-id-brk{position:absolute;left:18%;top:28%;width:64%;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#FF4D55;stroke-width:4.5;stroke-linecap:round}
+.fd-res.is-no b{color:#C62F36}
+
+/* 기능 셋 — 지금 장면의 것이 켜지고, 위 막대가 4초 동안 찬다 */
+.fd-feats{position:relative;z-index:1;grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
+  margin:48px 0 0;padding:0;list-style:none;max-width:560px}
+.fd-feats li{display:flex;flex-direction:column;gap:3px;opacity:.5;transition:opacity .4s}
+.fd-feats li.is-on{opacity:1}
+.fd-feat-bar{display:block;height:2px;margin-bottom:12px;background:rgba(7,53,122,.18);overflow:hidden}
+.fd-feat-bar i{display:block;height:100%;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+.fd-feats b{font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.fd-feats span{font-size:13px;color:var(--gray)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* 기능 셋 — 무대 아래 알약. 지금 장면의 것이 켜진다 */
-.fd-call{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.fd-call li{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9px 8px;border-radius:14px;
-  background:rgba(7,30,72,.9);box-shadow:0 8px 20px rgba(0,8,30,.25);line-height:1.3;transition:opacity .45s,background-color .45s}
-.fd-call b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:#fff}
-.fd-call span{font-size:12px;color:rgba(255,255,255,.72)}
-.fd-stage-on .fd-call li{opacity:.55}
-.fd-stage-on .fd-call li.is-on{opacity:1;background:var(--cobalt)}
 
 /* ── 네 단계 ── */
 .fd-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);counter-reset:s}
@@ -234,11 +183,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* ── 좁은 폭 ── */
 @media (max-width:980px){
-  .fd-hero-in{grid-template-columns:1fr}
-  .fd-hero-dev{height:470px;--ax:24%;--ay:42%}
-  .fd-geo{--zh:80cqh;--zl:calc(76cqw - var(--zw))}
-  .fd-hero-copy::before{top:-300px;bottom:-40px;left:-100vw;right:-100vw;
-    background:linear-gradient(180deg,rgba(244,240,234,1) 0%,rgba(244,240,234,1) calc(100% - 130px),rgba(244,240,234,0) 100%)}
+  .fd-hero-in{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding-bottom:40px}
+  .fd-shot{position:relative;inset:auto;grid-row:2;height:min(520px,110vw);margin:32px calc(-1 * var(--pad)) 0}
+  .fd-shot-img{object-position:69% 50%}
+  .fd-shot::after{display:none}
+  .fd-feats{grid-row:3;margin-top:24px;max-width:none}
   .fd-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
   .fd-steps::before{display:none}
   .fd-fit,.fd-faq{grid-template-columns:1fr}
@@ -248,13 +197,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-chain li::after{display:none}
 }
 @media (max-width:620px){
-  .fd-hero-dev{height:440px;--ax:17%;--ay:40%}
-  .fd-geo{--zh:78cqh;--zl:calc(98cqw - var(--zw))}
-  .fd-res{left:3%;right:3%;padding:4% 3%;gap:4%;font-size:9px}
-  .fd-call{gap:6px}
-  .fd-call li{padding:9px 6px;border-radius:999px}
-  .fd-call b{font-size:13px;letter-spacing:-.04em}
-  .fd-call span{display:none}
+  .fd-feats{gap:12px}
+  .fd-feats b{font-size:13.5px}
+  .fd-feats span{font-size:12px}
   .fd-cta .fd-btn{flex:1 1 0;padding:0 16px}
   .fd-steps{grid-template-columns:1fr}
   .fd-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px}

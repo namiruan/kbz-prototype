@@ -1,58 +1,91 @@
-# face-attendance.html 히어로 벽 사진 — 프롬프트 · 합성 기록
+# face-attendance.html 히어로 사진 — 프롬프트 · 합성 기록
 
-벽에 실물 크기로 설치된 안면인식 단말기 장면의 사진 두 장(실내 · 실외).
-화면 속 애니메이션은 사진 속 작은 단말기가 아니라 옆의 확대 창에서 돈다(확대 창은 `images/face-attendance/ways/terminal.webp`).
+제품 광고 사진형 히어로. 벽에 설치된 단말기를 가까이서 찍은 사진 두 장(실내 · 실외)과,
+그 화면 자리에 띄우는 카메라 화면 세 장(근로자 얼굴 · 눈 감은 얼굴 · 사원증을 든 손).
 
-- 결과: `images/face-attendance/terminal/wall-in.webp` · `wall-out.webp` (2752×1536, WebP q82)
-- 두 사진의 단말기는 **같은 자리 · 같은 크기**다: 중심 (1596, 693)px, 56×112px.
-  페이지(`assets/face-attendance.css` 의 `.fd-photo`)는 이 점(가로 57.99% · 세로 45.12%)을 무대 기준점에 맞춰 깐다.
-  사진을 바꾸면 이 값과 1/13.714(단말기 높이 ÷ 사진 높이)를 함께 고친다.
-- 크기 기준: 단말기 높이 약 22cm(성인 남자 손보다 조금 큼), 중심 높이 약 1.45m.
-  실내는 천장 2.6m = 1308px, 실외는 거푸집 한 단 60cm = 264px 로 잡아 맞췄다.
+## 결과 파일 — `images/face-attendance/terminal/`
+
+| 파일 | 크기 | 쓰임 |
+|---|---|---|
+| `shot-in.webp` | 2688×1152 | 실내 벽(창가 빛 · 회벽 · 스위치) |
+| `shot-out.webp` | 2688×1152 | 실외 노출 콘크리트 벽(햇빛) |
+| `cam-face.webp` | 864×1548 | 화면 — 근로자 얼굴(가상의 인물) |
+| `cam-blink.webp` | 864×1548 | 화면 — 같은 얼굴, 눈 둘레만 감은 눈으로 바꿔 끼움 |
+| `cam-badge.webp` | 864×1548 | 화면 — 카메라 앞에 사원증을 든 손 |
+
+- 두 벽 사진의 단말기는 **같은 자리 · 같은 크기**다. 원본 3584×1536 기준
+  단말기 1995~2417 × 326~1203px, **화면 2064, 499, 283×491px**.
+  `assets/face-attendance-hero.js` 의 `SX · SY · SW · SH` 가 이 값이다. 사진을 바꾸면 함께 고친다.
+- 크기 기준: 단말기 약 22cm(성인 남자 손보다 조금 큼). 실내 사진의 스위치판(8.6cm)이 단말기 높이의 약 40%.
 
 ## 만든 순서
 
-1. 빈 벽 사진 두 장 생성 — 아래 프롬프트 (`gemini-3-pro-image`, 16:9, 2K)
-2. 실내 벽에 단말기를 넣는 편집을 생성 — 단말기가 실물보다 두 배쯤 크게 나와 크기는 버리고, **정면으로 선 단말기 모습만** 썼다
-3. 그 단말기를 잘라 실물 비율로 줄여(112px) 두 벽의 같은 자리에 합성, 그림자는 따로 그렸다
-   - 실내: 천장 조명 — 짧고 부드럽게 (2,5)px · (4,14)px
-   - 실외: 왼쪽 위 햇빛 — 오른쪽 아래로 또렷하게 (7,10)px · (10,16)px
-   - 실외 벽은 1.155배 키우고 오른쪽 출입문이 빠지게 잘랐다
+1. 실내 — 단말기 그림(`images/face-attendance/ways/terminal.webp`, 흰 바탕)을 참고로 넣어 제품 사진을 생성(16:9)
+2. 왼쪽 글 자리를 넓히려고, 창 가장자리와 단말기 사이의 민무늬 벽 띠(가로 960~1060px)를 832px 늘여 3584×1536 으로
+3. 실외 — 빈 콘크리트 벽을 21:9 로 생성해 같은 크기로 맞추고, 실내 사진의 단말기를 같은 자리에 오려 붙인 뒤
+   햇빛(왼쪽 위) 그림자를 오른쪽 아래로 그렸다
+4. 얼굴 생성 → 화면에 끼어 든 글자를 지우는 편집 → 그 그림으로 눈 감은 편집 → 사원증 장면(얼굴 그림을 참고로)
 
-## 생성 기록 (2026-12-29)
+## 생성 기록 (2026-12-29, 이 방향에서 6장)
 
-| 그림 | 쓰임 | 판정 |
-|---|---|---|
-| 실내 빈 벽 | 실내 배경 | 통과 |
-| 실외 빈 벽 1회차 | — | 탈락: 비워 둘 자리에 회색 판 |
-| 실외 빈 벽 2회차 | 실외 배경 | 통과 |
-| 단말기 넣은 벽(크게) 실내 1 · 실외 3 | — | 탈락: 화면을 꽉 채우는 크기, 실외는 그림자 방향 · 모양이 틀림 |
-| 단말기 실물 크기 장면 실내 · 실외 | — | 탈락: 벽 높이의 30% 크기 |
-| 실내 벽 편집(실물 크기 지시) | 단말기 모습만 잘라 씀 | 크기는 탈락, 모습은 통과 |
-| 실외 벽 편집(실물 크기 지시) | — | 탈락: 크기 · 그림자 방향 |
+| 그림 | 판정 |
+|---|---|
+| 실내 제품 사진 | 통과 |
+| 실외 빈 콘크리트 벽 | 통과 |
+| 근로자 얼굴 | 아래에 글자(ACCESS GRANTED)가 끼어 들어 편집으로 지움 |
+| 얼굴 글자 지우기 편집 | 통과 |
+| 눈 감은 편집 | 통과(눈 둘레만 잘라 씀) |
+| 사원증을 든 손 | 통과 |
 
-## 프롬프트 — 실내 빈 벽
+## 프롬프트 — 실내 제품 사진
 
 ```
-Photorealistic interior photograph of a clean entrance wall inside a modern construction company site office building, near the entrance where workers check in. Light warm-white matte wall made of large wall panels with thin vertical seams, a slim baseboard and a narrow strip of light grey polished floor at the very bottom of the frame, a soft glow from a ceiling light near the top edge. Bright, clean, calm indoor mood. Camera at eye level, perfectly frontal: the wall plane is parallel to the image plane, no perspective convergence, no tilt. The right-center third of the frame (horizontally 55% to 85%, vertically 20% to 85%) must be plain, evenly lit, uninterrupted wall surface, because a wall-mounted face recognition terminal will be composited there later. The left half is calm and simple, slightly brighter, suitable for dark headline text overlaid later. Main light comes softly from the upper left. Absolutely no people, no text, no letters, no logos, no signs, no posters, no devices, switches or objects mounted on the wall. Realistic professional architectural photography, natural colors, subtle, high resolution, 16:9.
+Premium product advertising photograph: the face recognition terminal from the reference image, mounted on a wall at a modern office entrance, photographed close-up.
+Composition (critical):
+- 16:9 frame. The terminal is upright and seen perfectly straight-on (camera axis perpendicular to the wall, no perspective tilt, no visible side). Its center is at 68% of the frame width and 50% of the frame height. Its height is 60% of the frame height.
+- A plain white wall light-switch plate (real size 8.6 cm square, the terminal is 22 cm tall, so the plate is about 40% of the terminal's height) is mounted on the same wall to the right of the terminal, its center at about 88% of the frame width and 58% of the frame height. It gives a natural sense of the terminal's real, hand-sized scale.
+- The left half of the frame is calm, softly lit empty wall for headline text.
+Wall: fine warm-white matte plaster with subtle texture. Lighting: soft daylight from a window at the left, a gentle falloff to the right, the terminal casts a soft, realistic shadow on the wall toward the lower right; a soft gradient reflection on its glass.
+Terminal design faithful to the reference: black glass front, white light bar at the top, two camera lenses with tiny IR dots, small logo under the cameras, a large display that is switched off (uniform deep black), card-reader mark and small blue LED near the bottom, slim silver side frame.
+Photorealistic, high-end commercial product photography, crisp detail, natural color. No people, no added text, no other objects.
 ```
 
-## 프롬프트 — 실외 빈 벽 (2회차)
+## 프롬프트 — 실외 빈 벽 (21:9)
 
 ```
-Photorealistic outdoor photograph of a long exposed formwork concrete wall beside the entrance gate of a Korean construction site, clear daytime. The same concrete texture with regular panel joints and small round tie holes continues uniformly across the entire wall from left edge to right edge, with no patches, no rectangles, no panels of different color, no openings. A narrow strip of clear blue sky at the very top of the frame and a narrow strip of grey asphalt ground at the very bottom. Warm direct sunlight from the upper left creates a soft gradual light falloff across the wall, brighter on the left. Camera at eye level, perfectly frontal: the wall plane is parallel to the image plane, no perspective convergence, no tilt. Absolutely no people, no text, no letters, no logos, no signs, no posters, no devices or objects mounted on the wall. Realistic professional architectural photography, natural colors, high resolution, 16:9.
+Premium commercial photograph, close-up of an empty exposed architectural concrete wall at the entrance of a Korean construction site, in clear sunny daytime.
+Scale is critical: the frame shows only about 38 cm of wall vertically, so the concrete surface fills the whole frame in close-up: fine air pores, subtle form-board grain, one faint horizontal formwork joint line crossing the frame at about 78% height, and a single round formwork tie hole (about 2.5 cm wide) near the right edge at about 25% height.
+Camera perfectly straight-on to the wall (perpendicular), no perspective tilt. Even framing, 21:9.
+Lighting: warm direct sunlight from the upper left, grazing slightly so the concrete texture reads, gently brighter toward the left. The middle-right of the frame (around 55%-70% across) must be clean, evenly lit wall with nothing on it, because a device will be added there later.
+No objects, no devices, no cables, no stains that look like text, no people, no text.
+Photorealistic, crisp detail, natural color.
 ```
 
-## 프롬프트 — 실내 벽 편집 (단말기 모습을 잘라 쓴 것)
-
-벽 사진과 `terminal.webp`(흰 바탕)를 함께 넣었다.
+## 프롬프트 — 근로자 얼굴 (9:16)
 
 ```
-Image 1 is a 2752x1536 photograph of an indoor entrance wall, floor to ceiling (ceiling about 2.6 m). Image 2 is a product photo of a wall-mounted face recognition terminal.
-Edit image 1 by adding ONLY the terminal from image 2, mounted on the wall at its true real-world size. Keep everything else in image 1 exactly unchanged: same framing, same wall, same panels and seams, same ceiling light, same floor.
-- True size: the terminal is about 22 cm tall, just slightly larger than an adult man's hand. In this photo it must be SMALL: about 110 pixels tall and 46 pixels wide, i.e. only about 7% of the image height. Do not make it bigger.
-- Position: its center at about x=1596, y=700 pixels (face height, about 1.45 m above the floor).
-- Seen perfectly straight-on (frontal), upright, mounted flush. Faithful design: black glass front, small white light bar at the top, two tiny camera lenses, black display switched off, tiny blue LED at the bottom, slim silver side frame.
-- A small soft contact shadow on the wall just below and to the right of it, matching the ceiling light.
-No other changes, no text, no people. Output 16:9.
+Photorealistic portrait as seen by the front camera of a face recognition terminal at a construction site entrance in the early morning.
+A fictional Korean male construction worker in his 40s (not resembling any real or famous person), friendly calm expression, looking straight into the camera, eyes open. He wears a white hard hat and a cobalt-blue work vest with reflective silver stripes over a navy t-shirt.
+Framing: vertical 9:16, head and shoulders, face centered horizontally with the face center at about 42% from the top, the face occupying about 45% of the frame width. Slight wide-angle camera feel, natural soft morning light, softly blurred entrance background in cool blue-grey tones.
+High quality, natural skin texture, no text, no logos, no watermark.
+```
+
+## 프롬프트 — 편집: 글자 지우기 · 눈 감기
+
+```
+Edit this photo: remove the green "ACCESS GRANTED" text and its thin green rectangle overlay near the bottom completely, restoring the cobalt-blue vest, the silver reflective stripes and the navy t-shirt underneath naturally. Keep everything else exactly the same: same person, same face, same expression, same framing, same lighting, same background. No text anywhere. Vertical 9:16.
+```
+
+```
+Edit this photo: the man closes both eyes naturally, as in the middle of a blink. Change nothing else at all: same face, same head position, same hard hat, same vest, same framing, same lighting, same background. No text. Vertical 9:16.
+```
+
+## 프롬프트 — 사원증을 든 손 (9:16, 얼굴 그림 참고)
+
+```
+Photorealistic image as seen by the front camera of a face recognition terminal at a construction site entrance: someone is trying to cheat the terminal by holding an employee ID card up to the camera instead of showing a real face.
+- A hand (fingers at the bottom edge of the card) holds a vertical employee ID card close to the camera, filling about 62% of the frame width, centered, slightly tilted (about 4 degrees).
+- The ID card is white plastic with a cobalt-blue band at the top, and a printed passport-style photo of the man from the reference image (same face, white hard hat, cobalt-blue vest) in the middle of the card. Below the photo only a few short grey placeholder bars and a small barcode pattern. Absolutely no readable letters or words anywhere on the card.
+- Behind the card, the same early-morning construction site entrance, strongly blurred, with a person's body out of focus.
+Vertical 9:16, natural light, slight glare on the card's plastic surface, high quality, no text, no logos, no watermark.
 ```
