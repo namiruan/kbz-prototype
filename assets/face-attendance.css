@@ -143,16 +143,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @keyframes fdPhQ{0%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
 .fd-fs.is-on .fd-qrs>img.fd-qrs-phok{animation:fdFade .35s 1.75s ease both}
 @keyframes fdFade{from{opacity:0}to{opacity:1}}
-/* 01 → 02 — 들고 있는 휴대폰 화면이 카드 가득 커지며 등록 화면이 된다.
-   기준점은 사진 속 휴대폰 화면(가로 66.5–72.8% · 세로 43.8–53.6%, −7.8°)이 그대로 겹치도록 잡은 값 */
-.fd-fs[data-s="1"]{z-index:2;transform-origin:70.93% 48.56%;transform:rotate(-7.8deg) scale(.0625,.098);border-radius:0;
-  transition:opacity .3s ease .45s,transform 0s .75s}
-.fd-fs[data-s="1"].is-on{transform:none;transition:opacity .15s ease,transform .75s cubic-bezier(.7,0,.2,1)}
-.fd-fs[data-s="1"].is-on .fd-pop{animation-delay:calc(var(--d,0s) + .6s)}
-/* 01 은 휴대폰이 다 커질 때까지 그대로 남는다 — 체크된 화면 그대로, 사라지기는 그 뒤 */
-.fd-fs[data-s="0"]{transition:opacity .35s ease .7s,transform 0s 1.1s}
-.fd-fs[data-s="0"].is-on{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.75,.25,1)}
-.fd-fs[data-s="0"]:not(.is-on) .fd-qrs>img.fd-qrs-phok{opacity:1}
+/* 01 → 02 — 장면 전체가 앞사람 휴대폰 화면 쪽으로 다가가듯 확대되고, 다 다가가면 등록 화면이 이어진다.
+   (JS 가 01 에서 02 로 갈 때만 .is-zoom 을 붙인다. 확대 중심 = 사진 속 휴대폰 화면 가운데 69.7% · 48.7%) */
+.fd-flow.is-zoom .fd-fs[data-s="0"]{transform-origin:69.7% 48.7%;transform:scale(7);
+  transition:transform .9s cubic-bezier(.55,0,.3,1),opacity .3s ease .7s}
+.fd-flow.is-zoom .fd-fs[data-s="0"] .fd-qrs>img.fd-qrs-phok{opacity:1}
+.fd-flow.is-zoom .fd-fs[data-s="0"] .fd-fs-chip{opacity:0;transition:opacity .2s}
+.fd-flow.is-zoom .fd-fs[data-s="1"]{transform:scale(1.06);transition:opacity .35s ease .62s,transform .6s cubic-bezier(.2,.75,.25,1) .62s}
+.fd-flow.is-zoom .fd-fs[data-s="1"].is-on{transform:none}
+.fd-flow.is-zoom .fd-fs[data-s="1"].is-on .fd-pop{animation-delay:calc(var(--d,0s) + .8s)}
 .fd-fs-chip.is-ok{right:auto;width:64%;left:6%}
 .fd-fs-chip.is-ok i{position:relative;background:var(--cobalt)}
 .fd-fs-chip.is-ok i::after{content:"";position:absolute;left:9px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg)}

@@ -8,6 +8,7 @@
   var cur = 0, timer = null, touched = false, seen = false;
   function go(i, replay) {
     var same = i === cur && !replay;
+    box.classList.toggle('is-zoom', cur === 0 && i === 1 && !same);   // 01 → 02 만 장면이 휴대폰 쪽으로 다가간다
     cur = i;
     var dur = +(its[i].getAttribute('data-dur') || 4000);
     box.style.setProperty('--dur', dur + 'ms');
