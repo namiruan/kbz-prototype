@@ -219,8 +219,24 @@ elif OBJ == 'cyc_slip':
         for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .24, 1.03, 1), (t + .34, 1, 1)):
             o.scale = (sx, 1, sz); o.keyframe_insert('scale', frame=s(tt))
         ease_all(o)
+    # 동전 — 떨어져 바닥에 닿으면 통 튀어 오르고, 한 번 더 작게 튀고, 기우뚱 흔들리다 선다
+    def coin_drop(o, t, h=1.5):
+        x, y, z = o.location; r = o.rotation_euler.copy(); sc0 = tuple(o.scale)
+        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t) - 1)); o.scale = sc0; o.keyframe_insert('scale', frame=s(t))
+        for dt, dz in ((0, h), (.2, 0), (.29, h * .16), (.38, 0), (.43, h * .045), (.48, 0)):
+            key(o, s(t + dt), location=(x, y, z + dz))
+        for dt, rx, ry in ((0, 0, 0), (.2, 0, 0), (.25, 9, -6), (.33, -6, 4), (.4, 4, -2), (.46, -2, 1), (.54, 0, 0)):
+            key(o, s(t + dt), rotation_euler=(r.x + math.radians(rx), r.y + math.radians(ry), r.z))
+        fcs = [c for l in o.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]
+        for fc in fcs:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+        for fc in fcs:                                   # 떨어지는 구간은 점점 빨라지게(중력), 튀어 오르는 구간은 점점 느려지게
+            if fc.data_path == 'location' and fc.array_index == 2:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'QUAD'; kp.easing = 'EASE_IN' if kp.co[1] > z + 1e-4 else 'EASE_OUT'
     for i in range(3):
-        drop(objs['coin%d' % i], .55 + i * .13, h=1.6, dur=.24)
+        coin_drop(objs['coin%d' % i], .52 + i * .16)
     p = objs['plane']; x, y, z = p.location; r0 = p.rotation_euler.copy(); sc0 = tuple(p.scale)
     p.scale = (0, 0, 0); p.keyframe_insert('scale', frame=s(1.02)); p.scale = sc0; p.keyframe_insert('scale', frame=s(1.16))
     # 곡선 비행 — 명세서 앞에서 아래로 살짝 미끄러졌다가 크게 휘어 오르며 몸을 기울였다 편다

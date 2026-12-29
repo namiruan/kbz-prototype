@@ -22,8 +22,9 @@ for i, (z, w) in enumerate(((.3, .86), (.08, .86), (-.14, .86))):
 pill('sum', .86, -.44, -.5, M['mpale'])
 # 동전 셋 — 명세서 오른쪽 아래. 얇은 원판에 도드라진 테두리 · 가운데 ₩, 조금씩 어긋나게 쌓인다
 # 아래 둘은 눕혀 쌓고, 맨 위 하나는 세워서 ₩ 이 정면을 보게 — 한눈에 동전으로 읽히게
-COINS = (((.72, -.1, -.86), (math.radians(12), 0, 0)), ((.76, -.12, -.74), (math.radians(12), 0, math.radians(25))),
-         ((.95, -.42, -.52), (math.radians(78), math.radians(-14), math.radians(-8))))
+#   명세서(오른쪽 끝 x=.65) 앞 · 오른쪽으로 비켜 놓아 떨어질 때 명세서와 겹치지 않게
+COINS = (((1.12, -.34, -.86), (math.radians(12), 0, 0)), ((1.16, -.36, -.74), (math.radians(12), 0, math.radians(25))),
+         ((1.3, -.66, -.52), (math.radians(78), math.radians(-14), math.radians(-8))))
 for i, (loc, rot) in enumerate(COINS):
     c = empty('coin%d' % i, loc, rot, root)
     cyl(.36, .11, (0, 0, 0), M['sky'], rot=(0, 0, 0), bevel=.035, parent=c)                  # 몸
