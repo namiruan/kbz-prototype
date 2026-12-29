@@ -4,7 +4,7 @@
    한 바퀴 12초 = 장면 셋 × 4초. 장면마다 오른쪽 기능 하나가 켜진다.
      0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑고, 눈을 한 번 깜빡이면 출근 기록
      1  위조 얼굴 차단  — 카메라 앞에 사원증을 갖다 대면, 화면에 비친 사원증 사진을 빨간 틀이 잡고 차단
-     2  실내 · 외 대응  — 배경이 실외(콘크리트 벽 · 햇빛)로 바뀌고 빛줄기가 지나가도 인증 */
+     2  실내 · 외 대응  — 배경 사진이 실외(현장 콘크리트 벽 · 햇빛)로 바뀌고 빛줄기가 지나가도 인증 */
 (function () {
   var stage = document.getElementById('fdStage');
   if (!stage) return;
@@ -12,7 +12,7 @@
   var scr = $('.fd-scr'), brk = $('.fd-brk'), scan = $('.fd-scan'),
       feed = $('.fd-feed'), blink = $('.fd-blink'), glare = $('.fd-glare i'),
       real = $('.fd-id.is-real'), seen = $('.fd-seen'), seenId = $('.fd-id.is-seen'), seenBrk = $('.fd-id-brk'),
-      out = $('.fd-bg.is-out'), sun = $('.fd-out-sun'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
+      out = $('.fd-bg.is-out'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
       calls = stage.querySelectorAll('.fd-call li');
   var LOOP = 12, PH = 4;
@@ -77,7 +77,6 @@
     out.style.opacity = o.toFixed(3);
     plOut.style.opacity = o.toFixed(3);
     plIn.style.opacity = (1 - o).toFixed(3);
-    sun.style.transform = 'translate(' + (k === 2 ? p * 3 : 0).toFixed(2) + '%,0)';
     if (k === 2) {
       glare.style.opacity = win(p, .5, 2.3, .3).toFixed(3);
       glare.style.transform = 'translateX(' + (-110 + clamp((p - .4) / 2.1) * 300).toFixed(1) + '%)';

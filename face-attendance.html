@@ -4,39 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>안면인식 출퇴근관리 단말기 | 김반장</title>
-<meta name="theme-color" content="#041F4A">
+<meta name="theme-color" content="#ECE7DF">
 <meta name="description" content="현장 출입구에 두는 Ubio X Face Pro 안면인식 단말기. 휴대폰 없이 얼굴만 비추면 출근이 등록되고, 그 기록이 공수·근로계약서·임금명세서까지 이어집니다. 12개월 이상 계약 시 설치비 무료.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=9">
+<link rel="stylesheet" href="assets/face-attendance.css?v=11">
 </head>
 <body>
 
-<!-- ===== 히어로 — 남색 위에 빛나는 단말기, 기능 셋을 단말기에 붙여 보인다 (소개서 4 · 8쪽) ===== -->
-<section class="fd-hero">
+<!-- ===== 히어로 — 벽에 설치된 단말기. 벽이 구역 전체 배경이다 (소개서 4 · 8쪽) =====
+     배경 사진 둘: 실내 출입구 벽과 실외 현장 콘크리트 벽 (생성 사진 · docs/visual/face-terminal-hero-prompts.md) -->
+<section class="fd-hero" id="fdStage">
+  <div class="fd-bgs" aria-hidden="true">
+    <div class="fd-bg is-in"><img src="images/face-attendance/terminal/wall-in.webp" alt="" width="2752" height="1536" decoding="sync"></div>
+    <div class="fd-bg is-out"><img src="images/face-attendance/terminal/wall-out.webp" alt="" width="2752" height="1536" decoding="sync"></div>
+  </div>
   <div class="fd-wrap fd-hero-in">
     <div class="fd-hero-copy">
       <p class="fd-pill">Ubio X Face Pro 안면인식 단말기</p>
       <h1 class="fd-h1">휴대폰 없어도<br><b>얼굴만 비추면<br>출근 끝</b></h1>
       <p class="fd-lead">현장 출입구에 단말기 한 대를 두세요.<br>출퇴근이 몰리는 시간에도 빠르고 정확하게 인증해요.</p>
       <div class="fd-cta">
-        <a class="fd-btn is-white" href="face-quote.html">견적받기</a>
-        <a class="fd-btn is-ghost" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>소개서 다운로드</a>
+        <a class="fd-btn is-fill" href="face-quote.html">견적받기</a>
+        <a class="fd-btn is-line" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>소개서 다운로드</a>
       </div>
       <p class="fd-free"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.3l2.6 2.6L12 5.4"/></svg></i>12개월 이상 계약 시 <b>설치비 무료</b></p>
     </div>
     <!-- 벽에 설치된 단말기. 기능 셋 중 하나씩 켜지며 화면이 그 일을 해 보인다 —
          얼굴 인증 → 카메라에 사원증을 들이대면 차단 → 배경이 실외로 바뀌어도 인증
          (12초 한 바퀴, face-attendance-hero.js). 스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
-    <div class="fd-hero-dev" id="fdStage">
-      <div class="fd-scene" aria-hidden="true">
-        <!-- 배경 둘 — 실내(밝은 벽 패널 · 천장 조명)와 실외(콘크리트 벽 · 하늘 · 햇빛). CSS 로만 그린다 -->
-        <div class="fd-bg is-in"><i class="fd-in-light"></i><i class="fd-in-base"></i></div>
-        <div class="fd-bg is-out"><i class="fd-out-sky"></i><i class="fd-out-wall"></i><i class="fd-out-sun"></i></div>
-        <p class="fd-place"><b class="is-in">실내</b><b class="is-out">실외</b></p>
-      <div class="fd-rig">
+    <div class="fd-hero-dev">
+      <p class="fd-place" aria-hidden="true"><b class="is-in">실내</b><b class="is-out">실외</b></p>
+      <div class="fd-rig" aria-hidden="true">
         <span class="fd-wallshade"></span>
         <div class="fd-body">
           <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
@@ -74,7 +75,6 @@
                 <i class="fd-id-bar"></i>
               </div>
         </div>
-      </div>
       </div>
       <ul class="fd-call" aria-label="단말기 기능">
         <li class="is-1"><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
@@ -208,6 +208,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=6" defer></script>
+<script src="assets/face-attendance-hero.js?v=8" defer></script>
 </body>
 </html>
