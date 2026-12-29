@@ -69,7 +69,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .fd-shot{position:absolute;inset:0;z-index:0;overflow:hidden}
 .fd-shot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.fd-shot-img.is-out{opacity:0;will-change:opacity}
+.fd-shot-img.is-out,.fd-shot-img.is-night,.fd-shot-img.is-rain{opacity:0;will-change:opacity}
 /* 글 뒤 — 실외 콘크리트 결이 글을 흐리지 않게 왼쪽만 옅게 밝힌다 */
 .fd-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(242,239,234,.62) 0%,rgba(242,239,234,.45) 34%,rgba(242,239,234,0) 56%)}
@@ -78,7 +78,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-scr::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 35%)}
 .fd-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:opacity}
-.fd-cam.is-blink,.fd-cam.is-face-out,.fd-cam.is-blink-out,.fd-cam.is-badge{opacity:0}
+.fd-cam.is-blink,.fd-cam.is-face-out,.fd-cam.is-face-night,.fd-cam.is-face-rain,.fd-cam.is-badge{opacity:0}
+/* 비 오는 날 — 단말기 유리에 맺힌 물방울(비 사진의 화면 자리에서 떼어 냄). 밝은 것만 더해진다 */
+.fd-drops{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0;pointer-events:none;will-change:opacity}
 /* 인증 틀 — 캐릭터 얼굴 둘레 정사각형(얼굴 중심 가로 50% · 세로 47%), 사원증 속 사진 둘레 */
 .fd-brk{position:absolute;width:58%;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;will-change:transform,opacity}
 .fd-brk.is-face{left:26%;top:33%;width:48%}

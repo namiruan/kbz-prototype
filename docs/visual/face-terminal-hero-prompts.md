@@ -167,3 +167,40 @@ Edit this image: the character gently closes both eyes in a natural blink (eyeli
 Image 1 is our 3D character style and setting (container office, seen from a face recognition terminal's front camera). Image 2 shows the composition only.
 Create a new vertical 9:16 image in exactly the style of image 1, composed like image 2: seen from the terminal's front camera, a 3D cartoon hand (same skin tone, cobalt sleeve cuff) holds an employee ID card up close to the camera so it fills the middle of the frame, slightly tilted. The card is a white rounded plastic card on a blue lanyard: a blue band at the top, a small square portrait photo of the same character (light-blue hard hat, smiling) on the left, two or three short grey bars as placeholder lines instead of text, and a simple barcode-like stripe pattern. Behind the card the same softly blurred container office as image 1, the worker partly hidden behind the card. Soft even light, blue-and-white palette. No readable text, no letters, no logos, no UI overlays.
 ```
+
+## 고침 — 실외를 낮 · 밤 · 비 오는 날로 (2026-12-29, 생성 4장)
+
+「실내 · 외 대응」 장면을 6초로 늘려 낮 → 밤 → 비 2초씩. 날씨마다 틀이 다시 잡고 기록한다
+(출근 07:04 · 퇴근 19:10 · 출근 07:06). 눈 감은 실외 짝(`cam-blink-out`)은 쓰지 않아 지웠다.
+
+| 파일 | 내용 |
+|---|---|
+| `shot-night.webp` · `shot-rain.webp` | `shot-out` 을 밤 · 비로 편집. 단말기 자리 · 크기가 그대로인지 겹쳐 확인 |
+| `cam-face-night.webp` · `cam-face-rain.webp` | 화면 속 캐릭터 — 밤 현장 · 우비 입은 비 오는 날 |
+| `drops.webp` | 비 사진의 화면 자리에서 물방울만 떼어 낸 것(주변 흐림을 빼 밝은 점만). 화면 위에 screen 으로 얹는다 |
+
+### 프롬프트 — 편집: 벽을 밤으로
+
+```
+Edit this photograph: the same outdoor exposed concrete wall at a Korean construction site entrance, but at night. Keep the camera, framing, wall texture, the black face recognition terminal and its exact position and size completely unchanged.
+Night lighting: deep blue night ambience, the wall lit softly by a warm security floodlight from the upper left outside the frame, gentle falloff toward the right and bottom, the terminal's glossy front catching a small highlight, its blue status light glowing. Natural, photorealistic, calm, not too dark (the wall is still clearly visible). No people, no text, no new objects.
+```
+
+### 프롬프트 — 편집: 벽을 비 오는 날로
+
+```
+Edit this photograph: the same outdoor exposed concrete wall at a Korean construction site entrance, but on a rainy day. Keep the camera, framing, wall texture, the black face recognition terminal and its exact position and size completely unchanged.
+Rain: overcast grey-blue daylight, the concrete darker and wet with streaks of running water and a subtle sheen, a few water droplets beading on the terminal's glossy glass front and frame, soft diffuse light with no hard shadows, light rain streaks in the air, slightly blurred. Photorealistic, calm. No people, no text, no new objects.
+```
+
+### 프롬프트 — 편집: 화면 속 캐릭터를 밤으로
+
+```
+Edit this image: same 3D character, same pose, same framing, same expression, same size in frame, same soft 3D clay illustration style, but at night at the construction site. Background: dark navy night sky, the softly blurred scaffolding and building frame silhouetted, a few warm work lights glowing. The character's face is lit softly and evenly from the front by the cool white glow of the terminal screen, with a gentle warm rim light from a floodlight behind. Face still clearly visible and friendly. Blue monotone palette. No text, no logos, no UI overlays.
+```
+
+### 프롬프트 — 편집: 화면 속 캐릭터를 비 오는 날로
+
+```
+Edit this image: same 3D character, same pose, same framing, same expression, same size in frame, same soft 3D clay illustration style, but on a rainy day at the construction site. He wears a clear, slightly bluish transparent rain poncho over his vest (the vest still visible through it), raindrops beading on the hard hat and poncho. Background: overcast grey-blue sky, softly blurred wet site with light rain streaks. Soft diffuse light. Face clearly visible and friendly. Blue monotone palette. No text, no logos, no UI overlays.
+```

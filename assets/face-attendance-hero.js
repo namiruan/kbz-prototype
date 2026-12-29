@@ -1,23 +1,26 @@
 /* face-attendance.html 히어로 — 벽에 설치된 단말기 사진. 그 화면 자리에서 기능 셋을 차례로 해 보인다.
    docs/visual/iso-scene-guide.md 를 따른다: 모든 모습은 시각 t 하나로 정하고(frame(t)),
    ?t=초 로 그 순간에 멈춘다. 움직임은 transform · opacity 를 그 요소에 바로 쓴다.
-   한 바퀴 12초 = 장면 셋 × 4초. 장면마다 아래 기능 하나가 켜진다.
+   한 바퀴 14초 = 4초 · 4초 · 6초. 장면마다 아래 기능 하나가 켜진다.
      0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑고, 한 번 깜빡이면 출근 기록
      1  위조 얼굴 차단  — 카메라 앞에 사원증을 들이대면 사원증 속 사진을 빨간 틀이 잡고 막는다
-     2  실내 · 외 대응  — 사진이 실외 콘크리트 벽으로 바뀌고(화면 속 얼굴도 바깥 것으로) 그래도 인증
-   화면 자리: 사진(2688×1152 · 원본 3584×1536)에서 잰 화면 사각형의 비율. 두 사진이 같다. */
+     2  실내 · 외 대응  — 사진이 실외 콘크리트 벽으로 바뀌고 낮 → 밤 → 비 오는 날 2초씩, 화면 속 얼굴도
+                          그 날씨의 것으로 바뀌며 날씨마다 다시 인증
+   화면 자리: 사진(2688×1152 · 원본 3584×1536)에서 잰 화면 사각형의 비율. 네 사진이 같다. */
 (function () {
   var stage = document.getElementById('fdStage');
   if (!stage) return;
   var $ = function (s) { return stage.querySelector(s); };
   var shot = $('.fd-shot'), img = $('.fd-shot-img.is-in'), out = $('.fd-shot-img.is-out'), scr = $('.fd-scr'),
       face = $('.fd-cam.is-face'), blink = $('.fd-cam.is-blink'), badge = $('.fd-cam.is-badge'),
-      faceOut = $('.fd-cam.is-face-out'), blinkOut = $('.fd-cam.is-blink-out'), cams = stage.querySelectorAll('.fd-cam'),
+      faceOut = $('.fd-cam.is-face-out'), faceNight = $('.fd-cam.is-face-night'), faceRain = $('.fd-cam.is-face-rain'),
+      night = $('.fd-shot-img.is-night'), rain = $('.fd-shot-img.is-rain'), drops = $('.fd-drops'),
+      cams = stage.querySelectorAll('.fd-cam'), shots = stage.querySelectorAll('.fd-shot-img'),
       brF = $('.fd-brk.is-face'), brC = $('.fd-brk.is-card'), scan = $('.fd-scan'),
-      res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
+      res = [$('.fd-res.is-ok'), $('.fd-res.is-no')], wres = [$('.fd-res.is-lt'), $('.fd-res.is-nt'), $('.fd-res.is-rn')],
       feats = stage.querySelectorAll('.fd-feats li'), bars = stage.querySelectorAll('.fd-feat-bar i');
   var IW = 3584, IH = 1536, SX = 2064, SY = 499, SW = 283, SH = 491;
-  var LOOP = 12, PH = 4;
+  var LOOP = 14, START = [0, 4, 8], DUR = [4, 4, 6], WX = 2;   // WX — 날씨 하나의 길이
 
   /* 사진 배치 — 넓은 화면에서는 단말기 오른쪽 여백이 글 왼쪽 여백과 같게, 좁은 화면에서는 단말기를 가운데에.
      사진(두 장 같은 배치)의 object-position 을 px 로 정하고, 같은 값으로 화면 자리를 둔다. 창 크기가 바뀔 때만. */
@@ -33,7 +36,7 @@
     ox = Math.min(0, Math.max(cw - iw, ox));
     var oy = (ch - ih) / 2;
     /* cover 를 넘어 키울 때도 있으니 크기와 자리를 직접 준다 (object-fit 에 맡기면 확대가 빠진다) */
-    [img, out].forEach(function (el) {
+    Array.prototype.forEach.call(shots, function (el) {
       var st = el.style;
       st.inset = 'auto'; st.objectFit = 'fill'; st.maxWidth = 'none';
       st.width = iw.toFixed(1) + 'px'; st.height = ih.toFixed(1) + 'px';
@@ -53,32 +56,40 @@
   var curK = -1;
   function frame(t) {
     t = ((t % LOOP) + LOOP) % LOOP;
-    var k = Math.floor(t / PH), p = t - k * PH;
+    var k = t < START[1] ? 0 : t < START[2] ? 1 : 2, p = t - START[k];
     if (k !== curK) {
       curK = k;
       for (var i = 0; i < feats.length; i++) feats[i].classList.toggle('is-on', i === k);
     }
-    for (var j = 0; j < bars.length; j++) bars[j].style.transform = 'scaleX(' + (j === k ? clamp(p / PH) : 0).toFixed(3) + ')';
+    for (var j = 0; j < bars.length; j++) bars[j].style.transform = 'scaleX(' + (j === k ? clamp(p / DUR[k]) : 0).toFixed(3) + ')';
 
     /* 사원증 — 장면 1 에 카메라 앞으로 들어왔다가 빠진다 */
     var bd = k === 1 ? win(p, .2, 3.5, .35) : 0;
     badge.style.opacity = bd.toFixed(3);
     face.style.opacity = (1 - bd).toFixed(3);
-    /* 실외 장면에서는 화면 속 얼굴도 바깥에서 찍힌 것으로 바꾼다 — 사진이 바뀌는 것과 함께 */
-    var o = k === 2 ? win(p, .05, 3.55, .45) : 0;
-    var bk = k === 1 ? 0 : win(p, 1.3, 1.42, .05);                // 스캔이 끝날 무렵 한 번 깜빡 — 살아 있는 얼굴
-    faceOut.style.opacity = o.toFixed(3);
-    blink.style.opacity = (bk * (1 - o)).toFixed(3);
-    blinkOut.style.opacity = (bk * o).toFixed(3);
+
+    /* 장면 2 — 실외: 낮(o) 위에 밤(nt), 그 위에 비(rn). 화면 속 얼굴도 같은 겹으로 바뀐다 */
+    var o = k === 2 ? win(p, .05, 5.55, .45) : 0;
+    var nt = k === 2 ? win(p, 2, 4.25, .35) : 0;              // 비가 다 덮은 뒤에 걷힌다
+    var rn = k === 2 ? ease((p - 3.9) / .35) * o : 0;
+    out.style.opacity = o.toFixed(3); night.style.opacity = nt.toFixed(3); rain.style.opacity = rn.toFixed(3);
+    faceOut.style.opacity = o.toFixed(3); faceNight.style.opacity = nt.toFixed(3); faceRain.style.opacity = rn.toFixed(3);
+    drops.style.opacity = (rn * .9).toFixed(3);
+
+    /* 스캔이 끝날 무렵 한 번 깜빡 — 살아 있는 얼굴 (장면 0) */
+    blink.style.opacity = (k === 0 ? win(p, 1.3, 1.42, .05) : 0).toFixed(3);
 
     /* 실시간 카메라처럼 — 화면 속 그림이 아주 조금 떠돈다 (한 바퀴에 정수 번 돌아 이음매가 없다) */
     var dx = Math.sin(t / LOOP * 2 * Math.PI * 3) * .7, dy = Math.cos(t / LOOP * 2 * Math.PI * 2) * .5;
     var cam = 'translate(' + dx.toFixed(2) + '%,' + dy.toFixed(2) + '%) scale(1.035)';
     for (var c = 0; c < cams.length; c++) cams[c].style.transform = cam;
 
+    /* 장면 2 는 날씨마다(2초) 다시 잡고 · 훑고 · 기록한다 */
+    var q = k === 2 ? p % WX : p, w = k === 2 ? Math.min(2, Math.floor(p / WX)) : -1;
+
     /* 인증 틀 — 잡을 때 조여 든다 */
-    var grab = ease((p - .3) / .5), sc = (1.18 - grab * .18).toFixed(3);
-    var on = win(p, .25, 3.5, .25);
+    var grab = k === 2 ? ease((q - .1) / .4) : ease((p - .3) / .5), sc = (1.18 - grab * .18).toFixed(3);
+    var on = k === 2 ? win(p, .2, DUR[2] - .5, .25) : win(p, .25, 3.5, .25);
     brF.style.opacity = (k === 1 ? 0 : on).toFixed(3);
     brF.style.transform = 'scale(' + sc + ')';
     var cg = ease((p - .7) / .5);
@@ -86,18 +97,22 @@
     brC.style.transform = 'scale(' + (1.25 - cg * .25).toFixed(3) + ')';
 
     /* 스캔선 */
-    scan.style.opacity = (k === 1 ? 0 : win(p, .6, 1.5, .15)).toFixed(3);
-    scan.style.transform = 'translateY(' + (clamp((p - .55) / 1.1) * 760).toFixed(1) + '%)';
+    var sa = k === 2 ? win(q, .2, .9, .12) : k === 1 ? 0 : win(p, .6, 1.5, .15);
+    var sy = k === 2 ? clamp((q - .15) / .8) : clamp((p - .55) / 1.1);
+    scan.style.opacity = sa.toFixed(3);
+    scan.style.transform = 'translateY(' + (sy * 760).toFixed(1) + '%)';
 
     /* 결과 */
     var rb = back((p - 1.75) / .45);
-    for (var n = 0; n < 3; n++) {
+    for (var n = 0; n < 2; n++) {
       res[n].style.opacity = (n === k ? win(p, 1.75, 3.45, .25) : 0).toFixed(3);
       res[n].style.transform = 'translateY(' + ((1 - rb) * 30).toFixed(1) + '%)';
     }
-
-    /* 장면 2 — 실외 사진으로 */
-    out.style.opacity = o.toFixed(3);
+    var wb = back((q - 1) / .4);
+    for (var m = 0; m < 3; m++) {
+      wres[m].style.opacity = (m === w ? win(q, 1, 1.85, .15) : 0).toFixed(3);
+      wres[m].style.transform = 'translateY(' + ((1 - wb) * 30).toFixed(1) + '%)';
+    }
   }
 
   place();
