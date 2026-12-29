@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=60">
+<link rel="stylesheet" href="assets/face-attendance.css?v=62">
 </head>
 <body>
 
@@ -95,20 +95,38 @@
       <p class="fd-eye">기존 방식의 한계와 안면인식기의 장점</p>
       <h2 class="fd-h2">건설현장 출퇴근 관리,<br><b>어떤 방식이 가장 효율적일까요?</b></h2>
     </div>
-    <div class="fd-vs">
-      <table>
-        <thead><tr><td class="fd-vs-g"></td><td></td><th scope="col">수기 명부 작성</th><th scope="col" class="is-kbz">김반장 안면인식 출퇴근</th></tr></thead>
-        <tbody>
-        <tr class="fd-vs-gr"><th colspan="3" scope="rowgroup">안면인식 출퇴근 장점</th></tr>
-        <tr class=""><th class="fd-vs-g" rowspan="3" scope="rowgroup">안면인식 출퇴근<br>장점</th><th scope="row">근태의 신뢰성</th><td><ul><li>출퇴근 정보 <b>오기재 및 누락</b> 발생</li><li><b>대리출근 발생</b> 가능성 존재</li></ul></td><td class="is-kbz"><ul><li>얼굴 인증을 통한 <b>대리 출근 원천 방지</b></li></ul></td></tr>
-        <tr class=""><th scope="row">업무 효율성</th><td><ul><li>현장별 양식 불일치로 <b>관리 부담 발생</b></li><li>근무시간 및 공수 <b>수동 계산</b></li></ul></td><td class="is-kbz"><ul><li>출퇴근 데이터 자동 통합으로 <b>부담 감소</b></li><li><b>근무시간 및 공수 자동 산출</b></li></ul></td></tr>
-        <tr class=""><th scope="row">현장과의 연동성</th><td><ul><li>실시간 현장 인원 <b>파악 불가</b></li></ul></td><td class="is-kbz"><ul><li>실시간 현장 인원 <b>파악 가능</b></li></ul></td></tr>
-        <tr class="fd-vs-gr"><th colspan="3" scope="rowgroup">효율적인 일용근로자 노무관리</th></tr>
-        <tr class="is-gstart"><th class="fd-vs-g" rowspan="3" scope="rowgroup">효율적인<br>일용근로자<br>노무관리</th><th scope="row">출퇴근 기록</th><td><ul><li>수기 작성 및 취합</li></ul></td><td class="is-kbz"><ul><li>출퇴근 <b>자동 기록</b></li></ul></td></tr>
-        <tr class=""><th scope="row">근태 · 공수 관리</th><td><ul><li>수동 계산 및 정리</li></ul></td><td class="is-kbz"><ul><li>급여 <b>자동 산출</b></li></ul></td></tr>
-        <tr class="is-last"><th scope="row">데이터 오류 ·<br>누락 발생</th><td><ul><li>빈번한 노무대장 수정</li></ul></td><td class="is-kbz"><ul><li><b>오류 · 누락 없는</b> 근태 데이터</li></ul></td></tr>
-        </tbody>
-      </table>
+    <div class="fd-cmp" id="fdCmp">
+      <!-- 수기 명부 — 종이 명부에 빈칸 · 두 번 적힌 이름 · 손 계산 -->
+      <figure class="fd-cmp-c is-old">
+        <figcaption>수기 명부 작성</figcaption>
+        <div class="fd-paper" aria-hidden="true">
+          <p class="fd-paper-h">출 근 명 부 <span>____년 __월 __일</span></p>
+          <table>
+            <tr><th>이름</th><th>출근</th><th>퇴근</th><th>서명</th></tr>
+            <tr><td>김○○</td><td>7:0<s>5</s>2</td><td>17:3?</td><td><i class="sg"></i></td></tr>
+            <tr class="is-miss"><td>이○○</td><td></td><td></td><td><span class="fd-mk">누락</span></td></tr>
+            <tr><td>박○○</td><td>7:10</td><td>17:30</td><td><i class="sg"></i></td></tr>
+            <tr class="is-dup"><td>박○○</td><td>7:12</td><td>17:30</td><td><i class="sg is-b"></i><span class="fd-mk is-2">대리출근?</span></td></tr>
+            <tr><td>최○○</td><td>7:0?</td><td></td><td><i class="sg"></i></td></tr>
+          </table>
+          <span class="fd-calc">공수 = 손 계산</span>
+        </div>
+        <ul class="fd-cmp-t"><li>오기재 · 누락 발생</li><li>대리출근 가능성</li><li>공수 수동 계산</li></ul>
+      </figure>
+      <!-- 김반장 — 얼굴 인증 명단이 저절로 쌓이고 공수가 채워진다 -->
+      <figure class="fd-cmp-c is-new">
+        <figcaption>김반장 안면인식 출퇴근</figcaption>
+        <div class="fd-app" aria-hidden="true">
+          <div class="fd-app-h"><span><i></i>실시간 현장 인원</span><b><em id="fdCmpN">0</em>명</b></div>
+          <ul class="fd-app-l">
+            <li style="--d:.1s"><img src="images/face-attendance/terminal/cam-face.webp?v=1" alt=""><b>김○○</b><span>07:02</span><i>얼굴 인증</i><em>1.0공수</em></li>
+            <li style="--d:.35s"><u>이</u><b>이○○</b><span>07:05</span><i>얼굴 인증</i><em>1.0공수</em></li>
+            <li style="--d:.6s"><u>박</u><b>박○○</b><span>07:10</span><i>얼굴 인증</i><em>1.0공수</em></li>
+            <li style="--d:.85s"><u>최</u><b>최○○</b><span>07:11</span><i>얼굴 인증</i><em>1.0공수</em></li>
+          </ul>
+        </div>
+        <ul class="fd-cmp-t"><li>대리출근 원천 방지</li><li>공수 자동 산출</li><li>실시간 인원 파악</li></ul>
+      </figure>
     </div>
   </div>
 </section>
@@ -207,6 +225,6 @@
 
 <script src="assets/face-attendance.js?v=2" defer></script>
 <script src="assets/face-attendance-hero.js?v=29" defer></script>
-<script src="assets/face-attendance-day.js?v=1" defer></script>
+<script src="assets/face-attendance-day.js?v=2" defer></script>
 </body>
 </html>
