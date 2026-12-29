@@ -110,7 +110,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ── 근로자의 하루 — 세로 시간선이 스크롤을 따라 차오르고, 지나간 시각의 카드가 켜진다 ── */
-.fd-day{--p:0;position:relative;max-width:560px;margin:0 auto;padding:0;list-style:none}
+.fd-day{--p:0;position:relative;margin:6px 0 0;padding:0;list-style:none}
 .fd-day::before,.fd-day::after{content:"";position:absolute;left:150px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--ice-200)}
 .fd-day::after{background:var(--cobalt);transform-origin:top;transform:scaleY(var(--p))}
 .fd-dy{position:relative;display:grid;grid-template-columns:118px 1fr;gap:64px;padding:0 0 clamp(36px,4.5vw,56px)}
@@ -134,7 +134,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-dy-t b{font-size:20px}
   .fd-dy-t span{margin:0}
 }
-.fd-day-sec .fd-note{max-width:560px;margin-left:auto;margin-right:auto}
+.fd-day-sec .fd-note{margin-top:28px}
 @media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
 .fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
 
