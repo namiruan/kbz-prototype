@@ -120,7 +120,8 @@
     var o = k === 2 ? win(p, .05, 5.55, .45) : 0;
     var nt = k === 2 ? win(p, 2, 4.25, .35) : 0;              // 비가 다 덮은 뒤에 걷힌다
     var rn = k === 2 ? ease((p - 3.9) / .35) * o : 0;
-    out.style.opacity = o.toFixed(3); night.style.opacity = nt.toFixed(3); rain.style.opacity = rn.toFixed(3);
+    /* 완전히 0 으로 두지 않는다 — 브라우저가 큰 사진의 디코딩을 버렸다가 처음 보일 때 다시 풀며 한 번 끊긴다 */
+    out.style.opacity = Math.max(o, .002).toFixed(3); night.style.opacity = Math.max(nt, .002).toFixed(3); rain.style.opacity = Math.max(rn, .002).toFixed(3);
     faceOut.style.opacity = o.toFixed(3); faceNight.style.opacity = nt.toFixed(3); faceRain.style.opacity = rn.toFixed(3);
     drops.style.opacity = (rn * .9).toFixed(3);
 
@@ -179,6 +180,7 @@
     frame(acc);
     raf = requestAnimationFrame(tick);
   }
+  Array.prototype.forEach.call(shots, function (im) { if (im.decode) im.decode().catch(function () {}); });
   function play() { if (!raf) { t0 = null; raf = requestAnimationFrame(tick); } }
   function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   frame(0);
