@@ -52,7 +52,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* ── 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 ──
    넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽 위에 글, 왼쪽 아래에 기능 셋.
-   좁은 화면: 글 → 사진 한 칸 → 기능 셋.
+   좁은 화면: 사진은 그대로 히어로 전체 바탕. 글 → 단말기 자리(.fd-gap) → 기능 셋.
+   사진이 세로로 모자라는 위아래는 같은 사진의 단말기 없는 벽을 뒤집어 이어 붙인다(.fd-ext, JS 가 만든다).
    사진은 object-fit:cover 로 깔고, 화면 자리(.fd-scr)는 face-attendance-hero.js 가
    사진 배치(object-position)에서 계산해 px 로 둔다 — 창 크기가 바뀔 때만. */
 .fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
@@ -70,6 +71,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-shot{position:absolute;inset:0;z-index:0;overflow:hidden}
 .fd-shot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .fd-shot-img.is-out,.fd-shot-img.is-night,.fd-shot-img.is-rain{opacity:0;will-change:opacity}
+.fd-layer{position:absolute;inset:0;will-change:opacity}
+.fd-layer .fd-shot-img{opacity:1}
+.fd-ext{display:none;position:absolute;left:0;right:0;transform:scaleY(-1);background-repeat:no-repeat}
+.fd-gap{display:none}
 /* 글 뒤 — 실외 콘크리트 결이 글을 흐리지 않게 왼쪽만 옅게 밝힌다 */
 .fd-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(90deg,rgba(242,239,234,.62) 0%,rgba(242,239,234,.45) 34%,rgba(242,239,234,0) 56%)}
@@ -186,10 +191,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* ── 좁은 폭 ── */
 @media (max-width:980px){
   .fd-hero-in{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding-bottom:40px}
-  .fd-shot{position:relative;inset:auto;grid-row:2;height:min(520px,110vw);margin:32px calc(-1 * var(--pad)) 0}
-  .fd-shot-img{object-position:69% 50%}
-  .fd-shot::after{display:none}
-  .fd-feats{grid-row:3;margin-top:24px;max-width:none}
+  .fd-gap{display:block;grid-row:2;height:min(440px,108vw);margin-top:20px}
+  .fd-ext{display:block}
+  .fd-shot-img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%)}
+  /* 글 뒤 · 기능 셋 뒤만 옅게 밝힌다 — --se 는 단말기 자리 윗변(JS) */
+  .fd-shot::after{background:linear-gradient(180deg,rgba(242,239,234,.72) 0,rgba(242,239,234,.55) calc(var(--se,460px) - 90px),rgba(242,239,234,0) var(--se,460px)),
+    linear-gradient(0deg,rgba(242,239,234,.62) 0,rgba(242,239,234,0) 150px)}
+  .fd-feats{grid-row:3;margin-top:20px;max-width:none}
   .fd-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
   .fd-steps::before{display:none}
   .fd-fit,.fd-faq{grid-template-columns:1fr}
