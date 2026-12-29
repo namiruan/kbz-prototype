@@ -2,7 +2,7 @@
    docs/visual/iso-scene-guide.md 를 따른다: 모든 모습은 시각 t 하나로 정하고(frame(t)),
    ?t=초 로 그 순간에 멈춘다. 움직임은 transform · opacity 를 그 요소에 바로 쓴다.
    한 바퀴 12초 = 장면 셋 × 4초. 장면마다 오른쪽 기능 하나가 켜진다.
-     0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑은 뒤 출근 기록
+     0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑고, 눈을 한 번 깜빡이면 출근 기록
      1  위조 얼굴 차단  — 사진 한 장이 화면 앞에 들어오면 틀이 빨개지고 차단
      2  실내 · 외 대응  — 빛줄기가 단말기를 가로질러도 인증 */
 (function () {
@@ -10,7 +10,7 @@
   if (!stage) return;
   var $ = function (s) { return stage.querySelector(s); };
   var body = $('.fd-body'), scr = $('.fd-scr'), brk = $('.fd-brk'), scan = $('.fd-scan'),
-      man = $('.fd-man'), glare = $('.fd-glare i'), photo = $('.fd-photo'),
+      feed = $('.fd-feed'), blink = $('.fd-blink'), glare = $('.fd-glare i'), photo = $('.fd-photo'),
       ring = $('.fd-ring'), shade = $('.fd-shade'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
       calls = stage.querySelectorAll('.fd-call li');
@@ -28,7 +28,8 @@
 
     /* 떠 있기 — 위아래 4초, 좌우 돌기 12초 */
     var lift = Math.sin(t / PH * Math.PI * 2);                 // -1 ~ 1
-    var y = -lift * 10, ry = -14 + Math.sin(t / LOOP * Math.PI * 2) * 9, rx = 4 + lift * 1.5;
+    /* 그림이 이미 오른쪽 옆면이 보이게 그려져 있다 — 같은 쪽으로 조금만 돈다(크게 돌리면 그려진 옆면과 어긋난다) */
+    var y = -lift * 10, ry = -4 + Math.sin(t / LOOP * Math.PI * 2) * 3, rx = 2 + lift * 1;
     body.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg)';
     var hi = (lift + 1) / 2;                                    // 높이 0 ~ 1
     shade.style.transform = 'scale(' + (1.08 - hi * .22).toFixed(3) + ')';
@@ -47,7 +48,7 @@
     /* 틀 — 잡을 때 조여 든다 */
     var grab = ease((p - .25) / .5);
     brk.style.transform = 'scale(' + (1.25 - grab * .25).toFixed(3) + ')';
-    brk.style.transformOrigin = '50% 52%';
+    brk.style.transformOrigin = '50% 42%';
 
     /* 스캔선 — 위에서 아래로 한 번 (결과 전까지) */
     var sp = clamp((p - .55) / 1.1);
@@ -66,11 +67,13 @@
       var inn = ease((p - .2) / .8), out = ease((p - 3.1) / .6);
       var px = (1 - inn) * 140 + out * 140, rot = (1 - inn) * 18 - 6 + out * 14;
       photo.style.opacity = (inn * (1 - out)).toFixed(3);
-      photo.style.transform = 'translate3d(' + (px - 50).toFixed(1) + '%,' + (y * .6).toFixed(1) + 'px,80px) rotate(' + rot.toFixed(1) + 'deg)';
-      man.style.opacity = '0';
+      photo.style.transform = 'translate3d(' + (px - 50).toFixed(1) + '%,' + (y * .6).toFixed(1) + 'px,80px) rotateY(' + ry.toFixed(2) + 'deg) rotate(' + rot.toFixed(1) + 'deg)';
+      feed.style.opacity = (1 - inn * .7 + out * .7).toFixed(3);     // 사진이 가리면 뒤 화면은 어둑하게
+      blink.style.opacity = '0';
     } else {
       photo.style.opacity = '0';
-      man.style.opacity = ease((p - .3) / .4).toFixed(3);
+      feed.style.opacity = '1';
+      blink.style.opacity = win(p, 1.3, 1.42, .05).toFixed(3);       // 스캔이 끝날 즈음 한 번 깜빡 — 살아 있는 얼굴
     }
 
     /* 장면 2 — 빛줄기가 왼쪽에서 오른쪽으로 */
