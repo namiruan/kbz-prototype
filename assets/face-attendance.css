@@ -166,7 +166,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
 .fd-quote-t{margin:0 0 14px;font-size:16.5px;color:#fff}
-.fd-quote-t small{font-size:13.5px;color:rgba(255,255,255,.6)}
 .fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff}
 
 /* ── 자주 묻는 질문 — 왼쪽 제목, 오른쪽 목록 ── */

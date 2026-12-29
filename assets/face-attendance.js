@@ -23,6 +23,8 @@
     d.body.classList.add('is-panel');           // 머리말(q-hero)은 이 장의 이용요금 제목이 대신한다
     var home = d.getElementById('btnHome');     // '메인으로/닫기'는 모달에서 온 버튼 — 여기엔 닫을 것이 없다
     if (home) home.hidden = true;
+    var main = d.querySelector('.q-main');     // 따로 열 때의 바닥 여백(128px)은 여기선 판 안에 빈 띠가 된다 — 위 여백과 같게
+    if (main) main.style.paddingBottom = d.defaultView.getComputedStyle(main).paddingTop;
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
   });
