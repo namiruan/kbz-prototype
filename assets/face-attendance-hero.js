@@ -1,7 +1,7 @@
 /* face-attendance.html 히어로 — 벽에 설치된 단말기 사진. 그 화면 자리에서 기능 셋을 차례로 해 보인다.
    docs/visual/iso-scene-guide.md 를 따른다: 모든 모습은 시각 t 하나로 정하고(frame(t)),
    ?t=초 로 그 순간에 멈춘다. 움직임은 transform · opacity 를 그 요소에 바로 쓴다.
-   한 바퀴 14초 = 4초 · 4초 · 6초. 장면마다 아래 기능 하나가 켜진다.
+   한 바퀴 14초 = 4초 · 4초 · 6초. 장면마다 제목 셋째 줄(.fd-rot)이 그 기능 이름으로 바뀐다.
      0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑고, 한 번 깜빡이면 출근 기록
      1  위조 얼굴 차단  — 카메라 앞에 사원증을 들이대면 사원증 속 사진을 빨간 틀이 잡고 막는다
      2  실내 · 외 대응  — 사진이 실외 콘크리트 벽으로 바뀌고 낮 → 밤 → 비 오는 날 2초씩, 화면 속 얼굴도
@@ -18,7 +18,7 @@
       cams = stage.querySelectorAll('.fd-cam'), shots = stage.querySelectorAll('.fd-shot-img'),
       brF = $('.fd-brk.is-face'), brC = $('.fd-brk.is-card'), scan = $('.fd-scan'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no')], wres = [$('.fd-res.is-lt'), $('.fd-res.is-nt'), $('.fd-res.is-rn')],
-      feats = stage.querySelectorAll('.fd-feats li'), bars = stage.querySelectorAll('.fd-feat-bar i');
+      words = stage.querySelectorAll('.fd-rot > span');
   var IW = 3584, IH = 1536, SX = 2064, SY = 499, SW = 283, SH = 491;
 
   /* 사진마다 겹(.fd-layer)으로 싸고, 좁은 화면에서 위아래를 이을 벽 조각(.fd-ext) 둘을 붙인다.
@@ -54,7 +54,6 @@
       k = Math.max(gh * .9 / (DB - DT), cw / IW);
       ox = Math.min(0, Math.max(cw - IW * k, cw / 2 - (DL + DR) / 2 * k));
       oy = gt + gh / 2 - (DT + DB) / 2 * k;
-      shot.style.setProperty('--se', gt.toFixed(0) + 'px');
     }
     var iw = IW * k, ih = IH * k;
     /* cover 를 넘어 키울 때도 있으니 크기와 자리를 직접 준다 (object-fit 에 맡기면 확대가 빠진다) */
@@ -83,15 +82,15 @@
   function back(v) { v = clamp(v); var c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); }
   function win(p, a, b, f) { return ease((p - a) / f) * (1 - ease((p - b) / f)); }
 
-  var curK = -1;
   function frame(t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     var k = t < START[1] ? 0 : t < START[2] ? 1 : 2, p = t - START[k];
-    if (k !== curK) {
-      curK = k;
-      for (var i = 0; i < feats.length; i++) feats[i].classList.toggle('is-on', i === k);
+    /* 제목 셋째 줄 — 지금 장면의 말이 아래에서 올라와 앉고, 장면 끝에 위로 빠진다 */
+    for (var i = 0; i < words.length; i++) {
+      var wi = i === k ? ease(p / .45) : 0, wo = i === k ? ease((p - (DUR[k] - .35)) / .35) : 0;
+      words[i].style.opacity = (wi * (1 - wo)).toFixed(3);
+      words[i].style.transform = 'translateY(' + ((1 - wi) * 45 - wo * 45).toFixed(1) + '%)';
     }
-    for (var j = 0; j < bars.length; j++) bars[j].style.transform = 'scaleX(' + (j === k ? clamp(p / DUR[k]) : 0).toFixed(3) + ')';
 
     /* 사원증 — 장면 1 에 카메라 앞으로 들어왔다가 빠진다 */
     var bd = k === 1 ? win(p, .2, 3.5, .35) : 0;

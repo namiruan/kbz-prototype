@@ -10,25 +10,24 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=19">
+<link rel="stylesheet" href="assets/face-attendance.css?v=23">
 </head>
 <body>
 
 <!-- ===== 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 (소개서 4 · 8쪽) =====
      사진 둘(현장 컨테이너 사무실 안 · 실외 콘크리트 벽)에서 단말기는 같은 자리 · 같은 크기다. 실내 사진 옆 스위치(8.6cm)가 손바닥만 한 크기를 알려 준다.
-     인증 장면은 사진 속 단말기 화면 자리(.fd-scr)에서 돈다. 자리는 face-attendance-hero.js 가 사진 배치에서 잰다.
+     인증 장면은 사진 속 단말기 화면 자리(.fd-scr)에서 돌고, 제목 셋째 줄이 그 장면의 기능 이름으로 바뀐다. 자리는 face-attendance-hero.js 가 사진 배치에서 잰다.
      사진 출처: docs/visual/face-terminal-hero-prompts.md -->
 <section class="fd-hero" id="fdStage">
   <div class="fd-wrap fd-hero-in">
     <div class="fd-hero-copy">
       <p class="fd-pill">Ubio X Face Pro 안면인식 단말기</p>
-      <h1 class="fd-h1">휴대폰 없어도<br><b>얼굴만 비추면<br>출근 끝</b></h1>
-      <p class="fd-lead">현장 출입구에 단말기 한 대를 두세요.<br>출퇴근이 몰리는 시간에도 빠르고 정확하게 인증해요.</p>
+      <!-- 셋째 줄은 장면(화면 속 시연)마다 바뀐다 — face-attendance-hero.js -->
+      <h1 class="fd-h1">휴대폰 없어도<br><b>얼굴만 비추면</b><br><span class="fd-rot" aria-hidden="true"><span>빠른 얼굴 인증</span><span>위조 얼굴 차단</span><span>실내 · 외 어디서나</span></span><span class="sr">빠른 얼굴 인증, 위조 얼굴 차단, 실내 · 외 어디서나</span><b>출근 끝</b></h1>
       <div class="fd-cta">
         <a class="fd-btn is-fill" href="face-quote.html">견적받기</a>
         <a class="fd-btn is-line" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>소개서 다운로드</a>
       </div>
-      <p class="fd-free"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.3l2.6 2.6L12 5.4"/></svg></i>12개월 이상 계약 시 <b>설치비 무료</b></p>
     </div>
     <!-- 제품 사진 + 화면 속 장면. 넓은 화면에서는 히어로 전체 바탕, 좁은 화면에서는 글 아래 한 칸 -->
     <div class="fd-shot" aria-hidden="true">
@@ -55,11 +54,6 @@
       </div>
     </div>
     <div class="fd-gap" aria-hidden="true"></div>
-    <ol class="fd-feats" aria-label="단말기 기능">
-      <li><i class="fd-feat-bar"><i></i></i><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
-      <li><i class="fd-feat-bar"><i></i></i><b>위조 얼굴 차단</b><span>사진 · 영상은 통과 못 해요</span></li>
-      <li><i class="fd-feat-bar"><i></i></i><b>실내 · 외 대응</b><span>낮 · 밤 · 비 오는 날에도</span></li>
-    </ol>
     <p class="sr">벽에 설치된 단말기 화면에서 근로자 얼굴을 인증해 출근을 기록하고, 사원증 사진을 들이대면 막고, 실외에서 낮 · 밤 · 비 오는 날에도 인증하는 모습을 차례로 보여 줍니다.</p>
   </div>
 </section>
@@ -186,6 +180,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=18" defer></script>
+<script src="assets/face-attendance-hero.js?v=21" defer></script>
 </body>
 </html>

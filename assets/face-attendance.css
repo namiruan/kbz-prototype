@@ -23,6 +23,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* ── 글 ── */
 .fd-h1{margin:0;font-size:clamp(38px,5.4vw,66px);font-weight:300;line-height:1.16;letter-spacing:-.045em;color:var(--navy)}
 .fd-h1 b{font-weight:900}
+/* 히어로 셋째 줄 — 장면마다 바뀌는 말. 줄 높이 한 칸에 겹쳐 두고 JS 가 아래에서 올려 보낸다. 글 뒤를 덮는 바탕은 두지 않는다 */
+.fd-rot{position:relative;display:inline-block;width:100%;height:1.16em;vertical-align:top;font-weight:800;color:var(--royal)}
+.fd-rot>span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
 .fd-h2{margin:0;font-size:clamp(26px,3.3vw,40px);font-weight:300;line-height:1.28;letter-spacing:-.04em}
 .fd-h2 b{font-weight:800}
 .fd-eye{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--royal)}
@@ -51,15 +54,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-sec.is-navy .fd-eye{color:var(--sky-200)}
 
 /* ── 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 ──
-   넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽 위에 글, 왼쪽 아래에 기능 셋.
-   좁은 화면: 사진은 그대로 히어로 전체 바탕. 글 → 단말기 자리(.fd-gap) → 기능 셋.
+   넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽에 글.
+   좁은 화면: 사진은 그대로 히어로 전체 바탕. 글 아래 단말기 자리(.fd-gap).
    사진이 세로로 모자라는 위아래는 같은 사진의 단말기 없는 벽을 뒤집어 이어 붙인다(.fd-ext, JS 가 만든다).
    사진은 object-fit:cover 로 깔고, 화면 자리(.fd-scr)는 face-attendance-hero.js 가
    사진 배치(object-position)에서 계산해 px 로 둔다 — 창 크기가 바뀔 때만. */
 .fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
 .fd-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;
   min-height:clamp(620px,54vw,780px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,4vw,56px)}
-.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1}
+.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center}
 .fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
   font-size:14px;font-weight:700;color:#fff}
 .fd-lead{margin:22px 0 0;font-size:clamp(17px,1.6vw,19px);color:#3E4656}
@@ -75,9 +78,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-layer .fd-shot-img{opacity:1}
 .fd-ext{display:none;position:absolute;left:0;right:0;transform:scaleY(-1);background-repeat:no-repeat}
 .fd-gap{display:none}
-/* 글 뒤 — 실외 콘크리트 결이 글을 흐리지 않게 왼쪽만 옅게 밝힌다 */
-.fd-shot::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(242,239,234,.62) 0%,rgba(242,239,234,.45) 34%,rgba(242,239,234,0) 56%)}
 /* 화면 — 사진 속 단말기 화면 자리. 실제 화면처럼 모서리를 아주 조금 굴리고 유리 반사를 얹는다 */
 .fd-scr{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:2px;background:#06080D;container-type:inline-size}
 .fd-scr::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -102,15 +102,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-res.is-no i{background:#E5484D}
 .fd-res.is-no b{color:#C62F36}
 
-/* 기능 셋 — 지금 장면의 것이 켜지고, 위 막대가 4초 동안 찬다 */
-.fd-feats{position:relative;z-index:1;grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
-  margin:48px 0 0;padding:0;list-style:none;max-width:560px}
-.fd-feats li{display:flex;flex-direction:column;gap:3px;opacity:.5;transition:opacity .4s}
-.fd-feats li.is-on{opacity:1}
-.fd-feat-bar{display:block;height:2px;margin-bottom:12px;background:rgba(7,53,122,.18);overflow:hidden}
-.fd-feat-bar i{display:block;height:100%;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-.fd-feats b{font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
-.fd-feats span{font-size:13px;color:var(--gray)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ── 네 단계 ── */
@@ -195,10 +186,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-ext{display:block}
   .fd-shot-img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%);
     mask-image:linear-gradient(180deg,transparent 0,#000 70px,#000 calc(100% - 70px),transparent 100%)}
-  /* 글 뒤 · 기능 셋 뒤만 옅게 밝힌다 — --se 는 단말기 자리 윗변(JS) */
-  .fd-shot::after{background:linear-gradient(180deg,rgba(242,239,234,.72) 0,rgba(242,239,234,.55) calc(var(--se,460px) - 90px),rgba(242,239,234,0) var(--se,460px)),
-    linear-gradient(0deg,rgba(242,239,234,.62) 0,rgba(242,239,234,0) 150px)}
-  .fd-feats{grid-row:3;margin-top:20px;max-width:none}
   .fd-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
   .fd-steps::before{display:none}
   .fd-fit,.fd-faq{grid-template-columns:1fr}
@@ -208,9 +195,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-chain li::after{display:none}
 }
 @media (max-width:620px){
-  .fd-feats{gap:12px}
-  .fd-feats b{font-size:13.5px}
-  .fd-feats span{font-size:12px}
   .fd-cta .fd-btn{flex:1 1 0;padding:0 16px}
   .fd-steps{grid-template-columns:1fr}
   .fd-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px}
