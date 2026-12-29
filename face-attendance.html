@@ -10,17 +10,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=12">
+<link rel="stylesheet" href="assets/face-attendance.css?v=14">
 </head>
 <body>
 
-<!-- ===== 히어로 — 벽에 설치된 단말기. 벽이 구역 전체 배경이다 (소개서 4 · 8쪽) =====
-     배경 사진 둘: 실내 출입구 벽과 실외 현장 콘크리트 벽 (생성 사진 · docs/visual/face-terminal-hero-prompts.md) -->
+<!-- ===== 히어로 — 벽에 실물 크기로 설치된 단말기와 그 확대 창 (소개서 4 · 8쪽) =====
+     벽 사진 둘(실내 출입구 · 실외 현장)에 단말기가 같은 자리 · 같은 크기로 들어 있다(약 22cm, 중심 1.45m).
+     사진은 단말기 자리를 무대 기준점에 맞춰 깔아 히어로 전체를 덮는다 (docs/visual/face-terminal-hero-prompts.md) -->
 <section class="fd-hero" id="fdStage">
-  <div class="fd-bgs" aria-hidden="true">
-    <div class="fd-bg is-in"><img src="images/face-attendance/terminal/wall-in.webp" alt="" width="2752" height="1536" decoding="sync"></div>
-    <div class="fd-bg is-out"><img src="images/face-attendance/terminal/wall-out.webp" alt="" width="2752" height="1536" decoding="sync"></div>
-  </div>
   <div class="fd-wrap fd-hero-in">
     <div class="fd-hero-copy">
       <p class="fd-pill">Ubio X Face Pro 안면인식 단말기</p>
@@ -36,10 +33,16 @@
          얼굴 인증 → 카메라에 사원증을 들이대면 차단 → 배경이 실외로 바뀌어도 인증
          (12초 한 바퀴, face-attendance-hero.js). 스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
     <div class="fd-hero-dev">
-      <p class="fd-place" aria-hidden="true"><b class="is-in">실내</b><b class="is-out">실외</b></p>
-      <div class="fd-rig" aria-hidden="true">
+      <div class="fd-photo is-in" aria-hidden="true"><img src="images/face-attendance/terminal/wall-in.webp?v=2" alt="" width="2752" height="1536" decoding="sync"></div>
+      <div class="fd-photo is-out" aria-hidden="true"><img src="images/face-attendance/terminal/wall-out.webp?v=2" alt="" width="2752" height="1536" decoding="sync"></div>
+      <div class="fd-geo" aria-hidden="true">
+        <p class="fd-place"><b class="is-in">실내</b><b class="is-out">실외</b></p>
+        <span class="fd-spot"></span>
+        <p class="fd-size">손바닥보다 조금 큰 크기</p>
+        <span class="fd-beam"></span>
+      <!-- 확대 창 — 단말기 앞면(카메라부터 화면 아래까지)만 크게. 장면은 이 안에서 돈다 -->
+      <div class="fd-zoom">
         <div class="fd-body">
-          <span class="fd-wallshade is-in"></span><span class="fd-wallshade is-out"></span>
           <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
           <div class="fd-scr">
             <div class="fd-feed">
@@ -76,12 +79,13 @@
               </div>
         </div>
       </div>
+      </div>
       <ul class="fd-call" aria-label="단말기 기능">
         <li class="is-1"><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
         <li class="is-2"><b>위조 얼굴 차단</b><span>Liveness Detection</span></li>
         <li class="is-3"><b>실내 · 외 대응</b><span>밖에서도 안정적으로</span></li>
       </ul>
-      <p class="sr">벽에 설치된 단말기 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 카메라에 사원증 사진을 들이대면 차단하고, 배경이 실외로 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
+      <p class="sr">벽에 설치된 손바닥만 한 단말기와 그 확대 화면 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 카메라에 사원증 사진을 들이대면 차단하고, 배경이 실외로 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
     </div>
   </div>
 </section>
@@ -208,6 +212,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=9" defer></script>
+<script src="assets/face-attendance-hero.js?v=10" defer></script>
 </body>
 </html>

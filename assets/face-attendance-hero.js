@@ -1,4 +1,4 @@
-/* face-attendance.html 히어로 — 벽에 설치된 단말기가 기능 셋을 차례로 해 보인다.
+/* face-attendance.html 히어로 — 벽에 실물 크기로 설치된 단말기. 확대 창 안에서 기능 셋을 차례로 해 보인다.
    docs/visual/iso-scene-guide.md 를 따른다: 모든 모습은 시각 t 하나로 정하고(frame(t)),
    ?t=초 로 그 순간에 멈춘다. 움직임은 transform · opacity 를 그 요소에 바로 쓴다.
    한 바퀴 12초 = 장면 셋 × 4초. 장면마다 오른쪽 기능 하나가 켜진다.
@@ -12,7 +12,7 @@
   var scr = $('.fd-scr'), brk = $('.fd-brk'), scan = $('.fd-scan'),
       feed = $('.fd-feed'), blink = $('.fd-blink'), glare = $('.fd-glare i'),
       real = $('.fd-id.is-real'), seen = $('.fd-seen'), seenId = $('.fd-id.is-seen'), seenBrk = $('.fd-id-brk'),
-      out = $('.fd-bg.is-out'), shIn = $('.fd-wallshade.is-in'), shOut = $('.fd-wallshade.is-out'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
+      out = $('.fd-photo.is-out'), plIn = $('.fd-place .is-in'), plOut = $('.fd-place .is-out'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
       calls = stage.querySelectorAll('.fd-call li');
   var LOOP = 12, PH = 4;
@@ -75,8 +75,6 @@
     /* 장면 2 — 배경이 실외로 바뀌고, 햇빛 줄기가 단말기를 가로지른다 */
     var o = k === 2 ? win(p, .05, 3.55, .45) : 0;
     out.style.opacity = o.toFixed(3);
-    shOut.style.opacity = o.toFixed(3);
-    shIn.style.opacity = (1 - o).toFixed(3);
     plOut.style.opacity = o.toFixed(3);
     plIn.style.opacity = (1 - o).toFixed(3);
     if (k === 2) {
