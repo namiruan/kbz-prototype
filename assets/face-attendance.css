@@ -126,20 +126,40 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy-c h3{margin:0;font-size:clamp(19px,2vw,22px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
 .fd-dy-c p{margin:6px 0 0;font-size:16px;color:var(--gray)}
 .fd-day-sec .fd-sub{margin-top:18px}
-/* ── 수기 명부 vs 안면인식 — 회색 칸 · 파란 칸 비교 (소개서 2쪽) ── */
-.fd-vs{display:grid;gap:10px}
-.fd-vs-r{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px}
-.fd-vs-r>*{margin:0;padding:20px 22px;border-radius:14px;font-size:16px;line-height:1.6}
-.fd-vs-r>b{display:flex;align-items:center;background:#fff;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.fd-vs-r>p:nth-child(2){background:#fff;color:#8A93A3}
-.fd-vs-r>p:nth-child(3){background:var(--cobalt);color:#fff;font-weight:700}
-.fd-vs-r.is-h>span{padding:6px 22px;font-size:14px;font-weight:800;color:#8A93A3}
-.fd-vs-r.is-h>span:last-child{color:var(--cobalt)}
+/* ── 수기 명부 vs 안면인식 — 출입관제 소개서 5쪽 표 모양: 왼쪽 묶음 칸 · 회색 머리 · 파란 테두리로 강조한 김반장 열 ── */
+.fd-vs{border-radius:18px;background:#fff;padding:8px 0;box-shadow:0 18px 40px -30px rgba(7,53,122,.35)}
+.fd-vs table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;line-height:1.55}
+.fd-vs th,.fd-vs td{padding:16px 20px;text-align:left;vertical-align:middle;border-bottom:1px solid #E8EEF4}
+.fd-vs thead th,.fd-vs thead td{border-bottom:0;padding:14px 20px}
+.fd-vs thead th{text-align:center;font-size:16px;font-weight:800;background:#E9ECEF;color:var(--ink)}
+.fd-vs thead th.is-kbz{background:var(--navy);color:#fff;border-radius:12px 12px 0 0}
+.fd-vs-g{width:170px;background:var(--ice-50);color:var(--navy);font-size:clamp(19px,1.8vw,24px);font-weight:800;line-height:1.3;letter-spacing:-.03em;vertical-align:top!important;padding-top:22px!important}
+thead .fd-vs-g{background:var(--ice-50);border-radius:14px 0 0 0}
+tbody th[scope=row]{width:150px;font-weight:800;color:var(--ink);white-space:nowrap}
+.fd-vs ul{margin:0;padding:0 0 0 1.1em;list-style:disc}
+.fd-vs li{margin:2px 0;color:var(--gray)}
+.fd-vs li b{font-weight:800;color:var(--ink)}
+.fd-vs td.is-kbz{background:#F4F8FD;box-shadow:inset 2px 0 0 var(--navy),inset -2px 0 0 var(--navy)}
+.fd-vs td.is-kbz li{color:var(--gray)}
+.fd-vs td.is-kbz li b{color:var(--cobalt)}
+.fd-vs td.is-kbz li::marker{color:var(--cobalt)}
+.fd-vs tr.is-last td.is-kbz{box-shadow:inset 2px 0 0 var(--navy),inset -2px 0 0 var(--navy),inset 0 -2px 0 var(--navy);border-radius:0 0 12px 12px}
+.fd-vs tr.is-last>*{border-bottom:0}
+.fd-vs tr.is-gstart>*{border-top:1.5px solid var(--navy)}
+.fd-vs tr.is-gstart td.is-kbz{border-top:1px solid #E8EEF4}
+.fd-vs-gr{display:none}
 @media (max-width:760px){
-  .fd-vs-r{grid-template-columns:1fr 1fr}
-  .fd-vs-r>b{grid-column:1/-1;padding:4px 2px 0;background:none}
-  .fd-vs-r.is-h>span:first-child{display:none}
-  .fd-vs-r>*{padding:16px;font-size:14px}
+  .fd-vs{padding:0;overflow:hidden}
+  .fd-vs-g{display:none}
+  .fd-vs-gr{display:table-row}
+  .fd-vs-gr th{padding:14px 14px 8px!important;background:var(--ice-50);color:var(--navy);font-size:15px;font-weight:800;border-bottom:0}
+  .fd-vs table{font-size:13px}
+  .fd-vs th,.fd-vs td{padding:12px 10px}
+  .fd-vs thead th{font-size:13px;padding:12px 8px}
+  .fd-vs thead th.is-kbz{border-radius:10px 10px 0 0}
+  tbody th[scope=row]{width:auto;white-space:normal;font-size:13px}
+  .fd-vs tr.is-gstart>*{border-top:0}
+  .fd-vs th br{display:none}
 }
 @media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
 .fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
