@@ -48,7 +48,7 @@
     /* 틀 — 잡을 때 조여 든다 */
     var grab = ease((p - .25) / .5);
     brk.style.transform = 'scale(' + (1.25 - grab * .25).toFixed(3) + ')';
-    brk.style.transformOrigin = '50% 42%';
+    brk.style.transformOrigin = '50% 50%';
 
     /* 스캔선 — 위에서 아래로 한 번 (결과 전까지) */
     var sp = clamp((p - .55) / 1.1);
