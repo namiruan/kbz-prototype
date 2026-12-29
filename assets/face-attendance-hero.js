@@ -2,7 +2,7 @@
    docs/visual/iso-scene-guide.md 를 따른다: 모든 모습은 시각 t 하나로 정하고(frame(t)),
    ?t=초 로 그 순간에 멈춘다. 움직임은 transform · opacity 를 그 요소에 바로 쓴다.
    한 바퀴 12초 = 장면 셋 × 4초. 장면마다 아래 기능 하나가 켜진다.
-     0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑고, 눈을 한 번 깜빡이면 출근 기록
+     0  빠른 얼굴 인증  — 틀이 얼굴을 잡고 스캔선이 훑으면 출근 기록
      1  위조 얼굴 차단  — 카메라 앞에 사원증을 들이대면 사원증 속 사진을 빨간 틀이 잡고 막는다
      2  실내 · 외 대응  — 사진이 실외 콘크리트 벽으로 바뀌고(화면 속 얼굴도 바깥 것으로) 그래도 인증
    화면 자리: 사진(2688×1152 · 원본 3584×1536)에서 잰 화면 사각형의 비율. 두 사진이 같다. */
@@ -12,7 +12,7 @@
   var $ = function (s) { return stage.querySelector(s); };
   var shot = $('.fd-shot'), img = $('.fd-shot-img.is-in'), out = $('.fd-shot-img.is-out'), scr = $('.fd-scr'),
       face = $('.fd-cam.is-face'), blink = $('.fd-cam.is-blink'), badge = $('.fd-cam.is-badge'),
-      faceOut = $('.fd-cam.is-face-out'), blinkOut = $('.fd-cam.is-blink-out'),
+      faceOut = $('.fd-cam.is-face-out'), blinkOut = $('.fd-cam.is-blink-out'), cams = stage.querySelectorAll('.fd-cam'),
       brF = $('.fd-brk.is-face'), brC = $('.fd-brk.is-card'), scan = $('.fd-scan'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no'), $('.fd-res.is-lt')],
       feats = stage.querySelectorAll('.fd-feats li'), bars = stage.querySelectorAll('.fd-feat-bar i');
@@ -60,10 +60,15 @@
     face.style.opacity = (1 - bd).toFixed(3);
     /* 실외 장면에서는 화면 속 얼굴도 바깥에서 찍힌 것으로 바꾼다 — 사진이 바뀌는 것과 함께 */
     var o = k === 2 ? win(p, .05, 3.55, .45) : 0;
-    var bk = k === 1 ? 0 : win(p, 1.3, 1.42, .05);
+    var bk = 0;                                                     // 눈만 깜빡이는 짝은 쓰지 않는다(어색함) — 영상이 들어오면 그쪽이 맡는다
     faceOut.style.opacity = o.toFixed(3);
     blink.style.opacity = (bk * (1 - o)).toFixed(3);
     blinkOut.style.opacity = (bk * o).toFixed(3);
+
+    /* 실시간 카메라처럼 — 화면 속 그림이 아주 조금 떠돈다 (한 바퀴에 정수 번 돌아 이음매가 없다) */
+    var dx = Math.sin(t / LOOP * 2 * Math.PI * 3) * .7, dy = Math.cos(t / LOOP * 2 * Math.PI * 2) * .5;
+    var cam = 'translate(' + dx.toFixed(2) + '%,' + dy.toFixed(2) + '%) scale(1.035)';
+    for (var c = 0; c < cams.length; c++) cams[c].style.transform = cam;
 
     /* 인증 틀 — 잡을 때 조여 든다 */
     var grab = ease((p - .3) / .5), sc = (1.18 - grab * .18).toFixed(3);
