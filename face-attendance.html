@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=15">
+<link rel="stylesheet" href="assets/face-attendance.css?v=16">
 </head>
 <body>
 
 <!-- ===== 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 (소개서 4 · 8쪽) =====
-     사진 둘(실내 · 실외)에서 단말기는 같은 자리 · 같은 크기다. 옆의 스위치(8.6cm)가 손바닥만 한 크기를 알려 준다.
+     사진 둘(현장 컨테이너 사무실 안 · 실외 콘크리트 벽)에서 단말기는 같은 자리 · 같은 크기다. 실내 사진 옆 스위치(8.6cm)가 손바닥만 한 크기를 알려 준다.
      인증 장면은 사진 속 단말기 화면 자리(.fd-scr)에서 돈다. 자리는 face-attendance-hero.js 가 사진 배치에서 잰다.
      사진 출처: docs/visual/face-terminal-hero-prompts.md -->
 <section class="fd-hero" id="fdStage">
@@ -32,12 +32,14 @@
     </div>
     <!-- 제품 사진 + 화면 속 장면. 넓은 화면에서는 히어로 전체 바탕, 좁은 화면에서는 글 아래 한 칸 -->
     <div class="fd-shot" aria-hidden="true">
-      <img class="fd-shot-img is-in" src="images/face-attendance/terminal/shot-in.webp" alt="" width="2688" height="1152" decoding="sync">
+      <img class="fd-shot-img is-in" src="images/face-attendance/terminal/shot-in.webp?v=3" alt="" width="2688" height="1152" decoding="sync">
       <img class="fd-shot-img is-out" src="images/face-attendance/terminal/shot-out.webp" alt="" width="2688" height="1152" decoding="sync">
       <div class="fd-scr">
-        <img class="fd-cam is-face" src="images/face-attendance/terminal/cam-face.webp" alt="" width="864" height="1548" decoding="sync">
-        <img class="fd-cam is-blink" src="images/face-attendance/terminal/cam-blink.webp" alt="" width="864" height="1548" decoding="sync">
-        <img class="fd-cam is-badge" src="images/face-attendance/terminal/cam-badge.webp" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-face" src="images/face-attendance/terminal/cam-face.webp?v=2" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-blink" src="images/face-attendance/terminal/cam-blink.webp?v=2" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-face-out" src="images/face-attendance/terminal/cam-face-out.webp" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-blink-out" src="images/face-attendance/terminal/cam-blink-out.webp" alt="" width="864" height="1548" decoding="sync">
+        <img class="fd-cam is-badge" src="images/face-attendance/terminal/cam-badge.webp?v=2" alt="" width="864" height="1548" decoding="sync">
         <svg class="fd-brk is-face" viewBox="0 0 100 100"><path d="M2 22V2h20M98 22V2H78M2 78v20h20M98 78v20H78"/></svg>
         <svg class="fd-brk is-card" viewBox="0 0 100 100"><path d="M2 22V2h20M98 22V2H78M2 78v20h20M98 78v20H78"/></svg>
         <span class="fd-scan"></span>
@@ -177,6 +179,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
-<script src="assets/face-attendance-hero.js?v=11" defer></script>
+<script src="assets/face-attendance-hero.js?v=12" defer></script>
 </body>
 </html>

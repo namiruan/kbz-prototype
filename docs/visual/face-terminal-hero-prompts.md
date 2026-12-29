@@ -7,11 +7,11 @@
 
 | 파일 | 크기 | 쓰임 |
 |---|---|---|
-| `shot-in.webp` | 2688×1152 | 실내 벽(창가 빛 · 회벽 · 스위치) |
+| `shot-in.webp` | 2688×1152 | 실내 — 현장 컨테이너 사무실 안 샌드위치 패널 벽(스위치 · 전선 몰딩) |
 | `shot-out.webp` | 2688×1152 | 실외 노출 콘크리트 벽(햇빛) |
-| `cam-face.webp` | 864×1548 | 화면 — 근로자 얼굴(가상의 인물) |
-| `cam-blink.webp` | 864×1548 | 화면 — 같은 얼굴, 눈 둘레만 감은 눈으로 바꿔 끼움 |
-| `cam-badge.webp` | 864×1548 | 화면 — 카메라 앞에 사원증을 든 손 |
+| `cam-face.webp` · `cam-blink.webp` | 864×1548 | 화면 — 컨테이너 안에서 비친 근로자 얼굴(가상의 인물) · 같은 얼굴 눈 감음 |
+| `cam-badge.webp` | 864×1548 | 화면 — 컨테이너 안, 카메라 앞에 사원증을 든 손 |
+| `cam-face-out.webp` · `cam-blink-out.webp` | 864×1548 | 화면 — 실외 장면용, 바깥에서 비친 같은 얼굴 |
 
 - 두 벽 사진의 단말기는 **같은 자리 · 같은 크기**다. 원본 3584×1536 기준
   단말기 1995~2417 × 326~1203px, **화면 2064, 499, 283×491px**.
@@ -88,4 +88,39 @@ Photorealistic image as seen by the front camera of a face recognition terminal 
 - The ID card is white plastic with a cobalt-blue band at the top, and a printed passport-style photo of the man from the reference image (same face, white hard hat, cobalt-blue vest) in the middle of the card. Below the photo only a few short grey placeholder bars and a small barcode pattern. Absolutely no readable letters or words anywhere on the card.
 - Behind the card, the same early-morning construction site entrance, strongly blurred, with a person's body out of focus.
 Vertical 9:16, natural light, slight glare on the card's plastic surface, high quality, no text, no logos, no watermark.
+```
+
+## 고침 — 실내를 현장 컨테이너 사무실로 (2026-12-29, 생성 3장 + 버린 2장)
+
+화면 속 얼굴이 실외 배경이라 실내 장면과 맞지 않았고, 실내 벽도 집 안처럼 보였다.
+
+- 컨테이너 안 벽(샌드위치 패널 · 스위치 · 전선 몰딩)을 21:9 빈 벽으로 생성하고, 같은 단말기를 같은 자리에 붙였다.
+  그림자는 형광등 아래라 짧고 부드럽게. 글 뒤를 지나던 알루미늄 이음매 띠는 양옆 판 결로 메웠다.
+- 얼굴 · 사원증은 배경을 컨테이너 안으로 바꾸는 편집. 눈 감은 얼굴은 생성 없이 바깥 눈 감은 그림의 눈 둘레만 옮겼다.
+- 실외 장면(벽이 콘크리트로 바뀔 때)에는 바깥 얼굴(`cam-face-out`)로 함께 바뀐다.
+- 버린 2장: 배경을 「일반 사무실 출입구」로 바꾼 얼굴 · 사원증 — 컨테이너가 아니어서.
+
+### 프롬프트 — 컨테이너 안 빈 벽 (21:9)
+
+```
+Premium commercial photograph, close-up of the inside wall of a Korean construction site container office (prefab site office), right next to the entrance door.
+Scale is critical: the frame shows only about 38 cm of wall vertically, so the wall fills the whole frame in close-up.
+Wall: white painted steel sandwich panel typical of site containers, with very fine horizontal micro-ribs across the surface and one vertical panel joint with a thin aluminium cover strip crossing the frame at about 30% from the left. A plain white rectangular light-switch plate (real size 8.6 cm, so about 23% of the frame height tall) is screwed onto the panel at 86% across and 60% down, with a short grey surface-mounted cable duct running up from it to the top edge, as is typical in site containers.
+Camera perfectly straight-on to the wall (perpendicular), no perspective tilt. 21:9.
+Lighting: slightly cool white light from a fluorescent ceiling fixture above and a little daylight from the door at the left, gentle falloff. The area from 52% to 72% across and 15% to 85% down must be clean, evenly lit panel with nothing on it, because a device will be added there later.
+No people, no text, no stickers, no signs, no other objects. Photorealistic, crisp detail, natural color.
+```
+
+### 프롬프트 — 편집: 얼굴 배경을 컨테이너 안으로
+
+```
+Edit this photo: move the scene inside a Korean construction site container office (prefab site office). Replace the whole background with its blurred interior: white steel sandwich panel walls, an aluminium-framed sliding window, a fluorescent ceiling light, a grey metal desk with documents and a monitor, white hard hats hanging on wall hooks, all softly out of focus. Relight the man to match: even, slightly cool fluorescent indoor light, no daylight sky.
+Keep the man exactly the same: same face, same expression, eyes open, same head position and size in the frame, same white hard hat, same cobalt-blue vest and navy t-shirt, same framing. No text anywhere. Vertical 9:16.
+```
+
+### 프롬프트 — 편집: 사원증 장면 배경을 컨테이너 안으로
+
+```
+Edit this photo: move the scene inside a Korean construction site container office (prefab site office). Replace the whole background with its blurred interior: white steel sandwich panel walls, an aluminium-framed sliding window, a fluorescent ceiling light, a grey metal desk, white hard hats hanging on wall hooks, all softly out of focus. Relight the hand, the ID card and the out-of-focus person to match even, slightly cool fluorescent light.
+Keep the hand, the ID card (its photo, grey bars and barcode) and its position, size and tilt exactly the same. No readable text anywhere. Vertical 9:16.
 ```
