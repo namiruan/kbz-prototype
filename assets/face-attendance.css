@@ -215,3 +215,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-call-tag b{font-weight:800;color:#fff}
 .fd-call-url{font-size:15px;color:rgba(255,255,255,.7)}
 @media (max-width:860px){.fd-call-grid{grid-template-columns:1fr}}
+
+/* 등록부터 신고까지 한 흐름 — 시간선 한 줄에 세 묶음, 묶음마다 두 칸 */
+.fd-day.is-grp .fd-dy{padding-bottom:clamp(36px,4.4vw,56px)}
+.fd-day.is-grp .fd-dy:last-child{padding-bottom:0}
+.fd-dy-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fd-dy-g .fd-dy-c{padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--ice-200)}
+.fd-dy-g .fd-dy-c:nth-child(2){transition-delay:.12s}
+.fd-dy-g .fd-dy-c h3{font-size:clamp(17px,1.7vw,19px)}
+.fd-dy-g .fd-dy-c p{font-size:15px;line-height:1.55}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c{background:var(--cobalt);border-color:var(--cobalt)}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c h3{color:#fff}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c p{color:var(--sky-200)}
+@media (max-width:620px){ .fd-dy-g{grid-template-columns:1fr;gap:10px} }
