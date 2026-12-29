@@ -188,20 +188,26 @@ elif OBJ == 'cyc_doc':
     ease_all(b, 'EASE_OUT')
 
 elif OBJ == 'cyc_face':
-    # 얼굴이 톡 떠오르고 → 스캔 모서리 넷이 바깥에서 차례로 조여 들어 얼굴을 잡고 → 체크 배지가 돌며 붙는다
-    pop(objs['face'], .12, dur=.36)
-    for i in range(4):
-        o = objs['br%d' % i]; l0 = o.location.copy(); t0 = .38 + i * .07
-        out = l0 * 1.0; out.x *= 1.55; out.z = (l0.z - .02) * 1.55 + .02
-        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t0) - 1))
-        o.scale = (1, 1, 1); o.keyframe_insert('scale', frame=s(t0 + .12))
-        key(o, max(0, s(t0) - 1), location=out); key(o, s(t0 + .42), location=(l0.x * .96, l0.y, (l0.z - .02) * .96 + .02)); key(o, s(t0 + .56), location=l0)
+    # 얼굴 셋이 차례로 바뀌며 인증된다 — 얼굴이 뜨면 스캔 모서리가 조여 들고 체크 배지가 붙었다가, 다음 얼굴로 바뀔 때 빠진다
+    SLOTS = ((.06, .74), (.74, 1.36), (1.36, None))                              # (나타남, 사라짐)
+    for i, (t0, t1) in enumerate(SLOTS):
+        o = objs['face%d' % i]; b0 = tuple(o.scale)
+        key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0)); key(o, s(t0 + .16), scale=tuple(v * 1.08 for v in b0)); key(o, s(t0 + .24), scale=b0)
+        if t1: key(o, s(t1 - .08), scale=b0); key(o, s(t1), scale=(0, 0, 0))
+        ease_all(o)
+    for i in range(4):                                                           # 스캔 모서리 — 얼굴마다 바깥에서 조여 든다
+        o = objs['br%d' % i]; L0 = o.location.copy(); b0 = tuple(o.scale)
+        key(o, 0, scale=(0, 0, 0)); key(o, s(.14), scale=(0, 0, 0)); key(o, s(.3), scale=b0)
+        for t0, _ in SLOTS:
+            key(o, s(t0 + .1), location=L0 * 1.32); key(o, s(t0 + .34), location=L0 * .97); key(o, s(t0 + .42), location=L0)
         ease_all(o, 'EASE_OUT')
-    b = objs['badge']; r0 = b.rotation_euler.copy()
-    pop(b, 1.2, dur=.4)
-    key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
+    b = objs['badge']; b0 = tuple(b.scale); r0 = b.rotation_euler.copy()
+    key(b, 0, scale=(0, 0, 0))
+    for t0, t1 in SLOTS:
+        tb = t0 + .4
+        key(b, s(tb) - 1, scale=(0, 0, 0)); key(b, s(tb + .14), scale=tuple(v * 1.14 for v in b0)); key(b, s(tb + .22), scale=b0)
+        if t1: key(b, s(t1 - .06), scale=b0); key(b, s(t1), scale=(0, 0, 0))
     ease_all(b, 'EASE_OUT')
-
 elif OBJ == 'cyc_crew':
     # 근로자 셋이 차례로 솟고 → 반원 게이지 길이 뜨고 → 파란 칸이 왼쪽부터 차오르고 → 가운데 1.0
     for i in range(3):
@@ -213,7 +219,7 @@ elif OBJ == 'cyc_crew':
         pop(objs['trk%d' % k], .5 + k * .02, dur=.22)
         pop(objs['seg%d' % k], .82 + k * .055, dur=.2)
 elif OBJ == 'cyc_slip':
-    # 명세서 줄이 써지고 → 동전이 쌓이고(정산) → 종이비행기가 명세서 앞에서 튀어나와 오른쪽 위로 날아가며 점선 자국
+    # 명세서 줄이 써지고 → 동전이 쌓이고(정산) → 종이비행기가 명세서 앞에서 튀어나와 곡선을 그리며 오른쪽 위로 날아간다
     for name, t in (('row0', .08), ('row1', .22), ('row2', .32), ('row3', .42), ('sum', .54)):
         o = objs[name]
         for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .24, 1.03, 1), (t + .34, 1, 1)):
@@ -247,8 +253,6 @@ elif OBJ == 'cyc_slip':
             rotation_euler=(r0.x + math.radians(rx), r0.y + math.radians(ry), r0.z + math.radians(rz)))
     for fc in [c for l in p.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]:
         for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
-    for k in range(3):
-        pop(objs['dot%d' % k], 1.24 + (2 - k) * .1, dur=.2)
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)

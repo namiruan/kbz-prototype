@@ -1,5 +1,5 @@
 # 한 흐름 ③ 김반장 3.0에서 — 급여 정산 · 명세서 + 4대보험 신고. 명세서 줄이 써지고 동전이 쌓인 뒤,
-#   정산이 끝난 명세서에서 종이비행기가 접혀 나와 점선을 남기며 오른쪽 위로 날아간다(4대보험 신고 전송). 모두 무광
+#   정산이 끝난 명세서에서 종이비행기가 접혀 나와 곡선을 그리며 오른쪽 위로 날아간다(4대보험 신고 전송). 모두 무광
 #   face-attendance.html 한 흐름 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_slip
 import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,11 +25,17 @@ pill('sum', .86, -.44, -.5, M['mpale'])
 #   명세서(오른쪽 끝 x=.65) 앞 · 오른쪽으로 비켜 놓아 떨어질 때 명세서와 겹치지 않게
 COINS = (((1.12, -.34, -.86), (math.radians(12), 0, 0)), ((1.16, -.36, -.74), (math.radians(12), 0, math.radians(25))),
          ((1.1, -.44, -.55), (math.radians(38), math.radians(-6), math.radians(-6))))   # 맨 위 하나는 쌓인 동전 위에 비스듬히 기대 ₩ 이 보이게
+M['coin'] = mat('coin', '#6E9FEA', .26, .8, .06, metal=.35)                    # 동전 — 살짝 광택이 도는 하늘
+M['coin2'] = mat('coin2', '#2E68D8', .3, .8, .06, metal=.3)                     # 테두리 · ₩ — 짙은 파랑
 for i, (loc, rot) in enumerate(COINS):
     c = empty('coin%d' % i, loc, rot, root)
-    cyl(.36, .11, (0, 0, 0), M['sky'], rot=(0, 0, 0), bevel=.035, parent=c)                  # 몸
-    torus(.3, .03, (0, 0, .056), M['shell'], rot=(0, 0, 0), parent=c)                     # 윗면 테두리
-    text('₩', .36, (0, 0, .058), M['shell'], font('ExtraBold'), rot=(0, 0, 0), parent=c)     # 가운데 ₩
+    cyl(.36, .075, (0, 0, 0), M['coin'], rot=(0, 0, 0), bevel=.02, parent=c)                 # 얇은 몸
+    for zz in (.038, -.038): torus(.338, .022, (0, 0, zz), M['coin2'], rot=(0, 0, 0), parent=c)   # 바깥 테두리(위 · 아래)
+    for k in range(56):                                                                        # 옆면 톱니
+        a = k * 2 * math.pi / 56
+        rbox((.016, .02, .06), (math.cos(a) * .362, math.sin(a) * .362, 0), M['coin2'], .006, rot=(0, 0, a), parent=c)
+    t = text('₩', .34, (0, 0, .04), M['coin2'], font('ExtraBold'), rot=(0, 0, 0), parent=c)  # 도드라진 ₩
+    t.data.extrude = .012; t.data.bevel_depth = .004
 # 종이비행기 — 명세서 앞에서 접혀 나와 오른쪽 위로 날아간다(신고 전송). 날개 하늘 두 톤 · 접힌 등 파랑
 pl = empty('plane', (1.3, -.55, 1.05), (math.radians(-62), math.radians(-22), math.radians(-10)), root)   # 날개가 화면을 보게 x 로 눕힌다
 def tri_mesh(name, verts, faces, m, thick=.025):
@@ -43,6 +49,4 @@ nose, tl, tr_, tc, kb = (K, 0, 0), (-K * .7, -K * .62, .06), (-K * .7, K * .62, 
 tri_mesh('wingL', [nose, tl, tc], [(0, 1, 2)], M['sky'])
 tri_mesh('wingR', [nose, tc, tr_], [(0, 1, 2)], M['mpale'])
 tri_mesh('keel', [nose, tc, kb], [(0, 1, 2)], M['shell'], .03)
-for k, (dx, dz) in enumerate(((-.14, -.42), (-.42, -.78), (-.78, -.92))):        # 날아간 자리 — 휘어 오른 길을 따라 점 셋
-    sphere(.05, (1.3 + dx, -.6, 1.05 + dz), M['sky'], parent=root).name = 'dot%d' % k
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.05))
