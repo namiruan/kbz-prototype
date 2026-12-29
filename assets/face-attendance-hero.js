@@ -18,7 +18,8 @@
       cams = stage.querySelectorAll('.fd-cam'), shots = stage.querySelectorAll('.fd-shot-img'),
       brF = $('.fd-brk.is-face'), brC = $('.fd-brk.is-card'), scan = $('.fd-scan'),
       res = [$('.fd-res.is-ok'), $('.fd-res.is-no')], wres = [$('.fd-res.is-lt'), $('.fd-res.is-nt'), $('.fd-res.is-rn')],
-      words = stage.querySelectorAll('.fd-rot > span');
+      words = stage.querySelectorAll('.fd-rot > span'),
+      chars = Array.prototype.map.call(words, function (w) { return w.querySelectorAll('i'); });
   var IW = 3584, IH = 1536, SX = 2064, SY = 499, SW = 283, SH = 491;
 
   /* 사진마다 겹(.fd-layer)으로 싸고, 좁은 화면에서 위아래를 이을 벽 조각(.fd-ext) 둘을 붙인다.
@@ -96,11 +97,18 @@
   function frame(t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     var k = t < START[1] ? 0 : t < START[2] ? 1 : 2, p = t - START[k];
-    /* 제목 셋째 줄 — 지금 장면의 말이 아래에서 올라와 앉고, 장면 끝에 위로 빠진다 */
+    /* 제목 셋째 줄 — 지금 장면의 말이 한 글자씩 아래에서 튀어 올라 통통 튀며 앉고(감쇠 스프링),
+       장면 끝에 말 전체가 위로 빠진다 */
     for (var i = 0; i < words.length; i++) {
-      var wi = i === k ? ease(p / .45) : 0, wo = i === k ? ease((p - (DUR[k] - .35)) / .35) : 0;
-      words[i].style.opacity = (wi * (1 - wo)).toFixed(3);
-      words[i].style.transform = 'translateY(' + ((1 - wi) * 45 - wo * 45).toFixed(1) + '%)';
+      var wo = i === k ? ease((p - (DUR[k] - .35)) / .35) : 0, chs = chars[i];
+      words[i].style.opacity = (i === k ? 1 - wo : 0).toFixed(3);
+      for (var c2 = 0; c2 < chs.length; c2++) {
+        var x = i === k ? p - c2 * .045 : -1;
+        var y = x < 0 ? 70 : 70 * Math.exp(-6.5 * x) * Math.cos(15 * x);
+        chs[c2].style.opacity = (x < 0 ? 0 : ease(x / .18)).toFixed(3);
+        chs[c2].style.transform = 'translateY(' + y.toFixed(1) + '%)';
+      }
+      words[i].style.transform = 'translateY(' + (-wo * 45).toFixed(1) + '%)';
     }
 
     /* 사원증 — 장면 1 에 카메라 앞으로 들어왔다가 빠진다 */

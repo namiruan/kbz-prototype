@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-hero.is-dark .fd-h1{color:#fff}
 .fd-hero.is-dark .fd-rot{color:var(--sky-200)}
 .fd-rot>span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.fd-rot>span>i{display:inline-block;font-style:normal;white-space:pre;will-change:transform,opacity}   /* 한 글자씩 통통 튀며 앉는다 */
 .fd-h2{margin:0;font-size:clamp(26px,3.3vw,40px);font-weight:300;line-height:1.28;letter-spacing:-.04em}
 .fd-h2 b{font-weight:800}
 .fd-eye{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--royal)}
