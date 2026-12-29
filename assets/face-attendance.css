@@ -272,3 +272,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy-side{position:sticky;top:calc(50vh - min(210px,(100vh - 140px) / 2))}
 .fd-dy-stage{margin-top:0}
 .fd-sym{width:min(100%,420px,calc(100vh - 140px))}
+/* 시간선 — 차오르는 파란 막대는 자동 진행처럼 보여서 뺀다. 연한 선 한 줄 위에 지금 묶음의 점만 파랗게 */
+.fd-day.is-grp::after{display:none}
+.fd-day.is-grp .fd-dy.is-on::before{border-color:#C9DDF2;background:#fff;box-shadow:none}
+.fd-day.is-grp .fd-dy.is-cur::before{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 6px rgba(0,66,153,.12)}
