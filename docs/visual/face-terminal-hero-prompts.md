@@ -275,3 +275,9 @@ Night lighting in a restrained, premium product advertising style: a soft warm a
 Edit this photograph: the same smooth fair-faced concrete wall and the same black face recognition terminal, at exactly the same position and size, but on a rainy day. Keep camera and framing unchanged.
 Restrained, premium product advertising style: soft bright overcast daylight, the concrete slightly darker and evenly damp with a subtle sheen and a few fine thin vertical water trails, many small water droplets beading on the terminal's glass and frame, fine light rain streaks in the air, softly blurred. The wall stays light and calm overall (light grey), not dark. Photorealistic, minimal, elegant. No text, no people, no other objects.
 ```
+
+### 고침 — 단말기가 깨져 보이던 것 (생성 없음)
+
+- 벽 사진을 2688px 로 줄여 두어 폰(배율 3)에서 단말기가 두 배쯤 늘어나 흐렸다. 생성 원본(3168px)에서 3584×1536 으로 다시 뽑았다.
+- 새 벽 생성 때 단말기 글자가 「CMCIO」처럼 뭉개졌다. 원래 단말기 사진(`out-ref-full`)의 「UBio」·「CARD」 자리만 옮겨 붙였다.
+- 단말기 둘레만 살짝 또렷하게(언샤프 마스크) 했다.

@@ -96,18 +96,19 @@
   function frame(t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     var k = t < START[1] ? 0 : t < START[2] ? 1 : 2, p = t - START[k];
-    /* 제목 셋째 줄 — 지금 장면의 말이 한 글자씩 아래에서 튀어 올라 통통 튀며 앉고(감쇠 스프링),
-       장면 끝에 말 전체가 위로 빠진다 */
+    /* 제목 셋째 줄 — 지금 장면의 말이 한 글자씩 줄 아래(가려진 곳)에서 튀어 올라 통통 튀며 앉고
+       (감쇠 스프링), 장면 끝에 말 전체가 조금 떠오르며 사라진다. 줄 아래는 .fd-rot 이 잘라 낸다 —
+       윗줄 · 아랫줄 글자와 겹치지 않게 */
     for (var i = 0; i < words.length; i++) {
       var wo = i === k ? ease((p - (DUR[k] - .35)) / .35) : 0, chs = chars[i];
       words[i].style.opacity = (i === k ? 1 - wo : 0).toFixed(3);
       for (var c2 = 0; c2 < chs.length; c2++) {
         var x = i === k ? p - c2 * .045 : -1;
-        var y = x < 0 ? 70 : 70 * Math.exp(-6.5 * x) * Math.cos(15 * x);
-        chs[c2].style.opacity = (x < 0 ? 0 : ease(x / .18)).toFixed(3);
+        var y = x < 0 ? 100 : 100 * Math.exp(-7 * x) * Math.cos(13 * x);
+        chs[c2].style.opacity = (x < 0 ? 0 : ease(x / .12)).toFixed(3);
         chs[c2].style.transform = 'translateY(' + y.toFixed(1) + '%)';
       }
-      words[i].style.transform = 'translateY(' + (-wo * 45).toFixed(1) + '%)';
+      words[i].style.transform = 'translateY(' + (-wo * 12).toFixed(1) + '%)';
     }
 
     /* 사원증 — 장면 1 에 카메라 앞으로 들어왔다가 빠진다 */
