@@ -1,326 +1,269 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>안면인식 출퇴근관리 단말기 · 김반장</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안면인식 출퇴근관리 단말기 | 김반장</title>
+<meta name="theme-color" content="#07357A">
 <meta name="description" content="현장 출입구에 두는 Ubio X Face Pro 안면인식 단말기. 휴대폰 없이 얼굴만 비추면 출근이 등록되고, 그 기록이 공수·4대보험·임금명세서까지 이어집니다. 12개월 이상 계약 시 설치비 무료.">
-<!-- 라이브(kbz.co.kr) 폰트: 본문/CTA=Wanted Sans, 타이틀=SUITE -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITEVariable.css">
-<!-- 레이아웃·타이포는 라이브(kbz.co.kr)의 CSS 를 그대로 부른다 — 베껴 두면
-     라이브가 바뀔 때 조용히 어긋난다. 순서가 곧 승패다: 리셋 → 라이브 →
-     우리가 다르게 둔 것(service-intro.css). kbz_document 는 이 화면이 쓰는 구역 CSS 다 -->
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="https://www.kbz.co.kr/resources/css/common.css">
-<link rel="stylesheet" href="https://www.kbz.co.kr/resources/css/kbz_document.css">
-<link rel="stylesheet" href="assets/service-intro.css?v=10">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<!-- face-attendance-2027.html 과 같은 틀(face-attendance-2027.css)을 쓰고, 안면인식 단말기 내용만 담는다.
+     이 장에만 있는 것(히어로 단말기 그림 · 기능 세 줄 · 견적 모달)은 face-attendance.css 에 -->
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=227">
+<link rel="stylesheet" href="assets/face-attendance.css?v=1">
 </head>
-<body class="intro-page intro-face">
+<body class="fd-page">
 
-<!-- ===== partition-1 : 히어로 ===== -->
-<div class="partition-1" data-ph="히어로 배경 사진 자리 · 1600×790 이상 · 글은 위쪽 가운데">
-  <div class="partition-1-content">
-    <div class="partition-1-sub-copy">
-      <span class="partition-1-sub-copy-txt contents-tab-on">현장 출입구에 두는 안면인식 단말기</span>
-    </div>
-    <div class="partition-1-head-copy">
-      <h1 class="partition-1-head-copy-txt partition-headcopy">휴대폰 없어도<br>얼굴만 비추면 출근 끝</h1>
-    </div>
-    <div class="partition-1-sub-e">
-      <span class="partition-1-sub-e-txt partition-contents">출퇴근이 몰리는 현장에는 전용 단말기를 두세요.<br>Ubio X Face Pro로 빠르고 안정적으로 인증하고,<br>앱 출퇴근과 함께 쓸 수 있어요.</span>
-    </div>
-  </div>
-</div>
-
-<!-- ===== partition-2 : 무엇이 되는가 =====
-     안면인식 단말기만 다룬다. 앞의 셋은 소개서 8쪽(고성능 안면인식 단말기), 뒤의 둘은
-     face-attendance-2027.html 의 「기록부터 정산까지」(소개서 11 · 12 · 13쪽) -->
-<div class="partition-2">
-  <div class="partition-2-main-container">
-    <div class="partition-2-center">
-      <div class="partition-2-group-1">
-
-        <div class="group-1-1">
-          <div class="group-1-1-left">
-            <div class="group-txt-sub"><span class="sub-txt contents-marque">고성능 안면인식 단말기</span></div>
-            <div class="group-txt-main">
-              <h2 class="title-txt partition-conetents-head">빠른 얼굴 인증</h2>
-              <span class="content-txt partition-contents">출퇴근이 몰리는 시간에도 대기 시간을 줄이고 신속하게 인증합니다.</span>
-            </div>
-          </div>
-          <div class="group-1-1-right">
-            <div class="img-group">
-              <span class="ph"><b class="ph-cap">출입구 단말기에 얼굴을 비추는 근로자</b><i class="ph-spec">투명 PNG · 가로 450 이상 · 바닥 맞춤</i></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="group-1-1">
-          <div class="group-1-2-left">
-            <div class="img-group2">
-              <span class="ph"><b class="ph-cap">사진을 비추면 인증이 막히는 장면</b><i class="ph-spec">투명 PNG · 가로 450 이상 · 바닥 맞춤</i></span>
-            </div>
-          </div>
-          <div class="group-1-2-right">
-            <div class="group-txt-sub"><span class="sub-txt contents-marque">고성능 안면인식 단말기</span></div>
-            <div class="group-txt-main">
-              <h2 class="title-txt partition-conetents-head">위조 얼굴 인식 방지</h2>
-              <span class="content-txt partition-contents">사진·영상 등을 이용한 부정 인증을 막는 Liveness Detection을 지원합니다.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="group-1-1">
-          <div class="group-1-1-left">
-            <div class="group-txt-sub"><span class="sub-txt contents-marque">고성능 안면인식 단말기</span></div>
-            <div class="group-txt-main">
-              <h2 class="title-txt partition-conetents-head">다양한 현장 환경 대응</h2>
-              <span class="content-txt partition-contents">조명 변화, 실내·외 환경에서도 안정적으로 얼굴을 인식하도록 설계된 전용 단말기입니다.</span>
-            </div>
-          </div>
-          <div class="group-1-1-right">
-            <div class="img-group">
-              <span class="ph"><b class="ph-cap">Ubio X Face Pro 제품컷</b><i class="ph-spec">투명 PNG · 가로 450 이상 · 바닥 맞춤</i></span>
-            </div>
-          </div>
-        </div>
-
+<!-- ===== 히어로 (소개서 4 · 8쪽) ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">현장 출입구에 두는 안면인식 단말기</p>
+      <h1 class="h1">휴대폰 없어도<br><b>얼굴만 비추면 출근 끝</b></h1>
+      <p class="lead"><b>출퇴근이 몰리는 현장에는 전용 단말기를 두세요.</b><br>Ubio X Face Pro로 빠르고 안정적으로 인증해요.</p>
+      <div class="cta-row">
+        <a class="btn btn-fill" href="face-quote.html">견적받기</a>
+        <a class="btn btn-line" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>소개서 다운로드</a>
       </div>
-      <div class="partition-2-group-2">
-
-        <div class="group-1-1">
-          <div class="group-1-2-left">
-            <div class="img-group2">
-              <span class="ph"><b class="ph-cap">공수·4대보험 신고대상자 화면</b><i class="ph-spec">화면 캡처 · 가로 450 이상</i></span>
-            </div>
-          </div>
-          <div class="group-1-2-right">
-            <div class="group-txt-sub"><span class="sub-txt contents-marque">기록부터 정산까지</span></div>
-            <div class="group-txt-main">
-              <h2 class="title-txt partition-conetents-head">공수·4대보험 자동 정리</h2>
-              <span class="content-txt partition-contents">단말기 출퇴근 기록에 인정 출퇴근·휴게시간을 반영해 공수를 산정하고, 이번 달 4대보험 신고 대상자를 자동으로 분류합니다.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="group-1-1">
-          <div class="group-1-1-left">
-            <div class="group-txt-sub"><span class="sub-txt contents-marque">기록부터 정산까지</span></div>
-            <div class="group-txt-main">
-              <h2 class="title-txt partition-conetents-head">계약서·임금명세서는 카카오톡으로</h2>
-              <span class="content-txt partition-contents">근로계약서 서명 요청부터 임금명세서 발송까지 카카오톡으로 한 번에 처리합니다.</span>
-            </div>
-          </div>
-          <div class="group-1-1-right">
-            <div class="img-group img-group3">
-              <span class="ph"><b class="ph-cap">전자근로계약·임금명세서 화면</b><i class="ph-spec">화면 캡처 · 가로 450 이상</i></span>
-            </div>
-          </div>
-        </div>
-
-      </div>
+    </div>
+    <div class="hero-pic fd-hero" aria-hidden="true">
+      <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000">
+      <p class="fd-chip is-ok"><i>✓</i><b>김○○</b> 출근 07:02</p>
+      <p class="fd-chip is-no"><i>!</i>사진 인증 차단</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- ===== partition-3 : 도입 =====
-     guide.kbz.co.kr/cpc_fr 의 '남은 건, 우리 현장에 맞는지 확인하는 것 뿐!' 구역 -->
-<div class="partition-3">
-  <div class="partition-3-center">
-    <div class="head-copy">
-      <div class="head-line">
-        <div class="head-line-row">
-          <span class="partition-headcopy black">남은 건,</span>
-        </div>
-        <div class="head-line-row">
-          <span class="partition-headcopy blue700">우리 현장에 맞는지</span><span class="partition-headcopy black"> 확인하는 것뿐!</span>
-        </div>
-        <div class="sub-copy">
-          <span class="sub-copy-txt partition-contents">자세한 내용은 안면인식기 소개서에서 바로 확인하실 수 있습니다.</span>
-        </div>
-      </div>
+<!-- ===== 고성능 안면인식 단말기 (소개서 8쪽) — 기능 셋을 나란히. 아래 띠는
+     face-attendance-2027.html 추천 조합 중 단말기가 든 넷 ===== -->
+<section class="sec sec-ice" id="ways">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">고성능 안면인식 단말기</p>
+      <h2 class="h2">출퇴근이 몰려도<br><b>빠르고 정확하게</b></h2>
+    </div>
+    <div class="fd-ft">
+      <article class="mode-it is-on">
+        <div class="way-t"><h3 class="h3">빠른 얼굴 인증</h3></div>
+        <p class="way-l"><b>출퇴근 혼잡 시간</b>에도 신속하게</p>
+        <ul class="way-pts"><li>대기 시간을 줄이고 바로 인증해요</li></ul>
+      </article>
+      <article class="mode-it is-on">
+        <div class="way-t"><h3 class="h3">위조 얼굴 인식 방지</h3></div>
+        <p class="way-l"><b>사진 · 영상</b>으로 하는 부정 인증 차단</p>
+        <ul class="way-pts"><li>Liveness Detection을 지원해요</li></ul>
+      </article>
+      <article class="mode-it is-on">
+        <div class="way-t"><h3 class="h3">다양한 현장 환경 대응</h3></div>
+        <p class="way-l"><b>조명 변화 · 실내외</b>에서도 안정적으로</p>
+        <ul class="way-pts"><li>현장 환경에 맞춰 설계된 전용 단말기예요</li></ul>
+      </article>
+    </div>
+    <div class="ways-combo">
+      <div class="combo-hd"><p class="combo-h">단말기가 <br><b>맞는 현장</b></p><p class="combo-s">앱과 함께 쓰면 <br>더 넓게 관리해요</p></div>
+      <div class="combo-mq"><ul class="combo-track">
+        <li class="cc"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">스마트폰이 낯선<br>근로자가 많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span></p><p class="cc-d">휴대폰 없이 얼굴만 비추면 출근 끝</p></div><div class="cc-art is-3"><img src="images/face-attendance/combo/c3.webp?v=18" alt="나이 든 근로자의 얼굴을 얼굴 인식 틀이 잡는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">휴대폰 없는 근로자도<br>함께 일하는 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">휴대폰 없는 분은 단말기로, 나머지는 앱으로</p></div><div class="cc-art is-4"><img src="images/face-attendance/combo/c4.webp?v=25" alt="갈림길에서 한 근로자는 빈손으로 벽 단말기 쪽으로, 다른 근로자는 탁 트인 곳에서 휴대폰으로 얼굴 인증하는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">협력사가 많고<br>바깥 작업도 있는 큰 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span><i>+</i><span class="cc-c">GPS</span></p><p class="cc-d">출입구는 단말기, 바깥 작업은 앱 + GPS로</p></div><div class="cc-art is-5"><img src="images/face-attendance/combo/c5.webp?v=31" alt="크레인 현장 · 협력사 컨테이너 사무실 · 바깥 도로 작업이 둥근 링크로 위쪽 연결 고리 하나에 모이는 장면" width="800" height="1000" loading="lazy"></div></li>
+        <li class="cc" aria-hidden="true"><div class="cc-t"><p class="cc-h">외국인 근로자가<br>많은 현장</p><p class="cc-r"><span class="cc-c">단말기</span><i>+</i><span class="cc-c">앱</span></p><p class="cc-d">말이 안 통해도 얼굴만 비추면 출근, 체류자격별 고용보험 적용도 자동 판별</p></div><div class="cc-art is-6"><img src="images/face-attendance/combo/c6.webp?v=18" alt="가운데 얼굴 인증 아이콘에 한국 · 베트남 · 필리핀 · 우즈베키스탄 · 네팔 · 캄보디아 국기가 이어진 장면" width="800" height="1000" loading="lazy"></div></li>
+      </ul></div>
     </div>
   </div>
-  <div class="partition-3-contents-group">
-    <div class="partition-3-panel">
+</section>
 
-      <div class="partition-3-text-group">
-        <div class="partition-3-text">
-          <div class="group-txt-sub"><span class="sub-txt contents-marque">설치</span></div>
-          <h3 class="partition-3-title contents-tab-on">계약 후<br>약 1주</h3>
-          <div class="partition-3-contents partition-contents-list">설치 업체 섭외 및 일정 협의를 거쳐 진행되며, 완료 후 바로 이용 가능합니다.</div>
-        </div>
-        <div class="partition-3-img-wrap">
-          <span class="ph ph-sm"><b class="ph-cap">설치 아이콘</b><i class="ph-spec">투명 PNG · 348×332</i></span>
-          <div class="partition-3-bg"></div>
-        </div>
-      </div>
-
-      <div class="partition-3-text-group">
-        <div class="partition-3-text">
-          <div class="group-txt-sub"><span class="sub-txt contents-marque">요금</span></div>
-          <h3 class="partition-3-title contents-tab-on">다현장 계약 시<br>할인</h3>
-          <div class="partition-3-contents partition-contents-list">계약 대수가 많아질수록 대당 월 요금이 낮아져, 다현장일수록 더 저렴합니다.</div>
-        </div>
-        <div class="partition-3-img-wrap">
-          <span class="ph ph-sm"><b class="ph-cap">요금 아이콘</b><i class="ph-spec">투명 PNG · 348×332</i></span>
-          <div class="partition-3-bg"></div>
-        </div>
-      </div>
-
-      <div class="partition-3-text-group">
-        <div class="partition-3-text">
-          <div class="group-txt-sub"><span class="sub-txt contents-marque">지원</span></div>
-          <h3 class="partition-3-title contents-tab-on">상담부터<br>설치까지 지원</h3>
-          <div class="partition-3-contents partition-contents-list">초기 설정부터 운영 방법까지, 처음 도입하시는 현장도 어렵지 않게 안내해 드립니다.</div>
-        </div>
-        <div class="partition-3-img-wrap">
-          <span class="ph ph-sm"><b class="ph-cap">지원 아이콘</b><i class="ph-spec">투명 PNG · 348×332</i></span>
-          <div class="partition-3-bg"></div>
-        </div>
-      </div>
-
+<!-- ===== 기록부터 정산까지 (소개서 11 · 12 · 13쪽) — face-attendance-2027.html 과 같은 그림 ===== -->
+<section class="sec on-navy" id="settle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">단말기에 얼굴을 비추면</p>
+      <h2 class="h2">기록부터 정산까지,<br><b>클릭 한 번에 이어져요</b></h2>
     </div>
-  </div>
-</div>
-
-<!-- ===== 롤링 띠 — 한 벌은 service-intro.js 가 복제해 붙인다 ===== -->
-<div class="rolling-frame">
-  <div class="rolling-track">
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-    <span class="rolling-txt contents-marque-header">12개월 이상 설치비 무료!</span>
-  </div>
-</div>
-
-<!-- ===== partition-5 : 견적 · 자주 묻는 질문 ===== -->
-<div class="partition-5">
-  <div class="partition-5-center">
-    <div class="partition-5-headcopy">
-      <div class="head-line">
-        <div class="main-copy">
-          <span class="partition-headcopy white">얼굴 인증부터 급여 정산까지,</span>
-          <span class="partition-headcopy main-copy-txt white700">김반장 하나로 해결하세요</span>
+    <!-- 출퇴근 기록 한 줄이 네 가지 결과로 갈라져 나간다 -->
+    <div class="pipe">
+      <div class="pipe-in">
+        <p class="pipe-k"><b>안면인식 단말기</b> 찍은 기록이 그대로 명단으로</p>
+        <!-- 근로자 줄이 한 칸씩 올라가며, 가운데 온 사람이 눌릴 때마다 네 결과가 다시 이어진다 -->
+        <div class="roll-wrap">
+        <div class="roll">
+          <div class="roll-track">
+            <div class="rec-log">
+              <span class="rec-nm">홍길동</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:05:19</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:32:08</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log">
+              <span class="rec-nm">NGUYEN VAN A</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:58:02</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:30:41</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log">
+              <span class="rec-nm">이영희</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:12:55</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:28:16</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log">
+              <span class="rec-nm">SOK DARA</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:49:37</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:35:02</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log">
+              <span class="rec-nm">김철수</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:01:44</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:31:29</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">홍길동</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:05:19</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:32:08</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">NGUYEN VAN A</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:58:02</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:30:41</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">이영희</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:12:55</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:28:16</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">SOK DARA</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:49:37</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:35:02</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">김철수</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:01:44</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:31:29</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">홍길동</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:05:19</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:32:08</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">NGUYEN VAN A</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:58:02</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:30:41</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">이영희</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:12:55</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:28:16</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">SOK DARA</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">06:49:37</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:35:02</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="rec-log" aria-hidden="true">
+              <span class="rec-nm">김철수</span>
+              <span class="rec-p"><span class="rec-b is-in">출근</span><span class="rec-tm">07:01:44</span></span>
+              <span class="rec-p"><span class="rec-b">퇴근</span><span class="rec-tm">17:31:29</span></span>
+              <svg class="rec-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <span class="roll-focus" aria-hidden="true"></span>
+        </div>
         </div>
       </div>
-    </div>
-    <div class="partition-5-img">
-      <div class="partition-5-img-area">
-        <span class="ph"><b class="ph-cap">단말기와 앱이 함께 보이는 한 컷</b><i class="ph-spec">투명 PNG · 1240×624 · 바닥 맞춤 · 짙은 남색 위에 얹힘</i></span>
+      <div class="pipe-res">
+        <p class="pipe-k"><b>김반장 3.0</b> 클릭 한 번에 건설업 노무 완료!</p>
+      <ol class="pipe-out">
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>근로계약서</b><span>미체결 근로자에게 카카오톡 서명 요청</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>공수 산정</b><span>인정 출퇴근 · 휴게시간 반영해 자동 산정</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>4대보험 신고</b><span>이번 달 신고 대상자 자동 분류</span></p></li>
+        <li class="po"><i class="po-c" aria-hidden="true"></i><p class="po-t"><b>급여 · 임금명세서</b><span>지급액 자동 계산, 카카오톡으로 한 번에 발송</span></p></li>
+      </ol>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="drop-faq-list">
-    <div class="drop" aria-expanded="false">
-      <div class="drop-title" role="button" tabindex="0" aria-expanded="false">
-        <div class="drop-title-txt">
-          <span class="contents-marque-header white400">Q.</span>
-          <span class="contents-marque-header title-left">다른 안면인식기와 무엇이 다른가요?</span>
-        </div>
-        <div class="svg-group">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <div class="drop-content">
-        <span class="drop-txt partition-banner-contents white">얼굴로 출퇴근을 기록하는 일은 어느 기기나 같아요. 다른 안면인식기는 대개 그 기록에서 멈춥니다. 김반장은 다릅니다. 그 기록이 그대로 공수로 잡히고 급여·4대보험 계산까지 이어지며, 근로계약서와 임금명세서는 카카오톡으로 보낼 수 있어요.</span>
-      </div>
+<!-- ===== 실적 ===== -->
+<section class="sec sec-ice">
+  <div class="wrap">
+    <h2 class="stats-h">출퇴근관리도 김반장인<br><b>이유가 있습니다</b></h2>
+    <div class="stats">
+      <div class="stat"><b>+10,000개</b><span>김반장을 선택한 건설사</span></div>
+      <div class="stat"><b>11년 연속 1위</b><span>건설업 4대보험 BPO 점유율</span></div>
+      <div class="stat"><b>29년</b><span>4대보험 사무대행 경력</span></div>
     </div>
+  </div>
+</section>
 
-    <div class="drop" aria-expanded="false">
-      <div class="drop-title" role="button" tabindex="0" aria-expanded="false">
-        <div class="drop-title-txt">
-          <span class="contents-marque-header white400">Q.</span>
-          <span class="contents-marque-header title-left">김반장을 쓰지 않는 현장도 단말기만 빌릴 수 있나요?</span>
-        </div>
-        <div class="svg-group">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <div class="drop-content">
-        <span class="drop-txt partition-banner-contents white">가능합니다. 다만 김반장을 쓰지 않는 건설사는 단말기 이용료와 별도로 시스템 연동비가 있습니다. 단말기 대수와 상관없이 한 현장에 월 2만원이 부과됩니다.</span>
-      </div>
+<!-- ===== 자주 묻는 질문 — 금액은 face-quote.html 과 같다 ===== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head is-c">
+      <p class="eyebrow">단말기 계약 전에</p>
+      <h2 class="h2"><b>자주 묻는 질문</b></h2>
     </div>
-
-    <div class="drop" aria-expanded="false">
-      <div class="drop-title" role="button" tabindex="0" aria-expanded="false">
-        <div class="drop-title-txt">
-          <span class="contents-marque-header white400">Q.</span>
-          <span class="contents-marque-header title-left">설치비는 얼마인가요?</span>
-        </div>
-        <div class="svg-group">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-      <div class="drop-content">
-        <span class="drop-txt partition-banner-contents white">대당 15만원입니다. 12개월 이상 계약하시면 최초 1회에 한해 지원해 드리고, 12개월 미만 계약은 첫 달 이용료와 설치비가 함께 합산 청구됩니다.</span>
-      </div>
+    <div class="qa">
+      <details class="qa-i">
+        <summary>다른 안면인식기와 무엇이 다른가요?</summary>
+        <p>얼굴로 출퇴근을 기록하는 일은 어느 기기나 같아요. 다른 안면인식기는 대개 그 기록에서 멈춥니다. 김반장은 다릅니다. 그 기록이 그대로 공수로 잡히고 급여·4대보험 계산까지 이어지며, 근로계약서와 임금명세서는 카카오톡으로 보낼 수 있어요.</p>
+      </details>
+      <details class="qa-i">
+        <summary>김반장을 쓰지 않는 현장도 단말기만 빌릴 수 있나요?</summary>
+        <p>가능합니다. 다만 김반장을 쓰지 않는 건설사는 단말기 이용료와 별도로 시스템 연동비가 있습니다. 단말기 대수와 상관없이 한 현장에 월 2만원이 부과됩니다.</p>
+      </details>
+      <details class="qa-i">
+        <summary>설치비는 얼마인가요?</summary>
+        <p>대당 15만원입니다. 12개월 이상 계약하시면 최초 1회에 한해 지원해 드리고, 12개월 미만 계약은 첫 달 이용료와 설치비가 함께 합산 청구됩니다.</p>
+      </details>
+      <details class="qa-i">
+        <summary>여러 대를 쓰면 더 싸지나요?</summary>
+        <p>네. 대수가 많을수록 대당 월 이용료가 내려갑니다. 견적신청에서 대수와 기간을 넣으면 예상 견적을 확인하실 수 있어요. 안내된 금액은 참고용 예상 견적이며, 최종 금액은 담당자와 상담 후 결정됩니다. (VAT 별도)</p>
+      </details>
     </div>
+  </div>
+</section>
 
-    <div class="drop" aria-expanded="false">
-      <div class="drop-title" role="button" tabindex="0" aria-expanded="false">
-        <div class="drop-title-txt">
-          <span class="contents-marque-header white400">Q.</span>
-          <span class="contents-marque-header title-left">여러 대를 쓰면 더 싸지나요?</span>
+<!-- ===== 마무리 ===== -->
+<footer class="on-navy call" id="call">
+  <div class="sec">
+    <div class="wrap">
+      <div class="call-grid">
+        <div>
+          <p class="eyebrow">12개월 이상 계약 시 설치비 무료</p>
+          <h2 class="h2">얼굴 인증부터 급여 정산까지,<br><b>김반장 하나로 해결하세요</b></h2>
+          <div class="cta-row">
+            <a class="btn btn-white" href="face-quote.html">견적받기</a>
+            <a class="btn btn-line" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>소개서 다운로드</a>
+          </div>
         </div>
-        <div class="svg-group">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+        <a class="call-n" href="tel:1588-3818" aria-label="1588-3818 전화 걸기">1588-3818</a>
       </div>
-      <div class="drop-content">
-        <span class="drop-txt partition-banner-contents white">네. 대수가 많을수록 대당 월 이용료가 내려갑니다. 견적신청에서 대수와 기간을 넣으면 예상 견적을 확인하실 수 있어요. 안내된 금액은 참고용 예상 견적이며, 최종 금액은 담당자와 상담 후 결정됩니다. (VAT 별도)</span>
+      <div class="call-foot">
+        <p class="foot-tag">건설 현장 · 노무관리 통합 플랫폼 &nbsp;|&nbsp; <b>김반장</b></p>
+        <p class="foot-url">www.kbz.co.kr</p>
       </div>
     </div>
   </div>
+</footer>
 
-  <!-- 왼쪽이 소개서, 오른쪽이 견적이다. white/black 은 자리에 딸린 모양이라
-       버튼을 옮기지 않고 안에 든 글과 링크만 맞바꿨다. PDF 는 콜드메일 01·02 의 것 -->
-  <div class="partition-8-btns">
-    <a class="partition-8-btn white-btn" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>
-      <div class="CTA-button blue">안면인식 단말기 소개서 다운받기</div>
-      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="16" viewBox="0 0 11 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L8.5 8L2.5 13.5" stroke="#115AC6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <a class="partition-8-btn black-btn" href="face-quote.html">
-      <div class="CTA-button white"><span class="black_btn_txt1">안면인식 단말기 견적받기</span></div>
-      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="16" viewBox="0 0 11 16" fill="none" aria-hidden="true"><path d="M2.5 2.5L8.5 8L2.5 13.5" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </div>
-</div>
-
-<!-- ===== partition-6 : 프리미엄 ===== -->
-<div class="partition-6" data-ph="프리미엄 배경 사진 자리 · 넓은 화면 1542×614 · 532px 이하 1034×1397">
-  <div class="partition-6-title-container">
-    <div class="partition-6-head-line">
-      <span class="black partition-conetents-head">김반장 프리미엄을 이용하시면</span>
-      <span class="partition-6-txt2 partition-conetents-head">김반장 3.0 프로그램은<br>무료로 사용하실 수 있어요.</span>
-    </div>
-    <a href="https://www.kbz.co.kr/service/premium" target="_blank" rel="noopener">
-      <div class="head-button btn-blue">
-        <p class="nav-button white">김반장 프리미엄 알아보기</p>
-      </div>
-    </a>
-  </div>
-</div>
-
-<!-- ===== 바닥 고정 버튼 ===== -->
-<div class="floating-buttons">
-  <div class="button-group">
-    <a class="floating-button1" href="https://www.kbz.co.kr/resources/static/download/%EA%B9%80%EB%B0%98%EC%9E%A5_%EC%95%88%EB%A9%B4%EC%9D%B8%EC%8B%9D%EC%B6%9C%ED%87%B4%EA%B7%BC%EA%B4%80%EB%A6%AC%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%86%8C%EA%B0%9C%EC%84%9C.pdf" target="_blank" rel="noopener" download>
-      <span class="floating-btn-txt nav-button"><span class="word">안면인식 단말기</span> <span class="word">소개서 다운받기</span></span>
-    </a>
-    <a class="floating-button2" href="face-quote.html">
-      <span class="floating-btn-txt nav-button"><span class="word">안면인식</span> <span class="word">견적받기</span></span>
-    </a>
-  </div>
-</div>
-
-<!-- ===== 견적신청 모달 ===== -->
+<!-- 견적신청 모달 — 넓은 화면에서만 face-quote.html 을 여기에 띄운다. 링크 href 는 그대로라
+     좁은 화면 · 새 탭 · 스크립트가 없을 때는 견적 화면으로 이동한다 -->
 <dialog class="qm" id="quoteModal" aria-label="안면인식 단말기 견적신청">
   <button type="button" class="qm-x" id="quoteModalClose" aria-label="닫기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -328,6 +271,7 @@
   <iframe id="quoteFrame" title="안면인식 단말기 견적신청" src="about:blank"></iframe>
 </dialog>
 
-<script src="assets/service-intro.js"></script>
+<script src="assets/face-attendance-2027-combo.js?v=1" defer></script>
+<script src="assets/face-attendance.js?v=1" defer></script>
 </body>
 </html>

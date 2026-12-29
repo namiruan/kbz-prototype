@@ -12,7 +12,7 @@ face-attendance-worker.html                                        앱 화면 �
 manifest.webmanifest · images/app-icon/                            근로자 앱을 홈 화면에 놓을 때
 safe-check.html · safe-check-b.html                                기기가 창을 어디에 놓는지 재는 쪽지(홈 화면에 따로 놓고 연다)
 login.html · face-attendance-review.html · index.html
-face-attendance.html                                               단말기 소개페이지
+face-attendance.html                                               안면인식 단말기 소개페이지(2027 틀 · 견적은 face-quote.html)
 assets/                                                            화면 쪽 CSS·JS
 ```
 
@@ -35,15 +35,15 @@ iOS 스케일(17/22 · 22/28)이라 웹 토큰의 높이 체계와 맞지 않는
 **폭은 `sm`·`md` 뿐이다** — 앱이라 데스크톱에서 잴 것이 없다. 크롬 파일은 고치지 않고,
 크롬이 읽는 값(`ProtoChrome.COMPARE` · 처음 열리는 폭)만 켜기 전에 바꾼다.
 
-소개페이지 두 장은 라이브(kbz.co.kr)의 서비스 소개페이지
-(`/service/kbz/kbz_social_insurances` · `/service/kbz/kbz_document`)와 같은 틀이다
-— `partition-1`~`partition-6` 과 바닥 고정 버튼.
+`face-attendance.html`(안면인식 단말기 소개)은 `face-attendance-2027.html` 과 같은
+틀이다 — `assets/face-attendance-2027.css` 를 그대로 부르고, 이 장에만 있는 것
+(히어로 단말기 그림 · 기능 셋 · 견적 모달)만 `assets/face-attendance.css` 에 둔다.
+2027 CSS 를 고치면 두 화면의 `?v=` 를 모두 올린다.
 
-**그 틀의 CSS 는 베끼지 않고 라이브에서 그대로 부른다.** 라이브가 바뀌면 여기도
-따라 바뀐다. 실리는 순서가 곧 승패다.
+견적받기는 `face-quote.html` 로 간다. 넓은 화면(861px~)에서는
+`assets/face-attendance.js` 가 같은 화면을 모달로 띄운다.
 
-| | |
-|---|---|
+---|---|
 | `assets/base.css` | 리셋·토큰 |
 | `kbz.co.kr/resources/css/common.css` | 타이포·`button{border:none}` 같은 공통 |
 | `…/kbz_social_insurances.css` 또는 `…/kbz_document.css` | 그 화면이 쓰는 구역 CSS (롤링 띠는 `document` 쪽에만 있다) |
