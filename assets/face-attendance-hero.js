@@ -31,8 +31,14 @@
     var iw = IW * k, ih = IH * k, ox;
     ox = wide ? (cw - gap) - DR * k : cw / 2 - (DL + DR) / 2 * k;
     ox = Math.min(0, Math.max(cw - iw, ox));
-    var oy = (ch - ih) / 2, pos = ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px';
-    img.style.objectPosition = pos; out.style.objectPosition = pos;
+    var oy = (ch - ih) / 2;
+    /* cover 를 넘어 키울 때도 있으니 크기와 자리를 직접 준다 (object-fit 에 맡기면 확대가 빠진다) */
+    [img, out].forEach(function (el) {
+      var st = el.style;
+      st.inset = 'auto'; st.objectFit = 'fill'; st.maxWidth = 'none';
+      st.width = iw.toFixed(1) + 'px'; st.height = ih.toFixed(1) + 'px';
+      st.left = ox.toFixed(1) + 'px'; st.top = oy.toFixed(1) + 'px';
+    });
     scr.style.left = (ox + SX * k).toFixed(1) + 'px';
     scr.style.top = (oy + SY * k).toFixed(1) + 'px';
     scr.style.width = (SW * k).toFixed(1) + 'px';
