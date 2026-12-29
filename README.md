@@ -37,7 +37,8 @@ iOS 스케일(17/22 · 22/28)이라 웹 토큰의 높이 체계와 맞지 않는
 
 `face-attendance.html`(안면인식 단말기 소개)은 단말기 한 가지만 다룬다. 색 · 글꼴은
 `face-attendance-2027.html` 과 같은 브랜드 값이지만, 그 장과 겹쳐 보이지 않게 구역
-모양을 따로 짰다 — 2027 CSS 를 부르지 않고 `assets/face-attendance.css` 하나만 쓴다.
+모양을 따로 짰다 — 2027 CSS 는 부르지 않는다. 단 「수기 명부 vs 김반장」 비교 카드만은 두 장이
+같은 것을 쓴다: `assets/attendance-cv.css` + `assets/face-attendance-2027-cv.js`. 고칠 때는 이 한 곳만.
 
 견적받기는 `face-quote.html` 로 간다. 넓은 화면(861px~)에서는
 `assets/face-attendance.js` 가 같은 화면을 모달로 띄운다.
