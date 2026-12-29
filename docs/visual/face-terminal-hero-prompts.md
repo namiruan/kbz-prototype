@@ -214,3 +214,8 @@ Edit this image: same 3D character, same pose, same framing, same expression, sa
 Edit this photograph so it clearly reads as the inside wall of a Korean construction site container office (a prefab site office), not a plain smooth wall. Keep the camera, framing, the black face recognition terminal and the white light switch with its grey conduit exactly where they are and exactly the same size.
 Make the wall itself a white steel sandwich panel with clearly visible fine vertical corrugated ribs across the whole wall, panel joints as thin vertical aluminium strips only to the right of the switch and at the far right, a horizontal steel floor trim along the very bottom edge with a hint of the dark grey vinyl floor, slight real-world wear (faint scuffs, a few screw heads on the trim). Cool fluorescent ceiling light from above, gentle falloff toward the bottom, the terminal casting its soft short shadow as now. The left half of the wall stays calm and evenly lit (only the fine ribs, no strips, no objects), because a headline sits there. Photorealistic. No people, no text, no posters, no new objects on the wall.
 ```
+
+### 보정 — 실내 벽 골을 눕히고 밝게 (생성 없음)
+
+세로 골이 글자를 흐렸다. 가로로만 흐린 그림을 70% 섞어 골의 명암을 낮추고, 흰 쪽으로 28% 끌어올렸다.
+단말기 몸체는 원래대로, 그림자 · 스위치 · 전선은 흐리지 않고 밝게만 했다(가장자리는 부드럽게 섞음).
