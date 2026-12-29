@@ -1,0 +1,217 @@
+/* ================================================================
+   face-attendance.css — 안면인식 단말기 소개 (face-attendance.html)
+   색 · 글꼴은 김반장 브랜드 값(face-attendance-2027.css 와 같은 토큰)이지만
+   구역 모양은 이 장 것이다. 2027 장과 겹쳐 보이지 않게 하려고 그 CSS 를
+   부르지 않는다.
+   ================================================================ */
+:root{
+  --shadow:0 8px 24px rgba(7,53,122,.08);
+  --cobalt:#004299;--navy:#07357A;--deep:#041F4A;--royal:#2064B9;--sky:#5397CD;--sky-200:#92C1E1;
+  --ice:#E5F7FD;--ice-200:#D5E7F2;--ice-50:#F1FAFD;--gray:#5B6170;--ink:#1B2333;
+  --font:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --wrap:1120px;--pad:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;
+  letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+ol,ul{margin:0;padding:0;list-style:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.fd-wrap{width:100%;max-width:var(--wrap);margin:0 auto;
+  padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+
+/* ── 글 ── */
+.fd-h1{margin:0;font-size:clamp(38px,5.4vw,66px);font-weight:300;line-height:1.16;letter-spacing:-.045em;color:var(--navy)}
+.fd-h1 b{font-weight:900}
+/* 히어로 셋째 줄 — 장면마다 바뀌는 말. 줄 높이 한 칸에 겹쳐 두고 JS 가 아래에서 올려 보낸다. 글 뒤를 덮는 바탕은 두지 않는다 */
+.fd-rot{position:relative;display:block;width:max-content;height:1.16em;clip-path:inset(-.4em -.3em 0 -.3em);font-weight:800;color:var(--royal)}
+.fd-rot-size{visibility:hidden;font-weight:inherit;white-space:nowrap}          /* 가장 긴 말로 폭을 잡아 둔다 */
+.fd-rot>span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.fd-rot>span>i{display:inline-block;font-style:normal;white-space:pre;will-change:transform,opacity}   /* 한 글자씩 통통 튀며 앉는다 */
+.fd-h2{margin:0;font-size:clamp(26px,3.3vw,40px);font-weight:300;line-height:1.28;letter-spacing:-.04em}
+.fd-h2 b{font-weight:800}
+.fd-eye{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--royal)}
+.fd-head{margin-bottom:clamp(32px,4vw,52px)}
+.fd-head.is-c{text-align:center}
+.fd-sub{margin:16px 0 0;font-size:17px;color:var(--gray)}
+
+/* ── 버튼 ── */
+.fd-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.fd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;
+  border:1.5px solid transparent;font:700 17px/1 var(--font);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;
+  transition:background .15s,border-color .15s,color .15s}
+.fd-btn.is-white{background:#fff;color:var(--cobalt)}
+.fd-btn.is-white:hover{background:var(--ice)}
+.fd-btn.is-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.fd-btn.is-ghost:hover{border-color:#fff}
+.fd-btn.is-fill{background:var(--cobalt);color:#fff}
+.fd-btn.is-fill:hover{background:var(--navy)}
+.fd-btn.is-line{color:var(--cobalt);border-color:var(--ice-200);background:#fff}
+.fd-btn.is-line:hover{border-color:var(--cobalt)}
+
+/* ── 구역 ── */
+.fd-sec{padding:clamp(64px,8vw,112px) 0}
+.fd-sec.is-ice{background:var(--ice-50)}
+.fd-sec.is-navy{background:var(--navy);color:#fff}
+.fd-sec.is-navy .fd-eye{color:var(--sky-200)}
+.fd-sec.is-navy .fd-sub{color:rgba(255,255,255,.78)}
+
+/* ── 히어로 — 벽에 설치된 단말기를 가까이서 찍은 제품 사진 ──
+   넓은 화면: 사진(.fd-shot)이 히어로 전체 바탕, 왼쪽에 글.
+   좁은 화면: 사진은 그대로 히어로 전체 바탕. 글 아래 단말기 자리(.fd-gap).
+   좁은 화면은 세로 사진(m-shot-*)으로 바꿔 히어로 전체를 덮는다.
+   사진은 object-fit:cover 로 깔고, 화면 자리(.fd-scr)는 face-attendance-hero.js 가
+   사진 배치(object-position)에서 계산해 px 로 둔다 — 창 크기가 바뀔 때만. */
+.fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
+.fd-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;
+  min-height:clamp(620px,54vw,780px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,4vw,56px)}
+.fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center;justify-self:start;width:max-content;max-width:100%}
+.fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
+  font-size:14px;font-weight:700;color:#fff}
+/* 절제 — 상품명은 알약 대신 작은 글씨, 제목은 한 굵기 */
+.fd-hero .fd-pill{padding:0;border-radius:0;background:none;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.7}
+.fd-hero .fd-h1{font-weight:400}
+.fd-hero .fd-h1 b,.fd-hero .fd-rot{font-weight:800}
+.fd-lead{margin:22px 0 0;font-size:clamp(17px,1.6vw,19px);color:#3E4656}
+.fd-free{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-size:15px;color:#3E4656}
+.fd-free b{color:var(--navy)}
+.fd-free i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff}
+.fd-free svg{width:14px;height:14px}
+
+.fd-shot{position:absolute;inset:0;z-index:0;overflow:hidden}
+.fd-shot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.fd-shot-img.is-out,.fd-shot-img.is-night,.fd-shot-img.is-rain{opacity:0;will-change:opacity}
+.fd-layer{position:absolute;inset:0;will-change:opacity}
+.fd-layer .fd-shot-img{opacity:1}
+.fd-gap{display:none}
+/* 화면 — 사진 속 단말기 화면 자리. 실제 화면처럼 모서리를 아주 조금 굴리고 유리 반사를 얹는다 */
+.fd-scr{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:2px;background:#06080D;container-type:inline-size}
+.fd-scr::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 35%)}
+.fd-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:opacity}
+.fd-cam.is-blink,.fd-cam.is-face-out,.fd-cam.is-face-night,.fd-cam.is-face-rain,.fd-cam.is-badge{opacity:0}
+/* 비 오는 날 — 단말기 유리에 맺힌 물방울(비 사진의 화면 자리에서 떼어 냄). 밝은 것만 더해진다 */
+.fd-drops{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0;pointer-events:none;will-change:opacity}
+/* 인증 틀 — 캐릭터 얼굴 둘레 정사각형(얼굴 중심 가로 50% · 세로 47%), 사원증 속 사진 둘레 */
+.fd-brk{position:absolute;width:58%;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;will-change:transform,opacity}
+.fd-brk.is-face{left:26%;top:33%;width:48%}
+.fd-brk.is-card{left:34%;top:39%;width:27%;stroke:#FF4D55;opacity:0}
+.fd-scan{position:absolute;left:14%;right:14%;top:0;height:12%;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(95,208,255,0) 0%,rgba(95,208,255,.28) 85%,rgba(170,232,255,.95) 100%)}
+.fd-res{position:absolute;left:6%;right:6%;bottom:5%;display:flex;align-items:center;gap:5cqw;margin:0;padding:4.5cqw 5cqw;
+  border-radius:4cqw;background:rgba(255,255,255,.94);box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);opacity:0;will-change:transform,opacity;
+  font-size:6.4cqw;line-height:1.3;letter-spacing:-.03em;color:var(--gray)}
+.fd-res i{flex:none;display:grid;place-items:center;width:12cqw;height:12cqw;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:#1FA463}
+.fd-res span{display:flex;flex-direction:column}
+.fd-res b{font-size:7.6cqw;font-weight:800;color:var(--ink)}
+.fd-res span{white-space:nowrap}
+.fd-res.is-no i{background:#E5484D}
+.fd-res.is-no b{color:#C62F36}
+
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 근로자의 하루 — 세로 선이 스크롤을 따라 차오르고, 선이 지나간 단계가 켜진다. 단계 이름(등록 · 출근 …)은 제목 위 작은 칩 ── */
+.fd-day{--p:0;position:relative;margin:6px 0 0;padding:0;list-style:none}
+.fd-day::before,.fd-day::after{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--ice-200)}
+.fd-day::after{background:var(--cobalt);transform-origin:top;transform:scaleY(var(--p))}
+.fd-dy{position:relative;padding:0 0 clamp(32px,4vw,48px) 40px}
+.fd-dy:last-child{padding-bottom:0}
+.fd-dy::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;box-sizing:border-box;
+  background:#fff;border:2px solid var(--ice-200);transition:border-color .3s,background .3s,box-shadow .3s;z-index:1}
+.fd-dy.is-on::before{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 6px rgba(0,66,153,.12)}
+.fd-dy-t{display:flex;margin-bottom:8px}
+.fd-dy-t b{padding:3px 11px;border-radius:999px;background:var(--ice-50);font-size:13px;font-weight:800;line-height:1.5;color:var(--sky);transition:background .3s,color .3s}
+.fd-dy.is-on .fd-dy-t b{background:var(--cobalt);color:#fff}
+.fd-dy-c{opacity:.35;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.75,.25,1)}
+.fd-dy.is-on .fd-dy-c{opacity:1;transform:none}
+.fd-dy-c h3{margin:0;font-size:clamp(19px,2vw,22px);font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.fd-dy-c p{margin:6px 0 0;font-size:16px;color:var(--gray)}
+.fd-day-sec .fd-sub{margin-top:18px}
+/* ── 2구역 → 3구역 — 흰 바탕이 아래로 갈수록 연한 하늘색이 되고, 3구역에서 다시 흰색으로 풀린다 ──
+   3구역 비교 카드(.bcs)는 attendance-cv.css — face-attendance-2027.html 과 같은 파일 */
+.fd-day-sec{background:linear-gradient(180deg,#fff 0%,#fff 35%,var(--ice-50) 100%)}
+.fd-cv-sec{background:linear-gradient(180deg,var(--ice-50) 0%,var(--ice-50) 60%,#fff 100%)}
+/* 3구역 → 4구역은 한 흐름(정확한 기록 → 그 기록이 노무로) — 둘 사이 여백을 한 구역 몫만 */
+.fd-cv-sec+.fd-sec{padding-top:0}
+@media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
+.fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
+
+/* ── 맞는 현장 — 왼쪽 제목, 오른쪽 줄 목록 ── */
+.fd-fit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.fd-fit .fd-head{margin:0}
+
+/* ── 기록 → 노무 사슬 ── */
+.fd-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fd-chain li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 14px;text-align:center;
+  background:#fff;border:1px solid var(--ice-200);margin-left:-1px}
+.fd-chain li:first-child{border-radius:18px 0 0 18px;margin-left:0}
+.fd-chain li:last-child{border-radius:0 18px 18px 0;background:var(--cobalt);border-color:var(--cobalt)}
+.fd-chain li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;z-index:1;width:24px;height:24px;margin-top:-12px;
+  border-radius:50%;background:#fff;border:1px solid var(--ice-200);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7l5 5-5 5' fill='none' stroke='%232064B9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:18px;background-repeat:no-repeat;background-position:center}
+.fd-chain em{font-style:normal;font-size:14px;font-weight:600;color:var(--sky)}
+.fd-chain b{font-size:clamp(17px,1.7vw,20px);font-weight:800;letter-spacing:-.035em;color:var(--navy)}
+.fd-chain li:last-child em{color:var(--sky-200)}
+.fd-chain li:last-child b{color:#fff}
+
+/* ── 도입 조건 ── */
+/* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
+.fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
+.fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ice-200),0 24px 48px -30px rgba(7,53,122,.35)}
+
+/* ── 자주 묻는 질문 — 왼쪽 제목, 오른쪽 목록 ── */
+.fd-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
+.fd-faq .fd-head{margin:0}
+.fq{border-top:2px solid var(--navy)}
+.fq-i{border-bottom:1px solid var(--ice-200)}
+.fq-i summary{position:relative;padding:22px 44px 22px 0;list-style:none;cursor:pointer;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.fq-i summary::-webkit-details-marker{display:none}
+.fq-i summary::after{content:"";position:absolute;right:4px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--ice)
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%232064B9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
+.fq-i[open] summary::after{transform:rotate(180deg)}
+.fq-i summary:hover{color:var(--cobalt)}
+.fq-i p{margin:0 0 24px;padding-right:44px;font-size:16.5px;color:var(--gray)}
+
+/* ── 마무리 ── */
+
+/* ── 좁은 폭 ── */
+@media (max-width:980px){
+  .fd-fit,.fd-faq{grid-template-columns:1fr}
+  .fd-chain{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fd-chain li,.fd-chain li:first-child,.fd-chain li:last-child{margin:0;border-radius:16px}
+  .fd-chain li::after{display:none}
+}
+/* 히어로는 640 까지 글 옆에 단말기 — 그보다 좁을 때만 글 아래로 (JS 의 wideQ · <source> 와 같은 값) */
+@media (max-width:640px){
+  .fd-hero-in{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding-bottom:40px}
+  .fd-gap{display:block;grid-row:2;height:min(440px,108vw);margin-top:20px}
+}
+@media (max-width:620px){
+  .fd-cta .fd-btn{flex:1 1 0;padding:0 16px}
+  .fd-quote-f{border-radius:16px}
+}
+
+
+/* ── 마무리 — card-reader-2027.css 의 .call 과 같은 짜임(남색 띠 · 큰 전화번호 · 회사 한 줄) ── */
+.fd-call{padding:clamp(64px,8vw,112px) 0 clamp(36px,4vw,48px);background:var(--navy);color:#fff}
+.fd-call .fd-eye{color:var(--sky-200)}
+.fd-call .fd-h2{color:#fff}
+.fd-call .fd-h2 b{color:#fff}
+.fd-call-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
+.fd-call .fd-cta{margin-top:clamp(24px,3vw,32px)}
+.fd-btn.is-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.fd-btn.is-ghost:hover{border-color:#fff}
+.fd-call-n{display:inline-flex;align-items:center;gap:clamp(12px,1.4vw,18px);white-space:nowrap;text-decoration:none;color:#fff;
+  font-size:clamp(44px,6vw,80px);font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.fd-call-n::before{content:"";flex:none;width:.72em;height:.72em;border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z' fill='%2307357A'/%3E%3C/svg%3E") center/52% no-repeat}
+.fd-call-n:hover{color:var(--sky-200)}
+.fd-call-n:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:8px}
+.fd-call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.fd-call-foot p{margin:0}
+.fd-call-tag{font-size:15.5px;font-weight:500;color:rgba(255,255,255,.82)}
+.fd-call-tag b{font-weight:800;color:#fff}
+.fd-call-url{font-size:15px;color:rgba(255,255,255,.7)}
+@media (max-width:860px){.fd-call-grid{grid-template-columns:1fr}}
