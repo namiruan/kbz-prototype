@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=2">
+<link rel="stylesheet" href="assets/face-attendance.css?v=3">
 </head>
 <body>
 
@@ -27,14 +27,41 @@
       </div>
       <p class="fd-free"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.3l2.6 2.6L12 5.4"/></svg></i>12개월 이상 계약 시 <b>설치비 무료</b></p>
     </div>
-    <div class="fd-hero-dev">
+    <!-- 단말기가 떠서 천천히 돈다. 오른쪽 기능 셋 중 하나씩 켜지며 화면이 그 일을 해 보인다 —
+         얼굴 인증 → 사진 위조 차단 → 빛이 바뀌어도 인증 (12초 한 바퀴, face-attendance-hero.js).
+         스크립트가 없거나 움직임 줄이기면 한 장면으로 선다 -->
+    <div class="fd-hero-dev" id="fdStage">
       <span class="fd-glow" aria-hidden="true"></span>
-      <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="안면인식 단말기 Ubio X Face Pro" width="924" height="2000">
+      <span class="fd-floor" aria-hidden="true"><i class="fd-ring"></i><i class="fd-shade"></i></span>
+      <div class="fd-rig" aria-hidden="true">
+        <div class="fd-body">
+          <img class="fd-dev" src="images/face-attendance/ways/terminal.webp?v=2" alt="" width="924" height="2000" decoding="sync">
+          <div class="fd-scr">
+            <svg class="fd-face" viewBox="0 0 100 120">
+              <g class="fd-man" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="fd-hat" d="M26 50a24 24 0 0 1 48 0z"/><path class="fd-hat" d="M22 50h56"/>
+                <circle class="fd-head" cx="50" cy="62" r="20"/>
+                <circle class="fd-eye" cx="43" cy="62" r="1.8"/><circle class="fd-eye" cx="57" cy="62" r="1.8"/>
+                <path class="fd-mouth" d="M44 71q6 4 12 0"/>
+                <path class="fd-neck" d="M28 112c3-14 12-20 22-20s19 6 22 20"/>
+              </g>
+              <g class="fd-brk" fill="none" stroke-linecap="round"><path d="M22 34v-8h10M78 34v-8H68M22 92v8h10M78 92v8H68"/></g>
+            </svg>
+            <span class="fd-scan"></span>
+            <p class="fd-res is-ok"><i>✓</i><span>출근 07:02</span></p>
+            <p class="fd-res is-no"><i>!</i><span>사진 인증 차단</span></p>
+            <p class="fd-res is-lt"><i>✓</i><span>조명 변화도 인증</span></p>
+          </div>
+          <span class="fd-glare"><i></i></span>
+        </div>
+        <div class="fd-photo"><svg viewBox="0 0 60 76"><rect x="1" y="1" width="58" height="74" rx="4"/><circle cx="30" cy="32" r="13"/><path d="M12 72c2-12 9-17 18-17s16 5 18 17"/></svg></div>
+      </div>
       <ul class="fd-call" aria-label="단말기 기능">
         <li class="is-1"><b>빠른 얼굴 인증</b><span>혼잡 시간에도 신속하게</span></li>
         <li class="is-2"><b>위조 얼굴 차단</b><span>Liveness Detection</span></li>
         <li class="is-3"><b>실내 · 외 대응</b><span>조명이 바뀌어도 안정적으로</span></li>
       </ul>
+      <p class="sr">단말기가 공중에 떠서 천천히 도는 애니메이션입니다. 얼굴을 인증해 출근을 기록하고, 사진을 들이대면 차단하고, 빛이 바뀌어도 인증하는 모습을 차례로 보여 줍니다.</p>
     </div>
   </div>
 </section>
@@ -161,5 +188,6 @@
 </dialog>
 
 <script src="assets/face-attendance.js?v=2" defer></script>
+<script src="assets/face-attendance-hero.js?v=1" defer></script>
 </body>
 </html>

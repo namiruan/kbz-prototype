@@ -65,17 +65,59 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-free b{color:#fff}
 .fd-free i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff}
 .fd-free svg{width:14px;height:14px}
-.fd-hero-dev{position:relative;height:clamp(420px,46vw,560px)}
-.fd-glow{position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+/* 무대 — 단말기 몸통(.fd-body)은 무대 높이에 맞추고, 그 안의 화면(.fd-scr) · 빛줄기는
+   그림 비율(%)로 얹어 몸통과 함께 돈다. 움직임은 face-attendance-hero.js 가 transform · opacity 로만 쓴다 */
+.fd-hero-dev{position:relative;height:clamp(440px,48vw,580px)}
+.fd-glow{position:absolute;left:50%;top:46%;width:74%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(83,151,205,.55) 0%,rgba(83,151,205,0) 65%)}
-.fd-dev{position:absolute;left:50%;top:50%;height:100%;width:auto;transform:translate(-50%,-50%);
-  filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.fd-call li{position:absolute;display:flex;flex-direction:column;padding:12px 16px;border-radius:14px;
+.fd-floor{position:absolute;left:50%;bottom:0;width:62%;height:14%;transform:translateX(-50%)}
+.fd-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(146,193,225,.45);
+  background:radial-gradient(closest-side,rgba(83,151,205,.28),rgba(83,151,205,0));will-change:transform,opacity}
+.fd-shade{position:absolute;left:22%;right:22%;top:30%;bottom:30%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,8,28,.75),rgba(0,8,28,0));will-change:transform,opacity}
+.fd-rig{position:absolute;inset:5% 0 11% 0;perspective:1100px;perspective-origin:50% 40%}
+.fd-body{position:absolute;left:0;right:0;top:0;height:100%;aspect-ratio:924/2000;margin:0 auto;
+  transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(4deg);will-change:transform}
+@supports not (aspect-ratio:1){.fd-body{width:46%}}
+.fd-dev{position:absolute;inset:0;width:100%;height:100%}
+/* 화면 — 그림의 검은 화면 자리 */
+.fd-scr{position:absolute;left:15.5%;top:20.5%;width:66%;height:57.5%;border-radius:3%;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 40%,#0B2550 0%,#040B1C 80%);opacity:0;will-change:opacity}
+.fd-face{position:absolute;left:8%;top:6%;width:84%;height:auto}
+.fd-man{stroke:#7FB6F0;stroke-width:2.4}
+.fd-eye{fill:#7FB6F0;stroke:none}
+.fd-brk{stroke:#5FD0FF;stroke-width:3.2;will-change:transform}
+.fd-scr.is-no .fd-brk{stroke:#FF5D63}
+.fd-scr.is-no .fd-man{opacity:0}
+.fd-scan{position:absolute;left:10%;right:10%;top:0;height:16%;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(95,208,255,0) 0%,rgba(95,208,255,.35) 85%,#5FD0FF 100%)}
+.fd-res{position:absolute;left:5%;right:5%;bottom:6%;display:flex;align-items:center;justify-content:center;gap:5%;margin:0;padding:5% 4%;
+  border-radius:999px;background:#fff;opacity:0;will-change:transform,opacity;
+  font-size:clamp(9px,.95vw,12.5px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.fd-res i{flex:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;font-style:normal;font-weight:900;color:#fff;background:var(--cobalt)}
+.fd-res b{color:var(--navy)}
+.fd-res.is-no{color:#C62F36}
+.fd-res.is-no i{background:#E5484D}
+/* 빛줄기 — 단말기 모양으로 오린 층 안에서 띠 하나만 옮긴다 */
+.fd-glare{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  -webkit-mask:url("../images/face-attendance/ways/terminal.webp?v=2") center/100% 100% no-repeat;
+  mask:url("../images/face-attendance/ways/terminal.webp?v=2") center/100% 100% no-repeat}
+.fd-glare i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(100deg,rgba(255,236,190,0) 0%,rgba(255,236,190,.55) 45%,rgba(255,255,255,.75) 50%,rgba(255,236,190,0) 100%)}
+/* 위조 시도 — 사진 한 장. 화면보다 앞(translateZ)에 뜬다 */
+.fd-photo{position:absolute;left:50%;top:30%;width:22%;opacity:0;will-change:transform,opacity}
+.fd-photo svg{display:block;width:100%;height:auto;fill:#E9EEF5;stroke:#B8C4D4;stroke-width:1.5}
+.fd-photo circle,.fd-photo path{fill:#9FB2CB;stroke:none}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fd-call li{position:absolute;z-index:2;display:flex;flex-direction:column;padding:12px 16px;border-radius:14px;transition:opacity .45s,background-color .45s,border-color .45s,transform .45s;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);line-height:1.35}
 .fd-call b{font-size:16px;font-weight:800;color:#fff}
 .fd-call span{font-size:13px;color:rgba(255,255,255,.72)}
 .fd-call li::before{content:"";position:absolute;top:50%;width:clamp(24px,3vw,44px);height:1px;background:rgba(146,193,225,.7)}
 .fd-call li::after{content:"";position:absolute;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--sky-200);box-shadow:0 0 0 4px rgba(146,193,225,.2)}
+.fd-stage-on .fd-call li{opacity:.42}
+.fd-stage-on .fd-call li.is-on{opacity:1;background:rgba(255,255,255,.16);border-color:rgba(146,193,225,.7);transform:scale(1.05)}
+.fd-call li.is-on::after{background:#fff;box-shadow:0 0 0 5px rgba(95,208,255,.35)}
 .fd-call .is-1{left:0;top:16%}
 .fd-call .is-3{left:2%;bottom:16%}
 .fd-call .is-1::before,.fd-call .is-3::before{left:100%}
@@ -172,13 +214,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-chain li::after{display:none}
 }
 @media (max-width:620px){
-  .fd-hero-dev{height:380px}
-  .fd-call li{padding:9px 12px}
-  .fd-call b{font-size:14px}
-  .fd-call span{font-size:12px}
-  .fd-call .is-1{top:8%}
-  .fd-call .is-3{bottom:8%}
+  .fd-hero-dev{height:420px}
+  .fd-rig{inset:5% 0 22% 0}
+  .fd-floor{bottom:13%;height:11%}
+  .fd-res{left:3%;right:3%;padding:4% 3%;gap:4%;font-size:9px}
+  .fd-call{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .fd-call li,.fd-call .is-1,.fd-call .is-2,.fd-call .is-3{position:static;padding:9px 6px;border-radius:999px;align-items:center;text-align:center}
+  .fd-call b{font-size:13px;letter-spacing:-.04em}
+  .fd-call span{display:none}
   .fd-call li::before,.fd-call li::after{display:none}
+  .fd-stage-on .fd-call li.is-on{transform:none}
   .fd-cta .fd-btn{flex:1 1 0;padding:0 16px}
   .fd-steps{grid-template-columns:1fr}
   .fd-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:18px}
