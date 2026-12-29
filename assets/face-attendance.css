@@ -228,3 +228,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-day.is-grp .fd-dy:last-child .fd-dy-c h3{color:#fff}
 .fd-day.is-grp .fd-dy:last-child .fd-dy-c p{color:var(--sky-200)}
 @media (max-width:620px){ .fd-dy-g{grid-template-columns:1fr;gap:10px} }
+
+/* 한 흐름 — 왼쪽은 제목 + 지금 묶음의 그림(따라 내려오며 고정), 오른쪽 시간선 */
+.fd-dy-side{position:sticky;top:clamp(72px,10vh,120px)}
+.fd-dy-stage{position:relative;margin-top:clamp(20px,3vw,36px);aspect-ratio:5/4;max-width:460px}
+.fd-dy-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2%;
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.fd-dy-art.is-cur{opacity:1;transform:none}
+.fd-dy-art img{height:96%;width:auto;filter:drop-shadow(0 22px 26px rgba(7,53,122,.18));animation:fd-float 6s ease-in-out infinite}
+.fd-spr{display:block;width:100%;aspect-ratio:400/320;background-size:1000% 700%;background-repeat:no-repeat;background-position:0 0}
+.fd-dy-art.is-two .fd-spr{width:54%;margin:0 -4%}
+.fd-dy-art.is-two .fd-spr:last-child{margin-top:14%}
+@keyframes fd-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:860px){
+  .fd-dy-side{position:static}
+  .fd-dy-stage{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .fd-dy-art{transition:none} .fd-dy-art img{animation:none} }
+.fd-dy-art.is-two .fd-spr{width:70%;margin:0 -13%}
+.fd-dy-art.is-two .fd-spr:last-child{margin-top:10%}
