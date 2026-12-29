@@ -1846,3 +1846,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   animation:ad-shine 3.2s ease-in-out infinite;animation-timeline:auto;pointer-events:none}
 @keyframes ad-shine{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){ .ad-b::after{animation:none!important;opacity:0} }
+/* 빛줄기 은은하게 */
+.ad-b::after{background-image:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.14) 46%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.14) 54%,transparent 66%)}
