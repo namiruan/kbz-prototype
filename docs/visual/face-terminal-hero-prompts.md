@@ -281,3 +281,17 @@ Restrained, premium product advertising style: soft bright overcast daylight, th
 - 벽 사진을 2688px 로 줄여 두어 폰(배율 3)에서 단말기가 두 배쯤 늘어나 흐렸다. 생성 원본(3168px)에서 3584×1536 으로 다시 뽑았다.
 - 새 벽 생성 때 단말기 글자가 「CMCIO」처럼 뭉개졌다. 원래 단말기 사진(`out-ref-full`)의 「UBio」·「CARD」 자리만 옮겨 붙였다.
 - 단말기 둘레만 살짝 또렷하게(언샤프 마스크) 했다.
+
+## 고침 — Figma 로 빈 벽을 새로 만들고 단말기 하나를 같은 자리에 (2026-12-29, Figma AI 4장)
+
+Gemini API 가 402(결제 필요)로 막혀 Figma `generate_image`(gemini-3.1-flash-image)로 빈 벽 넷을 만들었다.
+결과는 1584×672 라 3584×1536 으로 키우고 결을 살짝 살렸다. 파일: Figma 「안면인식 단말기 히어로 벽 배경」.
+단말기는 실외 낮 사진의 것 하나를 네 장 모두 같은 자리(1993,323 – 2419,1209)에 넣고, 그림자는 조명마다 새로 그렸다.
+실내는 단말기 오른쪽 이음매를 지우고 스위치 판(실제 비율)을 붙였다. 비 장면 물방울은 옛 유리에서 옮겨 왔다.
+
+공통 끝맺음: Camera perfectly parallel to the wall, eye level, no floor/ground and no ceiling/sky visible. Calm, minimal, premium product advertising photography. No text, no logos, no people.
+
+- 실내: empty interior wall inside a tidy, modern Korean construction site office (prefab site container). Flat, matte off-white steel wall panels, two thin vertical panel joints in the right half. Soft cool-neutral daylight from the upper left.
+- 낮: empty refined fair-faced concrete wall at a construction site entrance, fine even light grey texture, no tie holes, one faint horizontal formwork line near the top. Soft daylight from the upper left.
+- 밤: same wall at night, warm wall-washer light from above left keeping the left two thirds light, deep blue only toward the right edge.
+- 비: same wall on a rainy day, evenly damp with subtle sheen and thin water trails, fine rain streaks, bright overcast, light grey overall.
