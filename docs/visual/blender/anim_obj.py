@@ -203,25 +203,29 @@ elif OBJ == 'cyc_face':
     ease_all(b, 'EASE_OUT')
 
 elif OBJ == 'cyc_crew':
-    # 근로자 셋이 자리에서 차례로 솟아 살짝 튀었다가 서고 → 체크 배지가 돌며 붙는다
-    for i in range(3):
-        o = objs['man%d' % i]; t = .18 + i * .2
-        for tt, z in ((0, 0), (t, 0), (t + .36, 1.08), (t + .5, .97), (t + .62, 1)):
+    # 근로자 둘이 자리에서 솟고 → 공수 원판 칸이 12시부터 시계 방향으로 차오르고 → 가운데 1.0 이 뜬다
+    for i in range(2):
+        o = objs['man%d' % i]; t = .12 + i * .18
+        for tt, z in ((0, 0), (t, 0), (t + .34, 1.08), (t + .48, .97), (t + .6, 1)):
             o.scale = (1 if z else .001, 1 if z else .001, max(z, .001)); o.keyframe_insert('scale', frame=s(tt))
         ease_all(o)
-    b = objs['badge']; r0 = b.rotation_euler.copy()
-    pop(b, 1.2, dur=.4)
-    key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
-    ease_all(b, 'EASE_OUT')
+    pop(objs['dial'], .3, dur=.36)
+    for k in range(12):
+        pop(objs['seg%d' % k], .72 + k * .055, dur=.2)
+    pop(objs['num'], 1.42, dur=.32)
 elif OBJ == 'cyc_slip':
-    # 명세서 줄이 왼쪽부터 써지고 → 동전이 위에서 하나씩 떨어져 쌓인다(마지막에 살짝 눌림)
-    for name, t in (('row0', .1), ('row1', .32), ('row2', .44), ('row3', .56), ('sum', .72)):
+    # 명세서 줄이 써지고 → 동전이 떨어져 쌓이고 → 4대보험 방패가 돌며 튀어나온다
+    for name, t in (('row0', .1), ('row1', .26), ('row2', .36), ('row3', .46), ('sum', .6)):
         o = objs[name]
-        for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .3, 1.03, 1), (t + .4, 1, 1)):
+        for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .26, 1.03, 1), (t + .36, 1, 1)):
             o.scale = (sx, 1, sz); o.keyframe_insert('scale', frame=s(tt))
         ease_all(o)
     for i in range(3):
-        drop(objs['coin%d' % i], .95 + i * .18, h=1.6, dur=.3)
+        drop(objs['coin%d' % i], .72 + i * .15, h=1.6, dur=.26)
+    b = objs['shield']; r0 = b.rotation_euler.copy()
+    pop(b, 1.3, dur=.38)
+    key(b, s(1.28), rotation_euler=(r0.x, r0.y, r0.z - math.radians(120))); key(b, s(1.7), rotation_euler=r0)
+    ease_all(b, 'EASE_OUT')
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)
