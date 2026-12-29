@@ -231,3 +231,47 @@ Make the wall itself a white steel sandwich panel with clearly visible fine vert
 글자색을 바꾸는 대신 벽을 글자에 맞췄다(`.is-dark` 는 지웠다).
 밤: 글이 앉는 왼쪽 벽에 작업등 빛이 고이게 — 중심 (800, 420) · 반경 1050×950 의 가우스 웅덩이에서
 흰 쪽으로 70% 끌어올리고 아주 옅게 따뜻하게. 오른쪽은 밤빛 그대로. 비: 전체를 흰 쪽으로 38% 끌어올렸다.
+
+## 고침 — 절제된 벽으로 다시 (2026-12-29, 생성 6장 · 쓴 것 4장)
+
+배경 벽이 촌스럽다는 말에 벽을 모두 다시 만들었다. 단말기 자리 · 크기는 네 장 모두 겹쳐 확인했다.
+
+| 파일 | 내용 |
+|---|---|
+| `shot-in.webp` | 현장 사무실 안 — 매끈한 무광 흰 강판 벽, 이음매 둘(글 뒤 하나는 지움), 스위치 판 |
+| `shot-out.webp` | 구멍 없는 고운 노출 콘크리트, 부드러운 낮빛 |
+| `shot-night.webp` | 같은 벽, 왼쪽 위 따뜻한 벽 조명 · 오른쪽 끝만 밤빛 |
+| `shot-rain.webp` | 같은 벽, 밝은 흐린 날 · 젖은 결 · 단말기 물방울 |
+
+쓰지 않은 2장: 매끈한 회벽(공사 현장으로 안 보여서), 비계 그림자를 드리운 노을빛 낮(그림자가 글을 가리고 색이 글자와 안 맞아서).
+
+크기 — 단말기는 남자 손바닥보다 조금 큰 약 22cm. 생성된 안전모와 비계관이 그에 비해 너무 작아 단말기가 커 보였다.
+안전모는 지우고, 스위치 판은 실제 비율(약 7×12cm, 단말기 높이의 55%)로 1.8배 키웠다. 새로 생성하지 않았다.
+
+### 프롬프트 — 실내 (현장 사무실 · 매끈한 강판)
+
+```
+Edit this photograph so it reads as the inside of a tidy, modern construction site office (a prefab site container), while staying a restrained, premium product advertising shot. Keep the camera, framing, the black face recognition terminal and the white light switch plate exactly where they are and exactly the same size.
+The wall becomes clean, flat, matte off-white steel wall panels (smooth, no corrugation) with only two or three thin vertical panel joints spaced about one metre apart, none of them on the left third of the image where a headline will sit. To the right of the switch, a single white safety hard hat hangs on a small steel hook on the wall, casting a soft shadow. Soft cool-neutral daylight from the upper left, gentle falloff. Minimal, calm, elegant, photorealistic. No text, no logos, no people, no other objects.
+```
+
+### 프롬프트 — 실외 낮 (고운 노출 콘크리트)
+
+```
+Edit this photograph into a premium, restrained product advertising shot. Keep the camera, framing and the black face recognition terminal exactly where it is and exactly the same size.
+Replace the wall with a refined, smooth architectural fair-faced concrete wall: fine even grey texture, no tie holes, no pits, no stains, at most one faint straight horizontal formwork line near the top. Soft natural daylight from the upper left with a gentle wide falloff, the terminal casting a soft natural shadow toward the lower right. Calm, minimal, elegant, high-end, photorealistic. No text, no people, no other objects.
+```
+
+### 프롬프트 — 밤
+
+```
+Edit this photograph: the same smooth fair-faced concrete wall and the same black face recognition terminal, at exactly the same position and size, but at night. Keep camera and framing unchanged.
+Night lighting in a restrained, premium product advertising style: a soft warm architectural wall-washer light grazing the wall from above on the left, so the left two thirds of the wall stay fairly light and evenly lit (a calm, bright pool of warm-neutral light), falling off gently into a deep blue night tone only toward the right edge. The terminal's blue status light glows, its glass shows a small soft highlight. Photorealistic, minimal, elegant. No text, no people, no other objects.
+```
+
+### 프롬프트 — 비
+
+```
+Edit this photograph: the same smooth fair-faced concrete wall and the same black face recognition terminal, at exactly the same position and size, but on a rainy day. Keep camera and framing unchanged.
+Restrained, premium product advertising style: soft bright overcast daylight, the concrete slightly darker and evenly damp with a subtle sheen and a few fine thin vertical water trails, many small water droplets beading on the terminal's glass and frame, fine light rain streaks in the air, softly blurred. The wall stays light and calm overall (light grey), not dark. Photorealistic, minimal, elegant. No text, no people, no other objects.
+```

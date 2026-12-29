@@ -67,6 +67,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center;justify-self:start;width:max-content;max-width:100%}
 .fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
   font-size:14px;font-weight:700;color:#fff}
+/* 절제 — 상품명은 알약 대신 작은 글씨, 제목은 한 굵기 */
+.fd-hero .fd-pill{padding:0;border-radius:0;background:none;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.7}
+.fd-hero .fd-h1,.fd-hero .fd-h1 b{font-weight:800}
 .fd-lead{margin:22px 0 0;font-size:clamp(17px,1.6vw,19px);color:#3E4656}
 .fd-free{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-size:15px;color:#3E4656}
 .fd-free b{color:var(--navy)}
