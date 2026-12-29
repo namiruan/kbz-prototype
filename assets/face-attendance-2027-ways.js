@@ -15,7 +15,7 @@
   function pick(k) { touched = true; stop(); go(k); }
   its.forEach(function (el, k) {
     el.addEventListener('click', function () { pick(k); });
-    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(k); } });
+    el.addEventListener('keydown', function (e) { if (e.target.closest('a')) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(k); } });
   });
   function stop() { if (timer) { clearInterval(timer); timer = null; } box.classList.remove('is-tick'); }
   function start() { if (!timer && !touched) { timer = setInterval(function () { go((cur + 1) % its.length); }, 4000); go(cur); } }

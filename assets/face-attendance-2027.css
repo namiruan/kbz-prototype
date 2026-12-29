@@ -2283,3 +2283,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc.is-picked::after{content:none}
 /* 선택된 타일 그림자가 잘리지 않게 마퀴 아래 여유(겉 간격은 그대로) */
 .combo-mq.is-js{padding-bottom:36px;margin-bottom:-26px}
+/* 안면인식 단말기 → 단말기 소개 페이지 링크 */
+.way-more{display:inline-flex;align-items:center;gap:2px;margin-top:12px;font-size:15px;font-weight:700;color:var(--cobalt);text-decoration:none}
+.way-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.way-more:hover svg{transform:translateX(3px)}
+.way-more:hover{text-decoration:underline;text-underline-offset:3px}
