@@ -132,6 +132,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
    3구역 비교 카드(.bcs)는 attendance-cv.css — face-attendance-2027.html 과 같은 파일 */
 .fd-day-sec{background:linear-gradient(180deg,#fff 0%,#fff 35%,var(--ice-50) 100%)}
 .fd-cv-sec{background:linear-gradient(180deg,var(--ice-50) 0%,var(--ice-50) 60%,#fff 100%)}
+/* 3구역 → 4구역은 한 흐름(정확한 기록 → 그 기록이 노무로) — 둘 사이 여백을 한 구역 몫만 */
+.fd-cv-sec+.fd-sec{padding-top:0}
 @media (prefers-reduced-motion:reduce){.fd-dy-c,.fd-dy::before,.fd-dy-t b{transition:none}}
 .fd-note{margin:clamp(32px,4vw,44px) 0 0;padding:16px 20px;border-radius:12px;background:var(--ice-50);font-size:15px;color:var(--gray)}
 
@@ -140,7 +142,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-fit .fd-head{margin:0}
 
 /* ── 기록 → 노무 사슬 ── */
-.fd-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:980px;margin:0 auto}
+.fd-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .fd-chain li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 14px;text-align:center;
   background:#fff;border:1px solid var(--ice-200);margin-left:-1px}
 .fd-chain li:first-child{border-radius:18px 0 0 18px;margin-left:0}
@@ -152,7 +154,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-chain b{font-size:clamp(17px,1.7vw,20px);font-weight:800;letter-spacing:-.035em;color:var(--navy)}
 .fd-chain li:last-child em{color:var(--sky-200)}
 .fd-chain li:last-child b{color:#fff}
-.fd-chain-s{max-width:620px;margin:28px auto 0;text-align:center;font-size:16px;color:var(--gray)}
+.fd-chain-s{margin:24px 0 0;font-size:16px;color:var(--gray)}
 
 /* ── 도입 조건 ── */
 /* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
