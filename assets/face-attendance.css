@@ -159,10 +159,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-terms li.is-main{background:#fff;border-color:#fff}
 .fd-terms span{display:block;font-size:14px;font-weight:700;color:var(--sky-200)}
 .fd-terms b{display:block;margin-top:12px;font-size:clamp(22px,2.2vw,27px);font-weight:900;line-height:1.25;letter-spacing:-.045em;color:#fff}
-.fd-terms p{margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72)}
 .fd-terms .is-main span{color:var(--royal)}
 .fd-terms .is-main b{color:var(--cobalt)}
-.fd-terms .is-main p{color:var(--gray)}
 /* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
 .fd-quote-t{margin:0 0 14px;font-size:16.5px;color:#fff}
