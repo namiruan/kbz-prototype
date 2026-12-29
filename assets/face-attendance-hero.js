@@ -92,6 +92,7 @@
   function back(v) { v = clamp(v); var c = 1.7; return 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); }
   function win(p, a, b, f) { return ease((p - a) / f) * (1 - ease((p - b) / f)); }
 
+  var isDark = false;
   function frame(t) {
     t = ((t % LOOP) + LOOP) % LOOP;
     var k = t < START[1] ? 0 : t < START[2] ? 1 : 2, p = t - START[k];
@@ -114,6 +115,9 @@
     out.style.opacity = o.toFixed(3); night.style.opacity = nt.toFixed(3); rain.style.opacity = rn.toFixed(3);
     faceOut.style.opacity = o.toFixed(3); faceNight.style.opacity = nt.toFixed(3); faceRain.style.opacity = rn.toFixed(3);
     drops.style.opacity = (rn * .9).toFixed(3);
+    /* 밤 · 비 오는 날 — 벽이 어두우니 제목을 흰 글자로 (색 바꿈은 CSS 전환이 맡는다) */
+    var dark = k === 2 && (nt > .5 || rn > .5);
+    if (dark !== isDark) { isDark = dark; stage.classList.toggle('is-dark', dark); }
 
     /* 스캔이 끝날 무렵 한 번 깜빡 — 살아 있는 얼굴 (장면 0) */
     blink.style.opacity = (k === 0 ? win(p, 1.3, 1.42, .05) : 0).toFixed(3);

@@ -26,6 +26,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* 히어로 셋째 줄 — 장면마다 바뀌는 말. 줄 높이 한 칸에 겹쳐 두고 JS 가 아래에서 올려 보낸다. 글 뒤를 덮는 바탕은 두지 않는다 */
 .fd-rot{position:relative;display:block;width:max-content;height:1.16em;font-weight:800;color:var(--royal)}
 .fd-rot-size{visibility:hidden;font-weight:inherit;white-space:nowrap}          /* 가장 긴 말로 폭을 잡아 둔다 */
+/* 밤 · 비 오는 날(JS 가 .is-dark) — 어두운 벽 위라 제목을 흰 글자로 */
+.fd-hero .fd-h1,.fd-hero .fd-rot{transition:color .45s}
+.fd-hero.is-dark .fd-h1{color:#fff}
+.fd-hero.is-dark .fd-rot{color:var(--sky-200)}
 .fd-rot>span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
 .fd-h2{margin:0;font-size:clamp(26px,3.3vw,40px);font-weight:300;line-height:1.28;letter-spacing:-.04em}
 .fd-h2 b{font-weight:800}
