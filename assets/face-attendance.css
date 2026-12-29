@@ -133,14 +133,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* 01 — 컨테이너 벽의 현장 QR 을 휴대폰으로 찍는 장면. 겹친 요소의 자리는 사진(1024×1280) 기준 % */
 .fd-qrs{position:absolute;inset:0;container-type:inline-size}
 .fd-qrs>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fd-qrs-band{position:absolute;left:30.86%;top:9.61%;width:25%;height:7.34%;display:grid;place-items:center;color:#fff;font-size:3.4cqw;font-weight:800;letter-spacing:-.01em}
-.fd-qrs-sq{position:absolute;left:33.2%;top:17.97%;width:20.31%;height:16.4%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.8cqw;color:var(--deep)}
-.fd-qrs-sq svg{width:80%}
-.fd-qrs-sq em{font-style:normal;font-size:2.3cqw;font-weight:700;color:var(--gray);white-space:nowrap}
-.fd-qrs-brk{position:absolute;left:34.38%;top:17.34%;width:17.97%;aspect-ratio:1;opacity:0}
+.fd-qrs-band{position:absolute;left:49.02%;top:5.78%;width:27.05%;height:9.45%;display:grid;place-items:center;color:#fff;font-size:3.6cqw;font-weight:800;letter-spacing:-.01em}
+.fd-qrs-sq{position:absolute;left:50.78%;top:16.8%;width:23.44%;height:19.5%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.8cqw;color:var(--deep)}
+.fd-qrs-sq svg{width:83%}
+.fd-qrs-sq em{font-style:normal;font-size:2.2cqw;font-weight:700;color:var(--gray);white-space:nowrap}
+.fd-qrs-brk{position:absolute;left:51.56%;top:15.86%;width:21.88%;aspect-ratio:1;opacity:0}
 .fd-fs.is-on .fd-qrs-brk{animation:fdQrBrk 1.4s .35s cubic-bezier(.2,.8,.25,1) both}
 @keyframes fdQrBrk{0%{opacity:0;transform:scale(1.12)}30%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
-.fd-qrs-ph{position:absolute;left:48.44%;top:41.33%;width:7.13%;height:11.88%;border-radius:14%/7%;overflow:hidden;background:#cfe6fb}
+.fd-qrs-ph{position:absolute;left:66.7%;top:43.83%;width:5.86%;height:9.77%;transform:rotate(-7deg);border-radius:14%/7%;overflow:hidden;background:#cfe6fb}
 .fd-qrs-ph-q{position:absolute;inset:22% 12%;display:grid;place-items:center;color:var(--deep)}
 .fd-qrs-ph-q svg{width:100%}
 .fd-fs.is-on .fd-qrs-ph-q{animation:fdPhQ 1.7s .2s ease both}
