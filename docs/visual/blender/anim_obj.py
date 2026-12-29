@@ -212,7 +212,6 @@ elif OBJ == 'cyc_crew':
     for k in range(11):
         pop(objs['trk%d' % k], .5 + k * .02, dur=.22)
         pop(objs['seg%d' % k], .82 + k * .055, dur=.2)
-    pop(objs['num'], 1.5, dur=.3)
 elif OBJ == 'cyc_slip':
     # 명세서 줄이 써지고 → 동전이 쌓이고(정산) → 종이비행기가 명세서 앞에서 튀어나와 오른쪽 위로 날아가며 점선 자국
     for name, t in (('row0', .08), ('row1', .22), ('row2', .32), ('row3', .42), ('sum', .54)):
@@ -224,11 +223,16 @@ elif OBJ == 'cyc_slip':
         drop(objs['coin%d' % i], .55 + i * .13, h=1.6, dur=.24)
     p = objs['plane']; x, y, z = p.location; r0 = p.rotation_euler.copy(); sc0 = tuple(p.scale)
     p.scale = (0, 0, 0); p.keyframe_insert('scale', frame=s(1.02)); p.scale = sc0; p.keyframe_insert('scale', frame=s(1.16))
-    key(p, s(1.02), location=(x - .95, y + .05, z - .8)); key(p, s(1.62), location=(x, y, z))
-    key(p, s(1.02), rotation_euler=(r0.x, r0.y + math.radians(18), r0.z)); key(p, s(1.62), rotation_euler=r0)
-    ease_all(p, 'EASE_OUT')
+    # 곡선 비행 — 명세서 앞에서 아래로 살짝 미끄러졌다가 크게 휘어 오르며 몸을 기울였다 편다
+    path = ((1.02, (-1.05, .05, -.75), (0, 30, 0)), (1.2, (-.62, -.05, -.98), (-25, 10, -10)),
+            (1.38, (-.18, -.12, -.6), (-10, -18, 8)), (1.54, (.08, -.06, -.12), (12, -8, 4)), (1.72, (0, 0, 0), (0, 0, 0)))
+    for t, (dx, dy, dz), (rx, ry, rz) in path:
+        key(p, s(t), location=(x + dx, y + dy, z + dz),
+            rotation_euler=(r0.x + math.radians(rx), r0.y + math.radians(ry), r0.z + math.radians(rz)))
+    for fc in [c for l in p.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]:
+        for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
     for k in range(3):
-        pop(objs['dot%d' % k], 1.3 + (2 - k) * .08, dur=.2)
+        pop(objs['dot%d' % k], 1.24 + (2 - k) * .1, dur=.2)
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)

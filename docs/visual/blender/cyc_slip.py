@@ -42,6 +42,6 @@ nose, tl, tr_, tc, kb = (K, 0, 0), (-K * .7, -K * .62, .06), (-K * .7, K * .62, 
 tri_mesh('wingL', [nose, tl, tc], [(0, 1, 2)], M['sky'])
 tri_mesh('wingR', [nose, tc, tr_], [(0, 1, 2)], M['mpale'])
 tri_mesh('keel', [nose, tc, kb], [(0, 1, 2)], M['shell'], .03)
-for k in range(3):                                                               # 날아간 자리 — 점선 자국
-    sphere(.05, (.95 - k * .32, -.45, .62 - k * .28), M['sky'], parent=root).name = 'dot%d' % k
+for k, (dx, dz) in enumerate(((-.14, -.42), (-.42, -.78), (-.78, -.92))):        # 날아간 자리 — 휘어 오른 길을 따라 점 셋
+    sphere(.05, (1.3 + dx, -.6, 1.05 + dz), M['sky'], parent=root).name = 'dot%d' % k
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.05))

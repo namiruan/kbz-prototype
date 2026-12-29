@@ -1,5 +1,5 @@
 # 한 흐름 ② 관리자는 — 실시간 출퇴근 확인 + 공수 자동 산정. 흰 받침 자리에서 근로자 셋이 차례로 솟고,
-#   머리 위 반원 게이지가 왼쪽부터 차오르고 가운데 공수 1.0 이 뜬다. 모두 무광
+#   머리 위 반원 게이지가 왼쪽부터 차오른다(업무 시간 파랑 · 휴게 시간 하늘). 모두 무광
 #   face-attendance.html 한 흐름 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_crew
 import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +26,6 @@ for k in range(N):
     a = math.pi - (k + .5) * math.pi / N                                         # 9시 → 3시
     loc = (math.cos(a) * R, 0, math.sin(a) * R); rot = (0, -(a - math.pi / 2), 0)
     t = empty('trk%d' % k, loc, rot, g); rbox((.21, .08, .15), (0, 0, 0), M['mpale'], .06, parent=t)
-    f = empty('seg%d' % k, (loc[0], -.06, loc[2]), rot, g); rbox((.22, .08, .16), (0, 0, 0), M['shell'], .06, parent=f)
-n = empty('num', (0, -.06, .28), (0, 0, 0), g)
-text('1.0', .4, (0, 0, 0), M['shell'], font('ExtraBold'), parent=n)
+    # 칸 색 — 업무 시간은 파랑, 가운데 휴게 시간(점심)은 하늘 — 숫자 없이 색으로 하루가 읽히게
+    f = empty('seg%d' % k, (loc[0], -.06, loc[2]), rot, g); rbox((.22, .08, .16), (0, 0, 0), M['sky'] if k in (5, 6) else M['shell'], .06, parent=f)
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.25))
