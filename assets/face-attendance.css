@@ -154,7 +154,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-chain b{font-size:clamp(17px,1.7vw,20px);font-weight:800;letter-spacing:-.035em;color:var(--navy)}
 .fd-chain li:last-child em{color:var(--sky-200)}
 .fd-chain li:last-child b{color:#fff}
-.fd-chain-s{margin:24px 0 0;font-size:16px;color:var(--gray)}
 
 /* ── 도입 조건 ── */
 /* 견적신청 — 이용요금 아래 흰 판에 face-quote.html 을 그대로 끼운다. 높이는 JS 가 내용에 맞춘다 */
