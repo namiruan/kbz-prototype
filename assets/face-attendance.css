@@ -79,10 +79,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 35%)}
 .fd-cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:opacity}
 .fd-cam.is-blink,.fd-cam.is-face-out,.fd-cam.is-blink-out,.fd-cam.is-badge{opacity:0}
-/* 인증 틀 — 얼굴 둘레 정사각형(사진 속 얼굴 중심 가로 50% · 세로 41%), 사원증 사진 둘레 */
+/* 인증 틀 — 캐릭터 얼굴 둘레 정사각형(얼굴 중심 가로 50% · 세로 47%), 사원증 속 사진 둘레 */
 .fd-brk{position:absolute;width:58%;height:auto;aspect-ratio:1;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;will-change:transform,opacity}
-.fd-brk.is-face{left:21%;top:22%}
-.fd-brk.is-card{left:33%;top:33.5%;width:34%;stroke:#FF4D55;opacity:0}
+.fd-brk.is-face{left:26%;top:33%;width:48%}
+.fd-brk.is-card{left:34%;top:39%;width:27%;stroke:#FF4D55;opacity:0}
 .fd-scan{position:absolute;left:14%;right:14%;top:0;height:12%;opacity:0;will-change:transform,opacity;
   background:linear-gradient(180deg,rgba(95,208,255,0) 0%,rgba(95,208,255,.28) 85%,rgba(170,232,255,.95) 100%)}
 .fd-res{position:absolute;left:6%;right:6%;bottom:5%;display:flex;align-items:center;gap:5cqw;margin:0;padding:4.5cqw 5cqw;

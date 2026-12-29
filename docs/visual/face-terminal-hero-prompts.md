@@ -124,3 +124,46 @@ Keep the man exactly the same: same face, same expression, eyes open, same head 
 Edit this photo: move the scene inside a Korean construction site container office (prefab site office). Replace the whole background with its blurred interior: white steel sandwich panel walls, an aluminium-framed sliding window, a fluorescent ceiling light, a grey metal desk, white hard hats hanging on wall hooks, all softly out of focus. Relight the hand, the ID card and the out-of-focus person to match even, slightly cool fluorescent light.
 Keep the hand, the ID card (its photo, grey bars and barcode) and its position, size and tilt exactly the same. No readable text anywhere. Vertical 9:16.
 ```
+
+## 고침 — 화면 속을 3D 캐릭터로 (2026-12-29, 생성 5장)
+
+실사 근로자는 정지 사진이라 어색했고, 영상 생성은 이 환경에서 쓸 수 없었다.
+벽 · 단말기 사진은 그대로 두고 화면 속만 2027 페이지 히어로의 근로자 캐릭터(`images/face-attendance/hero/cam-feed.webp`)
+스타일로 다시 만들었다. 실외 장면의 화면도 같은 캐릭터가 맑은 날 현장에 선 그림으로 바뀐다.
+
+| 파일 | 내용 |
+|---|---|
+| `cam-face.webp` · `cam-blink.webp` | 컨테이너 안 캐릭터 · 같은 그림 눈 감음(편집) |
+| `cam-face-out.webp` · `cam-blink-out.webp` | 맑은 날 현장 캐릭터 · 눈 감음(편집) |
+| `cam-badge.webp` | 컨테이너 안, 캐릭터 사진이 든 사원증을 든 손 |
+
+인증 틀: 얼굴 `left 26% · top 33% · width 48%`, 사원증 사진 `left 34% · top 39% · width 27%` (화면 상자 기준).
+실사판 실외 얼굴을 위해 만든 1장(맑은 날 현장 실사)은 이번에 쓰지 않게 되었다.
+
+### 프롬프트 — 컨테이너 안 캐릭터 (참고: cam-feed, 실사판 구도)
+
+```
+Image 1 is our brand's 3D character style (glossy clay, soft Pixar-like render, light-blue hard hat, cobalt polo, light-blue safety vest with white reflective stripes). Image 2 shows the camera framing and setting only.
+Create a new vertical 9:16 image: the same 3D cartoon construction worker character as image 1, seen from a face recognition terminal's front camera, framed exactly like image 2 (head and shoulders, face centered in the upper-middle, hard hat fully visible, looking straight into the camera with a gentle friendly smile, eyes open).
+Background: the inside of a construction site container office, rendered in the same soft 3D clay illustration style and softly blurred: white corrugated panel walls, a long fluorescent ceiling light, a small window, a desk with papers, hard hats hanging on hooks. Blue-and-white monotone palette, soft even light, no harsh shadows.
+No text, no logos, no UI overlays, no frame.
+```
+
+### 프롬프트 — 편집: 실외 현장으로
+
+```
+Image 1 is our brand's 3D character in a construction container office. Create a new vertical 9:16 image with exactly the same character, same pose, same framing, same expression, same size in frame, but outdoors at a sunny construction site entrance, in the same soft 3D clay illustration style: softly blurred background with simple scaffolding, a building frame under construction, a small tower crane, clear bright blue sky. Warm direct sunlight from the upper left gives brighter highlights on the hard hat and face and a crisp but soft shadow side. Keep the blue-and-white monotone palette. No text, no logos, no UI overlays.
+```
+
+### 프롬프트 — 편집: 눈 감음 (실내 · 실외 각각)
+
+```
+Edit this image: the character gently closes both eyes in a natural blink (eyelids closed, soft curved lid lines, relaxed calm smile). Change nothing else at all: same character, same hard hat, same pose, same framing, same background, same light, same colors. No text.
+```
+
+### 프롬프트 — 사원증 (참고: 컨테이너 캐릭터, 실사판 구도)
+
+```
+Image 1 is our 3D character style and setting (container office, seen from a face recognition terminal's front camera). Image 2 shows the composition only.
+Create a new vertical 9:16 image in exactly the style of image 1, composed like image 2: seen from the terminal's front camera, a 3D cartoon hand (same skin tone, cobalt sleeve cuff) holds an employee ID card up close to the camera so it fills the middle of the frame, slightly tilted. The card is a white rounded plastic card on a blue lanyard: a blue band at the top, a small square portrait photo of the same character (light-blue hard hat, smiling) on the left, two or three short grey bars as placeholder lines instead of text, and a simple barcode-like stripe pattern. Behind the card the same softly blurred container office as image 1, the worker partly hidden behind the card. Soft even light, blue-and-white palette. No readable text, no letters, no logos, no UI overlays.
+```
