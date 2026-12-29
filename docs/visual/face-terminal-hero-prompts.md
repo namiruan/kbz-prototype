@@ -295,3 +295,12 @@ Gemini API 가 402(결제 필요)로 막혀 Figma `generate_image`(gemini-3.1-fl
 - 낮: empty refined fair-faced concrete wall at a construction site entrance, fine even light grey texture, no tie holes, one faint horizontal formwork line near the top. Soft daylight from the upper left.
 - 밤: same wall at night, warm wall-washer light from above left keeping the left two thirds light, deep blue only toward the right edge.
 - 비: same wall on a rainy day, evenly damp with subtle sheen and thin water trails, fine rain streaks, bright overcast, light grey overall.
+
+### 모바일 세로 배경 (Figma AI 4장) · 누런 기 빼기
+
+좁은 화면(980px 이하)은 `<picture>` 로 세로 사진 `m-shot-*.webp`(1400×2508)를 쓴다. 벽은 Figma `generate_image`
+(gemini-3.1-flash-image, 9:16)로 넓은 화면과 같은 말로 만들되 "tall vertical framing"을 붙였다. 단말기는 넓은
+사진과 같은 크기 · 해상도로 (487,1257 – 913,2143) 에 넣었다. 실내는 왼쪽 이음매를, 비는 오른쪽 젖은 얼룩을 지웠다.
+위아래를 뒤집어 잇던 조각(.fd-ext)과 가장자리 흐림은 없앴다.
+
+벽 평균색을 무채색(살짝 차갑게) 쪽으로 옮겨 누런 기를 뺐다. 밤은 조명의 따뜻함을 40% 남겼다.

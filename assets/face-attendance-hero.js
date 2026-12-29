@@ -22,28 +22,31 @@
       chars = Array.prototype.map.call(words, function (w) { return w.querySelectorAll('i'); });
   var IW = 3584, IH = 1536, SX = 2064, SY = 499, SW = 283, SH = 491;
 
-  /* 사진마다 겹(.fd-layer)으로 싸고, 좁은 화면에서 위아래를 이을 벽 조각(.fd-ext) 둘을 붙인다.
-     켜고 끄는 opacity 는 겹에 준다 — 이은 벽도 함께 바뀌게. */
+  /* 사진마다 겹(.fd-layer)으로 싼다. 켜고 끄는 opacity 는 겹에 준다. */
   var layers = Array.prototype.map.call(shots, function (el) {
     var L = document.createElement('div'); L.className = 'fd-layer';
-    el.parentNode.insertBefore(L, el); L.appendChild(el);
-    var top = document.createElement('i'), bot = document.createElement('i');
-    top.className = bot.className = 'fd-ext';
-    top.style.backgroundImage = bot.style.backgroundImage = 'url("' + el.getAttribute('src') + '")';
-    L.insertBefore(bot, el); L.insertBefore(top, el);               // 사진 아래에 깔린다
-    return { el: el, L: L, top: top, bot: bot };
+    var node = el.parentNode.tagName === 'PICTURE' ? el.parentNode : el;   // 좁은 화면은 <source> 의 세로 사진
+    node.parentNode.insertBefore(L, node); L.appendChild(node);
+    return { el: el, L: L };
   });
   out = layers[1].L; night = layers[2].L; rain = layers[3].L;
   var LOOP = 14, START = [0, 4, 8], DUR = [4, 4, 6], WX = 2;   // WX — 날씨 하나의 길이
 
   /* 사진 배치 — 넓은 화면에서는 글 + 단말기 한 덩어리를 가운데에, 좁은 화면에서는 단말기를 글 아래 가운데에.
      사진(두 장 같은 배치)의 object-position 을 px 로 정하고, 같은 값으로 화면 자리를 둔다. 창 크기가 바뀔 때만. */
-  var DL = 1995, DR = 2417, DT = 329, DB = 1192, copy = $('.fd-hero-copy'), gapEl = $('.fd-gap'),
+  /* 넓은 화면(3584×1536 가로 사진)과 좁은 화면(1400×2508 세로 사진) — 단말기는 두 사진에서 같은 크기 */
+  var GEO = {
+    wide:   { IW: 3584, IH: 1536, DL: 1995, DR: 2417, DT: 329, DB: 1192, SX: 2064, SY: 499 },
+    narrow: { IW: 1400, IH: 2508, DL: 489, DR: 911, DT: 1263, DB: 2126, SX: 558, SY: 1433 }
+  };
+  var DL, DR, DT, DB;
+  var copy = $('.fd-hero-copy'), gapEl = $('.fd-gap'),
       wideQ = window.matchMedia('(min-width:981px)');
   function place() {
     var cw = shot.clientWidth, ch = shot.clientHeight;
     if (!cw || !ch) return;
-    var wide = wideQ.matches, sr = shot.getBoundingClientRect(), k, ox, oy;
+    var wide = wideQ.matches, sr = shot.getBoundingClientRect(), k, ox, oy, G = wide ? GEO.wide : GEO.narrow;
+    IW = G.IW; IH = G.IH; DL = G.DL; DR = G.DR; DT = G.DT; DB = G.DB; SX = G.SX; SY = G.SY;
     if (wide) {
       /* 글과 단말기를 한 덩어리로 보고 화면 가운데에 — 둘 사이는 gp, 좌우 여백은 같다.
          글은 transform 으로 옮긴다(글 폭은 가장 긴 줄). 사진이 모자라면 조금 키운다. */
@@ -62,9 +65,9 @@
       /* 좁은 화면 — 단말기가 글과 기능 셋 사이 자리(.fd-gap)에 꽉 차게, 가로 가운데 */
       copy.style.transform = '';
       var g = gapEl.getBoundingClientRect(), gt = g.top - sr.top, gh = g.height;
-      k = Math.max(gh * .9 / (DB - DT), cw / IW);
+      k = Math.max(gh * .9 / (DB - DT), cw / IW, ch / IH);
       ox = Math.min(0, Math.max(cw - IW * k, cw / 2 - (DL + DR) / 2 * k));
-      oy = gt + gh / 2 - (DT + DB) / 2 * k;
+      oy = Math.min(0, Math.max(ch - IH * k, gt + gh / 2 - (DT + DB) / 2 * k));   // 세로 사진이 히어로를 다 덮게
     }
     var iw = IW * k, ih = IH * k;
     /* cover 를 넘어 키울 때도 있으니 크기와 자리를 직접 준다 (object-fit 에 맡기면 확대가 빠진다) */
@@ -73,14 +76,6 @@
       st.inset = 'auto'; st.objectFit = 'fill'; st.maxWidth = 'none';
       st.width = iw.toFixed(1) + 'px'; st.height = ih.toFixed(1) + 'px';
       st.left = ox.toFixed(1) + 'px'; st.top = oy.toFixed(1) + 'px';
-      if (wide) return;
-      /* 위아래 이음 — 단말기 왼쪽의 빈 벽 줄을 뒤집어 붙인다. 이음매는 사진 가장자리를 흐려 감춘다 */
-      var bx = -Math.max(0, DL * k - cw - 24), size = iw.toFixed(1) + 'px ' + ih.toFixed(1) + 'px';
-      var th = Math.max(0, Math.min(ih, oy + 70)), bh = Math.max(0, Math.min(ih, ch - (oy + ih) + 70));
-      o.top.style.cssText += ';top:0;height:' + th.toFixed(1) + 'px;background-size:' + size +
-        ';background-position:' + bx.toFixed(1) + 'px 0';
-      o.bot.style.cssText += ';top:' + (ch - bh).toFixed(1) + 'px;height:' + bh.toFixed(1) + 'px;background-size:' + size +
-        ';background-position:' + bx.toFixed(1) + 'px ' + (-(ih - bh)).toFixed(1) + 'px';
     });
     scr.style.left = (ox + SX * k).toFixed(1) + 'px';
     scr.style.top = (oy + SY * k).toFixed(1) + 'px';
