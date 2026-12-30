@@ -485,37 +485,36 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
 /* 묻는 방법 셋. 받은 캡처는 흰 바탕에 연한 파랑 카드인데, 이 구역은 네이비라
    카드를 흰색 몇 퍼센트로 띄운다 — 바탕을 흰색으로 돌리면 바로 위 FAQ(흰색)와
    한 덩이로 흘러 마지막 자리가 서지 않는다 */
-/* 셋 → 둘 → 하나로 줄어 온 자리다. 그때마다 폭을 묶지 않으면 카드 하나가
-   판때기처럼 퍼진다. 지금 폭은 가장 긴 줄('퇴직공제 전자카드 단말기 소개서
-   다운로드')이 두 줄로 꺾이지 않는 자리에서 정했다 */
-.es-help{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
-  max-width:420px;margin:38px auto 0;text-align:left}
-.es-help-card{display:flex;flex-direction:column;align-items:flex-start;
-  padding:26px 24px 22px;border-radius:16px;
-  background:var(--main-white);border:1px solid var(--main-gray);
-  color:var(--main-black);transition:.18s}
-a.es-help-card:hover{border-color:var(--main-navy)}
-.es-help-card:focus-visible{outline:2px solid var(--main-blue);outline-offset:3px}
-/* 소개서 칸만 통째로 눌리지 않는다 — 받을 것이 둘이면 상자 하나를 누르게 둘 수
-   없다. 대신 줄마다 저를 누른다. 상자가 안 눌리므로 상자 hover 도 걷는다 */
-.es-help-card .dls{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px}
-.es-help-card .dls .go{margin-top:0;padding:3px 0}
-.es-help-card .dls .go:hover{color:var(--sub-d-blue)}
-.es-help-card .dls .go:focus-visible{outline:2px solid var(--main-blue);outline-offset:3px;border-radius:4px}
-.es-help-card .dls .go:hover svg{transform:translateY(2px)}
-.es-help-card .ic{display:grid;place-items:center;width:34px;height:34px;
-  color:var(--sub-d-gray);margin-bottom:22px}
-.es-help-card .ic svg{width:100%;height:100%}
-.es-help-card .nm{font-family:var(--font-title);font-size:21px;
-  font-weight:800;letter-spacing:-.03em;color:var(--main-navy)}
-.es-help-card .go{display:inline-flex;align-items:center;gap:3px;margin-top:12px;
-  font-size:13.5px;font-weight:700;color:var(--main-blue)}
-.es-help-card .go svg{width:12px;height:12px;transition:transform .18s}
-a.es-help-card:hover .go svg{transform:translate(2px,-2px)}
+/* 소개서 — 표지를 한 줄로 흘린다. 넷이라 한 화면에 다 세우면 작아지고, 세워 두면
+   움직이지 않는 띠가 되어 넘길 것이 있다는 것조차 안 보인다.
+   ⚠ 흐르는 띠는 손이 닿으면 멈춘다(:hover · :focus-within). 멈추지 않으면 누르려는
+      표지가 손가락 밑에서 달아나고, 키보드로 짚은 자리도 흘러가 버린다 */
+.es-docs{position:relative;margin:38px auto 0;max-width:1120px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.es-docs-track{display:flex;gap:20px;width:max-content;animation:docsRoll 44s linear infinite}
+.es-docs:hover .es-docs-track,.es-docs:focus-within .es-docs-track{animation-play-state:paused}
+/* 두 벌 가운데 첫 벌만큼만 간다 — 간격 하나를 같이 빼야 이음매가 어긋나지 않는다 */
+@keyframes docsRoll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+.es-doc{flex:0 0 232px;display:block;text-decoration:none;color:var(--main-white);
+  border-radius:14px;transition:transform .2s ease}
+.es-doc:hover{transform:translateY(-4px)}
+.es-doc:focus-visible{outline:2px solid var(--main-white);outline-offset:4px;border-radius:14px}
+.es-doc img{display:block;width:100%;height:auto;aspect-ratio:800/566;object-fit:cover;
+  border-radius:14px;background:var(--main-white);
+  box-shadow:0 10px 26px rgba(0,0,0,.26)}
+.es-doc-t{display:flex;align-items:center;gap:5px;margin-top:12px;
+  font-size:14px;font-weight:600;letter-spacing:-.02em;line-height:1.45;text-align:left}
+.es-doc-t b{font-weight:600}
+.es-doc-t svg{flex:0 0 auto;width:13px;height:13px;transition:transform .18s}
+.es-doc:hover .es-doc-t svg{transform:translateY(2px)}
+/* 움직임을 줄여 달라고 한 사람에게는 흘리지 않고, 손으로 밀어 보게 둔다 */
+@media(prefers-reduced-motion:reduce){
+  .es-docs{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .es-docs-track{animation:none}
+}
+@media(max-width:640px){.es-doc{flex:0 0 184px}}
 
-@media(max-width:860px){.es-help{grid-template-columns:1fr;gap:10px}
-  .es-help-card{padding:20px 20px 18px}
-  .es-help-card .ic{margin-bottom:14px}}
 /* ⚠ 글꼴 치수는 여기서 정하지 않는다 — 폰에서는 히어로·구역 제목과 한 치수를
    나눠 쓴다(위 2.4 절). 27px 을 적어 두었던 자리다 */
 @media(max-width:640px){.es-cta{padding:64px 0}

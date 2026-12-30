@@ -249,7 +249,7 @@
       });
       panels.forEach(function(pn){ pn.hidden = (pn.id !== 'panel-' + type); });
       faq(type);           /* 이 탭에서 걸리는 물음만 세운다 */
-      help(type);          /* 바닥의 묻는 방법도 이 탭의 말로 바꾼다 */
+      /* 소개서는 탭을 따르지 않는다 — 한 번만 그리면 된다 */
       mount(type);
       remeasure();         /* 막 보이게 된 틀의 카드도 제자리를 잡는다 */
       /* 비교표가 없는 탭으로 옮겼으면 탭 줄이 비켜 있을 까닭도 사라진다 —
@@ -296,21 +296,38 @@
           받으면 이 표에 꽂는 것으로 끝난다.
        소개서는 신청하는 것이 아니라 바로 받는 것이고, 탭마다 받을 것이 다르다.
        3.0 과 프리미엄은 쓰는 사람이 고를 수 있어야 하므로 둘로 나눠 세운다 */
-    var DOCS = {
-      program:[ ['김반장 3.0 소개서 다운로드',   '#help'],
-                ['김반장 프리미엄 소개서 다운로드','#help'] ],
-      ecard  :[ ['퇴직공제 전자카드 단말기 소개서 다운로드','#help'] ],
-      face   :[ ['안면인식 출퇴근관리 소개서 다운로드','#help'] ]
-    };
+    /* 소개서 — 표지와 주소를 한 곳에 둔다. 탭으로 거르지 않는다: 프로그램을 보러 온
+       사람도 단말기 소개서를 받아 가고, 넷이 모여야 한 줄로 흘릴 거리가 된다.
+       표지는 images/estimate/covers/ 에 있다(만드는 법은 그 옆 og-src/README.md 와 같은 결).
+       ⚠ 퇴직공제 전자카드만 받을 파일이 아직 없어 제자리(#help)를 가리킨다
+          ('#' 로 두면 누를 때마다 꼭대기로 튄다). 파일이 오면 href 만 갈아 끼우고
+          표지도 그 소개서 첫 장으로 바꾼다 */
+    var DOCS = [
+      { nm:'김반장 3.0 소개서',             cover:'images/estimate/covers/cover-kbz30.jpg?v=2',
+        href:'files/kbz30-brochure.pdf?v=1' },
+      { nm:'김반장 프리미엄 소개서',          cover:'images/estimate/covers/cover-prem.jpg?v=2',
+        href:'files/premium-brochure.pdf?v=1' },
+      { nm:'퇴직공제 전자카드 단말기 소개서',  cover:'images/estimate/covers/cover-ecard.jpg?v=1', href:'#help' },
+      { nm:'안면인식 출퇴근관리 소개서',       cover:'images/estimate/covers/cover-face.jpg?v=1',
+        href:'files/face-attendance-brochure.pdf?v=261217b' }
+    ];
     var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
            + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
            + '<path d="M12 4v10M8 10.5l4 4 4-4M5 19h14"/></svg>';
-    function help(type){
-      var list = DOCS[type], box = $('#helpDocs');
-      if(!list || !box) return;
-      box.innerHTML = list.map(function(x){
-        return '<a class="go" href="' + x[1] + '" download>' + x[0] + DL + '</a>';
-      }).join('');
+    /* 한 줄로 흘리려면 같은 목록이 두 벌 있어야 한다 — 첫 벌이 다 지나간 순간 둘째 벌이
+       같은 자리에 와 있어야 끊긴 데 없이 이어진다. 둘째 벌은 읽어 줄 것이 아니므로 숨긴다 */
+    function docCard(d, dup){
+      return '<a class="es-doc" href="' + d.href + '"' + (/\.pdf/.test(d.href) ? ' download' : '')
+           + (dup ? ' tabindex="-1" aria-hidden="true"' : '') + '>'
+           + '<img src="' + d.cover + '" alt="' + (dup ? '' : d.nm + ' 표지') + '" width="800" height="566" loading="lazy">'
+           + '<span class="es-doc-t"><b>' + d.nm + '</b>' + DL + '</span></a>';
+    }
+    function help(){
+      var box = $('#helpDocs');
+      if(!box) return;
+      var one = DOCS.map(function(d){ return docCard(d, false); }).join('');
+      var two = DOCS.map(function(d){ return docCard(d, true); }).join('');
+      box.innerHTML = '<div class="es-docs-track">' + one + two + '</div>';
     }
 
     /* ── FAQ — 이 탭에서 걸리는 물음만 세운다 ─────────────────────
@@ -499,6 +516,7 @@
       a.addEventListener('click', function(){ window.esSetPlan(a.dataset.plan); });
     });
 
+    help();
     show((new URLSearchParams(location.search)).get('type') || 'program', false);
     revealActive();
   })();
