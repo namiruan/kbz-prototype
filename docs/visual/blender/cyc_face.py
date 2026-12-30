@@ -1,4 +1,4 @@
-# 한 흐름 ① 현장에서 — 얼굴 인증. 판 없이 공중에 뜬 얼굴형이 다른 머리 셋(동그라미 · 네모 · 둥근 오각형)이 차례로 나타나고, 그때마다 스캔 모서리가 조여 들고 체크 배지가 붙는다. 모두 무광
+# 한 흐름 ① 현장에서 — 얼굴 인증. 판 없이 공중에 뜬 얼굴형이 다른 머리 셋(동그라미 · 네모 · 달걀형)이 차례로 나타나고, 그때마다 스캔 모서리가 조여 들고 체크 배지가 붙는다. 모두 무광
 #   face-attendance.html 한 흐름 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_face
 #   셋 모두 심플한 안전모 머리 — 얼굴형 · 입 모양과 평평한 점 · 콧수염으로 다른 사람인 걸 알린다
 import bpy, math, os, sys
@@ -43,9 +43,14 @@ def head(name, kind):
         sphere(HR, (0, 0, 0), M['mpale'], parent=f); fy = lambda x, z: -math.sqrt(max(HR * HR - x * x - z * z, 1e-4))
     elif kind == 'square':
         prism(name + '_s', [(-.4, .42), (.4, .42), (.4, -.4), (-.4, -.4)], .72, M['mpale'], f, bevel=.2); fy = lambda x, z: FY
+    elif kind == 'oval':                                                         # 세로로 긴 달걀형 — 폭은 좁게
+        A, B, C = .33, .36, .45
+        sphere(1, (0, 0, -.03), M['mpale'], scale=(A, B, C), parent=f)
+        fy = lambda x, z: -B * math.sqrt(max(1 - (x / A) ** 2 - ((z + .03) / C) ** 2, 1e-4))
     else:
         prism(name + '_s', [(-.42, .42), (.42, .42), (.45, -.06), (0, -.5), (-.45, -.06)], .72, M['mpale'], f, bevel=.16); fy = lambda x, z: FY
-    for x in (-.15, .15): sphere(.055, (x, fy(x, .02) + .01, .02), M['shell'], scale=(1, .5, 1.15), parent=f)
+    ex = .12 if kind == 'oval' else .15
+    for x in (-ex, ex): sphere(.05 if kind == 'oval' else .055, (x, fy(x, .02) + .01, .02), M['shell'], scale=(1, .5, 1.15), parent=f)
     return f, fy
 def flat(pts, w, fy, f, m):
     """평평한 줄(입 · 수염) — 얼굴 면 바로 앞에서 앞뒤로 납작하게 누른 띠"""
@@ -76,15 +81,20 @@ flat([(-.14, -.13), (0, -.2), (.14, -.13)], .03, fy0, f0, M['shell'])
 f1, fy1 = head('face1', 'square'); hat(f1)
 flat([(-.11, -.17), (0, -.18), (.11, -.17)], .025, fy1, f1, M['shell'])
 dot(.25, -.08, .035, fy1, f1, M['mark'])
-# ③ 둥근 오각형 — 벌린 입(반달) + 콧수염
-f2, fy2 = head('face2', 'penta'); hat(f2)
-mo = empty('mouth', (0, FY - .003, -.2), (math.pi / 2, 0, 0), f2)               # 반달 입 — 평평한 반원판
-bm = bmesh.new(); vs = [bm.verts.new((math.cos(t) * .1, -math.sin(t) * .075 - .0, 0)) for t in [i * math.pi / 16 for i in range(17)]]
+# ③ 달걀형 — 벌린 입(반달) + 콧수염
+f2, fy2 = head('face2', 'oval'); hat(f2)
+mo = empty('mouth', (0, fy2(0, -.2) - .004, -.2), (math.pi / 2, 0, 0), f2)               # 반달 입 — 평평한 반원판
+bm = bmesh.new(); vs = [bm.verts.new((math.cos(t) * .085, -math.sin(t) * .065 - .0, 0)) for t in [i * math.pi / 16 for i in range(17)]]
 bm.faces.new(vs); me = bpy.data.meshes.new('mo'); bm.to_mesh(me); bm.free()
 mob = bpy.data.objects.new('mo', me); sc.collection.objects.link(mob); mob.modifiers.new('so', 'SOLIDIFY').thickness = .006
 put(mob, M['shell'], mo)
-for sg in (-1, 1):
-    flat([(sg * .015, -.1), (sg * .09, -.09), (sg * .17, -.13)], .032, fy2, f2, M['mark'])
+ms = empty('mustache', (0, fy2(0, -.11) - .006, -.11), (math.pi / 2, 0, 0), f2)  # 콧수염 — 납작한 초승달 하나(위는 완만, 아래는 살짝 오목)
+up = [(math.cos(t) * .15, .035 + math.sin(t) * .03) for t in [math.pi - i * math.pi / 20 for i in range(21)]]
+lo = [(x, -.015 + .03 * (x / .15) ** 2) for x, _ in up[::-1]]
+bm = bmesh.new(); bm.faces.new([bm.verts.new((x, -z, 0)) for x, z in up + lo[1:-1]])
+me = bpy.data.meshes.new('ms'); bm.to_mesh(me); bm.free()
+mso = bpy.data.objects.new('ms', me); sc.collection.objects.link(mso); mso.modifiers.new('so', 'SOLIDIFY').thickness = .006
+put(mso, M['mark'], ms)
 # 스캔 모서리 넷 — 각자 한 귀퉁이(ㄱ자 둘). 이름에 차례를 담아 움직임에서 바깥에서 조여 든다
 L = .34
 for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):

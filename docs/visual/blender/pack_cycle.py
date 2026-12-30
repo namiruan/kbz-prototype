@@ -1,5 +1,5 @@
 # 순환 섹션 오브젝트 프레임을 웹용으로 묶는다
-#   <이름>.mp4  — 1024px 로 렌더한 67장(30fps). 투명 배경을 담으려고 한 화면을 위아래로 나눈다:
+#   <이름>.mp4  — 1024px 로 렌더한 프레임 전부(30fps, 보통 67장 · 얼굴 인증은 121장). 투명 배경을 담으려고 한 화면을 위아래로 나눈다:
 #                 위 1024×1024 = 색(알파를 곱해 둔 색 — 빈 곳이 검정이라 압축 번짐이 없다), 아래 1024×1024 = 알파(회색).
 #                 페이지(card-reader-2027-symbol.js)가 WebGL 로 둘을 합쳐 그린다. H.264 라 아이폰 사파리에서도 하드웨어로 풀린다
 #   <이름>.webp — 마지막 프레임만 1280px · 샘플 64 로 따로 렌더한 것(정지 그림). 영상을 못 틀 때(저전력 모드 · 움직임 줄이기 · WebGL 없음) 선다
@@ -70,7 +70,7 @@ HI = sys.argv[2] if len(sys.argv) > 2 else None
 # OBJS="cyc_face:face,cyc_crew:crew" 처럼 주면 그 오브젝트만 묶는다(OUTDIR 로 내보낼 곳 — 안면인식 단말기 장은 images/face-attendance/flow)
 PAIRS = [tuple(x.split(':')) for x in os.environ['OBJS'].split(',')] if os.environ.get('OBJS') else [('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')]
 for obj, name in PAIRS:
-    fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))[:67]
+    fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))
     if len(fr) < 67: print(name, '프레임 부족', len(fr)); continue
     ims = [Image.open(os.path.join(SRC, f)) for f in fr]
     ms = smooth([measure(im) for im in ims])

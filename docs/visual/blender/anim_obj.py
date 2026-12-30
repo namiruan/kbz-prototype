@@ -5,7 +5,7 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kit, rig
 OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
-FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
+FPS = 30; DUR = float(os.environ.get('DUR', '4.0' if OBJ == 'cyc_face' else '2.2')); N = round(DUR * FPS)   # 얼굴 인증은 셋을 천천히 — 얼굴마다 체크를 잠깐 머물게
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
           'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
           'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95), 'cyc_face': (0, 0, .95), 'cyc_crew': (0, 0, 1.25), 'cyc_slip': (0, 0, 1.15)}[OBJ]
@@ -189,7 +189,7 @@ elif OBJ == 'cyc_doc':
 
 elif OBJ == 'cyc_face':
     # 얼굴 셋이 차례로 바뀌며 인증된다 — 얼굴이 뜨면 스캔 모서리가 조여 들고 체크 배지가 붙었다가, 다음 얼굴로 바뀔 때 빠진다
-    SLOTS = ((.06, .74), (.74, 1.36), (1.36, None))                              # (나타남, 사라짐)
+    SLOTS = ((.06, 1.36), (1.36, 2.66), (2.66, None))                            # (나타남, 사라짐) — 얼굴마다 1.3초, 체크가 0.7초 머문다
     for i, (t0, t1) in enumerate(SLOTS):
         o = objs['face%d' % i]; b0 = tuple(o.scale)
         key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0)); key(o, s(t0 + .16), scale=tuple(v * 1.08 for v in b0)); key(o, s(t0 + .24), scale=b0)
