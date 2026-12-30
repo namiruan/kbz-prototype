@@ -24,11 +24,10 @@
 .gnb-1:hover,.gnb-1[aria-expanded="true"]{color:var(--gnb-blue)}
 .gnb-chev{width:14px;height:14px;flex:none;opacity:.55;transition:transform .2s}
 .gnb-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
-/* 보조 메뉴(이용후기 · 블로그) — 간격을 조금 띄우고 옅은 회색 글자로만 구분 */
-.gnb-sep{flex:none;width:12px}   /* 선 없이 간격만 조금 더 */
+/* 보조 메뉴(이용후기 · 블로그) — 간격은 다른 메뉴와 같고, 옅은 회색 글자로만 구분 */
 .gnb .gnb-aux{color:#6B7684}
 .gnb .gnb-aux:hover{color:var(--gnb-blue)}
-@media (max-width:1100px){.gnb .gnb-1{padding:0 10px;font-size:15px}.gnb-sep{width:6px}}
+@media (max-width:1100px){.gnb .gnb-1{padding:0 10px;font-size:15px}}
 /* 지금 화면이 든 메뉴 — 파란 글자만(아래 빛은 걷어 냄) */
 .gnb-1.is-current{color:var(--gnb-blue);font-weight:600}
 
