@@ -60,6 +60,13 @@
   // 폰: 묶음마다 멈춘다 — 빠르게 튕겨도 한 번에 한 묶음씩. 셋째 묶음에서 한 번 더 넘기면(첫째에서 거꾸로 넘기면) 그대로 빠져나간다
   if (steps && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var idx = -1, lastY = scrollY, busy = 0, busySnap = false, acc = 0, ty = null;
+    var pass = 0;                                      // 페이지 안 링크(#quote 등)로 이동하는 중에는 붙잡지 않고 지나간다
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href').length > 1) { pass = Date.now() + 2500; idx = -1; }
+    }, true);
+    addEventListener('hashchange', function () { pass = Date.now() + 2500; idx = -1; });
+    if ('onscrollend' in window) addEventListener('scrollend', function () { if (pass) { pass = 0; lastY = scrollY; } });
     function stops() {                                 // 묶음 k 구간 한가운데에 해당하는 스크롤 위치
       var is = steps.querySelectorAll('i'), out = [];
       var top = parseFloat(getComputedStyle(pin).top) || 0, pinH = pin.offsetHeight;
@@ -78,10 +85,12 @@
       idx = n; go(P[n], true);
     }
     addEventListener('scroll', function () {
-      if (!phone.matches) { idx = -1; lastY = scrollY; return; }
+      if (!phone.matches || Date.now() < pass) { idx = -1; lastY = scrollY; return; }
       var y = scrollY, P = stops();
       if (idx < 0) {                                   // 들어오는 순간 가장 가까운 끝 묶음에서 붙잡는다
-        if (lastY < P[0] && y >= P[0]) { idx = 0; busySnap = true; go(P[0], false, 700); }          // 붙잡은 뒤 같은 튕김의 나머지는 흘려보낸다
+        var jump = Math.abs(y - lastY) > innerHeight * 1.5;   // 한 번에 멀리 건너뛴 경우(링크 · 맨 위로)는 붙잡지 않는다
+        if (jump) {}
+        else if (lastY < P[0] && y >= P[0]) { idx = 0; busySnap = true; go(P[0], false, 700); }          // 붙잡은 뒤 같은 튕김의 나머지는 흘려보낸다
         else if (lastY > P[P.length - 1] && y <= P[P.length - 1]) { idx = P.length - 1; busySnap = true; go(P[idx], false, 700); }
       } else if (Math.abs(y - P[idx]) > 2 && (Date.now() > busy || busySnap)) {
         if (y < P[0] - innerHeight * .3 || y > P[P.length - 1] + innerHeight * .3) idx = -1;   // 스크롤바 등으로 멀리 나갔다
