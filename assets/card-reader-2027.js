@@ -232,4 +232,44 @@
       try { sessionStorage.setItem('evFloatOff', '1'); } catch (e) {}
     });
   })();
+
+  /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 것과 같다 ── */
+/* 푸터 지점 주소 토글 + 복사 */
+(function(){
+  var tabs=document.querySelector('.ft-addr-tabs');
+  var out=document.querySelector('.ft-addr-text');
+  var copy=document.querySelector('.ft-addr-copy');
+  if(!tabs||!out)return;
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-addr]');
+    if(!b)return;
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    out.textContent=b.getAttribute('data-addr');
+  });
+  if(copy){
+    var timer;
+    copy.addEventListener('click',function(){
+      var text=out.textContent;
+      function done(){copy.classList.add('copied');copy.setAttribute('title','복사됨');clearTimeout(timer);timer=setTimeout(function(){copy.classList.remove('copied');copy.setAttribute('title','주소 복사');},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback(text);done();});}
+      else{fallback(text);done();}
+    });
+    function fallback(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}
+  }
+})();
+
+/* 푸터 패밀리사이트 드롭다운 */
+(function(){
+  var fam=document.querySelector('.ft-family');
+  if(!fam)return;
+  var btn=fam.querySelector('.ft-family-btn');
+  function close(){fam.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=fam.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('click',function(e){if(!fam.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
 })();
