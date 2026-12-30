@@ -243,7 +243,7 @@
   tabs.addEventListener('click',function(e){
     var b=e.target.closest('button[data-addr]');
     if(!b)return;
-    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});
     out.textContent=b.getAttribute('data-addr');
   });
   if(copy){
