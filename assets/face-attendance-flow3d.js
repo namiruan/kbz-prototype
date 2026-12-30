@@ -2,9 +2,10 @@
  *
  * 퇴직공제 장(card-reader-2027-symbol.js)의 순환 오브젝트와 같은 재질 키트 · 조명 · 재생 방식이고, 오브젝트만 이 장의 것이다.
  * 모델 · 움직임: docs/visual/blender/cyc_face.py · cyc_crew.py · cyc_slip.py 와 anim_obj.py(OBJ=cyc_*)
- *   현장에서: 얼굴 판에 스캔 모서리 넷이 조여 들고 체크 배지가 붙는다
- *   관리자는: 받침 자리에서 근로자 셋이 차례로 솟고 체크 배지가 붙는다
- *   김반장 3.0에서: 명세서 줄이 써지고 동전이 떨어져 쌓인다
+ *   현장에서: 얼굴형이 다른 안전모 근로자 셋(동그라미 · 네모 · 달걀형)이 차례로 스캔 모서리에 잡혀 체크 배지가 붙는다
+ *   관리자는: 받침 위 근로자 셋이 솟고 위 반원 게이지가 왼쪽부터 찬다(업무 · 휴게 칸 색 구분)
+ *   김반장 3.0에서: 명세서 줄이 써지고 동전이 떨어져 튕긴 뒤, 명세서가 종이비행기로 날아간다
+ * 셋 모두 3.6초(anim_obj.py DUR).
  * 영상은 위(알파를 곱해 둔 색) · 아래(알파) H.264 (docs/visual/blender/pack_cycle.py, OBJS · OUTDIR) — WebGL 로 합쳐 캔버스 한 장에 그린다.
  * 묶음(fd:step, face-attendance-day.js)이 바뀌면 앞 오브젝트는 사라지고 새 오브젝트가 처음부터 재생된다.
  * 영상을 못 틀면 마지막 모습의 정지 그림, 움직임 줄이기면 정지 그림만.
@@ -13,7 +14,7 @@ const host = document.getElementById('fdSym');
 if (host) init();
 
 function init() {
-  const DIR = 'images/face-attendance/flow/', V = '?v=1';
+  const DIR = 'images/face-attendance/flow/', V = '?v=2';
   const NAMES = ['face', 'crew', 'slip'];
   // 렌더는 카메라가 다가가는 속도를 다 죽이지 않고 끝난다(anim_obj.py TAIL=.15 → 끝 속도 .38 × .15 / 2.2 ≈ 2.6%/초).
   // 다 돈 뒤에는 그 속도를 이어받아 천천히 계속 다가간다 — 점점 느려지되 멈추지 않는다(TAU 초 시상수)
