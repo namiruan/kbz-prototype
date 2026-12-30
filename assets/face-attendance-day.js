@@ -7,12 +7,15 @@
   if (!box) return;
   var items = [].slice.call(box.querySelectorAll(':scope > .fd-dy'));
   var sym = document.getElementById('fdSym');
+  var dots = [].slice.call(document.querySelectorAll('#fdProg > i'));
   var wrap = box.closest('.fd-wrap'), pin = box.closest('.fd-pin') || box, phone = matchMedia('(max-width: 860px)');
   var steps = wrap.querySelector('.fd-steps');
   var cur = -1;
   function set(n) {
     if (n === cur) return; cur = n;
     items.forEach(function (li, i) { li.classList.toggle('is-cur', i === n); });
+    dots.forEach(function (d, i) { d.classList.toggle('is-cur', i === n); d.classList.toggle('is-on', i < n); });
+    if (dots.length > 1) dots[0].parentNode.style.setProperty('--n', n / (dots.length - 1));
     if (sym) sym.dispatchEvent(new CustomEvent('fd:step', { detail: n }));
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

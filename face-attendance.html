@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 안면인식 단말기 한 가지만 소개하는 장. 색 · 글꼴은 face-attendance-2027.html 과 같은 브랜드 값을
      쓰지만, 그 장과 겹쳐 보이지 않도록 구역 모양은 따로 짰다 — 2027 CSS 를 부르지 않는다 -->
-<link rel="stylesheet" href="assets/face-attendance.css?v=96">
+<link rel="stylesheet" href="assets/face-attendance.css?v=98">
 <link rel="stylesheet" href="assets/attendance-cv.css?v=1">
 </head>
 <body>
@@ -170,6 +170,8 @@
       <!-- 지금 켜진 묶음의 오브젝트 — face-attendance-flow3d.js 가 영상을 그린다(퇴직공제 장 순환 오브젝트와 같은 방식) -->
       <div class="fd-dy-stage"><div class="fd-sym" id="fdSym" aria-hidden="true"></div></div>
     </div>
+    <!-- 폰: 몇 단계 중 어디인지 — 데스크톱 시간선처럼 옅은 선 위의 점 셋, 지금 묶음만 코발트 -->
+    <div class="fd-prog" id="fdProg" aria-hidden="true"><i></i><i></i><i></i></div>
     <ol class="fd-day is-grp" id="fdDay">
       <li class="fd-dy">
         <div class="fd-dy-t"><b>현장에서</b></div>
@@ -271,7 +273,7 @@
 <script src="assets/face-attendance.js?v=5" defer></script>
 <script src="assets/face-attendance-hero.js?v=29" defer></script>
 <script type="module" src="assets/face-attendance-flow3d.js?v=1"></script>
-<script src="assets/face-attendance-day.js?v=17" defer></script>
+<script src="assets/face-attendance-day.js?v=19" defer></script>
 <script src="assets/face-attendance-2027-cv.js?v=1" defer></script>
 </body>
 </html>
