@@ -115,14 +115,17 @@ body.estimate-page{--frame-tint-rgb:237,243,252;--frame-tint:rgb(var(--frame-tin
    스크롤을 따라붙는다 — 비교표가 길어 탭으로 돌아오려면 한참 올라가야 했다 */
 /* 비교표 머리줄이 탭바 바로 아래에 붙도록 쓰는 값. 글꼴이 뜨면 높이가
    달라지므로 estimate.js 가 실제로 재서 덮어쓴다 — 여기 값은 그 전까지의 어림이다 */
-body.estimate-page{--tabbar-h:52px;--stick-top:var(--tabbar-h)}
-.es-tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+/* 위에 붙어 있는 것이 둘이다 — 공통 머리 메뉴(assets/gnb.css 의 --gnb-h, 70px)와 탭 줄.
+   머리 메뉴를 부르지 않는 화면에서는 --gnb-h 가 없어 0 이 된다 */
+body.estimate-page{--tabbar-h:52px;--stick-top:calc(var(--gnb-h,0px) + var(--tabbar-h))}
+.es-tabs{position:sticky;top:var(--gnb-h,0px);z-index:20;background:rgba(255,255,255,.92);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--main-gray);
   transition:transform .22s ease}
 /* 비교표 머리줄이 붙어 있는 동안에는 탭 줄이 길을 비킨다 — 둘이 같이 서면 화면
    위쪽을 둘이 나눠 먹는다. 내려가면 숨고 올리면 돌아온다. 머리줄이 붙는 자리도
    그만큼 올라가야 해서, 두 값을 따로 두지 않고 --stick-top 하나로 묶는다 */
-body.tabs-away{--stick-top:0px}
+/* 탭 줄은 제 높이만큼만 올라가면 머리 메뉴 뒤로 완전히 들어간다(z-index 20 < 60) */
+body.tabs-away{--stick-top:var(--gnb-h,0px)}
 body.tabs-away .es-tabs{transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){.es-tabs,.es-cmp-head{transition:none}}
 .es-tabs-row{display:flex;gap:4px}
@@ -173,7 +176,7 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
    첫 줄을 덮지 않게 비켜 두는 자리다 */
 .es-apply{margin:40px 0 8px;padding-bottom:4px;background:#FBFBFB;
   border-top:1px solid var(--main-gray);border-bottom:1px solid var(--main-gray);
-  scroll-margin-top:calc(var(--tabbar-h) + 8px)}
+  scroll-margin-top:calc(var(--gnb-h,0px) + var(--tabbar-h) + 8px)}
 /* 패널의 첫 블록일 때는 띠로 쓸 일이 없다. 페이지 바탕이 이미 #FBFBFB 라
    띠의 색이 바탕과 같고, 위는 탭 줄이 가른다. 그러고 남는 것이 아래 꼬리뿐인데
    — 안쪽 여백 4px 와 바깥 여백 8px 가 다음 흰 블록 앞에 13px 짜리 회색 띠로
@@ -471,10 +474,11 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
 /* 묻는 방법 셋. 받은 캡처는 흰 바탕에 연한 파랑 카드인데, 이 구역은 네이비라
    카드를 흰색 몇 퍼센트로 띄운다 — 바탕을 흰색으로 돌리면 바로 위 FAQ(흰색)와
    한 덩이로 흘러 마지막 자리가 서지 않는다 */
-/* 셋을 담던 너비에 둘을 그대로 두면 카드 하나가 590px 짜리 판때기가 된다 —
-   폭을 묶고 가운데로 세운다 */
-.es-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
-  max-width:720px;margin:38px auto 0;text-align:left}
+/* 셋 → 둘 → 하나로 줄어 온 자리다. 그때마다 폭을 묶지 않으면 카드 하나가
+   판때기처럼 퍼진다. 지금 폭은 가장 긴 줄('퇴직공제 전자카드 단말기 소개서
+   다운로드')이 두 줄로 꺾이지 않는 자리에서 정했다 */
+.es-help{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  max-width:420px;margin:38px auto 0;text-align:left}
 .es-help-card{display:flex;flex-direction:column;align-items:flex-start;
   padding:26px 24px 22px;border-radius:16px;
   background:var(--main-white);border:1px solid var(--main-gray);

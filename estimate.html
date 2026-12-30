@@ -10,11 +10,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITEVariable.css">
 <!-- 스타일은 전부 assets/ 에 있다. 이름 규칙: HTML 과 같은 이름 = 이 화면 전용,
      다른 이름 = 여러 화면이 나눠 쓰는 것 (견적 화면들과 같은 규칙) -->
+<link rel="stylesheet" href="assets/gnb.css?v=11">
 <link rel="stylesheet" href="assets/base.css?v=1">
 <link rel="stylesheet" href="assets/estimate.css?v=3">
 <link rel="stylesheet" href="assets/footer.css?v=1">
 </head>
 <body class="estimate-page">
+
+<!-- ===== 머리 메뉴 — 리뉴얼 화면 공통(assets/gnb.css · assets/gnb.js). 내용은 gnb.js 가 채운다 ===== -->
+<header class="gnb" id="gnb"></header>
 
 <!-- ===== 머리 ===== -->
 <section class="es-hero">
@@ -326,18 +330,10 @@
         HELP 가 든다 -->
 <section class="es-cta" id="help">
   <div class="inner">
-    <h2>다른 도움이 필요하신가요?</h2>
+    <!-- 전화는 바로 아래 사이트 푸터(고객지원)가 들고 있다. 여기서 또 내밀면
+         같은 번호가 한 화면에 두 번 선다 — 이 자리는 소개서 하나만 맡는다 -->
+    <h2>더 자세한 내용은 소개서에 담았어요</h2>
     <div class="es-help">
-      <!-- 전화는 자리표가 아니라 실제 번호다(푸터의 프리미엄 문의와 같다) -->
-      <a class="es-help-card" href="tel:15883818">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="2.5" y="12" width="4" height="6" rx="1.6"/><rect x="17.5" y="12" width="4" height="6" rx="1.6"/><path d="M19.5 18v1.2a2.3 2.3 0 0 1-2.3 2.3H13"/></svg></span>
-        <!-- 이름 자리에는 무엇을 하는지가, 그 아래 줄에는 어디로 가는지가 선다 —
-             옆 칸과 같은 차례다('서비스 소개서'→받을 것). 번호를 이름 자리에
-             세워 두었더니 이 칸만 무엇을 하는 칸인지 적지 않은 채 숫자부터
-             내밀었다 -->
-        <b class="nm">전화 문의하기</b>
-        <span class="go">1588-3818<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-      </a>
       <!-- 소개서는 신청하는 것이 아니라 바로 받는 것이고, 받을 것이 하나가
              아니다 — 그래서 이 칸만 통째로 눌리는 카드가 아니라 받을 것을 줄로
              세운 카드다. 한 상자에 두 길이 있으면 상자를 누르게 둘 수 없다.
@@ -357,7 +353,8 @@
 <!-- ===== 사이트 푸터 — 마크업과 움직임은 assets/footer.js 한 곳에 있다 ===== -->
 <footer class="site-footer" id="siteFooter"></footer>
 
-<script src="assets/estimate.js?v=2"></script>
+<script src="assets/gnb.js?v=9" defer></script>
+<script src="assets/estimate.js?v=3"></script>
 <script src="assets/footer.js?v=1"></script>
 </body>
 </html>
