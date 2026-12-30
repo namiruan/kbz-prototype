@@ -33,7 +33,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=160">
+<link rel="stylesheet" href="assets/gnb.css?v=2">
+<link rel="stylesheet" href="assets/card-reader-2027.css?v=170">
 </head>
 <body>
 
@@ -41,6 +42,9 @@
 <div class="award">
   <p class="wrap"><span class="award-t">3년 연속 퇴직공제 업무대행 최우수기관</span></p>
 </div>
+
+<!-- ===== 머리 메뉴 — 리뉴얼 화면 공통(assets/gnb.css · assets/gnb.js). 내용은 gnb.js 가 채운다 ===== -->
+<header class="gnb" id="gnb"></header>
 
 <!-- ===== 히어로 ===== -->
 <section data-track-section="hero" class="hero">
@@ -256,6 +260,7 @@
       <p class="ft-logo-sub">4대보험 · 퇴직공제 해결사</p>
     </div>
     <dl class="ft-info">
+      <div><dt>고객지원</dt><dd class="ft-tels"><span class="ft-tel-item"><span class="ft-tel-note">김반장 프리미엄</span><a class="ft-tel" href="tel:1588-3818">1588-3818</a></span><span class="ft-tel-item"><span class="ft-tel-note">김반장 3.0</span><a class="ft-tel" href="tel:1688-8688">1688-8688</a></span></dd></div>
       <div><dt>운영시간</dt><dd>평일 09:00 ~ 12:30, 13:30 ~ 18:00 (주말 · 공휴일 휴무)</dd></div>
       <div><dt>지점</dt><dd>
         <div class="ft-addr-tabs"><button type="button" class="on" aria-pressed="true" data-addr="(61246) 전남광주통합특별시 북구 금남로 41 (임동) 에스빌딩 9층">본사</button><button type="button" aria-pressed="false" data-addr="(07222) 서울 영등포구 양평로12가길 14 (양평동4가, 르네상스 한강 오피스텔) 903호">서울</button><button type="button" aria-pressed="false" data-addr="(48508) 부산 남구 수영로 312 (대연동) 21센츄리시티오피스텔 627호">부산</button><button type="button" aria-pressed="false" data-addr="(34186) 대전 유성구 대학로 28 (봉명동) 홍인오피스텔 2002호">대전</button><button type="button" aria-pressed="false" data-addr="(41958) 대구 중구 봉산문화길 49 (봉산동) 봉성빌딩 2층">대구</button></div>
@@ -311,7 +316,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/card-reader-2027.js?v=44" defer></script>
+<script src="assets/gnb.js?v=2" defer></script>
+<script src="assets/card-reader-2027.js?v=46" defer></script>
 <script src="assets/card-reader-2027-hero.js?v=60" defer></script>
 <script type="module" src="assets/card-reader-2027-symbol.js?v=51"></script>
 </body>

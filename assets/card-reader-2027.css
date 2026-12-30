@@ -244,8 +244,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .reel-d{display:block;height:1.6em;line-height:1;text-align:center}   /* 숫자 아래로 틈을 둬 이웃 숫자가 칸 위아래로 비치지 않게 */
 .gate-v i{font-style:normal;font-size:clamp(15px,1.5vw,18px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 @media (max-width:860px){
-  .gate{grid-template-columns:1fr}
+  .gate{grid-template-columns:minmax(0,1fr)}   /* 1fr 은 내용보다 좁아지지 않아 320px 폭에서 5px 넘쳤다 */
   .gate-card{margin-top:24px}
+}
+@media (max-width:360px){   /* 320px 폰 — 카드 안 「3억 원 이상」이 잘리지 않게 여백 · 간격을 줄인다 */
+  .gate-card{padding:18px 16px}
+  .gate-list li{gap:10px;padding-left:34px}
 }
 
 
@@ -565,9 +569,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .call-foot p{margin:0}
-@media (max-width:860px){.call-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.call-grid{grid-template-columns:1fr}.call-n{justify-self:center}}   /* 한 칸으로 쌓이면 꽉 찬 버튼 아래에서 번호만 왼쪽에 붙어 보여 가운데로 */
 @media (prefers-reduced-motion:reduce){.evf-a,.evf-x{animation:none}}
 
+
+/* 머리 메뉴는 공통 assets/gnb.css. 이 장의 섹션 앵커만 머리 높이만큼 내려 멈춘다 */
+.sec{scroll-margin-top:calc(var(--gnb-h,0px) + 20px)}
+
+/* 고객지원 번호(푸터) */
+.site-footer .ft-tel{font-weight:800;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.site-footer .ft-tels{display:flex;flex-wrap:wrap;gap:4px 24px}
+.site-footer .ft-tel-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.site-footer .ft-tel-note{color:rgba(255,255,255,.5)}
 
 /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 회사정보를 글줄로만 단순하게.
    서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
@@ -576,14 +589,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-right)) 120px max(var(--pad),env(safe-area-inset-left))}   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
-.site-footer .ft-logo-pr{font-size:26px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* 글자 높이를 김반장 로고(24px)와 맞추고, 굵기는 대비되게 얇게 */
+.site-footer .ft-logo-pr{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* Pretendard Light 28px 의 글자 높이(약 24px)가 김반장 로고(24px)와 같다. 굵기는 대비되게 얇게 */
 .site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
 .site-footer .ft-info{display:flex;flex-direction:column;gap:4px;margin:24px 0 28px}
 .site-footer .ft-info > div{display:flex;gap:14px}
 .site-footer .ft-info dt{flex:none;width:52px;font-weight:700;color:rgba(255,255,255,.75)}
 .site-footer .ft-info dd{color:rgba(255,255,255,.7)}
 .site-footer .ft-bottom{display:flex;flex-direction:column;gap:6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
-.site-footer .ft-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:6px}
+.site-footer .ft-links{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:6px}   /* 패밀리사이트 메뉴의 기준 */
 .site-footer .ft-links a{color:rgba(255,255,255,.7);font-weight:600;text-decoration:none}
 .site-footer .ft-links a.strong{color:rgba(255,255,255,.88)}
 .site-footer .ft-links a:hover{color:#fff}
@@ -604,13 +617,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .ft-addr-copy.copied{color:var(--sky-200,#92C1E1);background:transparent}
 .site-footer .ft-addr-copy.copied .ic-copy{display:none}
 .site-footer .ft-addr-copy.copied .ic-check{display:block}
-/* 패밀리사이트 — 약관 링크와 같은 줄, 같은 글자. 메뉴는 위로 연다 */
-.site-footer .ft-family{position:relative;display:inline-flex}
+/* 패밀리사이트 — 약관 링크와 같은 줄, 같은 글자. 메뉴는 링크 줄 왼쪽 끝에서 위로 연다.
+   버튼 기준으로 두면 줄 끝에 놓이는 폭(412px 폰 등)에서 닫힌 메뉴가 화면 오른쪽 밖으로 나가 페이지가 넓어지고, 폰에서 축소가 된다 */
+.site-footer .ft-family{display:inline-flex}
 .site-footer .ft-family-btn{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.7);background:transparent;border:0;padding:0;display:inline-flex;align-items:center;gap:5px}
 .site-footer .ft-family-btn:hover,.site-footer .ft-family.open .ft-family-btn{color:#fff}
 .site-footer .ft-family-btn .caret{font-size:10px;line-height:1;transition:transform .15s}
 .site-footer .ft-family.open .ft-family-btn .caret{transform:rotate(180deg)}
-.site-footer .ft-family-menu{position:absolute;left:-8px;bottom:calc(100% + 10px);z-index:5;min-width:200px;margin:0;padding:6px;list-style:none;background:#052A60;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s}
+.site-footer .ft-family-menu{position:absolute;left:-8px;bottom:calc(100% + 8px);z-index:5;min-width:200px;margin:0;padding:6px;list-style:none;background:#052A60;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s}
 .site-footer .ft-family.open .ft-family-menu{opacity:1;visibility:visible;transform:translateY(0)}
 .site-footer .ft-family-menu a{display:block;padding:7px 12px;border-radius:6px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap}
 .site-footer .ft-family-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
