@@ -199,8 +199,9 @@ elif OBJ == 'cyc_face':
     for i in range(4):
         o = objs['br%d' % i]; L0 = o.location.copy(); b0 = tuple(o.scale)
         key(o, 0, scale=(0, 0, 0)); key(o, s(.12), scale=(0, 0, 0)); key(o, s(.28), scale=b0)
-        for t0, _ in SLOTS:
+        for t0, t1 in SLOTS:
             key(o, s(t0 + .08), location=(L0.x * 1.35, L0.y, L0.z * 1.35)); key(o, s(t0 + .3), location=(L0.x * .96, L0.y, L0.z * .96)); key(o, s(t0 + .38), location=L0)
+            if t1: key(o, s(t1), location=L0)   # 배지가 떠 있는 동안은 제자리 — 다음 사람 직전까지 밖으로 흘러나가 배지에 닿지 않게
         ease_all(o, 'EASE_OUT')
     sc_ = objs['scan']; L0 = sc_.location.copy()
     key(sc_, 0, scale=(0, 0, 0))
