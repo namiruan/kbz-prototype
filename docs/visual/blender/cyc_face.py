@@ -104,6 +104,12 @@ for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
     curve_tube([(-sx * L, 0, 0), (-sx * .06, 0, 0), (0, 0, 0), (0, 0, -sz * .06), (0, 0, -sz * L)], .045, M['sky'], parent=e)
 # 체크 배지 — 스캔 틀 오른쪽 바깥에 띄운다(모서리 · 머리에 닿지 않게)
 b = empty('badge', (1.02, -.5, -.32), (math.radians(8), 0, 0), root)
-cyl(.26, .14, (0, 0, 0), M['shell'], bevel=.06, parent=b)
-check(.26, (0, -.072, -.01), M['ink'], thick=.006, parent=b)
+cyl(.26, .1, (0, 0, 0), M['shell'], bevel=.035, parent=b)      # 납작한 원판(공처럼 부풀지 않게)
+# ✓ — 막대 둘을 겹치면 겹친 곳이 회색으로 갈라져서, 꺾인 한 줄 관으로 그린다(꼭짓점은 각지게)
+cu = bpy.data.curves.new('chk', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .032; cu.bevel_resolution = 6; cu.use_fill_caps = True
+sp = cu.splines.new('POLY'); sp.points.add(2)
+for pt, (x, z) in zip(sp.points, ((-.105, .0), (-.03, -.075), (.115, .085))):
+    pt.co = (x, 0, z, 1)
+ck = bpy.data.objects.new('check', cu); bpy.context.scene.collection.objects.link(ck)
+ck.location = (0, -.07, -.005); put(ck, M['ink'], b)
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.1))
