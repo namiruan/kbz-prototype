@@ -19,6 +19,10 @@
   'use strict';
 
   var $  = function(s,r){ return (r||document).querySelector(s); };
+  /* 화면 위에 붙어 있는 것의 높이 — 공통 머리 메뉴 + 탭 줄.
+     머리 메뉴가 없는 화면에서는 --gnb-h 가 없어 탭 줄 높이만 남는다 */
+  function cssPx(v){ return parseFloat(getComputedStyle(document.body).getPropertyValue(v)) || 0; }
+  function chromeH(){ return cssPx('--gnb-h') + cssPx('--tabbar-h'); }
   var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
   /* ── 상단 3탭 ───────────────────────────────────────────────
@@ -66,7 +70,7 @@
     var follows = [], stickTop = 0;
     function remeasure(){
       var sy = window.scrollY || window.pageYOffset || 0;
-      stickTop = (parseFloat(getComputedStyle(document.body).getPropertyValue('--tabbar-h')) || 0) + 20;
+      stickTop = chromeH() + 20;
       follows.forEach(function(o){
         var w;
         try{ w = o.fr.contentDocument && o.fr.contentDocument.defaultView; }catch(e){ w = null; }
@@ -161,8 +165,7 @@
     }
     function liftTo(fr, el){
       var block = (el.closest && el.closest('.f-item')) || el;
-      var want = (parseFloat(getComputedStyle(document.body)
-                  .getPropertyValue('--tabbar-h')) || 0) + 10;
+      var want = chromeH() + 10;
       var now = fr.getBoundingClientRect().top + block.getBoundingClientRect().top;
       var d = Math.round(now - want);
       if(!d) return;
@@ -274,7 +277,8 @@
            위치를 그대로 돌려준다. 둘 다 '붙기 전 자리'가 아니다.
            그래서 고정되지 않은 이웃(머리글)의 아래끝을 재서 쓴다 */
         var hero = $('.es-hero');
-        var top = hero ? hero.offsetTop + hero.offsetHeight : 0;
+        /* 탭 줄이 붙는 자리는 머리 메뉴 아래다 — 그만큼 덜 내려가야 탭 줄이 머리 밑에 선다 */
+        var top = Math.max(0, (hero ? hero.offsetTop + hero.offsetHeight : 0) - cssPx('--gnb-h'));
         if(window.scrollY > top){
           var root = document.documentElement, prev = root.style.scrollBehavior;
           root.style.scrollBehavior = 'auto';
@@ -402,7 +406,7 @@
     function watchHead(){
       if(!head || !sentinel || !window.IntersectionObserver) return;
       if(headIO) headIO.disconnect();
-      var h = parseFloat(getComputedStyle(document.body).getPropertyValue('--tabbar-h')) || 0;
+      var h = chromeH();
       headIO = new IntersectionObserver(function(es){
         /* ⚠ 눈금은 위로 지나갈 때도, 아직 화면 아래에 있을 때도 똑같이 '안
            보임'이다. 지나간 쪽만 붙은 것이므로 어느 쪽인지 가려야 한다 */
