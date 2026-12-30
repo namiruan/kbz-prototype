@@ -7,7 +7,7 @@
   var PAGES = ['card-reader.html', 'face-attendance.html', 'attendance-access.html', 'index.html', 'estimate.html', 'quote.html',
     'face-quote.html', 'plan-quote.html', 'plan-picker.html', 'login.html', 'face-attendance-app.html', 'face-attendance-worker.html',
     'face-attendance-review.html', 'estimate-prototype.html', 'quote-prototype.html', 'face-attendance-app-prototype.html',
-    'face-attendance-worker-prototype.html', 'prototype.html', 'safe-check.html', 'safe-check-b.html'];
+    'face-attendance-worker-prototype.html', 'prototype.html'];
   var SKIP = { 'og.html': 1 };
   var NOT_SHARED = /prototype|face-attendance-(app|worker|review)/;   // 프로토타입 뷰어(…-prototype.html · prototype.html)와 앱 화면(현장소장 앱 · 근로자 앱 · 앱에서 여는 후기 작성)은 링크로 공유하지 않아 목록에서 뺀다
   var FIRST = ['card-reader.html', 'face-attendance.html'];   // 실제로 공유하는 단말기 장을 맨 위에
