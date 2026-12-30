@@ -8,7 +8,7 @@
 <link rel="icon" href="images/favicon/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="images/favicon/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="assets/og-admin.css?v=1">
+<link rel="stylesheet" href="assets/og-admin.css?v=4">
 </head>
 <body>
 <!-- 프로토타입 화면들의 공유 미리보기(OG) · 파비콘을 한곳에서 본다.
@@ -23,7 +23,7 @@
     <div class="oa-tabs" role="tablist" id="oaTabs">
       <button type="button" class="on" data-f="all" role="tab" aria-selected="true">전체</button>
       <button type="button" data-f="ok" role="tab" aria-selected="false">설정됨</button>
-      <button type="button" data-f="warn" role="tab" aria-selected="false">점검 필요</button>
+      <button type="button" data-f="warn" role="tab" aria-selected="false">보완 필요</button>
       <button type="button" data-f="none" role="tab" aria-selected="false">설정 없음</button>
     </div>
   </div>
@@ -36,10 +36,11 @@
       <li>그림은 <b>2400×1260</b>(1.91:1) JPG 로, 주소는 <b>절대 주소</b>로 씁니다. 스크래퍼는 상대 주소를 못 읽어요.</li>
       <li>그림을 바꾸면 <code>og:image</code> 의 <code>?v=</code> 를 올립니다. 카카오는 한 번 읽은 그림을 오래 붙들고 있어요.</li>
       <li>이미 공유된 링크는 카드의 <b>카카오 캐시 비우기</b> · <b>페이스북 다시 읽기</b>로 새로 읽게 합니다.</li>
-      <li>라이브(www.kbz.co.kr)로 옮기면 <code>canonical</code> · <code>og:url</code> · <code>og:image</code> 의 도메인을 바꿉니다.</li>
+      <li><code>og:url</code> · <code>canonical</code> 은 넣지 않습니다. 이 사이트는 가상으로 띄운 프로토타입이라, 적어 두면 라이브에 그대로 옮겨 붙을 수 있어요. 없으면 공유 서비스는 링크된 주소를 그대로 씁니다.</li>
+      <li>라이브(www.kbz.co.kr)로 옮길 때는 <code>og:image</code> 의 도메인만 바꿉니다.</li>
     </ol>
   </section>
 </main>
-<script src="assets/og-admin.js?v=1" defer></script>
+<script src="assets/og-admin.js?v=8" defer></script>
 </body>
 </html>
