@@ -188,24 +188,30 @@ elif OBJ == 'cyc_doc':
     ease_all(b, 'EASE_OUT')
 
 elif OBJ == 'cyc_face':
-    # 얼굴 셋이 차례로 바뀌며 인증된다 — 얼굴이 뜨면 스캔 모서리가 조여 들고 체크 배지가 붙었다가, 다음 얼굴로 바뀔 때 빠진다
-    SLOTS = ((.06, .74), (.74, 1.36), (1.36, None))                              # (나타남, 사라짐)
+    # 근로자 셋이 차례로 — 흉상이 떠오르면 스캔 모서리가 조여 들고, 스캔 선이 얼굴을 훑고, 체크 배지가 붙는다. 다음 사람으로 바뀌면 배지가 빠진다
+    SLOTS = ((.04, .74), (.74, 1.38), (1.38, None))
     for i, (t0, t1) in enumerate(SLOTS):
-        o = objs['face%d' % i]; b0 = tuple(o.scale)
-        key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0)); key(o, s(t0 + .16), scale=tuple(v * 1.08 for v in b0)); key(o, s(t0 + .24), scale=b0)
-        if t1: key(o, s(t1 - .08), scale=b0); key(o, s(t1), scale=(0, 0, 0))
-        ease_all(o)
-    for i in range(4):                                                           # 스캔 모서리 — 얼굴마다 바깥에서 조여 든다
-        o = objs['br%d' % i]; L0 = o.location.copy(); b0 = tuple(o.scale)
-        key(o, 0, scale=(0, 0, 0)); key(o, s(.14), scale=(0, 0, 0)); key(o, s(.3), scale=b0)
-        for t0, _ in SLOTS:
-            key(o, s(t0 + .1), location=L0 * 1.32); key(o, s(t0 + .34), location=L0 * .97); key(o, s(t0 + .42), location=L0)
+        o = objs['face%d' % i]; L0 = o.location.copy()
+        key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0), location=(L0.x, L0.y, L0.z - .25))
+        key(o, s(t0 + .18), scale=(1.04, 1.04, 1.04), location=L0); key(o, s(t0 + .26), scale=(1, 1, 1))
+        if t1: key(o, s(t1 - .08), scale=(1, 1, 1), location=L0); key(o, s(t1), scale=(0, 0, 0), location=(L0.x, L0.y, L0.z + .15))
         ease_all(o, 'EASE_OUT')
-    b = objs['badge']; b0 = tuple(b.scale); r0 = b.rotation_euler.copy()
+    for i in range(4):
+        o = objs['br%d' % i]; L0 = o.location.copy(); b0 = tuple(o.scale)
+        key(o, 0, scale=(0, 0, 0)); key(o, s(.12), scale=(0, 0, 0)); key(o, s(.28), scale=b0)
+        for t0, _ in SLOTS:
+            key(o, s(t0 + .08), location=(L0.x * 1.35, L0.y, L0.z * 1.35)); key(o, s(t0 + .3), location=(L0.x * .96, L0.y, L0.z * .96)); key(o, s(t0 + .38), location=L0)
+        ease_all(o, 'EASE_OUT')
+    sc_ = objs['scan']; L0 = sc_.location.copy()
+    key(sc_, 0, scale=(0, 0, 0))
+    for t0, _ in SLOTS:
+        key(sc_, s(t0 + .14), scale=(0, 0, 0), location=(L0.x, L0.y, .5)); key(sc_, s(t0 + .18), scale=(1, 1, 1))
+        key(sc_, s(t0 + .44), scale=(1, 1, 1), location=(L0.x, L0.y, -.35)); key(sc_, s(t0 + .48), scale=(0, 0, 0))
+    b = objs['badge']; b0 = tuple(b.scale)
     key(b, 0, scale=(0, 0, 0))
     for t0, t1 in SLOTS:
-        tb = t0 + .4
-        key(b, s(tb) - 1, scale=(0, 0, 0)); key(b, s(tb + .14), scale=tuple(v * 1.14 for v in b0)); key(b, s(tb + .22), scale=b0)
+        tb = t0 + .44
+        key(b, s(tb) - 1, scale=(0, 0, 0)); key(b, s(tb + .12), scale=tuple(v * 1.14 for v in b0)); key(b, s(tb + .2), scale=b0)
         if t1: key(b, s(t1 - .06), scale=b0); key(b, s(t1), scale=(0, 0, 0))
     ease_all(b, 'EASE_OUT')
 elif OBJ == 'cyc_crew':
