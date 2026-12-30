@@ -451,18 +451,26 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
       4.51:1 로 4.5 를 겨우 넘기던 값이라, 어떤 색을 깔아도 그 아래로 떨어진다
       (--frame-tint 에서 4.04:1). 그래서 답변 글자만 한 단계 짙게 바꾼다
       — #464C53 은 같은 바탕에서 7.78:1 이다. 제목은 본문 먹색이라 그대로 둔다. */
-.es-faq{position:relative;padding:96px 0;background:var(--frame-tint);
-  border-top:1px solid rgba(14,59,99,.10)}
-.es-faq .faq .ans{color:#464C53}
-/* 머리카락선도 옅은 파랑 위에서는 거의 보이지 않는다 — 같은 계열로 한 단계 짙게 */
-.es-faq .faq details{border-bottom-color:rgba(14,59,99,.14)}
-.faq{max-width:800px;margin:44px auto 0;text-align:left}
-.faq details{border-bottom:1px solid var(--main-gray)}
-.faq summary{list-style:none;cursor:pointer;padding:23px 4px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;gap:20px;align-items:center;letter-spacing:-.01em}
+/* 단말기 두 장(card-reader-2027 · face-attendance)과 같은 꼴로 맞춘다 — 값은 그쪽에서
+   그대로 가져왔다. 폭 820, 위아래 머리카락선 #D5E7F2, 질문 19px/700, 답변 17px.
+   여는 표시는 꺾쇠가 아니라 + / – 다. 세 장을 나란히 놓았을 때 같은 컴포넌트로 읽히게.
+   ⚠ 바탕도 저쪽과 같은 흰색이다. 옅은 파랑이던 때는 답변 글자를 #464C53 으로 한 단계
+      짙게 쓰고 선도 따로 짙게 깔았는데, 흰 바탕에서는 둘 다 필요 없다
+      (--sub-d-gray 가 흰 바탕에서 4.51:1). 그 두 덧칠을 같이 걷었다 */
+.es-faq{position:relative;padding:96px 0;background:var(--main-white)}
+.faq{max-width:820px;margin:clamp(28px,3.6vw,42px) auto 0;text-align:left;
+  border-top:1px solid #D5E7F2}
+.faq details{border-bottom:1px solid #D5E7F2}
+.faq summary{list-style:none;cursor:pointer;position:relative;
+  padding:20px 40px 20px 0;font-size:clamp(16.5px,1.8vw,19px);font-weight:700;
+  letter-spacing:-.03em;color:var(--main-black)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:0 0 auto;width:10px;height:10px;margin-right:6px;border-right:2px solid var(--main-blue);border-bottom:2px solid var(--main-blue);transform:translateY(-2px) rotate(45deg);transition:transform .25s ease}
-.faq details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
-.faq .ans{padding:0 4px 25px;font-size:18px;color:var(--sub-d-gray);line-height:1.75}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:800;color:#2064B9}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:hover{color:var(--main-blue)}
+.faq summary:focus-visible{outline:2px solid var(--main-blue);outline-offset:2px;border-radius:4px}
+.faq .ans{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--sub-d-gray)}
 
 /* ── 9. 마지막 CTA ────────────────────────────────────────────── */
 /* 네이비로 꽉 채우던 자리다. 바닥에 버튼 하나만 둘 때는 그 한 덩어리가 마지막
