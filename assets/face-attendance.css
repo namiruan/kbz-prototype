@@ -320,7 +320,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-day-sec .fd-dy-head{margin:0;padding-bottom:clamp(14px,4vw,22px)}
   .fd-dy-side{position:static;display:flex;justify-content:center}
   .fd-dy-stage{display:flex}
-  .fd-sym{width:var(--fd-st)}
+  .fd-sym{width:min(calc(var(--fd-st) * 1.6),96vw);margin:calc(var(--fd-st) * -.24) 0}   /* 그림 둘레의 빈 여백만큼 칸을 겹쳐서 그림을 크게 — 덩어리 높이는 거의 그대로 */
   .fd-day.is-grp{display:grid;position:static;margin-top:14px;padding-left:0}
   .fd-day.is-grp::before,.fd-day.is-grp::after,.fd-day.is-grp .fd-dy::before{display:none}
   .fd-day.is-grp > .fd-dy{grid-area:1/1;background:transparent;padding:0;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}

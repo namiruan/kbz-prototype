@@ -300,15 +300,17 @@ os.makedirs(OUT, exist_ok=True)
 if os.environ.get('CATCHZ') == 'auto' and not os.environ.get('NOSHADOW'):
     from mathutils import Vector as _V
     skip = set(STAGE) | {sh}
-    lo = 1e9
+    lo = 1e9; low = ''
     for f in range(sc.frame_start, sc.frame_end + 1, 3):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         for o in objs:
-            if o.type not in ('MESH', 'CURVE', 'FONT') or o in skip or not o.visible_get(): continue
+            if o.type not in ('MESH', 'FONT') or o in skip or not o.visible_get(): continue   # 커브는 bound_box 가 엉뚱해서 뺀다
             oe = o.evaluated_get(dg)
-            for c in oe.bound_box: lo = min(lo, (oe.matrix_world @ _V(c)).z)
+            zs = [(oe.matrix_world @ _V(c)).z for c in oe.bound_box]
+            if max(zs) - min(zs) < 1e-4: continue                       # 크기 0 으로 숨긴 물체(톡 튀어나오기 전)는 뺀다
+            if min(zs) < lo: lo, low = min(zs), o.name
     if lo < 1e8: sh.location.z = lo - .02
-    print('catcher z', sh.location.z)
+    print('catcher z', sh.location.z, low)
 STILL = os.environ.get('STILL')
 if STILL:
     for f in STILL.split(','):
