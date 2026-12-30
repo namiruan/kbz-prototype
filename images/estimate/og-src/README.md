@@ -83,3 +83,14 @@ python3 -c "from PIL import Image; Image.open('export.png').convert('RGB').save(
 ⚠ 한때 「규모만 넣으면 바로 나옵니다」로 두었다. 설명문과 겹친다는 까닭이었는데,
    형제도 겹친다 — 안면인식의 서브는 제 설명문 가운데 토막과 같은 말이다. 겹침은
    흠이 아니라 이 틀의 짜임이고, 거기에 **쓰는 법**을 적은 쪽이 결을 벗어난 것이었다.
+
+## 고쳐 쓰는 차례
+
+Figma 에서 `OG / estimate`(35:54)를 고친 뒤, 그 프레임을 2배로 내보내 JPG 로
+바꾸고 `estimate.html` 의 `?v=` 를 올린다. 치수를 적은 표는 위에 있다.
+
+```
+# 2배 내보내기 → images/estimate/og-estimate.jpg (2400×1260)
+# estimate.html 의 og:image ?v= 를 올린다
+# og-admin.js 의 checks() 와 같은 열한 가지를 다시 센다
+```
