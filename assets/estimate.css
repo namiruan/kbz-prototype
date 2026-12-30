@@ -489,7 +489,11 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
    움직이지 않는 띠가 되어 넘길 것이 있다는 것조차 안 보인다.
    ⚠ 흐르는 띠는 손이 닿으면 멈춘다(:hover · :focus-within). 멈추지 않으면 누르려는
       표지가 손가락 밑에서 달아나고, 키보드로 짚은 자리도 흘러가 버린다 */
-.es-docs{position:relative;margin:38px auto 0;max-width:1120px;overflow:hidden;
+/* ⚠ 흐르게 하려면 overflow:hidden 이 있어야 하는데, 카드가 상자를 꽉 채우고 있으면
+      호버로 올라간 4px 이 그대로 잘린다. 잘리는 자리는 패딩 상자 가장자리이므로
+      위아래로 여백을 주면 올라갈 자리와 그림자 자리가 생긴다 — 그만큼 margin 을
+      덜어 바깥 자리는 그대로 둔다(22+16=38) */
+.es-docs{position:relative;margin:22px auto 0;padding:16px 0;max-width:1120px;overflow:hidden;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .es-docs-track{display:flex;gap:20px;width:max-content;animation:docsRoll 44s linear infinite}
