@@ -7,7 +7,7 @@
   if (!box) return;
   var items = [].slice.call(box.querySelectorAll(':scope > .fd-dy'));
   var sym = document.getElementById('fdSym');
-  var wrap = box.parentElement, phone = matchMedia('(max-width: 860px)');
+  var wrap = box.closest('.fd-wrap'), pin = box.closest('.fd-pin') || box, phone = matchMedia('(max-width: 860px)');
   var cur = -1;
   function set(n) {
     if (n === cur) return; cur = n;
@@ -28,7 +28,7 @@
     box.style.setProperty('--p', p.toFixed(4));
     var n = 0;
     if (phone.matches) {                               // 폰: 묶음이 한 칸에 겹쳐 있다 — 칸 끝 빈 줄(120vh)을 지나는 만큼을 셋으로 나눠 고른다
-      var wr = wrap.getBoundingClientRect(), olr = box.getBoundingClientRect();
+      var wr = wrap.getBoundingClientRect(), olr = pin.getBoundingClientRect();   // 고정 덩어리 아래 끝
       var total = parseFloat(getComputedStyle(wrap, '::after').height) || 1;   // 칸 끝의 빈 줄(::after) 높이
       var left = wr.bottom - parseFloat(getComputedStyle(wrap).paddingBottom || 0) - olr.bottom;
       var q = Math.min(.999, Math.max(0, 1 - left / total));
