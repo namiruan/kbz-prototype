@@ -56,35 +56,43 @@
 .gnb-login-t{position:relative;font-weight:500}
 
 /* 카드 판 — 라이브 .nav-subcategory. 머리 아래 가운데, 누르면 열린다 */
+/* ⚠ 상자를 겹치지 않는다. 전에는 판(20px) 안에 카드(6px)가 또 상자였고, 그 안에 바탕 그림
+      카드가 하나 더 있었다 — 둥근 네모 세 겹. 판 하나만 상자로 두고 안은 줄로 둔다 */
 .gnb-panel{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);display:none;width:max-content;max-width:calc(100vw - 20px);
-  background:#fff;border-radius:20px;box-shadow:0 0 10px rgba(0,0,0,.1);overflow:hidden}
+  background:#fff;border:1px solid var(--gnb-line);border-radius:14px;
+  box-shadow:0 12px 32px rgba(14,59,99,.10),0 2px 6px rgba(14,59,99,.05);overflow:hidden}
 .gnb-panel.on{display:block;animation:gnb-drop .22s ease-out}
 @keyframes gnb-drop{from{opacity:0;transform:translate(-50%,-6px)}}
-.gnb-panel-in{display:flex;gap:10px;padding:20px}
-.gnb-cards{display:grid;grid-template-columns:repeat(2,220px);gap:10px}
-.gnb-card{display:block;padding:15px;border:1px solid var(--gnb-line);border-radius:6px;background:#fff;text-align:left;
-  transition:border-color .3s,background .3s;animation:gnb-unpulse .3s ease forwards}
-.gnb-card:hover,.gnb-card:focus-visible{border-color:rgba(27,159,226,.3);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%);animation:gnb-pulse .3s ease forwards}
-.gnb-card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;height:30px;margin-bottom:15px}
-.gnb-card-h b{font-size:16px;font-weight:500;letter-spacing:-.01em}
-.gnb-card-h img{width:30px;height:30px;object-fit:contain;flex:none}
-.gnb-card-d{display:block;font-size:14px;line-height:1.25;color:#333}
-.gnb-card[aria-current="page"]{border-color:rgba(27,159,226,.45);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
-.gnb-card[aria-current="page"] .gnb-card-h b{color:var(--gnb-blue);font-weight:600}
-/* 상용직관리 — 오른쪽 큰 카드, 바탕 그림 + NEW */
-.gnb-card-big{width:280px;display:flex;flex-direction:column;background:url("../images/gnb/regular-worker-bg.webp") center/cover no-repeat}
-.gnb-card-big .gnb-card-h{margin-bottom:15px}
-.gnb-card-big:hover,.gnb-card-big:focus-visible{background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,rgba(220,238,255,.8) 0%,rgba(220,238,255,0) 100%),linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)),url("../images/gnb/regular-worker-bg.webp") center/cover no-repeat}
-.gnb-new{width:37px;height:18px;flex:none}
+.gnb-panel-in{display:flex;flex-direction:column;gap:4px;padding:10px}
+.gnb-cards{display:grid;grid-template-columns:repeat(2,248px);gap:2px}
+.gnb-card{display:block;padding:12px;border-radius:10px;background:none;text-align:left;transition:background .16s}
+.gnb-card:hover,.gnb-card:focus-visible{background:#F2F8FF}
+/* ⚠ 아이콘을 제목 오른쪽 끝으로 밀지 않는다(전에는 space-between). 제목에서 멀어지면
+      어느 줄의 그림인지 눈으로 다시 맞춰야 한다 — 붙여서 한 덩어리로 읽히게 */
+.gnb-card-h{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:4px}
+.gnb-card-h b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.gnb-card-h img{width:26px;height:26px;object-fit:contain;flex:none}
+.gnb-card-d{display:block;padding-left:36px;font-size:13px;line-height:1.46;color:var(--gnb-mute)}
+.gnb-card[aria-current="page"]{background:var(--gnb-sky)}
+.gnb-card[aria-current="page"] .gnb-card-h b{color:var(--gnb-blue)}
+/* 상용직관리 — 아래 한 줄. ⚠ 바탕 그림을 걷었다. 옆 네 줄은 그림이 없는데 이것만
+   사진을 깔고 있어, 메뉴가 아니라 띄우는 자리로 읽혔다. 눈에 띄는 몫은 NEW 가 한다 */
+.gnb-card-big{display:block;margin-top:2px;padding-top:14px;border-top:1px solid var(--gnb-line);border-radius:0 0 10px 10px;background:none}
+.gnb-card-big .gnb-card-h{flex-direction:row;justify-content:flex-start;gap:8px;margin-bottom:4px}
+.gnb-card-big .gnb-card-d{padding-left:0}
+.gnb-card-big:hover,.gnb-card-big:focus-visible{background:#F2F8FF}
+.gnb-new{width:33px;height:16px;flex:none}
 /* 단말기 판 — 카드 둘, 단말기 그림은 조금 크게 */
-.gnb-cards-2{grid-template-columns:repeat(2,250px)}
-.gnb-card-dev .gnb-card-h{height:44px;margin-bottom:10px}
-.gnb-card-dev .gnb-card-h img{width:44px;height:44px}
-@keyframes gnb-pulse{0%{transform:scale(1)}30%{transform:scale(1.04)}60%{transform:scale(1.02)}100%{transform:scale(1.04)}}
-@keyframes gnb-unpulse{0%{transform:scale(1.04)}30%{transform:scale(1.02)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.gnb-panel-foot{display:flex;justify-content:flex-end;align-items:center;gap:16px;height:50px;padding:0 20px;
-  background:linear-gradient(90deg,rgba(220,238,255,.8) 28.84%,rgba(255,255,255,.8) 110.16%)}
-.gnb-panel-foot a{display:inline-flex;align-items:center;gap:8px;height:50px;font-size:16px;font-weight:500;color:var(--gnb-blue)}
+.gnb-cards-2{grid-template-columns:repeat(2,268px)}
+.gnb-card-dev .gnb-card-h img{width:34px;height:34px}
+.gnb-card-dev .gnb-card-d{padding-left:44px}
+/* ⚠ 줄이 커졌다 작아지는 gnb-pulse 를 걷었다. 메뉴를 훑는 동안 줄마다 크기가
+   바뀌어 눈이 따라다녀야 했다 — 바탕색만 옅게 든다 */
+.gnb-panel-foot{display:flex;justify-content:flex-end;align-items:center;gap:4px;height:46px;padding:0 10px;
+  border-top:1px solid var(--gnb-line);background:#FAFCFF}
+.gnb-panel-foot a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;
+  font-size:14px;font-weight:600;color:var(--gnb-blue);transition:background .16s}
+.gnb-panel-foot a:hover{background:#EEF5FF}
 .gnb-panel-foot a:hover{color:rgba(17,90,198,.7)}
 .gnb-go{width:6px;height:9px;flex:none}
 
@@ -116,13 +124,14 @@
   .gnb-m-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
   .gnb-m-sub{display:none;flex-wrap:wrap;gap:10px;padding:10px 15px 14px}
   .gnb-m-sub.on{display:flex}
-  .gnb-tile{position:relative;flex:1 1 calc(50% - 5px);min-width:130px;max-width:calc(50% - 5px);min-height:69px;padding:10px 15px;border:1px solid var(--gnb-line);border-radius:6px;background:#fff;
-    animation:gnb-unpulse .3s ease forwards}
-  .gnb-tile:hover{border-color:rgba(27,159,226,.3);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%);animation:gnb-pulse .3s ease forwards}
-  .gnb-tile b{display:block;padding-right:28px;font-size:16px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+  /* 넓은 화면의 줄과 같은 결 — 테두리 없이 바탕색만, 커졌다 작아지지 않는다 */
+  .gnb-tile{position:relative;flex:1 1 calc(50% - 5px);min-width:130px;max-width:calc(50% - 5px);min-height:66px;padding:11px 14px;border-radius:10px;background:#F6F9FD;
+    transition:background .16s}
+  .gnb-tile:hover,.gnb-tile:focus-visible{background:#EAF3FF}
+  .gnb-tile b{display:block;padding-right:28px;font-size:15px;font-weight:600;line-height:1.24;letter-spacing:-.01em}
   .gnb-tile img,.gnb-tile .gnb-new{position:absolute;right:15px;bottom:10px}
   .gnb-tile img{width:25px;height:25px;object-fit:contain}
-  .gnb-tile[aria-current="page"]{border-color:rgba(27,159,226,.45);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
+  .gnb-tile[aria-current="page"]{background:var(--gnb-sky)}
   .gnb-tile[aria-current="page"] b{color:var(--gnb-blue);font-weight:600}
   .gnb-m-cta a{display:flex;align-items:center;gap:6px;height:50px;padding:0 10px 0 20px;font-size:16px;font-weight:500;color:var(--gnb-blue)}
   .gnb-m-cta a:first-child{background:radial-gradient(61% 1273% at 46% 100%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
@@ -141,5 +150,5 @@
   .gnb-m-hours td{padding:2px 0;font-variant-numeric:tabular-nums}
 }
 @media (prefers-reduced-motion:reduce){
-  .gnb-login-spin i,.gnb-card,.gnb-card:hover,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
+  .gnb-login-spin i,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
 }
