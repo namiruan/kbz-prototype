@@ -428,3 +428,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .site-footer .ft-bottom{grid-template-columns:minmax(0,1fr)}
   .site-footer .ft-legal{flex-direction:column}
 }
+
+/* 공통 머리 메뉴(assets/gnb.css, 위에 붙어 있는 70px) — 앵커 · 고정 요소가 그 아래에서 멈추게 */
+html{scroll-padding-top:var(--gnb-h,0px)}
+@media (min-width:861px){
+  .fd-dy-side{top:calc(var(--gnb-h,0px) + (100vh - var(--gnb-h,0px)) / 2 - min(210px,(100vh - var(--gnb-h,0px) - 140px) / 2))}   /* 머리 아래 남은 높이의 가운데 */
+  .fd-sym{width:min(100%,420px,calc(100vh - var(--gnb-h,0px) - 140px))}
+}
+@media (max-width:860px){ .fd-pin{top:calc(var(--gnb-h,0px) + 8px)} }
