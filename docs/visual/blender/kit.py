@@ -144,3 +144,17 @@ def finish(sc, out, samples, target=(.1, 0, 1.05)):
     import rig
     rig.setup(sc, out, samples, target=target)
     bpy.ops.render.render(write_still=True)
+
+def flat_check(r, depth, parent):
+    """배지 위 ✓ — 막대 둘을 겹치면 겹친 곳이 회색으로 갈라져서, 꺾인 한 줄 관을 앞뒤로 눌러 납작한 띠로.
+    반사 없이 고르게 흰 무광. r = 배지 반지름, depth = 배지 두께"""
+    k = r / .26
+    cu = bpy.data.curves.new('chk', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .032 * k; cu.bevel_resolution = 6; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); sp.points.add(2)
+    for pt, (x, z) in zip(sp.points, ((-.105, .0), (-.03, -.075), (.115, .085))):
+        pt.co = (x * k, 0, z * k, 1)
+    ck = bpy.data.objects.new('check', cu); bpy.context.scene.collection.objects.link(ck)
+    ck.location = (0, -depth / 2 - .005, -.005 * k); ck.scale = (1, .28, 1)
+    m = mat('ckw', '#FFFFFF', .95, 0, .5); bk = m.node_tree.nodes['Principled BSDF']
+    bk.inputs['Specular IOR Level'].default_value = 0; bk.inputs['Emission Color'].default_value = (1, 1, 1, 1); bk.inputs['Emission Strength'].default_value = .45
+    return put(ck, m, parent)

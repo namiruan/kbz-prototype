@@ -25,5 +25,5 @@ for i, (z, w) in enumerate(((.3, .7), (.06, .58), (-.18, .46))):
 # 체크 배지 — 오른쪽 아래, 서류 모서리에 걸쳐 앞으로
 b = empty('badge', (.58, -.2, -.66), (math.radians(8), 0, 0), root)
 cyl(.34, .16, (0, 0, 0), M['shell'], bevel=.07, parent=b)
-check(.34, (0, -.082, -.01), M['ink'], thick=.006, parent=b)
+flat_check(.34, .16, b)                                         # 겹침 없는 한 줄 ✓(겹친 곳이 회색으로 갈라지지 않게)
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.1))
