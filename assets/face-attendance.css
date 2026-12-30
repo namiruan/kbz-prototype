@@ -299,3 +299,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-day.is-grp > .fd-dy{cursor:pointer}
 .fd-day.is-grp > .fd-dy:not(.is-cur):hover .fd-dy-c h3{color:#7E8DA0}
 .fd-day.is-grp > .fd-dy:focus-visible{outline:2px solid var(--cobalt,#1F5FD6);outline-offset:6px;border-radius:8px}
+/* 한 흐름 — 폰: 위에 애니메이션, 그 아래 지금 묶음의 글만 붙여 둔다. 둘 다 고정된 채 스크롤만큼(묶음마다 40vh) 다음 묶음으로 바뀐다
+   묶음 셋은 한 칸에 겹쳐 두고 지금 것만 보인다. 어느 묶음인지는 face-attendance-day.js 가 이 칸의 스크롤 진행으로 정한다 */
+@media (max-width:860px){
+  .fd-day-sec{--fd-st:min(70vw,34vh,300px)}
+  .fd-day-sec .fd-wrap{display:block}
+  .fd-day-sec .fd-wrap::after{content:"";display:block;height:120vh}        /* 고정된 채 바뀌는 동안의 스크롤 길이 — 묶음마다 40vh */
+  .fd-day-sec .fd-dy-head{margin-bottom:clamp(20px,5vw,28px)}
+  .fd-dy-side{position:sticky;top:64px;z-index:1;display:flex;justify-content:center}
+  .fd-dy-stage{display:flex}
+  .fd-sym{width:var(--fd-st)}
+  .fd-day.is-grp{display:grid;position:sticky;top:calc(64px + var(--fd-st) + 16px);padding-left:0}
+  .fd-day.is-grp::before,.fd-day.is-grp::after,.fd-day.is-grp .fd-dy::before{display:none}
+  .fd-day.is-grp > .fd-dy{grid-area:1/1;background:transparent;padding:0;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+  .fd-day.is-grp > .fd-dy.is-cur{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){ .fd-day.is-grp > .fd-dy{transition:none;transform:none} }

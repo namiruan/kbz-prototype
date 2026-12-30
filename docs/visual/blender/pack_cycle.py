@@ -10,7 +10,7 @@
 # 그림자 받이 판의 가장자리가 옅은 선으로 남지 않게, 가장자리 8% 를 알파로 서서히 지운다
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
-#   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=66 으로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
+#   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=<마지막 프레임: 66, 한 흐름 셋은 108> 로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
 #   안면인식 단말기 장: OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .64 · crew .86 · slip .9)
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
@@ -74,8 +74,9 @@ for obj, name in PAIRS:
     if len(fr) < 67: print(name, '프레임 부족', len(fr)); continue
     ims = [Image.open(os.path.join(SRC, f)) for f in fr]
     ms = smooth([measure(im) for im in ims])
-    if HI and os.path.exists(os.path.join(HI, obj + '_66.png')):
-        masked(restyle(Image.open(os.path.join(HI, obj + '_66.png')), ms[-1])).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
+    st = HI and sorted((f for f in os.listdir(HI) if f.startswith(obj + '_') and f.endswith('.png')), key=lambda f: int(f[len(obj) + 1:-4]))
+    if st:                                                                       # 마지막 프레임 정지 그림(_66 · 한 흐름 셋은 _108)
+        masked(restyle(Image.open(os.path.join(HI, st[-1])), ms[-1])).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
     with tempfile.TemporaryDirectory() as td:
         for i, f in enumerate(fr):
             im = masked(restyle(ims[i], ms[i]))

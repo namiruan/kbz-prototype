@@ -7,6 +7,7 @@
   if (!box) return;
   var items = [].slice.call(box.querySelectorAll(':scope > .fd-dy'));
   var sym = document.getElementById('fdSym');
+  var wrap = box.parentElement, phone = matchMedia('(max-width: 860px)');
   var cur = -1;
   function set(n) {
     if (n === cur) return; cur = n;
@@ -26,9 +27,18 @@
     var p = Math.min(1, Math.max(0, (mark - r.top) / r.height));
     box.style.setProperty('--p', p.toFixed(4));
     var n = 0;
-    items.forEach(function (li, i) {
-      if (li.getBoundingClientRect().top + 14 <= mark) { li.classList.add('is-on'); n = i; }
-    });
+    if (phone.matches) {                               // 폰: 묶음이 한 칸에 겹쳐 있다 — 칸 끝 빈 줄(120vh)을 지나는 만큼을 셋으로 나눠 고른다
+      var wr = wrap.getBoundingClientRect(), olr = box.getBoundingClientRect();
+      var total = parseFloat(getComputedStyle(wrap, '::after').height) || 1;   // 칸 끝의 빈 줄(::after) 높이
+      var left = wr.bottom - parseFloat(getComputedStyle(wrap).paddingBottom || 0) - olr.bottom;
+      var q = Math.min(.999, Math.max(0, 1 - left / total));
+      n = Math.floor(q * items.length);
+      items.forEach(function (li, i) { li.classList.toggle('is-on', i <= n); });
+    } else {
+      items.forEach(function (li, i) {
+        if (li.getBoundingClientRect().top + 14 <= mark) { li.classList.add('is-on'); n = i; }
+      });
+    }
     set(n);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
