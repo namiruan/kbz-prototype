@@ -273,3 +273,17 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 })();
+
+/* 수상 띠 — 스크롤하는 동안은 머리 메뉴 뒤로 올라가 숨고, 스크롤이 멈추면(0.35초) 다시 내려온다.
+   맨 위 가까이(띠가 원래 자리에 있을 때)는 숨기지 않는다 */
+(function(){
+  var band=document.querySelector('.award');
+  if(!band) return;
+  var t=null;
+  window.addEventListener('scroll',function(){
+    if(window.scrollY<band.offsetHeight){ band.classList.remove('is-hidden'); clearTimeout(t); return; }
+    band.classList.add('is-hidden');
+    clearTimeout(t);
+    t=setTimeout(function(){ band.classList.remove('is-hidden'); },350);
+  },{passive:true});
+})();
