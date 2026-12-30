@@ -29,6 +29,13 @@
     if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
   });
   function mount() { if (!fr.getAttribute('src')) fr.setAttribute('src', fresh(fr.dataset.src)); }
+  // 폰: 폼은 윗부분만 보이다가 「견적 작성하기」(또는 접힌 폼 아무 곳)를 누르면 전체가 열린다. #quote 로 오면 처음부터 연다
+  var box = document.getElementById('quote'), more = document.getElementById('quoteMore');
+  function open() { if (box) box.classList.add('is-open'); mount(); }
+  if (more) more.addEventListener('click', open);
+  if (box) box.addEventListener('click', function (e) { if (!box.classList.contains('is-open') && e.target !== more) open(); });
+  if (location.hash === '#quote') open();
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#quote"]')) open(); });
   if (location.hash === '#quote' || !('IntersectionObserver' in window)) { mount(); return; }
   var io = new IntersectionObserver(function (es) {
     if (es[0].isIntersecting) { mount(); io.disconnect(); }
