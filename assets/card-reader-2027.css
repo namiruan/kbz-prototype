@@ -573,6 +573,64 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @media (prefers-reduced-motion:reduce){.evf-a,.evf-x{animation:none}}
 
 
+/* ── 머리 메뉴 — 라이브 kbz.co.kr 메뉴 + 「단말기」 묶음. 수상 띠 아래에서 시작해 스크롤하면 위에 붙는다 ── */
+:root{--gnb-h:64px}
+.sec{scroll-margin-top:calc(var(--gnb-h) + 20px)}
+.gnb{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--ice-200)}
+.gnb-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--gnb-h)}
+.gnb-logo{display:inline-flex;align-items:center;gap:8px;color:var(--navy);text-decoration:none;flex:none}
+.gnb-logo img{width:32px;height:auto;display:block}
+.gnb-logo svg{height:20px;width:auto;display:block;fill:currentColor}
+.gnb-menu{display:flex;align-items:center;gap:28px}
+.gnb-list{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
+.gnb-item{position:relative}
+.gnb-1{appearance:none;display:inline-flex;align-items:center;gap:5px;height:var(--gnb-h);padding:0 14px;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.has-sub > .gnb-1::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .2s}
+.gnb-1:hover,.gnb-item:focus-within > .gnb-1{color:var(--cobalt)}
+.is-current > .gnb-1{color:var(--cobalt);font-weight:700}
+.is-current > .gnb-1::before{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--cobalt);border-radius:2px}
+.gnb-sub{position:absolute;left:50%;top:calc(100% - 6px);min-width:260px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--ice-200);border-radius:14px;
+  box-shadow:0 18px 40px rgba(7,53,122,.14);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility .18s}
+.has-sub:hover > .gnb-sub,.has-sub:focus-within > .gnb-sub,.has-sub.open > .gnb-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.has-sub:hover > .gnb-1::after,.has-sub.open > .gnb-1::after{transform:rotate(225deg);margin-top:3px}
+.gnb-sub a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.gnb-sub a b{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.gnb-sub a span{font-size:13px;color:#5B6B82}
+.gnb-sub a:hover{background:var(--ice)}
+.gnb-sub a:hover b,.gnb-sub a[aria-current="page"] b{color:var(--cobalt)}
+.gnb-sub a[aria-current="page"]{background:var(--ice)}
+.gnb-cta.btn{min-height:40px;height:40px;padding:0 18px;border-radius:9px;font-size:15px}
+.gnb-toggle{display:none}
+@media (max-width:980px){
+  :root{--gnb-h:56px}
+  .gnb{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}   /* 흐림 효과가 있으면 그 안의 fixed 패널이 머리 칸에 갇힌다 */
+  .gnb-logo svg{height:18px}
+  .gnb-logo img{width:28px}
+  .gnb-toggle{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0 11px;border:0;background:none;cursor:pointer}
+  .gnb-toggle span{display:block;height:2px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
+  .gnb.is-open .gnb-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .gnb.is-open .gnb-toggle span:nth-child(2){opacity:0}
+  .gnb.is-open .gnb-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  /* 패널 — 머리 아래를 화면 끝까지 덮고, 묶음 안 항목은 펼친 채로 보인다 */
+  .gnb-menu{position:fixed;left:0;right:0;top:var(--gnb-top,var(--gnb-h));bottom:0;display:none;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px max(var(--pad),env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));background:#fff;overflow-y:auto;overscroll-behavior:contain}
+  .gnb.is-open .gnb-menu{display:flex}
+  .gnb-list{flex-direction:column;align-items:stretch;gap:0}
+  .gnb-item{border-bottom:1px solid var(--ice-200)}
+  .gnb-1{width:100%;height:56px;padding:0;font-size:17px;justify-content:space-between;cursor:default}
+  a.gnb-1{cursor:pointer}
+  .has-sub > .gnb-1::after,.is-current > .gnb-1::before{display:none}
+  .gnb-sub{position:static;min-width:0;padding:0 0 12px;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
+  .has-sub:hover > .gnb-sub,.has-sub:focus-within > .gnb-sub{transform:none}
+  .gnb-sub a{padding:9px 12px}
+  .gnb-cta.btn{min-height:52px;height:52px;margin-top:20px;font-size:16px}
+  body.gnb-lock{overflow:hidden}
+}
+/* 고객지원 번호(푸터) */
+.site-footer .ft-tel{font-weight:800;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.site-footer .ft-tel-note{margin-left:6px;color:rgba(255,255,255,.5)}
+
 /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 회사정보를 글줄로만 단순하게.
    서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
 .site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:13px;line-height:1.7}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
