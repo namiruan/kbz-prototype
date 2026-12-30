@@ -576,7 +576,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-right)) 120px max(var(--pad),env(safe-area-inset-left))}   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
-.site-footer .ft-logo-pr{font-size:20px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.site-footer .ft-logo-pr{font-size:26px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* 글자 높이를 김반장 로고(24px)와 맞추고, 굵기는 대비되게 얇게 */
 .site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
 .site-footer .ft-info{display:flex;flex-direction:column;gap:4px;margin:24px 0 28px}
 .site-footer .ft-info > div{display:flex;gap:14px}
