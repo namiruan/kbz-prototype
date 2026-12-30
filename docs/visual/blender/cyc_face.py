@@ -1,4 +1,4 @@
-# 한 흐름 ① 현장에서 — 얼굴 인증. 판 없이 공중에 뜬 근로자 머리 셋(안전모 · 짧은 머리 · 안경)이 차례로 나타나고,
+# 한 흐름 ① 현장에서 — 얼굴 인증. 판 없이 공중에 뜬 안전모 근로자 머리 셋(기본 · 볼에 점 · 콧수염)이 차례로 나타나고,
 #   얼굴 둘레 스캔 모서리가 조여 들고 스캔 선이 위에서 아래로 훑은 뒤 체크 배지가 붙는다.
 #   face-attendance.html 한 흐름 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_face
 # 스타일 — 같은 화면 히어로 캐릭터(images/face-attendance/terminal/cam-face.webp)와 같은 영화에서 나온 사람처럼.
@@ -269,60 +269,33 @@ hard_hat('hat0', P0, f0)
 chin_strap(P0, f0)
 collar(P0, f0, -P0['hl'] * .78 - .17)
 
-# ② 짧은 머리 — 조금 나이 든 얼굴, 각진 턱, 굵은 일자 눈썹, 곧은 미소
-P1 = dict(BASE, skin=None, w=.42, df=.35, h=.56, jaw=.16, cheek=.02, brow_th=.055, brow_arch=.7, brow_tilt=.03, brow_w=.17,
-          eye_r=.058, eye_z=-.05, smile=.025, mouth_w=.22, nose=.08, blush=.15, brow_col='#3A2620', brow_z=.27)
+# 셋 모두 ①과 같은 심플한 안전모 근로자 — 점 · 수염 같은 작은 표시와 피부 · 눈썹으로만 다른 사람이 된다
+M['mole'] = mat('mole', '#4A2F25', .6, 0, .3)
+def worker(i, P, extra=None):
+    f = empty('face%d' % i, (0, 0, 0), (TILT, 0, 0), root)
+    head('head%d' % i, P, f)
+    hair('hair%d' % i, P, H0, M['hair'], f)
+    hard_hat('hat%d' % i, P, f)
+    chin_strap(P, f)
+    collar(P, f, -P['hl'] * .78 - .17)
+    if extra: extra(P, f)
+    return f
+
+# ② 볼에 점 — 피부가 조금 더 그을리고 눈썹이 곧다
+P1 = dict(BASE, skin=None, brow_arch=.9, brow_th=.055, smile=.05, brow_col='#3A2620')
 P1['skin'] = skin_mat('skin1', '#EDBF9C', P1)
-f1 = empty('face1', (0, 0, 0), (TILT, 0, 0), root)
-head('head1', P1, f1)
-H1 = dict(az=[0, 20, 40, 55, 68, 78, 88, 110, 140, 180], hz=[.6, .62, .58, .45, .3, .12, .1, .02, -.2, -.38], lock=lambda x, z: .025 * (G(x, 0, -.15, 0, .14, 1) + G(x, 0, .2, 0, .14, 1)),
-          T=lambda x, y, z: .014 + .055 * sstep(.0, .8, z) + .06 * G(x, z, .08, .7, .45, .25) * sstep(.3, -.4, y)
-                            + .012 * (G(x, z, -.15, .64, .18, .12) + G(x, z, .2, .64, .18, .12)) * sstep(-.2, -.6, y),   # 앞머리 끝 두 뭉치
-          groove=lambda x, y, z: .005 * (.5 + .5 * np.sin(np.arctan2(x, -y) * 8 + 3 * z)) ** 3 * sstep(.45, .9, z))
-hair('hair1', P1, H1, M['hair'], f1)
-collar(P1, f1, -P1['hl'] * .78 - .17)
+def mole(P, f):
+    sphere(.022, onhead(P, .5, -.42, .002), M['mole'], scale=(1, 1, 1), parent=f)
+worker(1, P1, mole)
 
-# ③ 안경 · 옆가르마 — 둥근 얼굴, 볼록한 앞머리
-P2 = dict(BASE, skin=None, w=.44, df=.38, jaw=.26, cheek=.08, eye_r=.06, brow_arch=2.4, brow_z=.33, brow_th=.042, smile=.08, mouth_w=.24,
-          blush=.5, nose=.065)
-P2['skin'] = skin_mat('skin2', '#FAD8BE', P2)
-f2 = empty('face2', (0, 0, 0), (TILT, 0, 0), root)
-head('head2', P2, f2)
-def part2(x, y, z):   # 앞머리가 이마를 비스듬히 덮는다 — 오른쪽(x+)은 낮게, 가르마 쪽(x-)은 높게
-    return np.where(y < 0, (-.22 * x + .06) * sstep(-.2, -.6, y), 0)
-H2 = dict(az=[0, 30, 50, 66, 78, 88, 110, 140, 180], hz=[.55, .55, .5, .32, .12, .1, .02, -.2, -.38], part=part2,
-          T=lambda x, y, z: .014 + .06 * sstep(.0, .8, z) + .075 * G(x, z, .25, .5, .45, .3) * sstep(.3, -.4, y)
-                            - .03 * np.exp(-((x + .3) / .05) ** 2) * sstep(.45, .75, z) * (y < .3))
-hair('hair2', P2, H2, M['hair2'], f2)
-collar(P2, f2, -P2['hl'] * .78 - .17)
-
-def glasses(P, parent):
-    for s in (-1, 1):
-        cx, cz, hw, hh, cr = s * P['eye_x'], P['eye_z'] + .0, .165, .15, .15
-        pts = []
-        for k in range(48):                                                       # 둥근 테
-            t = k / 48 * 2 * math.pi; c, sn = math.cos(t), math.sin(t)
-            px = min(abs(c) * 6, 1) * (hw - cr) * np.sign(c) + cr * c
-            pz = min(abs(sn) * 6, 1) * (hh - cr) * np.sign(sn) + cr * sn
-            pts.append(onhead(P, cx + px, cz + pz, .045))
-        cu = bpy.data.curves.new('rimc', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .013; cu.bevel_resolution = 6
-        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
-        for p, co in zip(sp.points, pts): p.co = (*co, 1)
-        sp.use_cyclic_u = True
-        o = bpy.data.objects.new('rim', cu); sc.collection.objects.link(o); put(o, M['frame'], parent)
-        import bmesh
-        bm = bmesh.new(); vs = [bm.verts.new(p) for p in pts]; bm.faces.new(vs)
-        me = bpy.data.meshes.new('lens'); bm.to_mesh(me); bm.free()
-        lo = bpy.data.objects.new('lens', me); sc.collection.objects.link(lo); put(lo, M['lens'], parent)
-        sol = lo.modifiers.new('so', 'SOLIDIFY'); sol.thickness = .004
-        ex = s * (P['eye_x'] + hw)
-        legs = [onhead(P, ex, cz + .04, .045)]
-        for a_ in (60, 70, 80, 88):
-            dd = np.array([s * math.sin(math.radians(a_)) * math.cos(-.06), -math.cos(math.radians(a_)) * math.cos(-.06), math.sin(-.06)])
-            legs.append(tuple(dd * (float(head_r(dd[None], P, ears=False)[0]) + .035 - (a_ - 60) / 28 * .045)))
-        curve_tube(legs, .009, M['frame'], parent=parent)
-    curve_tube([onhead(P, -.2, P['eye_z'] + .04, .045), onhead(P, 0, P['eye_z'] + .08, .05), onhead(P, .2, P['eye_z'] + .04, .045)], .009, M['frame'], parent=parent)
-glasses(P2, f2)
+# ③ 콧수염 — 코 밑 둥근 콧수염 두 갈래
+P2 = dict(BASE, skin=None, brow_arch=1.5, brow_th=.058, smile=.06, brow_col='#3A2620')
+P2['skin'] = skin_mat('skin2', '#F4C9A8', P2)
+def mustache(P, f):
+    for sgn in (-1, 1):
+        pts = [onhead(P, sgn * x, z, .01) for x, z in ((.02, -.44), (.12, -.44), (.21, -.48), (.27, -.54))]
+        curve_tube(pts, .026, M['hair'], parent=f)
+worker(2, P2, mustache)
 
 # ── 스캔 모서리 넷 — 얼굴 앞 공중, 둥근 ㄱ자 막대 ──
 Y = -.28
