@@ -578,7 +578,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* 고객지원 번호(푸터) */
 .site-footer .ft-tel{font-weight:800;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.site-footer .ft-tel-note{margin-left:6px;color:rgba(255,255,255,.5)}
+.site-footer .ft-tels{display:flex;flex-wrap:wrap;gap:4px 24px}
+.site-footer .ft-tel-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.site-footer .ft-tel-note{color:rgba(255,255,255,.5)}
 
 /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 회사정보를 글줄로만 단순하게.
    서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
