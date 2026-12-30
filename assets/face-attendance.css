@@ -160,18 +160,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
 .fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ice-200),0 24px 48px -30px rgba(7,53,122,.35)}
 
-/* ── 자주 묻는 질문 — 왼쪽 제목, 오른쪽 목록 ── */
-.fd-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
-.fd-faq .fd-head{margin:0}
-.fq{border-top:2px solid var(--navy)}
+/* ── 자주 묻는 질문 — 퇴직공제 장(card-reader-2027 .faq-sec · .qa)과 같은 꼴: 가운데 제목, 그 아래 목록, + / – ── */
+.fd-faq{display:block}
+.fd-faq .fd-head{margin:0;text-align:center}
+.fq{max-width:820px;margin:clamp(28px,3.6vw,42px) auto 0;border-top:1px solid var(--ice-200)}
 .fq-i{border-bottom:1px solid var(--ice-200)}
-.fq-i summary{position:relative;padding:22px 44px 22px 0;list-style:none;cursor:pointer;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.fq-i summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;
+  font-size:clamp(16.5px,1.8vw,19px);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
 .fq-i summary::-webkit-details-marker{display:none}
-.fq-i summary::after{content:"";position:absolute;right:4px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--ice)
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%232064B9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
-.fq-i[open] summary::after{transform:rotate(180deg)}
+.fq-i summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:800;color:var(--royal)}
+.fq-i[open] summary::after{content:"\2013"}
 .fq-i summary:hover{color:var(--cobalt)}
-.fq-i p{margin:0 0 24px;padding-right:44px;font-size:16.5px;color:var(--gray)}
+.fq-i summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.fq-i p{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--gray)}
 
 /* ── 마무리 ── */
 
@@ -348,3 +350,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     width:calc((100% - 10px) * var(--n,0));transition:width .45s ease}
   .fd-prog i{z-index:1}
 }
+/* 견적 폼 — 실리기 전엔 흰 판 대신 옅은 자리 표시, 다 실리면 폼이 스며 나온다 */
+.fd-quote{position:relative}
+.fd-quote-f{opacity:0;transition:opacity .35s ease}
+.fd-quote.is-ready .fd-quote-f{opacity:1}
+.fd-quote:not(.is-ready)::before{content:"";position:absolute;inset:0;min-height:420px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(100deg,#fff 30%,#F3F8FD 50%,#fff 70%) 0 0/300% 100%;box-shadow:0 0 0 1px var(--ice-200);animation:fd-q-shine 1.4s linear infinite}
+@keyframes fd-q-shine{to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){ .fd-quote:not(.is-ready)::before{animation:none} .fd-quote-f{transition:none} }
+/* 폰 — 전화번호를 가운데로 */
+@media (max-width:860px){ .fd-call-n{justify-self:center} }
