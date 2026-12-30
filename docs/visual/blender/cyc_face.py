@@ -28,41 +28,50 @@ def cap(name, r, cut, m, parent, thick=.04, tilt=0, sx=1, sz=1):
     for p in me.polygons: p.use_smooth = True
     return put(o, m, parent)
 
-def bust(name, shirt):
+def blob(name, balls, m, parent, res=.018):
+    """메타볼로 한 덩어리 — 공들이 매끈하게 녹아 붙은 모양을 메시로 굳힌다. balls: (위치, 반지름, 늘림(sx,sy,sz))"""
+    mb = bpy.data.metaballs.new(name); mb.resolution = res; mb.render_resolution = res; mb.threshold = .6
+    o = bpy.data.objects.new(name, mb); sc.collection.objects.link(o)
+    for loc, r, st in balls:
+        e = mb.elements.new(); e.type = 'ELLIPSOID'; e.co = loc; e.radius = r
+        e.size_x, e.size_y, e.size_z = st
+    for x in bpy.context.selected_objects: x.select_set(False)
+    bpy.context.view_layer.objects.active = o; o.select_set(True)
+    bpy.ops.object.convert(target='MESH'); o = bpy.context.object
+    for p in o.data.polygons: p.use_smooth = True
+    return put(o, m, parent)
+
+def bust(name):
     b = empty(name, (0, 0, 0), (0, 0, 0), root)
-    # 어깨 · 목
-    sphere(.56, (0, .04, -.76), shirt, scale=(1, .6, .46), parent=b)
-    cyl(.15, .22, (0, .02, -.42), M['skin'], rot=(0, 0, 0), bevel=.05, parent=b)
     h = empty(name + '_h', (0, 0, 0), (0, 0, 0), b)
-    sphere(HR, (0, 0, 0), M['skin'], scale=(.94, .92, 1.06), parent=h)          # 머리 — 살짝 갸름
+    # 머리 · 귀 · 코 · 턱이 한 덩어리
+    blob(name + '_skin', [((0, 0, 0), .58, (1., .95, 1.1)),
+                          ((0, -.06, -.2), .34, (1., .95, .8)),
+                          ((-.4, .03, -.02), .11, (.5, .8, 1.)), ((.4, .03, -.02), .11, (.5, .8, 1.)),
+                          ((0, -.4, -.06), .07, (.9, 1., 1.1))], M['skin'], h)
     for x in (-1, 1):
-        sphere(.085, (x * HR * .93, .02, -.02), M['skin'], scale=(.45, .7, 1), parent=h)   # 귀
-        sphere(.05, (x * .14, -HR * .86, .03), M['eye'], scale=(.9, .45, 1.2), parent=h)  # 눈
-        sphere(.016, (x * .14 + .015, -HR * .9, .055), M['white'], parent=h)              # 눈 반짝
-        rbox((.12, .03, .028), (x * .145, -HR * .86, .13), M['eye'], .013, rot=(0, x * math.radians(-8), 0), parent=h)   # 눈썹
-        sphere(.06, (x * .23, -HR * .78, -.1), M['mpale'], scale=(1, .4, .6), parent=h)   # 볼
-    sphere(.045, (0, -HR * .94, -.05), M['skin'], scale=(1, .9, 1.1), parent=h)        # 코
-    curve_tube([(-.1, -HR * .87, -.15), (0, -HR * .93, -.2), (.1, -HR * .87, -.15)], .02, M['eye'], parent=h)   # 입
+        sphere(.048, (x * .14, -HR * .9, .03), M['eye'], scale=(.85, .35, 1.15), parent=h)        # 눈 — 면에 묻힌 듯 납작하게
+        sphere(.014, (x * .14 + .014, -HR * .93, .055), M['white'], parent=h)                     # 눈 반짝
+        rbox((.11, .02, .024), (x * .145, -HR * .9, .13), M['eye'], .011, rot=(0, x * math.radians(-8), 0), parent=h)   # 눈썹
+    curve_tube([(-.1, -HR * .91, -.16), (0, -HR * .96, -.21), (.1, -HR * .91, -.16)], .018, M['eye'], parent=h)   # 입
     return b, h
 
-b0, h0 = bust('face0', M['shirt'])                                              # 안전모
-cap('hat', HR + .035, .02, M['shell'], h0, thick=.05, tilt=-10, sx=.96, sz=1.04)
-cyl(HR + .13, .035, (0, -.04, .06), M['shell'], rot=(math.radians(-10), 0, 0), bevel=.017, parent=h0)
-rbox((.07, .6, .05), (0, .02, HR + .07), M['sky'], .025, rot=(math.radians(-10), 0, 0), parent=h0)
-b1, h1 = bust('face1', M['shirt2'])                                             # 짧은 머리
-cap('hair', HR + .02, .02, M['hair'], h1, thick=.05, tilt=-28, sx=.97, sz=1.06)
-for x in (-1, 1): sphere(.08, (x * HR * .88, -.08, .03), M['hair'], scale=(.45, .9, 1.25), parent=h1)
-b2, h2 = bust('face2', M['shirt'])                                              # 안경 · 옆가르마
-cap('hair2', HR + .02, .06, M['hair2'], h2, thick=.05, tilt=-20, sx=.97, sz=1.06)
-sphere(.19, (-.13, -.28, .3), M['hair2'], scale=(1.2, .5, .45), parent=h2)
-for x in (-.14, .14): torus(.085, .016, (x, -HR * .92, .03), M['shell'], parent=h2)
-rbox((.07, .02, .02), (0, -HR * .95, .05), M['shell'], .009, parent=h2)
+b0, h0 = bust('face0')                                                          # 안전모
+cap('hat', HR + .01, .04, M['shell'], h0, thick=.05, tilt=-10, sx=.98, sz=1.0)
+cyl(HR + .1, .035, (0, -.04, .06), M['shell'], rot=(math.radians(-10), 0, 0), bevel=.017, parent=h0)
+rbox((.06, .56, .05), (0, .02, HR + .05), M['sky'], .025, rot=(math.radians(-10), 0, 0), parent=h0)
+b1, h1 = bust('face1')                                                          # 짧은 머리 — 머리카락도 한 덩어리로 빚어 머리에 얹는다
+blob('hair1', [((0, .05, .18), .6, (1.0, 1., .66)), ((0, -.14, .25), .4, (1.05, .7, .42))], M['hair'], h1)
+b2, h2 = bust('face2')                                                          # 안경 · 옆가르마
+blob('hair2', [((0, .05, .18), .6, (1.0, 1., .68)), ((-.14, -.16, .25), .36, (1.15, .7, .46)), ((.2, -.12, .28), .24, (1., .7, .4))], M['hair2'], h2)
+for x in (-.14, .14): torus(.085, .016, (x, -HR * .95, .03), M['shell'], parent=h2)
+rbox((.07, .02, .02), (0, -HR * .98, .05), M['shell'], .009, parent=h2)
 
 # 스캔 모서리 넷 — 얼굴 앞 공중
 Y = -.5
 L, T = .26, .06
 for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
-    e = empty('br%d' % i, (sx * .52, Y, sz * .55 + .02), (0, 0, 0), root)
+    e = empty('br%d' % i, (sx * .5, Y, sz * .5 + .1), (0, 0, 0), root)
     rbox((L, .04, T), (-sx * (L / 2 - T / 2), 0, 0), M['sky'], .025, parent=e)
     rbox((T, .04, L), (0, 0, -sz * (L / 2 - T / 2)), M['sky'], .025, parent=e)
 # 스캔 선 — 얼굴 앞을 위에서 아래로 훑는 빛 막대
