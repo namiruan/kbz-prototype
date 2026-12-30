@@ -413,7 +413,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .site-footer .ft-addr-copy.copied .ic-check{display:block}
 /* 패밀리사이트 — 약관 링크와 같은 줄, 같은 글자. 메뉴는 링크 줄 왼쪽 끝에서 위로 연다.
    버튼 기준으로 두면 줄 끝에 놓이는 폭(412px 폰 등)에서 닫힌 메뉴가 화면 오른쪽 밖으로 나가 페이지가 넓어지고, 폰에서 축소가 된다 */
-.site-footer .ft-family{display:inline-flex}
+.site-footer .ft-family{position:relative;display:inline-flex}   /* ⚠ 이게 없으면 .ft-family-menu 가 단추가 아니라 더 바깥 요소에 붙어 엉뚱한 자리에 뜬다 */
 .site-footer .ft-family-btn{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.7);background:transparent;border:0;padding:0;display:inline-flex;align-items:center;gap:5px}
 .site-footer .ft-family-btn:hover,.site-footer .ft-family.open .ft-family-btn{color:#fff}
 .site-footer .ft-family-btn .caret{font-size:10px;line-height:1;transition:transform .15s}
