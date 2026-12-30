@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>안면인식 출퇴근관리 · 출입관제 | 김반장</title>
+<title>김반장 | 안면인식 출퇴근관리 · 출입관제</title>
 <meta name="theme-color" content="#07357A">
 <meta name="description" content="안면인식 단말기 · 앱 · GPS 로 출퇴근을 등록하고, 공수 · 4대보험 · 근로계약서 · 임금명세서까지 이어서 처리합니다. 원 · 하도급 현장을 연결하는 출입관제까지 김반장에서.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <!-- card-reader-2027.html 의 틀을 따른 초안. 이미지는 .ph 자리만 잡아 두었다 -->
-<link rel="stylesheet" href="assets/face-attendance-2027.css?v=230">
+<link rel="stylesheet" href="assets/gnb.css?v=14">
+<link rel="stylesheet" href="assets/face-attendance-2027.css?v=231">
+<link rel="stylesheet" href="assets/footer.css?v=2">
 <link rel="stylesheet" href="assets/attendance-cv.css?v=1">
 </head>
 <body>
+
+<!-- ===== 머리 메뉴 — 리뉴얼 화면 공통(assets/gnb.css · assets/gnb.js). 내용은 gnb.js 가 채운다 ===== -->
+<header class="gnb" id="gnb"></header>
 
 <!-- ===== 히어로 (소개서 1쪽) ===== -->
 <section data-track-section="hero" class="hero">
@@ -408,7 +413,7 @@
 </section>
 
 <!-- ===== 마무리 (16쪽) ===== -->
-<footer data-track-section="call" class="on-navy call" id="call">
+<section data-track-section="call" class="on-navy call" id="call">
   <div class="sec">
     <div class="wrap">
       <div class="call-grid">
@@ -428,8 +433,14 @@
       </div>
     </div>
   </div>
-</footer>
+</section>
 
+<!-- ===== 사이트 푸터 — 내용은 assets/footer.js 한 곳에만 있다. 위 연락 띠와 같은 남색에서
+     이어 내려오므로 시작을 알리는 선(--ft-rule)은 두지 않는다 ===== -->
+<footer data-track-section="footer" class="site-footer" id="siteFooter" style="--ft-rule:none"></footer>
+
+<script src="assets/gnb.js?v=11" defer></script>
+<script src="assets/footer.js?v=2" defer></script>
 <script src="assets/face-attendance-2027-hero.js?v=27" defer></script>
 <script src="assets/face-attendance-2027-cv.js?v=1" defer></script>
 <script src="assets/face-attendance-2027-ways.js?v=4" defer></script>

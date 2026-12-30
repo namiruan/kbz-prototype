@@ -1,6 +1,7 @@
 # 소개서 표지
 
-맨 아래 소개서 띠(`.es-docs`)에 쓰는 표지다. **소개서 첫 장을 떠서 만든다.**
+맨 아래 소개서 띠(`.es-docs`)에 쓰는 표지다. **모두 소개서 첫 장을 떠서 만든다** —
+그린 표지는 하나도 없다.
 
 ```
 pdftoppm -f 1 -l 1 -r 110 -png files/<소개서>.pdf out
@@ -12,9 +13,8 @@ python3 -c "from PIL import Image; im=Image.open('out-01.png').convert('RGB'); i
 | `cover-kbz30.jpg` | `files/kbz30-brochure.pdf` | 라이브 `kbz.co.kr/resources/static/download/김반장3.0.pdf` |
 | `cover-prem.jpg` | `files/premium-brochure.pdf` | 라이브 `…/김반장프리미엄소개서.pdf` |
 | `cover-face.jpg` | `files/face-attendance-brochure.pdf` | 저장소에 이미 있던 것 |
-| `cover-ecard.jpg` | **없음** | ⚠ 소개서가 아직 없어 Figma 에서 그린 표지다 |
 
-⚠ `cover-ecard.jpg` 만 **실제 표지가 아니다.** 「김반장 소셜 공유 이미지 (OG)」 파일의
-   `소개서 표지` 페이지 → `cover / ecard` 프레임에서 그렸고, 적힌 말은 card-reader-2027
-   장의 OG 문구를 그대로 가져왔다. 퇴직공제 전자카드 소개서가 나오면 위 두 줄로 첫 장을
-   떠서 갈아 끼우고, `estimate.js` 의 `DOCS` href 도 그 파일로 바꾼다.
+⚠ **퇴직공제 전자카드 단말기는 세우지 않는다.** 소개서가 없어서다. 한때 표지를 그려
+   세워 두었는데, 없는 것을 「준비중」으로 세우면 받으러 왔다가 빈손으로 가는 자리가
+   하나 생긴다. 소개서가 나오면 `estimate.js` 의 `DOCS` 에 줄을 하나 더하고 위 두 줄로
+   표지를 뜬다.

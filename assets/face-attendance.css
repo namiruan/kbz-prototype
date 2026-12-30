@@ -64,8 +64,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
    사진은 object-fit:cover 로 깔고, 화면 자리(.fd-scr)는 face-attendance-hero.js 가
    사진 배치(object-position)에서 계산해 px 로 둔다 — 창 크기가 바뀔 때만. */
 .fd-hero{position:relative;overflow:hidden;color:var(--ink);background:#EFEBE6}
+/* ⚠ 높이는 퇴직공제 장(.hero)과 같은 식으로 잰다 — clamp(600px,78vh,760px).
+      전에는 54vw(화면 너비)였는데, 저쪽은 78vh(화면 높이)라 폭을 바꿀 때마다 둘이
+      엇갈렸다(1440 에서 777 대 702). 나란히 두고 보는 장이라 같은 기준을 쓴다.
+      아래 여백도 저쪽과 같게 맞춘다 */
 .fd-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;
-  min-height:clamp(620px,54vw,780px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,4vw,56px)}
+  min-height:clamp(600px,78vh,760px);padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(96px,9vw,120px)}
 .fd-hero-copy{position:relative;z-index:1;grid-column:1;grid-row:1 / -1;align-self:center;justify-self:start;width:max-content;max-width:100%}
 .fd-pill{display:inline-block;margin:0 0 22px;padding:7px 14px;border-radius:999px;background:var(--navy);
   font-size:14px;font-weight:700;color:#fff}
