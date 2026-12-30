@@ -102,8 +102,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 
 /* ── 수상 띠 ──────────────────────────────────────────── */
-.award{background:var(--navy);color:#fff}
-.award p{display:flex;align-items:center;gap:8px;margin-block:0;padding-block:11px;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:left}
+.award{--award-h:42px;position:sticky;top:var(--gnb-h,0px);z-index:58;background:var(--navy);color:#fff}   /* 머리 메뉴(z 60) 바로 아래에 붙어 함께 고정. 높이는 앵커 여백(.sec scroll-margin)에 더한다 */
+.award p{display:flex;align-items:center;gap:8px;height:var(--award-h);margin-block:0;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:left}
 .award p::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h4l2 5-3 2z' fill='%235397CD'/%3E%3Cpath d='M17 2h-4l-2 5 3 2z' fill='%2392C1E1'/%3E%3Ccircle cx='12' cy='15' r='7' fill='%23F5C443'/%3E%3Ccircle cx='12' cy='15' r='4.6' fill='none' stroke='%23FFF3C4' stroke-width='1.4'/%3E%3Cpath d='M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z' fill='%23FFF3C4'/%3E%3C/svg%3E") center/contain no-repeat}   /* 메달 */   /* 히어로 글과 같은 왼쪽 선에서 시작 */
 /* 문구 위로 빛이 한 줄기 스치며 반짝인다 */
 .award-t{background:linear-gradient(100deg,#C9DCEF 0%,#C9DCEF 42%,#fff 48%,#FFFFFF 50%,#fff 52%,#C9DCEF 58%,#C9DCEF 100%) 0 0/250% 100%;
@@ -304,7 +304,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* 사진은 카드 바깥 위로 크게 — 카드 윗변 위에 올라서고, 카드 안 위 여백은 좌우와 같다 */
 .pk-main{--pic:clamp(240px,22vw,320px);--lift:calc(var(--pic) + 6px);position:relative;margin-top:var(--lift);
   padding:10px 10px clamp(22px,2.6vw,30px);
-  background:#fff;border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);scroll-margin-top:calc(var(--lift) + 16px)}
+  background:#fff;border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);scroll-margin-top:calc(var(--gnb-h,0px) + 42px + var(--lift) + 16px)}
 /* 진단을 마치면 바뀌는 추천 문구 */
 .h2 .pk-rec{color:var(--cobalt);font-weight:500}
 .pk-rec .pk-dev{font-weight:900}   /* 단말기 이름만 가장 굵게 */
@@ -587,7 +587,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 
 /* 머리 메뉴는 공통 assets/gnb.css. 이 장의 섹션 앵커만 머리 높이만큼 내려 멈춘다 */
-.sec{scroll-margin-top:calc(var(--gnb-h,0px) + 20px)}
+.sec{scroll-margin-top:calc(var(--gnb-h,0px) + 42px + 20px)}   /* 머리 메뉴 + 수상 띠(42px) */
 
 /* 고객지원 번호(푸터) */
 .site-footer .ft-tel{font-weight:800;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -600,16 +600,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:14px;line-height:1.7}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
 .site-footer p,.site-footer dl,.site-footer dd{margin:0}
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right)) 104px max(var(--pad),env(safe-area-inset-left))}
-.site-footer .ft-main{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,600px);gap:24px 48px;padding:clamp(36px,4.5vw,52px) 0 clamp(28px,3.5vw,40px);border-top:1px solid rgba(255,255,255,.14)}   /* 위 띠와 바탕이 이어지므로 가는 선 하나로 푸터가 시작됨을 알린다. 넓은 화면은 로고는 왼쪽 끝, 정보는 오른쪽 끝(아래 저작권 줄과 같은 끝선).
-   정보 칸은 폭을 정해 둔다(가장 긴 서울 주소 578px) — 내용 폭을 따르면 지점 탭을 바꿀 때마다 왼쪽 시작선이 움직인다 */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
+.site-footer .ft-main{display:grid;grid-template-columns:minmax(200px,1fr) auto;gap:24px 48px;padding:clamp(36px,4.5vw,52px) 0 clamp(28px,3.5vw,40px);border-top:1px solid rgba(255,255,255,.14)}   /* 위 띠와 바탕이 이어지므로 가는 선 하나로 푸터가 시작됨을 알린다. 넓은 화면은 로고는 왼쪽 끝, 정보는 오른쪽 끝(아래 저작권 줄과 같은 끝선).
+   정보 칸 폭은 고객지원 · 운영시간 줄이 정한다 — 주소는 폭 계산에서 빼고(.ft-addr-body width:0 · min-width:100%) 그 안에서 접힌다.
+   주소 길이를 따르면 지점 탭을 바꿀 때마다 왼쪽 시작선이 움직이고, 폭을 넉넉히 고정하면 오른쪽이 비어 안쪽으로 들어와 보인다 */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
 .site-footer .ft-logo-pr{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* Pretendard Light 28px 의 글자 높이(약 24px)가 김반장 로고(24px)와 같다. 굵기는 대비되게 얇게 */
 .site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
 .site-footer .ft-info{display:flex;flex-direction:column;gap:10px}
+@media (min-width:861px){.site-footer .ft-info{width:500px}}   /* 500px: 본사 · 부산 · 대전 · 대구 주소가 한 줄에 든다(서울만 두 줄) */
 .site-footer .ft-info > div{display:flex;gap:20px}
 .site-footer .ft-info dt{flex:none;width:60px;font-weight:700;color:rgba(255,255,255,.75)}
-.site-footer .ft-info dd{color:rgba(255,255,255,.7)}
+.site-footer .ft-info dd{flex:1;min-width:0;color:rgba(255,255,255,.7)}
 .site-footer .ft-bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
 .site-footer .ft-bottom .ft-links{grid-column:1/-1}
 .site-footer .ft-links{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:6px}   /* 패밀리사이트 메뉴의 기준 */
@@ -624,8 +626,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .ft-addr-tabs button{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.5);background:transparent;border:0;padding:0;text-underline-offset:4px;transition:color .15s}
 .site-footer .ft-addr-tabs button:hover{color:rgba(255,255,255,.85)}
 .site-footer .ft-addr-tabs button.on{color:#fff;text-decoration:underline;text-decoration-thickness:1px}
-.site-footer .ft-addr-body{display:block}
-.site-footer .ft-addr-text{display:inline;color:rgba(255,255,255,.7)}
+.site-footer .ft-addr-body{display:block;width:0;min-width:100%}
+.site-footer .ft-addr-text{display:inline;word-break:keep-all;color:rgba(255,255,255,.7)}
 .site-footer .ft-addr-copy{display:inline-flex;vertical-align:-6px;margin-left:4px;align-items:center;justify-content:center;width:24px;height:24px;padding:0;appearance:none;cursor:pointer;color:rgba(255,255,255,.45);background:transparent;border:0;border-radius:6px;transition:.15s}
 .site-footer .ft-addr-copy svg{width:14px;height:14px;display:block}
 .site-footer .ft-addr-copy .ic-check{display:none}
