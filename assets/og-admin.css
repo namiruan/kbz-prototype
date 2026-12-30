@@ -73,8 +73,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
   .oa-tbl th{width:92px}
 }
 
-/* 점검 — 다 맞으면 한 줄, 아니면 고칠 것만 */
-.oa-pass{margin:14px 0 0;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--royal)}
-.oa-pass::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--royal);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
-.oa-fix-h{margin:14px 0 0;font-size:13.5px;font-weight:700;color:var(--navy)}
-.oa-fix-h + .oa-chk{margin-top:6px}
+/* 점검 — 상태 배지 자리. 다 맞으면 배지 옆 한 줄, 아니면 머리 줄 아래 고칠 것만 */
+.oa-state{flex:none;display:flex;align-items:center;gap:10px}
+.oa-pass{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--royal)}
+.oa-pass::before{content:"✓";flex:none;width:16px;height:16px;border-radius:50%;background:var(--royal);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.oa-fix{grid-column:1/-1;padding:12px 14px;background:var(--ice-50);border-radius:10px}
+.oa-fix-h{margin:0;font-size:13.5px;font-weight:700;color:var(--navy)}
+.oa-fix .oa-chk{margin:6px 0 0;padding:0;background:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 20px}

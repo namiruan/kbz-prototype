@@ -88,9 +88,10 @@
     var c = checks(d), bad = c.filter(function (x) { return !x.ok; }).length;
     var none = !d.ogImage && !d.ogTitle;
     li.dataset.s = none ? 'none' : bad ? 'warn' : 'ok';
-    var badge = none ? '<span class="oa-badge is-none">설정 없음</span>' : bad ? '<span class="oa-badge is-warn">점검 ' + bad + '</span>' : '<span class="oa-badge">설정됨</span>';
+    /* 점검 결과는 상태 배지 자리에 — 다 맞으면 배지 옆 한 줄, 고칠 게 있으면 머리 줄 바로 아래 목록 */
+    var badge = '<div class="oa-state">' + (none ? '<span class="oa-badge is-none">설정 없음</span>' : bad ? '<span class="oa-badge is-warn">보완 ' + bad + '</span>' : '<span class="oa-badge">설정됨</span><span class="oa-pass">점검 ' + c.length + '개 모두 맞아요</span>') + '</div>';
     var fav = d.icon ? '<img class="oa-fav" src="' + esc(d.icon) + '" alt="">' : '<span class="oa-fav" aria-hidden="true"></span>';
-    var top = '<div class="oa-top">' + fav + '<p class="oa-file"><a href="' + esc(d.file) + '" target="_blank" rel="noopener">' + esc(d.file) + '</a></p><p class="oa-ttl">' + esc(d.title) + '</p>' + badge + '</div>';
+    var top = '<div class="oa-top">' + fav + '<p class="oa-file"><a href="' + esc(d.file) + '" target="_blank" rel="noopener">' + esc(d.file) + '</a></p><p class="oa-ttl">' + esc(d.title) + '</p>' + badge + '</div>' + chkHtml(c);
     var t = d.ogTitle || d.title, ds = d.ogDesc || d.desc;
     var img = d.ogImage && d.real ? '<img src="' + esc(local(d.ogImage)) + '" alt="' + esc(d.ogAlt) + '" loading="lazy">' : (d.ogImage ? '그림을 열 수 없어요' : '그림 없음');
     var prev = '<div class="oa-prev"><div class="oa-kk"><div class="oa-kk-img">' + img + '</div><div class="oa-kk-body"><p class="oa-kk-t">' + esc(t) + '</p><p class="oa-kk-d">' + esc(ds) + '</p><p class="oa-kk-u">namiruan.github.io</p></div></div>'
@@ -98,24 +99,25 @@
       + (d.ogImage ? '<a href="' + esc(local(d.ogImage)) + '" target="_blank" rel="noopener">그림 원본</a>' : '')
       + '<a href="https://developers.kakao.com/tool/debugger/sharing" target="_blank" rel="noopener" title="주소 ' + esc(url) + ' 를 넣고 캐시 초기화">카카오 캐시 비우기</a>'
       + '<a href="https://developers.facebook.com/tools/debug/?q=' + encodeURIComponent(url) + '" target="_blank" rel="noopener">페이스북 다시 읽기</a></div></div>';
-    if (none) { li.innerHTML = top + prev + '<div><p class="oa-none">이 화면에는 공유 설정이 없어요. 링크를 붙이면 <code>&lt;title&gt;</code> 과 <code>description</code> 만 보이고 그림 칸은 비어요.</p>' + chkHtml(c) + '</div>'; return li; }
+    if (none) { li.innerHTML = top + prev + '<div><p class="oa-none">이 화면에는 공유 설정이 없어요. 링크를 붙이면 <code>&lt;title&gt;</code> 과 <code>description</code> 만 보이고 그림 칸은 비어요.</p></div>'; return li; }
     function row(k, v, s) { return '<tr><th>' + k + '</th><td>' + (v ? esc(v) + (s ? '<small>' + s + '</small>' : '') : '<span class="v-empty">없음</span>') + '</td></tr>'; }
     var tbl = '<table class="oa-tbl">' + row('og:title', d.ogTitle, d.ogTitle.length + '자') + row('og:description', d.ogDesc, d.ogDesc.length + '자') + row('og:image', d.ogImage, d.ogW ? d.ogW + '×' + d.ogH : '')
       + row('og:image:alt', d.ogAlt) + row('og:url', d.ogUrl) + row('canonical', d.canonical) + row('og:type · site', [d.ogType, d.ogSite].filter(Boolean).join(' · ')) + row('twitter:card', d.tw) + row('파비콘', d.icon) + '</table>';
-    li.innerHTML = top + prev + '<div>' + tbl + chkHtml(c) + '</div>';
+    li.innerHTML = top + prev + '<div>' + tbl + '</div>';
     return li;
   }
   /* 통과한 항목은 늘어놓지 않는다 — 고칠 것만 안내하고, 다 맞으면 한 줄로 */
   function chkHtml(c) {
     var bad = c.filter(function (x) { return !x.ok; });
-    if (!bad.length) return '<p class="oa-pass">점검 ' + c.length + '개 항목 모두 맞아요.</p>';
-    return '<p class="oa-fix-h">이것만 보완하세요</p><ul class="oa-chk">' + bad.map(function (x) { return '<li class="is-bad">' + esc(x.t) + '</li>'; }).join('') + '</ul>';
+    if (!bad.length) return '';
+    return '<div class="oa-fix"><p class="oa-fix-h">이것만 보완하세요</p><ul class="oa-chk">' + bad.map(function (x) { return '<li class="is-bad">' + esc(x.t) + '</li>'; }).join('') + '</ul></div>';
   }
+
 
   function tally() {
     var n = { ok: 0, warn: 0, none: 0 };
     cards.forEach(function (li) { n[li.dataset.s]++; });
-    sum.innerHTML = '<p><b>' + cards.length + '</b>화면</p><p><b>' + n.ok + '</b>설정됨</p><p><b>' + n.warn + '</b>점검 필요</p><p><b>' + n.none + '</b>설정 없음</p>';
+    sum.innerHTML = '<p><b>' + cards.length + '</b>화면</p><p><b>' + n.ok + '</b>설정됨</p><p><b>' + n.warn + '</b>보완 필요</p><p><b>' + n.none + '</b>설정 없음</p>';
   }
   document.getElementById('oaTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-f]'); if (!b) return;
