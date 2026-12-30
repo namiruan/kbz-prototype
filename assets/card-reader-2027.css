@@ -584,33 +584,35 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 회사정보를 글줄로만 단순하게.
    서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
-.site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:13px;line-height:1.7}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
+.site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:14px;line-height:1.7}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
 .site-footer p,.site-footer dl,.site-footer dd{margin:0}
-.site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-right)) 120px max(var(--pad),env(safe-area-inset-left))}   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
+.site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right)) 104px max(var(--pad),env(safe-area-inset-left))}
+.site-footer .ft-main{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:24px 48px;padding:clamp(36px,4.5vw,52px) 0 clamp(28px,3.5vw,40px);border-top:1px solid rgba(255,255,255,.14)}   /* 위 띠와 바탕이 이어지므로 가는 선 하나로 푸터가 시작됨을 알린다. 넓은 화면은 로고 | 정보 두 칸 */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
 .site-footer .ft-logo-pr{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* Pretendard Light 28px 의 글자 높이(약 24px)가 김반장 로고(24px)와 같다. 굵기는 대비되게 얇게 */
 .site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
-.site-footer .ft-info{display:flex;flex-direction:column;gap:4px;margin:24px 0 28px}
-.site-footer .ft-info > div{display:flex;gap:14px}
-.site-footer .ft-info dt{flex:none;width:52px;font-weight:700;color:rgba(255,255,255,.75)}
+.site-footer .ft-info{display:flex;flex-direction:column;gap:10px}
+.site-footer .ft-info > div{display:flex;gap:20px}
+.site-footer .ft-info dt{flex:none;width:60px;font-weight:700;color:rgba(255,255,255,.75)}
 .site-footer .ft-info dd{color:rgba(255,255,255,.7)}
-.site-footer .ft-bottom{display:flex;flex-direction:column;gap:6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.site-footer .ft-bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.site-footer .ft-bottom .ft-links{grid-column:1/-1}
 .site-footer .ft-links{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:6px}   /* 패밀리사이트 메뉴의 기준 */
 .site-footer .ft-links a{color:rgba(255,255,255,.7);font-weight:600;text-decoration:none}
 .site-footer .ft-links a.strong{color:rgba(255,255,255,.88)}
 .site-footer .ft-links a:hover{color:#fff}
-.site-footer .ft-legal{display:flex;flex-wrap:wrap;gap:0 16px;font-size:12px;color:rgba(255,255,255,.45)}
+.site-footer .ft-legal{display:flex;flex-wrap:wrap;gap:0 16px;font-size:12.5px;color:rgba(255,255,255,.5)}
 .site-footer .ft-legal .ft-name{font-weight:700;color:rgba(255,255,255,.6)}
-.site-footer .ft-copy{font-size:12px;color:rgba(255,255,255,.4)}
+.site-footer .ft-copy{font-size:12.5px;color:rgba(255,255,255,.42);white-space:nowrap}
 /* 지점 — 글자 탭(고른 것만 흰 글씨 · 밑줄) 아래에 주소와 복사 */
-.site-footer .ft-addr-tabs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:2px}
+.site-footer .ft-addr-tabs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:4px}
 .site-footer .ft-addr-tabs button{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.5);background:transparent;border:0;padding:0;text-underline-offset:4px;transition:color .15s}
 .site-footer .ft-addr-tabs button:hover{color:rgba(255,255,255,.85)}
 .site-footer .ft-addr-tabs button.on{color:#fff;text-decoration:underline;text-decoration-thickness:1px}
-.site-footer .ft-addr-body{display:flex;align-items:center;gap:4px}
-.site-footer .ft-addr-text{color:rgba(255,255,255,.7)}
-.site-footer .ft-addr-copy{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;appearance:none;cursor:pointer;color:rgba(255,255,255,.45);background:transparent;border:0;border-radius:6px;transition:.15s}
+.site-footer .ft-addr-body{display:block}
+.site-footer .ft-addr-text{display:inline;color:rgba(255,255,255,.7)}
+.site-footer .ft-addr-copy{display:inline-flex;vertical-align:-6px;margin-left:4px;align-items:center;justify-content:center;width:24px;height:24px;padding:0;appearance:none;cursor:pointer;color:rgba(255,255,255,.45);background:transparent;border:0;border-radius:6px;transition:.15s}
 .site-footer .ft-addr-copy svg{width:14px;height:14px;display:block}
 .site-footer .ft-addr-copy .ic-check{display:none}
 .site-footer .ft-addr-copy:hover{color:#fff;background:rgba(255,255,255,.1)}
@@ -628,8 +630,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .ft-family.open .ft-family-menu{opacity:1;visibility:visible;transform:translateY(0)}
 .site-footer .ft-family-menu a{display:block;padding:7px 12px;border-radius:6px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap}
 .site-footer .ft-family-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:860px){
+  .site-footer .ft-main{grid-template-columns:minmax(0,1fr);gap:28px}
+}
 @media(max-width:640px){
-  .site-footer .ft-info > div{flex-direction:column;gap:0}
-  .site-footer .ft-info{gap:10px}
+  .site-footer .ft-info > div{flex-direction:column;gap:2px}
+  .site-footer .ft-info{gap:16px}
+  .site-footer .ft-tels{flex-direction:column;gap:2px}   /* 폰에서는 번호 하나에 한 줄 */
+  .site-footer .ft-bottom{grid-template-columns:minmax(0,1fr)}
   .site-footer .ft-legal{flex-direction:column}
 }
