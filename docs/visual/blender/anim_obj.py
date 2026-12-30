@@ -282,6 +282,11 @@ if not os.environ.get('CAMFIX'):
                     for fc in cb.fcurves:
                         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
     cam.data.dof.focus_object = tg
+if OBJ == 'cyc_face':   # 스캔 틀 · 체크 배지는 늘 카메라 정면 — 얼굴처럼 비스듬히 돌면 네모가 찌그러져 보인다
+    for nm in ('frame', 'badge'):
+        o = bpy.data.objects.get(nm)
+        if o:
+            c = o.constraints.new('TRACK_TO'); c.target = cam; c.track_axis = 'TRACK_NEGATIVE_Y'; c.up_axis = 'UP_Z'
 
 sc.frame_start = 0; sc.frame_end = N; sc.render.fps = FPS
 sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = float(os.environ.get('MBLUR', '.5'))

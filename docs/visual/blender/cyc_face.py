@@ -98,12 +98,13 @@ mso = bpy.data.objects.new('ms', me); sc.collection.objects.link(mso); mso.modif
 put(mso, M['mark'], ms)
 # 스캔 모서리 넷 — 각자 한 귀퉁이(ㄱ자 둘). 이름에 차례를 담아 움직임에서 바깥에서 조여 든다
 L = .34
+fr = empty('frame', (0, Y - .3, .02), (0, 0, 0), root)   # 스캔 틀 묶음 — 렌더 때 카메라를 정면으로 보게 돌린다(anim_obj), 얼굴 각도를 따라 찌그러지지 않게
 for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
-    e = empty('br%d' % i, (sx * .62, Y - .3, sz * .62 + .02), (0, 0, 0), root)
+    e = empty('br%d' % i, (sx * .62, 0, sz * .62), (0, 0, 0), fr)
     # ㄱ자 한 줄 관 — 두 막대를 겹치지 않아 모서리 색이 갈라지지 않는다
     curve_tube([(-sx * L, 0, 0), (-sx * .06, 0, 0), (0, 0, 0), (0, 0, -sz * .06), (0, 0, -sz * L)], .045, M['sky'], parent=e)
 # 체크 배지 — 스캔 틀 오른쪽 바깥에 띄운다(모서리 · 머리에 닿지 않게)
-b = empty('badge', (1.02, -.5, -.32), (math.radians(8), 0, 0), root)
+b = empty('badge', (1.14, -.5, -.34), (math.radians(8), 0, 0), root)
 cyl(.26, .1, (0, 0, 0), M['shell'], bevel=.035, parent=b)      # 납작한 원판(공처럼 부풀지 않게)
 # ✓ — 막대 둘을 겹치면 겹친 곳이 회색으로 갈라져서, 꺾인 한 줄 관으로 그린다(꼭짓점은 각지게)
 cu = bpy.data.curves.new('chk', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .032; cu.bevel_resolution = 6; cu.use_fill_caps = True
