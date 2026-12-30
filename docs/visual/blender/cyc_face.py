@@ -102,7 +102,16 @@ fr = empty('frame', (0, Y - .3, .02), (0, 0, 0), root)   # 스캔 틀 묶음 —
 for i, (sx, sz) in enumerate(((-1, 1), (1, 1), (1, -1), (-1, -1))):
     e = empty('br%d' % i, (sx * .62, 0, sz * .62), (0, 0, 0), fr)
     # ㄱ자 한 줄 관 — 두 막대를 겹치지 않아 모서리 색이 갈라지지 않는다
-    curve_tube([(-sx * L, 0, 0), (-sx * .06, 0, 0), (0, 0, 0), (0, 0, -sz * .06), (0, 0, -sz * L)], .045, M['sky'], parent=e)
+    # 모서리는 반지름 .09 의 원호를 촘촘한 점으로 — 베지어 꺾임은 관이 접혀 주름져 보인다
+    R = .09; pts = [(-sx * L, 0, 0)]
+    for j in range(17):
+        t = math.radians(90 * j / 16)
+        pts.append((-sx * R + sx * R * math.sin(t), 0, -sz * R + sz * R * math.cos(t)))
+    pts.append((0, 0, -sz * L))
+    cu = bpy.data.curves.new('br', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .045; cu.bevel_resolution = 8; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for pt, co in zip(sp.points, pts): pt.co = (*co, 1)
+    ob = bpy.data.objects.new('brt', cu); bpy.context.scene.collection.objects.link(ob); put(ob, M['sky'], e)
 # 체크 배지 — 스캔 틀 오른쪽 바깥에 띄운다(모서리 · 머리에 닿지 않게)
 b = empty('badge', (1.14, -.5, -.34), (math.radians(8), 0, 0), root)
 cyl(.26, .1, (0, 0, 0), M['shell'], bevel=.035, parent=b)      # 납작한 원판(공처럼 부풀지 않게)
