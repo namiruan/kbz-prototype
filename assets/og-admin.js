@@ -105,7 +105,12 @@
     li.innerHTML = top + prev + '<div>' + tbl + chkHtml(c) + '</div>';
     return li;
   }
-  function chkHtml(c) { return '<ul class="oa-chk">' + c.map(function (x) { return '<li' + (x.ok ? '' : ' class="is-bad"') + '>' + esc(x.t) + '</li>'; }).join('') + '</ul>'; }
+  /* 통과한 항목은 늘어놓지 않는다 — 고칠 것만 안내하고, 다 맞으면 한 줄로 */
+  function chkHtml(c) {
+    var bad = c.filter(function (x) { return !x.ok; });
+    if (!bad.length) return '<p class="oa-pass">점검 ' + c.length + '개 항목 모두 맞아요.</p>';
+    return '<p class="oa-fix-h">이것만 보완하세요</p><ul class="oa-chk">' + bad.map(function (x) { return '<li class="is-bad">' + esc(x.t) + '</li>'; }).join('') + '</ul>';
+  }
 
   function tally() {
     var n = { ok: 0, warn: 0, none: 0 };
