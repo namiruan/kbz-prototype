@@ -1,4 +1,4 @@
-# card-reader-2027 히어로 — 지금 장면
+# card-reader 히어로 — 지금 장면
 
 만드는 기준은 [`iso-scene-guide.md`](iso-scene-guide.md). 이 파일은 이 히어로가 지금 무엇을 보여 주는지만 적는다.
 
@@ -22,8 +22,8 @@
 현장마다 단말기 자리 하나만 정하고, 나머지(짓는 건물 · 장비 · 컨테이너 · 자재 · 작업자)는 스크립트가 섞어 채운다.
 
 ## 파일
-- 움직임: `assets/card-reader-2027-hero.js` (값은 맨 위 상수 — 박자 MOVE/SCAN/JUDGE, 확대 창 LOUPE · LX/LY, 지도 MZ · GRID, 사람 KS)
-- 배치 · 모양: `assets/card-reader-2027.css` (`.hx-` 로 시작하는 규칙)
+- 움직임: `assets/card-reader-hero.js` (값은 맨 위 상수 — 박자 MOVE/SCAN/JUDGE, 확대 창 LOUPE · LX/LY, 지도 MZ · GRID, 사람 KS)
+- 배치 · 모양: `assets/card-reader.css` (`.hx-` 로 시작하는 규칙)
 - 부품 그림: `images/card-reader/hero/` — 배경 city-N · 차 car-1~8 · 공사 장비 cx-1~12 · 현장 site-N · 출입구 gate · 이동형 단말기 portable ·
   켜진 화면 *-on · 작업자 man-*(휴대형은 관리자 그림 man-hold) · 말풍선 badge-ok/badge-won
 - 원본 시트: `assets/visual/src/parts/hd/`

@@ -5,7 +5,7 @@
    바뀌면 고칠 자리가 하나다. 머리 메뉴(assets/gnb.js)와 같은 방식이다.
    고치면 부르는 화면 전부의 ?v= 를 올린다:  grep -l "assets/footer.js" *.html
 
-   ⚠ index.html · card-reader-2027.html · face-attendance.html 은 아직 제
+   ⚠ index.html · card-reader.html · face-attendance.html 은 아직 제
       마크업과 CSS 를 따로 들고 있다. 셋의 남색이 서로 달라(#0A2540 · #07357A)
       한 번에 합치면 그 화면들의 색이 바뀐다. 옮길 때는 화면마다 확인하고 옮긴다.
 

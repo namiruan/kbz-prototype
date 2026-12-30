@@ -1,9 +1,9 @@
 # 공유 미리보기 그림 원본
 
-`../og-face-attendance.jpg` 는 Figma 에서 만든다 — 퇴직공제 장(card-reader-2027)과 같은 틀.
+`../og-face-attendance.jpg` 는 Figma 에서 만든다 — 퇴직공제 장(card-reader)과 같은 틀.
 
 - 파일: 「김반장 소셜 공유 이미지 (OG)」 · 페이지 `OG` · 프레임 `OG / face-attendance`
-  (옆의 `OG / card-reader-2027` 을 복제해 배경 · 문구만 바꿨다)
+  (옆의 `OG / card-reader` 을 복제해 배경 · 문구만 바꿨다)
 - 배경 `bg / hero-outdoor` 는 이 장 히어로를 실외 장면의 얼굴 인증 순간(`face-attendance.html?t=9.4`)에 멈춰
   문구 · 머리 메뉴를 숨기고 단말기 쪽을 확대해 뜬 그림이다. 글이 잘 읽히게 단말기 밖의 벽만 50% 밝혔고, 좌우 균형을 맞추려 사진을 오른쪽으로 142px(2400 기준) 밀고 빈 왼쪽은 벽을 거울로 이어 채웠다. 히어로가 바뀌면 `capture.js` 로 다시 떠 갈아 끼운다.
 

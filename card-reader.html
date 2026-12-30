@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="단말기 없는 현장, 2027년 1월 8일부터 과태료 | 김반장">
 <meta property="og:description" content="휴대형 · 벽부형 · 이동형 중 우리 현장에 맞는 단말기를 찾고, 견적부터 퇴직공제 신고까지 김반장에서 한 번에 처리하세요.">
-<meta property="og:image" content="https://namiruan.github.io/kbz-prototype/images/card-reader/og-card-reader-2027.jpg?v=7">
+<meta property="og:image" content="https://namiruan.github.io/kbz-prototype/images/card-reader/og-card-reader.jpg?v=7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -33,7 +33,7 @@
 <!-- 라이브 틀(kbz_social_insurances.css)을 쓰지 않는다. card-reader.html 은
      그대로 두고 비교용으로 따로 만든 장이다 -->
 <link rel="stylesheet" href="assets/gnb.css?v=20">
-<link rel="stylesheet" href="assets/card-reader-2027.css?v=180">
+<link rel="stylesheet" href="assets/card-reader.css?v=180">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 <section data-track-section="hero" class="hero">
   <!-- 오른쪽(좁은 폭에서는 아래)의 지도 점검 장면. 도시 지도 위에 크기와 모양이 제각각인 현장이
        흩어져 있고, 지도가 위아래 · 좌우로 움직이며 확대 창 아래로 현장을 하나씩 데려와
-       단말기 없는 현장을 골라낸다. 설명 글 없이 그림만으로 읽히게 한다. card-reader-2027-hero.js 가
+       단말기 없는 현장을 골라낸다. 설명 글 없이 그림만으로 읽히게 한다. card-reader-hero.js 가
        무대를 지어 돌린다. 아래 그림은 스크립트가 없을 때 서는 정지 장면이다. -->
   <div class="hx-stage" aria-hidden="true">
     <img class="hx-still" src="images/card-reader/hero/still.webp" alt="" width="1000" height="720">
@@ -174,7 +174,7 @@
 <section data-track-section="cycle" class="sec cyc-sec">
   <div class="wrap">
     <!-- 왼쪽: 제목과 단계 목록(근로자가 찍기 → 김반장이 매달 하는 세 일). 오른쪽: 김반장 3D(무광 클레이, Blender 렌더) 오브젝트 — 단계마다 그 일의 모양(막대 · 봉투 · 서류)이
-         움직인다(card-reader-2027-symbol.js). 스크립트가 지금 단계(.is-on)를 목록에 옮기고, 한 바퀴마다 1단계가 「찍힌다」(.is-tap) -->
+         움직인다(card-reader-symbol.js). 스크립트가 지금 단계(.is-on)를 목록에 옮기고, 한 바퀴마다 1단계가 「찍힌다」(.is-tap) -->
     <div class="cyc-grid">
       <div class="cyc-copy">
         <p class="eyebrow">착공부터 준공까지, 매달</p>
@@ -251,7 +251,7 @@
   </div>
 </section>
 
-<!-- ===== 사이트 푸터 — 메인 리뉴얼 시안(index.html .site-footer)과 같은 회사정보 띠. 지점 주소 탭 · 패밀리사이트는 card-reader-2027.js ===== -->
+<!-- ===== 사이트 푸터 — 메인 리뉴얼 시안(index.html .site-footer)과 같은 회사정보 띠. 지점 주소 탭 · 패밀리사이트는 card-reader.js ===== -->
 <footer data-track-section="footer" class="site-footer">
   <div class="inner">
     <div class="ft-main">
@@ -318,8 +318,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/gnb.js?v=20" defer></script>
-<script src="assets/card-reader-2027.js?v=47" defer></script>
-<script src="assets/card-reader-2027-hero.js?v=60" defer></script>
-<script type="module" src="assets/card-reader-2027-symbol.js?v=51"></script>
+<script src="assets/card-reader.js?v=47" defer></script>
+<script src="assets/card-reader-hero.js?v=60" defer></script>
+<script type="module" src="assets/card-reader-symbol.js?v=51"></script>
 </body>
 </html>

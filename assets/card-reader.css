@@ -103,7 +103,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 /* ── 수상 띠 ──────────────────────────────────────────── */
 .award{--award-h:42px;position:sticky;top:var(--gnb-h,0px);z-index:58;background:var(--navy);color:#fff;transition:transform .3s ease}
-.award.is-hidden{transform:translateY(-100%)}   /* 스크롤 중엔 머리 메뉴 뒤로 숨는다(card-reader-2027.js) */   /* 머리 메뉴(z 60) 바로 아래에 붙어 함께 고정. 높이는 앵커 여백(.sec scroll-margin)에 더한다 */
+.award.is-hidden{transform:translateY(-100%)}   /* 스크롤 중엔 머리 메뉴 뒤로 숨는다(card-reader.js) */   /* 머리 메뉴(z 60) 바로 아래에 붙어 함께 고정. 높이는 앵커 여백(.sec scroll-margin)에 더한다 */
 .award p{display:flex;align-items:center;gap:8px;height:var(--award-h);margin-block:0;font-size:15.5px;font-weight:600;letter-spacing:-.02em;text-align:left}
 .award p::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2h4l2 5-3 2z' fill='%235397CD'/%3E%3Cpath d='M17 2h-4l-2 5 3 2z' fill='%2392C1E1'/%3E%3Ccircle cx='12' cy='15' r='7' fill='%23F5C443'/%3E%3Ccircle cx='12' cy='15' r='4.6' fill='none' stroke='%23FFF3C4' stroke-width='1.4'/%3E%3Cpath d='M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z' fill='%23FFF3C4'/%3E%3C/svg%3E") center/contain no-repeat}   /* 메달 */   /* 히어로 글과 같은 왼쪽 선에서 시작 */
 /* 문구 위로 빛이 한 줄기 스치며 반짝인다 */
@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 /* ── 히어로 배경 · 돋보기 점검 장면 ────────────────────
    글 오른쪽(좁은 폭에서는 글 아래)에 선다. 무대 폭을 1000u 로 보고 자리를
    cqw(무대 폭의 1%)로 잡는다 — 1u = .1cqw. 현장 · 작업자 · 단말기 · 돋보기는
-   card-reader-2027-hero.js 가 지어 움직인다. 스크립트가 없으면 정지 그림이 선다.
+   card-reader-hero.js 가 지어 움직인다. 스크립트가 없으면 정지 그림이 선다.
    확대 창 자리 · 크기 · 배율은 스크립트가 그 요소에 바로 쓴다 */
 .hx-stage{position:absolute;z-index:-1;pointer-events:none;container-type:inline-size;
   width:min(40vw,640px);aspect-ratio:1000/720;right:max(16px,calc(50% - 700px));top:50%;transform:translateY(-52%)}
@@ -412,12 +412,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .cyc-row.is-on .cyc-rx{opacity:1}
 .cyc-row.is-on .cyc-rn{background:var(--royal);color:#fff;box-shadow:0 6px 14px rgba(32,100,185,.35)}
 
-/* 오른쪽 — 김반장 3D 단계 오브젝트(card-reader-2027-symbol.js) */
+/* 오른쪽 — 김반장 3D 단계 오브젝트(card-reader-symbol.js) */
 .cyc-stage{display:flex;justify-content:center}
 .cyc{position:relative;width:min(100%,620px);aspect-ratio:1;display:grid;place-items:center}
 .cyc-mid{display:contents}
 .cyc-sym{--d:100%;position:relative;width:var(--d);aspect-ratio:1}
-/* 단계 오브젝트 — 영상을 WebGL 캔버스 한 장에 합쳐 그린다(card-reader-2027-symbol.js). 영상 요소는 그림 재료라 숨긴다.
+/* 단계 오브젝트 — 영상을 WebGL 캔버스 한 장에 합쳐 그린다(card-reader-symbol.js). 영상 요소는 그림 재료라 숨긴다.
    영상을 못 틀 때 · 움직임 줄이기면 정지 그림이 서고, 바뀔 때 앞 그림은 서서히 사라지며 새 그림이 겹쳐 선다 */
 .cyc-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cyc-vid{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}

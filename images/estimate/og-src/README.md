@@ -3,7 +3,7 @@
 `../og-estimate.jpg` 는 Figma 에서 만든다 — 단말기 두 장과 같은 틀.
 
 - 파일: 「김반장 소셜 공유 이미지 (OG)」 <https://www.figma.com/design/52qiWm8FB7mAqxxsu3yXmp> → 페이지 `OG` → 프레임 `OG / estimate`
-- 로고는 `OG / card-reader-2027` 의 `logo` 인스턴스를 그대로 복제한 것이다
+- 로고는 `OG / card-reader` 의 `logo` 인스턴스를 그대로 복제한 것이다
 - 글은 두 줄이다 — `headline`(ExtraBold 76 · #07357A) · `question`(Light 44 · #07357A).
   눈썹은 쓰지 않는다(안면인식 장과 같다)
 - 글 덩어리와 카드는 **세로 가운데를 342 에 맞춘다** — 안면인식 장의 copy 가 선 자리와 같다

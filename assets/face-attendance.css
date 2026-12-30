@@ -1,6 +1,6 @@
 /* ================================================================
    face-attendance.css — 안면인식 단말기 소개 (face-attendance.html)
-   색 · 글꼴은 김반장 브랜드 값(face-attendance-2027.css 와 같은 토큰)이지만
+   색 · 글꼴은 김반장 브랜드 값(attendance-access.css 와 같은 토큰)이지만
    구역 모양은 이 장 것이다. 2027 장과 겹쳐 보이지 않게 하려고 그 CSS 를
    부르지 않는다.
    ================================================================ */
@@ -133,7 +133,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy-c p{margin:6px 0 0;font-size:16px;color:var(--gray)}
 .fd-day-sec .fd-sub{margin-top:18px}
 /* ── 2구역 → 3구역 — 흰 바탕이 아래로 갈수록 연한 하늘색이 되고, 3구역에서 다시 흰색으로 풀린다 ──
-   3구역 비교 카드(.bcs)는 attendance-cv.css — face-attendance-2027.html 과 같은 파일 */
+   3구역 비교 카드(.bcs)는 attendance-cv.css — attendance-access.html 과 같은 파일 */
 .fd-day-sec{background:linear-gradient(180deg,#fff 0%,#fff 35%,var(--ice-50) 100%)}
 .fd-cv-sec{background:linear-gradient(180deg,var(--ice-50) 0%,var(--ice-50) 60%,#fff 100%)}
 /* 3구역 → 4구역은 한 흐름(정확한 기록 → 그 기록이 노무로) — 둘 사이 여백을 한 구역 몫만 */
@@ -164,7 +164,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
 .fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ice-200),0 24px 48px -30px rgba(7,53,122,.35)}
 
-/* ── 자주 묻는 질문 — 퇴직공제 장(card-reader-2027 .faq-sec · .qa)과 같은 꼴: 가운데 제목, 그 아래 목록, + / – ── */
+/* ── 자주 묻는 질문 — 퇴직공제 장(card-reader .faq-sec · .qa)과 같은 꼴: 가운데 제목, 그 아래 목록, + / – ── */
 .fd-faq{display:block}
 .fd-faq .fd-head{margin:0;text-align:center}
 .fq{max-width:820px;margin:clamp(28px,3.6vw,42px) auto 0;border-top:1px solid var(--ice-200)}
@@ -199,7 +199,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 
 
-/* ── 마무리 — card-reader-2027.css 의 .call 과 같은 짜임(남색 띠 · 큰 전화번호 · 회사 한 줄) ── */
+/* ── 마무리 — card-reader.css 의 .call 과 같은 짜임(남색 띠 · 큰 전화번호 · 회사 한 줄) ── */
 .fd-call{padding:clamp(64px,8vw,112px) 0 clamp(36px,4vw,48px);background:var(--navy);color:#fff}
 .fd-call .fd-eye{color:var(--sky-200)}
 .fd-call .fd-h2{color:#fff}
@@ -374,7 +374,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .site-footer .ft-tel-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
 .site-footer .ft-tel-note{color:rgba(255,255,255,.5)}
 
-/* ── 사이트 푸터 — 퇴직공제 장(card-reader-2027.css)에서 그대로 옮김. 고칠 땐 두 곳을 같이.
+/* ── 사이트 푸터 — 퇴직공제 장(card-reader.css)에서 그대로 옮김. 고칠 땐 두 곳을 같이.
    서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
 .site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:14px;line-height:1.7}   /* 위 전화 상담 띠(.fd-call)의 남색에서 이어 내려가며 어두워진다 */
 .site-footer p,.site-footer dl,.site-footer dd{margin:0}

@@ -1,5 +1,5 @@
 # 순환 ② 출역 집계 — 떠 있는 흰 받침의 홈에서 막대 셋이 차례로 솟는다(옅은 하늘 → 하늘 → 파랑). 모두 무광
-#   card-reader-2027.html 순환 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_bars
+#   card-reader.html 순환 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_bars
 #   막대는 윗면이 평평한 각기둥(모서리만 굴림) — 둥근 머리면 그래프로 읽히지 않는다
 #   높이는 쉐이프 키 'low'(윗면이 바닥까지 내려간 모양)로 바꾼다. 굴림(베벨)은 그 뒤에 걸려, 자라는 동안에도 모서리가 찌그러지지 않는다
 import bpy, bmesh, math, os, sys

@@ -1,5 +1,5 @@
 # 순환 ④ 고지서 검증 — 서류 위 줄이 차례로 도드라지고, 파란 체크 배지가 오른쪽 아래에 붙는다. 모두 무광
-#   card-reader-2027.html 순환 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_doc
+#   card-reader.html 순환 섹션. 움직임은 anim_obj.py 의 OBJ=cyc_doc
 #   줄은 종이에 반쯤 묻힌 알약 — 얹은 막대가 아니라 종이에서 도드라진 결로 보인다
 import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

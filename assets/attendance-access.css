@@ -1,6 +1,6 @@
 /* 안면인식 출퇴근관리 · 출입관제 — 랜딩 초안
    ─────────────────────────────────────────────────────────
-   card-reader-2027.css 의 틀(색 · 제목 굵기 대비 · 버튼 · 수상 띠 · 남색
+   card-reader.css 의 틀(색 · 제목 굵기 대비 · 버튼 · 수상 띠 · 남색
    엔딩 · 자주 묻는 질문)을 그대로 옮겨 따로 세운 장이다. 그 파일을 같이
    부르지 않는 까닭은, 거기에 히어로 지도 장면 · 단말기 고르기 같은 이
    장과 무관한 규칙이 많아서다.
@@ -324,7 +324,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .btn{transition:none}
 }
 
-/* ── 히어로 장면: 목장갑이 든 휴대폰 (face-attendance-2027-hero.js) ── 단위 u = 무대 폭의 1/1000 */
+/* ── 히어로 장면: 목장갑이 든 휴대폰 (attendance-access-hero.js) ── 단위 u = 무대 폭의 1/1000 */
 .fh-stage{position:relative;aspect-ratio:5/4;container-type:inline-size;--u:.1cqw}
 /* 무대 상자는 자리만 잡는다 — 카메라가 당기면 그림은 상자 밖으로 넘쳐 히어로 전체를 쓰고, 히어로 가장자리에서만 잘린다.
    글은 그 위에 선다 */

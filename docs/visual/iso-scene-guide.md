@@ -1,8 +1,8 @@
 # 3D 부품 장면을 애니메이션으로 만드는 기준
 
 AI 로 만든 3D 클레이 부품 그림을 페이지 안에서 코드로 늘어놓고 끝없이 움직이는 장면의 기준이다.
-`card-reader-2027.html` 히어로를 만들며 거듭 고친 것에서 뽑았다. 본보기 코드는 `assets/card-reader-2027-hero.js` ·
-`assets/card-reader-2027.css`, 그 장면의 설명은 [`card-reader-hero-brief.md`](card-reader-hero-brief.md).
+`card-reader.html` 히어로를 만들며 거듭 고친 것에서 뽑았다. 본보기 코드는 `assets/card-reader-hero.js` ·
+`assets/card-reader.css`, 그 장면의 설명은 [`card-reader-hero-brief.md`](card-reader-hero-brief.md).
 
 ## 1. 시작 전에
 - 이야기를 한 줄로 정한다. 설명 칩 없이 그림만으로 읽혀야 한다 — 안 읽히면 글을 붙이지 말고 움직임(떨림 · 빛)을 바꾼다.

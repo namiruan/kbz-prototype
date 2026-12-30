@@ -52,7 +52,7 @@
   });
 })();
 
-/* ── 사이트 푸터 — 퇴직공제 장(card-reader-2027.js)과 같다 ── */
+/* ── 사이트 푸터 — 퇴직공제 장(card-reader.js)과 같다 ── */
 /* 푸터 지점 주소 토글 + 복사 */
 (function(){
   var tabs=document.querySelector('.ft-addr-tabs');

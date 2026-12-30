@@ -3,7 +3,7 @@
    움직임은 kbz-brand · DESIGN.md 6 이 허락한 것만 쓴다 — 아래에서 살짝
    떠오르며 나타나기, 숫자 카운트업, 단계 흐름이 순서대로 채워지기.
    흔들기·번쩍임·회전·파티클은 없고, 강한 연출은 두 곳(히어로의
-   현장 영상 네 장면 · card-reader-2027-hero.js, 과태료 숫자 띠)뿐이다.
+   현장 영상 네 장면 · card-reader-hero.js, 과태료 숫자 띠)뿐이다.
 
    연출은 전부 「끝난 모습이 CSS 기본값」이다. gsap 은 거기서 거슬러
    올라가 보여 줄 뿐이라(from), 스크립트가 안 실리거나 CDN 이 막혀도
@@ -87,7 +87,7 @@
   if (cyc) {
     var rows = document.querySelectorAll('.cyc-row'), N = rows.length, rowBox = document.querySelector('.cyc-rows');
     var tapEl = document.querySelector('.cyc-in');
-    // 오른쪽 3D 심볼(card-reader-2027-symbol.js)에 단계와 한 바퀴를 알린다
+    // 오른쪽 3D 심볼(card-reader-symbol.js)에 단계와 한 바퀴를 알린다
     function tell(type, n) { cyc.dispatchEvent(new CustomEvent(type, { detail: n })); }
     var k = 0, timer = null, hold = 0;
     function tap() {

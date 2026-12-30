@@ -1,6 +1,6 @@
-/* 수기 명부 vs 김반장 비교 카드 — face-attendance-2027.html · face-attendance.html 이 함께 쓴다.
-   (face-attendance-2027.css 에 있던 것을 그대로 옮겼다. 고칠 때는 여기 한 곳만 고친다.)
-   마크업: .bcs > .bc × 3 (근태 신뢰성 · 공수 계산 · 현장 인원). 움직임은 face-attendance-2027-cv.js */
+/* 수기 명부 vs 김반장 비교 카드 — attendance-access.html · face-attendance.html 이 함께 쓴다.
+   (attendance-access.css 에 있던 것을 그대로 옮겼다. 고칠 때는 여기 한 곳만 고친다.)
+   마크업: .bcs > .bc × 3 (근태 신뢰성 · 공수 계산 · 현장 인원). 움직임은 attendance-access-cv.js */
 .cv-sec{background:linear-gradient(180deg,#fff 0%,var(--ice-50) 100%)}
 .bcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
 .bc{border-radius:20px;background:#fff;border:1px solid var(--ice-200);overflow:hidden;box-shadow:var(--shadow)}

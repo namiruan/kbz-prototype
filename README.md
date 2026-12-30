@@ -36,9 +36,9 @@ iOS 스케일(17/22 · 22/28)이라 웹 토큰의 높이 체계와 맞지 않는
 크롬이 읽는 값(`ProtoChrome.COMPARE` · 처음 열리는 폭)만 켜기 전에 바꾼다.
 
 `face-attendance.html`(안면인식 단말기 소개)은 단말기 한 가지만 다룬다. 색 · 글꼴은
-`face-attendance-2027.html` 과 같은 브랜드 값이지만, 그 장과 겹쳐 보이지 않게 구역
+`attendance-access.html` 과 같은 브랜드 값이지만, 그 장과 겹쳐 보이지 않게 구역
 모양을 따로 짰다 — 2027 CSS 는 부르지 않는다. 단 「수기 명부 vs 김반장」 비교 카드만은 두 장이
-같은 것을 쓴다: `assets/attendance-cv.css` + `assets/face-attendance-2027-cv.js`. 고칠 때는 이 한 곳만.
+같은 것을 쓴다: `assets/attendance-cv.css` + `assets/attendance-access-cv.js`. 고칠 때는 이 한 곳만.
 
 견적신청은 이용요금 구역 바로 아래에 `face-quote.html` 을 iframe 으로 끼운다(`#quote`).
 「견적받기」 버튼은 그 자리로 내려간다. 끼운 화면 마크업을 고치면 `data-src` 의 `?v=` 를 올린다.

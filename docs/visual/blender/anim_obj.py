@@ -265,7 +265,7 @@ if not os.environ.get('CAMFIX'):
     v = Vector(cam.location) - t; R = v.length; az0 = math.atan2(v.y, v.x); el = math.asin(v.z / R)
     SW = float(os.environ.get('SW', '44'))
     # TAIL: 다가가기(거리)만 끝에서 이만큼의 속도를 남긴다(0 이면 멈춘다). 웹이 그 속도를 이어받아 계속 천천히 다가간다
-    #   (card-reader-2027-symbol.js 의 DRIFT — 끝 속도 = .38 × TAIL / DUR, 배율/초). 돌기 · 높이는 그대로 멈춘다
+    #   (card-reader-symbol.js 의 DRIFT — 끝 속도 = .38 × TAIL / DUR, 배율/초). 돌기 · 높이는 그대로 멈춘다
     TAIL = float(os.environ.get('TAIL', '0'))
     def campos(k, kd):    # k 돌기 · 높이, kd 거리 — 둘 다 0→1
         az = az0 + math.radians(SW) * (k - .5) * (1 if OBJ in ('clock', 'pay') else -1)
