@@ -8,6 +8,7 @@
   var items = [].slice.call(box.querySelectorAll(':scope > .fd-dy'));
   var sym = document.getElementById('fdSym');
   var wrap = box.closest('.fd-wrap'), pin = box.closest('.fd-pin') || box, phone = matchMedia('(max-width: 860px)');
+  var steps = wrap.querySelector('.fd-steps');
   var cur = -1;
   function set(n) {
     if (n === cur) return; cur = n;
@@ -27,10 +28,10 @@
     var p = Math.min(1, Math.max(0, (mark - r.top) / r.height));
     box.style.setProperty('--p', p.toFixed(4));
     var n = 0;
-    if (phone.matches) {                               // 폰: 묶음이 한 칸에 겹쳐 있다 — 칸 끝 빈 줄(120vh)을 지나는 만큼을 셋으로 나눠 고른다
+    if (phone.matches && steps) {                               // 폰: 묶음이 한 칸에 겹쳐 있다 — 빈 줄(.fd-steps)을 지나는 만큼을 셋으로 나눠 고른다
       var wr = wrap.getBoundingClientRect(), olr = pin.getBoundingClientRect();   // 고정 덩어리 아래 끝
-      var total = parseFloat(getComputedStyle(wrap, '::after').height) || 1;   // 칸 끝의 빈 줄(::after) 높이
-      var left = wr.bottom - parseFloat(getComputedStyle(wrap).paddingBottom || 0) - olr.bottom;
+      var sr = steps.getBoundingClientRect(), total = sr.height || 1;       // 묶음마다 하나씩 둔 빈 줄(.fd-steps i) 전체
+      var left = sr.bottom - olr.bottom;
       var q = Math.min(.999, Math.max(0, 1 - left / total));
       n = Math.floor(q * items.length);
       items.forEach(function (li, i) { li.classList.toggle('is-on', i <= n); });
@@ -53,6 +54,51 @@
     li.addEventListener('click', pick);
     li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
   });
+  // 폰: 묶음마다 멈춘다 — 빠르게 튕겨도 한 번에 한 묶음씩. 셋째 묶음에서 한 번 더 넘기면(첫째에서 거꾸로 넘기면) 그대로 빠져나간다
+  if (steps && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var idx = -1, lastY = scrollY, busy = 0, busySnap = false, acc = 0, ty = null;
+    function stops() {                                 // 묶음 k 구간 한가운데에 해당하는 스크롤 위치
+      var is = steps.querySelectorAll('i'), out = [];
+      var top = parseFloat(getComputedStyle(pin).top) || 0, pinH = pin.offsetHeight;
+      for (var k = 0; k < is.length; k++) {
+        var r = is[k].getBoundingClientRect();
+        out.push(Math.round(scrollY + r.top - (top + pinH) + r.height / 2));
+      }
+      return out;
+    }
+    function go(y, smooth, hold) { busy = Date.now() + (hold || (smooth ? 650 : 80)); scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' }); }
+    function step(dir) {
+      if (Date.now() < busy) return;
+      busySnap = false;
+      var P = stops(), n = idx + dir;
+      if (n < 0 || n >= P.length) { idx = -1; go(P[dir > 0 ? P.length - 1 : 0] + dir * Math.round(innerHeight * .35), true); return; }   // 빠져나간다
+      idx = n; go(P[n], true);
+    }
+    addEventListener('scroll', function () {
+      if (!phone.matches) { idx = -1; lastY = scrollY; return; }
+      var y = scrollY, P = stops();
+      if (idx < 0) {                                   // 들어오는 순간 가장 가까운 끝 묶음에서 붙잡는다
+        if (lastY < P[0] && y >= P[0]) { idx = 0; busySnap = true; go(P[0], false, 700); }          // 붙잡은 뒤 같은 튕김의 나머지는 흘려보낸다
+        else if (lastY > P[P.length - 1] && y <= P[P.length - 1]) { idx = P.length - 1; busySnap = true; go(P[idx], false, 700); }
+      } else if (Math.abs(y - P[idx]) > 2 && (Date.now() > busy || busySnap)) {
+        if (y < P[0] - innerHeight * .3 || y > P[P.length - 1] + innerHeight * .3) idx = -1;   // 스크롤바 등으로 멀리 나갔다
+        else scrollTo(0, P[idx]);
+      }
+      lastY = scrollY;
+    }, { passive: true });
+    addEventListener('wheel', function (e) {
+      if (idx < 0 || !phone.matches) return;
+      e.preventDefault(); acc += e.deltaY;
+      if (Math.abs(acc) > 40) { step(acc > 0 ? 1 : -1); acc = 0; }
+    }, { passive: false });
+    addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', function (e) { if (idx >= 0 && phone.matches) e.preventDefault(); }, { passive: false });
+    addEventListener('touchend', function (e) {
+      if (idx < 0 || ty == null || !phone.matches) return;
+      var dy = ty - e.changedTouches[0].clientY; ty = null;
+      if (Math.abs(dy) > 24) step(dy > 0 ? 1 : -1);
+    }, { passive: true });
+  }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
