@@ -364,4 +364,62 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @keyframes fd-q-shine{to{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){ .fd-quote:not(.is-ready)::before{animation:none} .fd-quote-f{transition:none} }
 /* 폰 — 전화번호를 가운데로 */
+@media (max-width:860px){ .fd-call-n{justify-self:center} }
+/* ── 사이트 푸터 — 퇴직공제 장(card-reader-2027.css)에서 그대로 옮김. 고칠 땐 두 곳을 같이.
+   서비스 로고 / 운영시간 · 본사 두 줄 / 약관 링크 · 패밀리사이트, 사업자 정보, 저작권 ── */
+.site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:13px;line-height:1.7}   /* 위 전화 상담 띠(.fd-call)의 남색에서 이어 내려가며 어두워진다 */
+.site-footer p,.site-footer dl,.site-footer dd{margin:0}
+.site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-right)) clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-left))}   /* 이 장엔 떠 있는 배지가 없어 아래 여백은 위와 같다 */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
+.site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
+.site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
+.site-footer .ft-logo-pr{font-size:26px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* 글자 높이를 김반장 로고(24px)와 맞추고, 굵기는 대비되게 얇게 */
+.site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
+.site-footer .ft-info{display:flex;flex-direction:column;gap:4px;margin:24px 0 28px}
+.site-footer .ft-info > div{display:flex;gap:14px}
+.site-footer .ft-info dt{flex:none;width:52px;font-weight:700;color:rgba(255,255,255,.75)}
+.site-footer .ft-info dd{color:rgba(255,255,255,.7)}
+.site-footer .ft-bottom{display:flex;flex-direction:column;gap:6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+.site-footer .ft-links{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:6px}   /* 패밀리사이트 메뉴의 기준 */
+.site-footer .ft-links a{color:rgba(255,255,255,.7);font-weight:600;text-decoration:none}
+.site-footer .ft-links a.strong{color:rgba(255,255,255,.88)}
+.site-footer .ft-links a:hover{color:#fff}
+.site-footer .ft-legal{display:flex;flex-wrap:wrap;gap:0 16px;font-size:12px;color:rgba(255,255,255,.45)}
+.site-footer .ft-legal .ft-name{font-weight:700;color:rgba(255,255,255,.6)}
+.site-footer .ft-copy{font-size:12px;color:rgba(255,255,255,.4)}
+/* 지점 — 글자 탭(고른 것만 흰 글씨 · 밑줄) 아래에 주소와 복사 */
+.site-footer .ft-addr-tabs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:2px}
+.site-footer .ft-addr-tabs button{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.5);background:transparent;border:0;padding:0;text-underline-offset:4px;transition:color .15s}
+.site-footer .ft-addr-tabs button:hover{color:rgba(255,255,255,.85)}
+.site-footer .ft-addr-tabs button.on{color:#fff;text-decoration:underline;text-decoration-thickness:1px}
+.site-footer .ft-addr-body{display:flex;align-items:center;gap:4px}
+.site-footer .ft-addr-text{color:rgba(255,255,255,.7)}
+.site-footer .ft-addr-copy{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;appearance:none;cursor:pointer;color:rgba(255,255,255,.45);background:transparent;border:0;border-radius:6px;transition:.15s}
+.site-footer .ft-addr-copy svg{width:14px;height:14px;display:block}
+.site-footer .ft-addr-copy .ic-check{display:none}
+.site-footer .ft-addr-copy:hover{color:#fff;background:rgba(255,255,255,.1)}
+.site-footer .ft-addr-copy.copied{color:var(--sky-200,#92C1E1);background:transparent}
+.site-footer .ft-addr-copy.copied .ic-copy{display:none}
+.site-footer .ft-addr-copy.copied .ic-check{display:block}
+/* 패밀리사이트 — 약관 링크와 같은 줄, 같은 글자. 메뉴는 위로 연다 */
+.site-footer .ft-family{display:inline-flex}
+.site-footer .ft-family-btn{appearance:none;cursor:pointer;font:inherit;font-weight:600;line-height:inherit;color:rgba(255,255,255,.7);background:transparent;border:0;padding:0;display:inline-flex;align-items:center;gap:5px}
+.site-footer .ft-family-btn:hover,.site-footer .ft-family.open .ft-family-btn{color:#fff}
+.site-footer .ft-family-btn .caret{font-size:10px;line-height:1;transition:transform .15s}
+.site-footer .ft-family.open .ft-family-btn .caret{transform:rotate(180deg)}
+.site-footer .ft-family-menu{position:absolute;left:-8px;bottom:calc(100% + 8px);z-index:5;min-width:200px;margin:0;padding:6px;list-style:none;background:#052A60;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s}
+.site-footer .ft-family.open .ft-family-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.site-footer .ft-family-menu a{display:block;padding:7px 12px;border-radius:6px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap}
+.site-footer .ft-family-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:640px){
+  .site-footer .ft-info > div{flex-direction:column;gap:0}
+  .site-footer .ft-info{gap:10px}
+  .site-footer .ft-legal{flex-direction:column}
+}
+/* 전화 상담 띠는 아래 사이트 푸터로 이어진다 — 아래 여백을 조금 줄임 */
+.fd-call{padding-bottom:clamp(56px,6vw,80px)}
 @media (max-width:860px){ .fd-call-tel{justify-self:center;align-items:center;text-align:center} }
+/* 고객지원 번호 둘 — 퇴직공제 장과 같다 */
+.site-footer .ft-tel{font-weight:800;color:#fff;text-decoration:none;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.site-footer .ft-tels{display:flex;flex-wrap:wrap;gap:4px 24px}
+.site-footer .ft-tel-item{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.site-footer .ft-tel-note{color:rgba(255,255,255,.5)}
