@@ -74,8 +74,10 @@
       }
       add(!!d.ogAlt, '그림 설명(og:image:alt) 있음', '그림 설명(og:image:alt)이 없어요');
     }
-    add(!!d.ogUrl && d.ogUrl === url, 'og:url 이 이 화면 주소', d.ogUrl ? 'og:url 이 이 화면 주소(' + url + ')와 달라요' : 'og:url 이 없어요');
-    add(!!d.canonical && d.canonical === (d.ogUrl || url), 'canonical 이 og:url 과 같아요', d.canonical ? 'canonical 이 og:url 과 달라요' : 'canonical 이 없어요');
+    /* og:url · canonical 은 넣지 않는 게 맞다 — 가상으로 띄운 프로토타입 주소가 라이브에 옮겨 붙지 않게. 적혀 있으면 알린다 */
+    var proto = /namiruan\.github\.io/;
+    add(!proto.test(d.ogUrl), '', 'og:url 에 프로토타입 주소가 적혀 있어요 — 라이브에 옮겨 붙지 않게 빼세요(없으면 링크된 주소를 그대로 써요)');
+    add(!proto.test(d.canonical), '', 'canonical 에 프로토타입 주소가 적혀 있어요 — 라이브에 옮겨 붙지 않게 빼세요');
     add(d.tw === 'summary_large_image', 'X(트위터) 큰 그림 카드', 'twitter:card 가 summary_large_image 가 아니에요');
     add(!!d.icon && d.touch, '파비콘 · 홈 화면 아이콘 있음', !d.icon ? '파비콘이 없어요' : '홈 화면 아이콘(apple-touch-icon)이 없어요');
     return c;
@@ -102,7 +104,7 @@
     if (none) { li.innerHTML = top + prev + '<div><p class="oa-none">이 화면에는 공유 설정이 없어요. 링크를 붙이면 <code>&lt;title&gt;</code> 과 <code>description</code> 만 보이고 그림 칸은 비어요.</p></div>'; return li; }
     function row(k, v, s) { return '<tr><th>' + k + '</th><td>' + (v ? esc(v) + (s ? '<small>' + s + '</small>' : '') : '<span class="v-empty">없음</span>') + '</td></tr>'; }
     var tbl = '<table class="oa-tbl">' + row('og:title', d.ogTitle, d.ogTitle.length + '자') + row('og:description', d.ogDesc, d.ogDesc.length + '자') + row('og:image', d.ogImage, d.ogW ? d.ogW + '×' + d.ogH : '')
-      + row('og:image:alt', d.ogAlt) + row('og:url', d.ogUrl) + row('canonical', d.canonical) + row('og:type · site', [d.ogType, d.ogSite].filter(Boolean).join(' · ')) + row('twitter:card', d.tw) + row('파비콘', d.icon) + '</table>';
+      + row('og:image:alt', d.ogAlt) + row('og:type · site', [d.ogType, d.ogSite].filter(Boolean).join(' · ')) + row('twitter:card', d.tw) + row('파비콘', d.icon) + '</table>';
     li.innerHTML = top + prev + '<div>' + tbl + '</div>';
     return li;
   }
