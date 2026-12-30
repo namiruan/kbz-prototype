@@ -9,6 +9,7 @@
     'face-attendance-review.html', 'estimate-prototype.html', 'quote-prototype.html', 'face-attendance-app-prototype.html',
     'face-attendance-worker-prototype.html', 'prototype.html', 'safe-check.html', 'safe-check-b.html'];
   var SKIP = { 'og.html': 1 };
+  var NOT_SHARED = /prototype|face-attendance-(app|worker|review)/;   // 프로토타입 뷰어(…-prototype.html · prototype.html)와 앱 화면(현장소장 앱 · 근로자 앱 · 앱에서 여는 후기 작성)은 링크로 공유하지 않아 목록에서 뺀다
   var FIRST = ['card-reader-2027.html', 'face-attendance.html'];   // 실제로 공유하는 단말기 장을 맨 위에
   var TITLE_MAX = 40, DESC_MAX = 80;
 
@@ -32,8 +33,8 @@
   function pages() {
     return fetch('https://api.github.com/repos/' + REPO + '/contents/?ref=' + BRANCH, { headers: { Accept: 'application/vnd.github+json' } })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (a) { var f = a.filter(function (x) { return x.type === 'file' && /\.html$/.test(x.name) && !SKIP[x.name]; }).map(function (x) { return x.name; }); if (!f.length) throw 0; return f; })
-      .catch(function () { return PAGES.slice(); })
+      .then(function (a) { var f = a.filter(function (x) { return x.type === 'file' && /\.html$/.test(x.name) && !SKIP[x.name] && !NOT_SHARED.test(x.name); }).map(function (x) { return x.name; }); if (!f.length) throw 0; return f; })
+      .catch(function () { return PAGES.filter(function (f) { return !NOT_SHARED.test(f); }); })
       .then(function (f) { return f.sort(function (a, b) { var ia = FIRST.indexOf(a), ib = FIRST.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); }); });
   }
 
