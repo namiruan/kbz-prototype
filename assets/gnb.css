@@ -24,31 +24,47 @@
 .gnb-1:hover,.gnb-1[aria-expanded="true"]{color:var(--gnb-blue)}
 .gnb-chev{width:16px;height:16px;flex:none;transition:transform .2s}
 .gnb-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
-/* 견적받기 — 라이브에 없는 1단 메뉴. 선택된 메뉴(파란 글자 + 아래 빛)와 헷갈리지 않게 옅은 하늘색 알약 버튼으로 */
-.gnb .gnb-1.gnb-quote{height:38px;margin:0 4px 0 8px;padding:0 16px;border-radius:999px;background:#EAF3FF;color:var(--gnb-blue);font-size:16px;font-weight:700;transition:background .15s,color .15s}
-.gnb .gnb-1.gnb-quote:hover,.gnb .gnb-1.gnb-quote[aria-current="page"]{background:#D6E8FF;color:#0B3F8C}
 /* 보조 메뉴(이용후기 · 블로그) — 서비스 메뉴와 세로선으로 나누고, 작고 옅게 */
 .gnb-sep{flex:none;width:1px;height:16px;margin:0 10px;background:var(--gnb-line)}
 .gnb .gnb-aux{font-size:16px;font-weight:500;color:#4E5968}
 .gnb .gnb-aux:hover{color:var(--gnb-blue)}
-@media (max-width:1100px){.gnb .gnb-1{padding:0 12px}.gnb-sep{margin:0 6px}}
+@media (max-width:1100px){.gnb .gnb-1{padding:0 10px;font-size:16px}.gnb .gnb-aux{font-size:15px}.gnb-sep{margin:0 4px}}
 /* 지금 화면이 든 메뉴 — 라이브 .nav-item.selected 처럼 아래에서 번지는 옅은 하늘빛 */
 .gnb-1.is-current{color:var(--gnb-blue);background:radial-gradient(49.14% 96.61% at 51.11% 100%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
 
-/* 김반장 3.0 로그인 — 라이브 .externalLoginBtn. 알약 안 남회색 그라데이션 면, 뒤에서 빛줄기가 3초에 한 바퀴 돌아 테두리를 따라 흐른다 */
-.gnb-login{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:139px;height:40px;margin-left:20px;border-radius:999px;overflow:hidden;isolation:isolate;
-  background:rgba(51,84,122,.5);box-shadow:0 0 2px 0 #90A3BD}
-.gnb-login-spin{position:absolute;inset:0;container-type:inline-size}
-.gnb-login-spin i{position:absolute;top:50%;left:50%;width:100cqw;height:100cqw;transform:translate(-50%,-50%);
-  background-image:linear-gradient(transparent,transparent 30%,#fffa,transparent 50%,transparent);animation:gnb-spin 3s linear infinite}
-@keyframes gnb-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.gnb-login-face{position:absolute;inset:1.5px;border-radius:999px;
-  background:linear-gradient(120deg,#6A8BAD -37.64%,#607891 -9.48%,#748EAC 10.75%,#1E385C 31.41%,#4A739B 72.36%,#2B476F 107.72%,#6A8BAD 140.42%)}
-.gnb-login-face::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .4s ease-in-out;
-  background:linear-gradient(120deg,#44576b -37.64%,#5d6f83 -9.48%,#3b536b 10.75%,#1f334d 31.41%,#223242 72.36%,#2b4157 107.72%,#4d5d6e 140.42%)}
-.gnb-login:hover .gnb-login-face::after,.gnb-login:focus-visible .gnb-login-face::after{opacity:1}
-.gnb-login-t{position:relative;font-size:15px;font-weight:500;color:#fff;white-space:nowrap}
-.gnb-login:focus-visible{outline:2px solid var(--gnb-blue);outline-offset:3px}
+/* 오른쪽 버튼 둘 — 견적받기 · 김반장 3.0 로그인. 크기가 같다 */
+.gnb-btns{display:flex;align-items:center;gap:8px;margin-left:16px}
+.gnb-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:156px;height:40px;padding:0 14px;border-radius:999px;
+  font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;isolation:isolate;transition:background-color .2s,color .2s,box-shadow .25s,transform .2s}
+.gnb-btn:focus-visible{outline:2px solid var(--gnb-blue);outline-offset:3px}
+.gnb-btn:active{transform:scale(.98)}
+/* 견적받기 — 옅은 하늘 바탕 + 코발트 글자. 선택된 메뉴(파란 글자 + 아래 빛)와 헷갈리지 않는 버튼 모양 */
+.gnb .gnb-quote{background:#EDF5FF;color:var(--gnb-blue);box-shadow:inset 0 0 0 1px rgba(17,90,198,.16)}
+.gnb .gnb-quote:hover,.gnb .gnb-quote[aria-current="page"]{background:#DDEBFF;color:#0B3F8C}
+
+/* 김반장 3.0 로그인 — 깊은 남색 바탕, 테두리를 따라 하늘빛 한 줄기가 천천히 돈다(conic-gradient 각도를 @property 로 굴림).
+   마우스를 올리면 빛이 테두리 전체로 번지고 안쪽에 윤이 한 번 지나가며 화살표가 앞으로 나간다.
+   @property 를 모르는 브라우저는 빛줄기가 멈춰 있을 뿐 모양은 같다 */
+@property --gnb-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.gnb .gnb-login{color:#fff;overflow:hidden;border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#13457F 0%,#0B2E5E 100%) padding-box,
+    conic-gradient(from var(--gnb-a),rgba(146,193,225,.18) 0deg,rgba(146,193,225,.18) 250deg,#9FD0FF 300deg,#fff 320deg,#9FD0FF 340deg,rgba(146,193,225,.18) 360deg) border-box;
+  box-shadow:0 1px 2px rgba(11,46,94,.25),0 4px 14px -4px rgba(17,90,198,.45);
+  animation:gnb-orbit 4s linear infinite}
+@keyframes gnb-orbit{to{--gnb-a:360deg}}
+.gnb .gnb-login::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 140% at 50% -30%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
+.gnb .gnb-login::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0}
+.gnb .gnb-login:hover,.gnb .gnb-login:focus-visible{box-shadow:0 1px 2px rgba(11,46,94,.25),0 8px 22px -6px rgba(17,90,198,.6);
+  background:
+    linear-gradient(180deg,#165196 0%,#0D356B 100%) padding-box,
+    conic-gradient(from var(--gnb-a),#7FB8F0,#fff,#7FB8F0,#3E7CC8,#7FB8F0) border-box}
+.gnb .gnb-login:hover::after,.gnb .gnb-login:focus-visible::after{animation:gnb-sheen .9s ease-out}
+@keyframes gnb-sheen{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+.gnb-btn-go{width:14px;height:14px;flex:none;transition:transform .25s}
+.gnb-login:hover .gnb-btn-go,.gnb-login:focus-visible .gnb-btn-go{transform:translateX(3px)}
 
 /* 카드 판 — 라이브 .nav-subcategory. 머리 아래 가운데, 누르면 열린다 */
 .gnb-panel{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);display:none;width:max-content;max-width:calc(100vw - 20px);
@@ -86,7 +102,8 @@
 /* ☰ 와 모바일 패널 — 860px 미만(라이브는 692px. 견적받기가 더해져 한 줄에 다 들지 않아 앞당김) */
 .gnb-burger{display:none}
 .gnb-mobile{display:none}
-@media (max-width:899px){.gnb-login{display:none}}
+@media (max-width:899px){.gnb .gnb-login{display:none}}
+@media (max-width:1100px){.gnb-btns{gap:6px;margin-left:10px}.gnb-btn{width:136px;font-size:14px}}
 @media (max-width:859px){
   .gnb-nav,.gnb-panel{display:none!important}
   .gnb-logo img{display:none}   /* 라이브처럼 좁은 화면은 글자 로고만 */
@@ -135,5 +152,5 @@
   .gnb-m-hours td{padding:2px 0;font-variant-numeric:tabular-nums}
 }
 @media (prefers-reduced-motion:reduce){
-  .gnb-login-spin i,.gnb-card,.gnb-card:hover,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
+  .gnb .gnb-login,.gnb .gnb-login:hover::after,.gnb-card,.gnb-card:hover,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
 }
