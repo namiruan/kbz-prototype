@@ -160,18 +160,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-quote{margin-top:clamp(28px,3.4vw,44px);scroll-margin-top:24px}
 .fd-quote-f{display:block;width:100%;min-height:70vh;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--ice-200),0 24px 48px -30px rgba(7,53,122,.35)}
 
-/* ── 자주 묻는 질문 — 왼쪽 제목, 오른쪽 목록 ── */
-.fd-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
-.fd-faq .fd-head{margin:0}
-.fq{border-top:2px solid var(--navy)}
+/* ── 자주 묻는 질문 — 퇴직공제 장(card-reader-2027 .faq-sec · .qa)과 같은 꼴: 가운데 제목, 그 아래 목록, + / – ── */
+.fd-faq{display:block}
+.fd-faq .fd-head{margin:0;text-align:center}
+.fq{max-width:820px;margin:clamp(28px,3.6vw,42px) auto 0;border-top:1px solid var(--ice-200)}
 .fq-i{border-bottom:1px solid var(--ice-200)}
-.fq-i summary{position:relative;padding:22px 44px 22px 0;list-style:none;cursor:pointer;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.fq-i summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;
+  font-size:clamp(16.5px,1.8vw,19px);font-weight:700;letter-spacing:-.03em;color:var(--ink)}
 .fq-i summary::-webkit-details-marker{display:none}
-.fq-i summary::after{content:"";position:absolute;right:4px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--ice)
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%232064B9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
-.fq-i[open] summary::after{transform:rotate(180deg)}
+.fq-i summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:800;color:var(--royal)}
+.fq-i[open] summary::after{content:"\2013"}
 .fq-i summary:hover{color:var(--cobalt)}
-.fq-i p{margin:0 0 24px;padding-right:44px;font-size:16.5px;color:var(--gray)}
+.fq-i summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:4px}
+.fq-i p{margin:0 0 24px;padding-right:40px;font-size:17px;line-height:1.72;color:var(--gray)}
 
 /* ── 마무리 ── */
 
@@ -220,3 +222,146 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-call-tag b{font-weight:800;color:#fff}
 .fd-call-url{font-size:15px;color:rgba(255,255,255,.7)}
 @media (max-width:860px){.fd-call-grid{grid-template-columns:1fr}}
+
+/* 등록부터 신고까지 한 흐름 — 시간선 한 줄에 세 묶음, 묶음마다 두 칸 */
+.fd-day.is-grp .fd-dy{padding-bottom:clamp(36px,4.4vw,56px)}
+.fd-day.is-grp .fd-dy:last-child{padding-bottom:0}
+.fd-dy-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fd-dy-g .fd-dy-c{padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--ice-200)}
+.fd-dy-g .fd-dy-c:nth-child(2){transition-delay:.12s}
+.fd-dy-g .fd-dy-c h3{font-size:clamp(17px,1.7vw,19px)}
+.fd-dy-g .fd-dy-c p{font-size:15px;line-height:1.55}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c{background:var(--cobalt);border-color:var(--cobalt)}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c h3{color:#fff}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c p{color:var(--sky-200)}
+@media (max-width:620px){ .fd-dy-g{grid-template-columns:1fr;gap:10px} }
+
+/* 한 흐름 — 왼쪽은 제목 + 지금 묶음의 그림(따라 내려오며 고정), 오른쪽 시간선 */
+.fd-dy-side{position:sticky;top:clamp(72px,10vh,120px)}
+.fd-dy-stage{position:relative;margin-top:clamp(20px,3vw,36px);aspect-ratio:5/4;max-width:460px}
+.fd-dy-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2%;
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.fd-dy-art.is-cur{opacity:1;transform:none}
+.fd-dy-art img{height:96%;width:auto;filter:drop-shadow(0 22px 26px rgba(7,53,122,.18));animation:fd-float 6s ease-in-out infinite}
+.fd-spr{display:block;width:100%;aspect-ratio:400/320;background-size:1000% 700%;background-repeat:no-repeat;background-position:0 0}
+.fd-dy-art.is-two .fd-spr{width:54%;margin:0 -4%}
+.fd-dy-art.is-two .fd-spr:last-child{margin-top:14%}
+@keyframes fd-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:860px){
+  .fd-dy-side{position:static}
+  .fd-dy-stage{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .fd-dy-art{transition:none} .fd-dy-art img{animation:none} }
+.fd-dy-art.is-two .fd-spr{width:70%;margin:0 -13%}
+.fd-dy-art.is-two .fd-spr:last-child{margin-top:10%}
+
+/* 한 흐름 — 카드는 지금 묶음만 또렷하게(.is-cur). 지나간 묶음의 점 · 칩은 켜진 채로 */
+.fd-day.is-grp .fd-dy .fd-dy-c,.fd-day.is-grp .fd-dy.is-on .fd-dy-c{opacity:.38;transform:none;filter:saturate(.6)}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{opacity:1;filter:none}
+.fd-day.is-grp .fd-dy-c{transition:opacity .45s ease,filter .45s ease,box-shadow .45s ease}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{box-shadow:0 14px 30px rgba(7,53,122,.1)}
+.fd-day.is-grp .fd-dy:not(.is-cur) .fd-dy-t b{background:var(--ice-50);color:var(--sky)}
+/* 왼쪽 오브젝트 — 제목 아래, 섹션 안에서 따라 내려온다. 화면 높이에 맞춰 줄여 처음부터 다 보이게 */
+.fd-dy-stage{aspect-ratio:auto;max-width:none;display:flex;justify-content:center;margin-top:clamp(8px,2vh,24px)}
+.fd-sym{position:relative;width:min(100%,420px,calc(100vh - 360px));aspect-ratio:1}
+.fd-sym .cyc-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fd-sym .cyc-vid{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.fd-sym .cyc-still{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease-out}
+.fd-sym .cyc-still.is-on{opacity:1}
+.fd-sym .cyc-still.is-off{opacity:0;transition:opacity .55s ease-in-out}
+.fd-dy-art{display:none}
+@media (max-width:860px){ .fd-dy-stage{display:none} }
+@media (prefers-reduced-motion:reduce){ .fd-sym .cyc-still,.fd-sym .cyc-still.is-off{transition:none} }
+/* 제목은 두 칸 위로 — 오브젝트가 첫 묶음과 같은 높이에서 시작해, 스크롤 전부터 보인다.
+   오브젝트 칸은 화면 가운데쯤에 붙어 따라 내려온다 */
+.fd-day-sec .fd-fit{row-gap:clamp(28px,3.4vw,44px)}
+.fd-dy-head{grid-column:1/-1}
+.fd-dy-side{position:sticky;top:calc(50vh - min(210px,(100vh - 140px) / 2))}
+.fd-dy-stage{margin-top:0}
+.fd-sym{width:min(100%,420px,calc(100vh - 140px))}
+/* 시간선 — 차오르는 파란 막대는 자동 진행처럼 보여서 뺀다. 연한 선 한 줄 위에 지금 묶음의 점만 파랗게 */
+.fd-day.is-grp::after{display:none}
+.fd-day.is-grp .fd-dy.is-on::before{border-color:#C9DDF2;background:#fff;box-shadow:none}
+.fd-day.is-grp .fd-dy.is-cur::before{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 6px rgba(0,66,153,.12)}
+/* 한 흐름 — 카드 대신 판 없는 글 목록. 바로 위 비교 섹션(판)과 겹쳐 보이지 않게, 글과 선만 남긴다.
+   두 항목 사이는 얇은 세로선, 지금 묶음은 진하게 · 나머지는 옅은 회색 */
+.fd-dy-g{gap:0}
+.fd-dy-g .fd-dy-c,.fd-day.is-grp .fd-dy:last-child .fd-dy-c{padding:4px 24px 4px 0;border:0;border-radius:0;background:none}
+.fd-dy-g .fd-dy-c + .fd-dy-c{padding:4px 0 4px 24px;border-left:1px solid #D9E6F4}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c{box-shadow:none}
+.fd-day.is-grp .fd-dy .fd-dy-c,.fd-day.is-grp .fd-dy.is-on .fd-dy-c{opacity:1;filter:none}
+.fd-day.is-grp .fd-dy .fd-dy-c h3,.fd-day.is-grp .fd-dy:last-child .fd-dy-c h3{color:#A9B6C6;transition:color .45s ease}
+.fd-day.is-grp .fd-dy .fd-dy-c p,.fd-day.is-grp .fd-dy:last-child .fd-dy-c p{color:#B9C3CF;transition:color .45s ease}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c h3{color:var(--navy)}
+.fd-day.is-grp .fd-dy.is-cur .fd-dy-c p{color:var(--gray)}
+.fd-dy-g .fd-dy-c h3{font-size:clamp(18px,1.8vw,20px)}
+.fd-dy-t{margin-bottom:12px}
+@media (max-width:620px){
+  .fd-dy-g{gap:14px}
+  .fd-dy-g .fd-dy-c,.fd-dy-g .fd-dy-c + .fd-dy-c,.fd-day.is-grp .fd-dy:last-child .fd-dy-c{padding:0;border-left:0}
+}
+.fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:4px 0 4px 24px;border-left:1px solid #D9E6F4}
+@media (max-width:620px){ .fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:0;border-left:0} }
+/* 한 흐름 — 묶음을 눌러서도 바꾼다 */
+.fd-day.is-grp > .fd-dy{cursor:pointer}
+.fd-day.is-grp > .fd-dy:not(.is-cur):hover .fd-dy-c h3{color:#7E8DA0}
+.fd-day.is-grp > .fd-dy:focus-visible{outline:2px solid var(--cobalt,#1F5FD6);outline-offset:6px;border-radius:8px}
+/* 데스크톱은 덩어리 없이 격자에 그대로 */
+.fd-pin{display:contents}
+.fd-steps{display:none}
+/* 한 흐름 — 폰: 위에 애니메이션, 그 아래 지금 묶음의 글만 붙여 둔다. 둘 다 고정된 채 한 번 넘길 때마다 다음 묶음으로 바뀐다
+   묶음 셋은 한 칸에 겹쳐 두고 지금 것만 보인다. 어느 묶음인지는 face-attendance-day.js 가 이 칸의 스크롤 진행으로 정한다 */
+@media (max-width:860px){
+  .fd-day-sec{--fd-st:min(64vw,30vh,280px)}
+  .fd-day-sec .fd-wrap{display:block}
+  .fd-steps{display:block}
+  .fd-steps i{display:block;height:60vh}                                         /* 묶음마다 60vh — 멈춤은 face-attendance-day.js 가 잡는다 */
+  .fd-pin{display:block;position:sticky;top:64px}                                /* 제목 · 애니메이션 · 글을 한 덩어리로 고정 — 바뀌는 건 애니메이션과 글뿐 */
+  .fd-day-sec .fd-dy-head{margin:0;padding-bottom:clamp(14px,4vw,22px)}
+  .fd-dy-side{position:static;display:flex;justify-content:center}
+  .fd-dy-stage{display:flex}
+  .fd-sym{width:var(--fd-st)}
+  .fd-day.is-grp{display:grid;position:static;margin-top:14px;padding-left:0}
+  .fd-day.is-grp::before,.fd-day.is-grp::after,.fd-day.is-grp .fd-dy::before{display:none}
+  .fd-day.is-grp > .fd-dy{grid-area:1/1;background:transparent;padding:0;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+  .fd-day.is-grp > .fd-dy.is-cur{opacity:1;transform:none;pointer-events:auto}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){ .fd-day.is-grp > .fd-dy{transition:none;transform:none} }
+/* 이용요금 — 폰: 폼 윗부분만 보이고 「견적 작성하기」를 누르면 전체가 열린다 */
+.fd-quote-more{display:none}
+@media (max-width:860px){
+  .fd-quote{position:relative}
+  .fd-quote:not(.is-open){max-height:460px;overflow:hidden;border-radius:16px;cursor:pointer}
+  .fd-quote:not(.is-open) .fd-quote-f{pointer-events:none}
+  .fd-quote:not(.is-open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(238,246,253,0) 0%,var(--ice-50) 78%)}
+  .fd-quote:not(.is-open) .fd-quote-more{display:block;position:absolute;left:50%;bottom:24px;z-index:1;transform:translateX(-50%);
+    padding:15px 34px;border:0;border-radius:999px;background:var(--cobalt);color:#fff;font:inherit;font-size:16px;font-weight:700;
+    box-shadow:0 12px 24px -12px rgba(0,66,153,.6);cursor:pointer}
+}
+/* 한 흐름 — 폰 단계 표시: 데스크톱 시간선과 같은 옅은 선 · 점. 지난 단계는 선이 코발트로 이어진다 */
+.fd-prog{display:none}
+@media (max-width:860px){
+  .fd-prog{display:flex;justify-content:space-between;position:relative;width:min(150px,44vw);margin:14px auto 0}
+  .fd-prog::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#D9E6F4}
+  .fd-prog i{position:relative;width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2px solid #C9DDF2;background:#fff;
+    transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .fd-prog i.is-on{border-color:var(--cobalt);background:#fff}
+  .fd-prog i.is-cur{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 5px rgba(0,66,153,.12)}
+  .fd-day.is-grp{margin-top:16px}
+}
+@media (max-width:860px){
+  .fd-prog::after{content:"";position:absolute;left:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--cobalt);
+    width:calc((100% - 10px) * var(--n,0));transition:width .45s ease}
+  .fd-prog i{z-index:1}
+}
+/* 견적 폼 — 실리기 전엔 흰 판 대신 옅은 자리 표시, 다 실리면 폼이 스며 나온다 */
+.fd-quote{position:relative}
+.fd-quote-f{opacity:0;transition:opacity .35s ease}
+.fd-quote.is-ready .fd-quote-f{opacity:1}
+.fd-quote:not(.is-ready)::before{content:"";position:absolute;inset:0;min-height:420px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(100deg,#fff 30%,#F3F8FD 50%,#fff 70%) 0 0/300% 100%;box-shadow:0 0 0 1px var(--ice-200);animation:fd-q-shine 1.4s linear infinite}
+@keyframes fd-q-shine{to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){ .fd-quote:not(.is-ready)::before{animation:none} .fd-quote-f{transition:none} }
+/* 폰 — 전화번호를 가운데로 */
+@media (max-width:860px){ .fd-call-tel{justify-self:center;align-items:center;text-align:center} }

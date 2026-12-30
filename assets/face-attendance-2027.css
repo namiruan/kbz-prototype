@@ -1833,3 +1833,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .cc.is-picked::after{content:none}
 /* 선택된 타일 그림자가 잘리지 않게 마퀴 아래 여유(겉 간격은 그대로) */
 .combo-mq.is-js{padding-bottom:36px;margin-bottom:-26px}
+/* 안면인식 단말기 → 단말기 소개 페이지 링크 */
+.way-more{display:inline-flex;align-items:center;gap:2px;margin-top:12px;font-size:15px;font-weight:700;color:var(--cobalt);text-decoration:none}
+.way-more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.way-more:hover svg{transform:translateX(3px)}
+.way-more:hover{text-decoration:underline;text-underline-offset:3px}
+/* 출입관제 칩 — 그림자 · 퍼지는 고리 대신, 칩 위로 빛줄기가 비스듬히 지나간다(3.2초마다) */
+.ad-b{box-shadow:none;overflow:hidden;isolation:isolate}
+.ad-b::after{inset:0;border:0;border-radius:inherit;opacity:1;transform:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.55) 52%,transparent 70%);
+  background-size:250% 100%;background-repeat:no-repeat;background-position:150% 0;
+  animation:ad-shine 3.2s ease-in-out infinite;animation-timeline:auto;pointer-events:none}
+@keyframes ad-shine{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){ .ad-b::after{animation:none!important;opacity:0} }
+/* 빛줄기 은은하게 */
+.ad-b::after{background-image:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.14) 46%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.14) 54%,transparent 66%)}

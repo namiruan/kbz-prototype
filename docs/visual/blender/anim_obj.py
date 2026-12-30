@@ -5,11 +5,13 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kit, rig
 OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
-FPS = 30; DUR = float(os.environ.get('DUR', '2.2')); N = round(DUR * FPS)
+FPS = 30; DUR = float(os.environ.get('DUR', '3.6' if OBJ in ('cyc_face', 'cyc_crew', 'cyc_slip') else '2.2')); N = round(DUR * FPS)
+# 한 흐름 세 오브젝트(cyc_face · cyc_crew · cyc_slip)는 길이를 3.6초로 맞춘다. crew · slip 은 2.2초 기준으로 짠 시간을 늘이고(TS), face 는 3.6초 기준으로 짰다
+TS = DUR / 2.2 if OBJ in ('cyc_crew', 'cyc_slip') else 1.0
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
           'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
-          'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95)}[OBJ]
-def s(t): return round(t * FPS)
+          'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95), 'cyc_face': (0, 0, .95), 'cyc_crew': (0, 0, 1.25), 'cyc_slip': (0, 0, 1.15)}[OBJ]
+def s(t): return round(t * FPS * TS)
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
 def ease_all(o, kind='EASE_IN_OUT'):
@@ -186,6 +188,73 @@ elif OBJ == 'cyc_doc':
     pop(b, 1.2, dur=.4)
     key(b, s(1.18), rotation_euler=(r0.x, r0.y, r0.z - math.radians(110))); key(b, s(1.62), rotation_euler=r0)
     ease_all(b, 'EASE_OUT')
+
+elif OBJ == 'cyc_face':
+    # 얼굴 셋이 차례로 바뀌며 인증된다 — 얼굴이 뜨면 스캔 모서리가 조여 들고 체크 배지가 붙었다가, 다음 얼굴로 바뀔 때 빠진다
+    SLOTS = ((.06, 1.2), (1.2, 2.34), (2.34, None))                              # (나타남, 사라짐) — 얼굴마다 1.1초, 체크가 반초 넘게 머문다
+    for i, (t0, t1) in enumerate(SLOTS):
+        o = objs['face%d' % i]; b0 = tuple(o.scale)
+        key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0)); key(o, s(t0 + .16), scale=tuple(v * 1.08 for v in b0)); key(o, s(t0 + .24), scale=b0)
+        if t1: key(o, s(t1 - .08), scale=b0); key(o, s(t1), scale=(0, 0, 0))
+        ease_all(o)
+    for i in range(4):                                                           # 스캔 모서리 — 얼굴마다 바깥에서 조여 든다
+        o = objs['br%d' % i]; L0 = o.location.copy(); b0 = tuple(o.scale)
+        key(o, 0, scale=(0, 0, 0)); key(o, s(.14), scale=(0, 0, 0)); key(o, s(.3), scale=b0)
+        for t0, _ in SLOTS:
+            key(o, s(t0 + .1), location=L0 * 1.32); key(o, s(t0 + .34), location=L0 * .97); key(o, s(t0 + .42), location=L0)
+        ease_all(o, 'EASE_OUT')
+    b = objs['badge']; b0 = tuple(b.scale); r0 = b.rotation_euler.copy()
+    key(b, 0, scale=(0, 0, 0))
+    for t0, t1 in SLOTS:
+        tb = t0 + .4
+        key(b, s(tb) - 1, scale=(0, 0, 0)); key(b, s(tb + .14), scale=tuple(v * 1.14 for v in b0)); key(b, s(tb + .22), scale=b0)
+        if t1: key(b, s(t1 - .06), scale=b0); key(b, s(t1), scale=(0, 0, 0))
+    ease_all(b, 'EASE_OUT')
+elif OBJ == 'cyc_crew':
+    # 근로자 셋이 차례로 솟고 → 반원 게이지 길이 뜨고 → 파란 칸이 왼쪽부터 차오르고 → 가운데 1.0
+    for i in range(3):
+        o = objs['man%d' % i]; t = .1 + i * .14
+        for tt, z in ((0, 0), (t, 0), (t + .32, 1.08), (t + .46, .97), (t + .58, 1)):
+            o.scale = (1 if z else .001, 1 if z else .001, max(z, .001)); o.keyframe_insert('scale', frame=s(tt))
+        ease_all(o)
+    for k in range(11):
+        pop(objs['trk%d' % k], .5 + k * .02, dur=.22)
+        pop(objs['seg%d' % k], .82 + k * .055, dur=.2)
+elif OBJ == 'cyc_slip':
+    # 명세서 줄이 써지고 → 동전이 쌓이고(정산) → 종이비행기가 명세서 앞에서 튀어나와 곡선을 그리며 오른쪽 위로 날아간다
+    for name, t in (('row0', .08), ('row1', .22), ('row2', .32), ('row3', .42), ('sum', .54)):
+        o = objs[name]
+        for tt, sx, sz in ((0, .001, .5), (t, .001, .5), (t + .24, 1.03, 1), (t + .34, 1, 1)):
+            o.scale = (sx, 1, sz); o.keyframe_insert('scale', frame=s(tt))
+        ease_all(o)
+    # 동전 — 떨어져 바닥에 닿으면 통 튀어 오르고, 한 번 더 작게 튀고, 기우뚱 흔들리다 선다
+    def coin_drop(o, t, h=1.5):
+        x, y, z = o.location; r = o.rotation_euler.copy(); sc0 = tuple(o.scale)
+        o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t) - 1)); o.scale = sc0; o.keyframe_insert('scale', frame=s(t))
+        for dt, dz in ((0, h), (.2, 0), (.29, h * .16), (.38, 0), (.43, h * .045), (.48, 0)):
+            key(o, s(t) + round(dt * FPS), location=(x, y, z + dz))          # 튕김은 실제 속도 그대로(늘이지 않는다)
+        for dt, rx, ry in ((0, 0, 0), (.2, 0, 0), (.25, 9, -6), (.33, -6, 4), (.4, 4, -2), (.46, -2, 1), (.54, 0, 0)):
+            key(o, s(t) + round(dt * FPS), rotation_euler=(r.x + math.radians(rx), r.y + math.radians(ry), r.z))
+        fcs = [c for l in o.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]
+        for fc in fcs:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
+        for fc in fcs:                                   # 떨어지는 구간은 점점 빨라지게(중력), 튀어 오르는 구간은 점점 느려지게
+            if fc.data_path == 'location' and fc.array_index == 2:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'QUAD'; kp.easing = 'EASE_IN' if kp.co[1] > z + 1e-4 else 'EASE_OUT'
+    for i in range(3):
+        coin_drop(objs['coin%d' % i], .52 + i * .16)
+    p = objs['plane']; x, y, z = p.location; r0 = p.rotation_euler.copy(); sc0 = tuple(p.scale)
+    p.scale = (0, 0, 0); p.keyframe_insert('scale', frame=s(1.02)); p.scale = sc0; p.keyframe_insert('scale', frame=s(1.16))
+    # 곡선 비행 — 명세서 앞에서 아래로 살짝 미끄러졌다가 크게 휘어 오르며 몸을 기울였다 편다
+    path = ((1.02, (-1.05, .05, -.75), (0, 30, 0)), (1.2, (-.62, -.05, -.98), (-25, 10, -10)),
+            (1.38, (-.18, -.12, -.6), (-10, -18, 8)), (1.54, (.08, -.06, -.12), (12, -8, 4)), (1.72, (0, 0, 0), (0, 0, 0)))
+    for t, (dx, dy, dz), (rx, ry, rz) in path:
+        key(p, s(t), location=(x + dx, y + dy, z + dz),
+            rotation_euler=(r0.x + math.radians(rx), r0.y + math.radians(ry), r0.z + math.radians(rz)))
+    for fc in [c for l in p.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]:
+        for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
 
 # ── 카메라 — 처음엔 빠르게 밀고 들어오며 돌고(ease-out), 끝으로 갈수록 천천히 ──
 cam = sc.camera; t = Vector(TARGET)

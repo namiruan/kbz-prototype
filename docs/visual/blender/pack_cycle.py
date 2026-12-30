@@ -1,5 +1,5 @@
 # 순환 섹션 오브젝트 프레임을 웹용으로 묶는다
-#   <이름>.mp4  — 1024px 로 렌더한 67장(30fps). 투명 배경을 담으려고 한 화면을 위아래로 나눈다:
+#   <이름>.mp4  — 1024px 로 렌더한 프레임 전부(30fps, 보통 67장 · 얼굴 인증은 121장). 투명 배경을 담으려고 한 화면을 위아래로 나눈다:
 #                 위 1024×1024 = 색(알파를 곱해 둔 색 — 빈 곳이 검정이라 압축 번짐이 없다), 아래 1024×1024 = 알파(회색).
 #                 페이지(card-reader-2027-symbol.js)가 WebGL 로 둘을 합쳐 그린다. H.264 라 아이폰 사파리에서도 하드웨어로 풀린다
 #   <이름>.webp — 마지막 프레임만 1280px · 샘플 64 로 따로 렌더한 것(정지 그림). 영상을 못 틀 때(저전력 모드 · 움직임 줄이기 · WebGL 없음) 선다
@@ -10,7 +10,8 @@
 # 그림자 받이 판의 가장자리가 옅은 선으로 남지 않게, 가장자리 8% 를 알파로 서서히 지운다
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
-#   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=66 으로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
+#   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=<마지막 프레임: 66, 한 흐름 셋은 108> 로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
+#   안면인식 단말기 장: OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .64 · crew .86 · slip .9)
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
 import numpy as np
@@ -52,7 +53,7 @@ def restyle(im, m, inner=.34, outer=.2):
     orgb = (rgb * O[..., None] + t * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
     return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 SRC = sys.argv[1]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../images/card-reader/cycle')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../' + os.environ.get('OUTDIR', 'images/card-reader/cycle'))
 os.makedirs(OUT, exist_ok=True)
 def edge_mask(n):
     m = Image.new('L', (n, n)); px = m.load(); e = n * .08
@@ -66,13 +67,16 @@ def masked(im):
     if im.width not in MASKS: MASKS[im.width] = edge_mask(im.width)
     im.putalpha(ImageChops.multiply(im.getchannel('A'), MASKS[im.width])); return im
 HI = sys.argv[2] if len(sys.argv) > 2 else None
-for obj, name in (('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')):
-    fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))[:67]
+# OBJS="cyc_face:face,cyc_crew:crew" 처럼 주면 그 오브젝트만 묶는다(OUTDIR 로 내보낼 곳 — 안면인식 단말기 장은 images/face-attendance/flow)
+PAIRS = [tuple(x.split(':')) for x in os.environ['OBJS'].split(',')] if os.environ.get('OBJS') else [('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')]
+for obj, name in PAIRS:
+    fr = sorted(f for f in os.listdir(SRC) if f.startswith(obj + '_') and f.endswith('.png'))
     if len(fr) < 67: print(name, '프레임 부족', len(fr)); continue
     ims = [Image.open(os.path.join(SRC, f)) for f in fr]
     ms = smooth([measure(im) for im in ims])
-    if HI and os.path.exists(os.path.join(HI, obj + '_66.png')):
-        masked(restyle(Image.open(os.path.join(HI, obj + '_66.png')), ms[-1])).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
+    st = HI and sorted((f for f in os.listdir(HI) if f.startswith(obj + '_') and f.endswith('.png')), key=lambda f: int(f[len(obj) + 1:-4]))
+    if st:                                                                       # 마지막 프레임 정지 그림(_66 · 한 흐름 셋은 _108)
+        masked(restyle(Image.open(os.path.join(HI, st[-1])), ms[-1])).save(os.path.join(OUT, name + '.webp'), quality=90, method=6, alpha_quality=95)
     with tempfile.TemporaryDirectory() as td:
         for i, f in enumerate(fr):
             im = masked(restyle(ims[i], ms[i]))
