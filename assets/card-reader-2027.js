@@ -258,33 +258,7 @@
   }
 })();
 
-/* 머리 메뉴 — 넓은 화면: 묶음 버튼을 누르면(터치 · 키보드) 펼침, 바깥을 누르거나 Esc 면 닫힘(마우스는 CSS :hover).
-     좁은 화면: ☰ 로 패널을 열고 닫는다. 패널은 머리 바로 아래부터 덮는다(수상 띠가 보이는 동안에도 맞게 top 을 잰다) */
-  (function(){
-    var gnb=document.getElementById('gnb'),tg=document.getElementById('gnbToggle');
-    if(!gnb||!tg)return;
-    var subs=gnb.querySelectorAll('.has-sub');
-    function closeSubs(except){subs.forEach(function(li){if(li!==except){li.classList.remove('open');li.querySelector('.gnb-1').setAttribute('aria-expanded','false');}});}
-    subs.forEach(function(li){
-      var b=li.querySelector('.gnb-1');
-      b.addEventListener('click',function(e){
-        if(window.matchMedia('(max-width:980px)').matches)return;
-        e.stopPropagation();var on=li.classList.toggle('open');b.setAttribute('aria-expanded',on?'true':'false');closeSubs(li);
-      });
-    });
-    function setOpen(on){
-      gnb.classList.toggle('is-open',on);document.body.classList.toggle('gnb-lock',on);
-      tg.setAttribute('aria-expanded',on?'true':'false');tg.setAttribute('aria-label',on?'메뉴 닫기':'메뉴 열기');
-      if(on)gnb.style.setProperty('--gnb-top',Math.max(0,gnb.getBoundingClientRect().bottom)+'px');
-    }
-    tg.addEventListener('click',function(){setOpen(!gnb.classList.contains('is-open'));});
-    gnb.querySelectorAll('.gnb-menu a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});
-    document.addEventListener('click',function(e){if(!gnb.contains(e.target))closeSubs();});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeSubs();if(gnb.classList.contains('is-open')){setOpen(false);tg.focus();}}});
-    window.addEventListener('resize',function(){if(!window.matchMedia('(max-width:980px)').matches&&gnb.classList.contains('is-open'))setOpen(false);});
-  })();
-
-  /* 푸터 패밀리사이트 드롭다운 */
+/* 푸터 패밀리사이트 드롭다운 */
 (function(){
   var fam=document.querySelector('.ft-family');
   if(!fam)return;
