@@ -332,3 +332,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     padding:15px 34px;border:0;border-radius:999px;background:var(--cobalt);color:#fff;font:inherit;font-size:16px;font-weight:700;
     box-shadow:0 12px 24px -12px rgba(0,66,153,.6);cursor:pointer}
 }
+/* 한 흐름 — 폰 단계 표시: 데스크톱 시간선과 같은 옅은 선 · 점. 지난 단계는 선이 코발트로 이어진다 */
+.fd-prog{display:none}
+@media (max-width:860px){
+  .fd-prog{display:flex;justify-content:space-between;position:relative;width:min(150px,44vw);margin:14px auto 0}
+  .fd-prog::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#D9E6F4}
+  .fd-prog i{position:relative;width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2px solid #C9DDF2;background:#fff;
+    transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+  .fd-prog i.is-on{border-color:var(--cobalt);background:#fff}
+  .fd-prog i.is-cur{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 5px rgba(0,66,153,.12)}
+  .fd-day.is-grp{margin-top:16px}
+}
+@media (max-width:860px){
+  .fd-prog::after{content:"";position:absolute;left:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--cobalt);
+    width:calc((100% - 10px) * var(--n,0));transition:width .45s ease}
+  .fd-prog i{z-index:1}
+}
