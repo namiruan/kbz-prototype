@@ -32,9 +32,9 @@
 /* 지금 화면이 든 메뉴 — 라이브 .nav-item.selected 처럼 아래에서 번지는 옅은 하늘빛 */
 .gnb-1.is-current{color:var(--gnb-blue);background:radial-gradient(49.14% 96.61% at 51.11% 100%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
 
-/* 오른쪽 버튼 둘 — 견적받기 · 김반장 3.0 로그인. 크기가 같다 */
+/* 오른쪽 버튼 둘 — 견적받기 · 김반장 3.0 로그인. 높이는 같고 가로는 글자만큼 */
 .gnb-btns{display:flex;align-items:center;gap:8px;margin-left:16px}
-.gnb-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:156px;height:40px;padding:0 14px;border-radius:999px;
+.gnb-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;
   font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;isolation:isolate;transition:background-color .2s,color .2s,box-shadow .25s,transform .2s}
 .gnb-btn:focus-visible{outline:2px solid var(--gnb-blue);outline-offset:3px}
 .gnb-btn:active{transform:scale(.98)}
@@ -42,27 +42,21 @@
 .gnb .gnb-quote{background:#EDF5FF;color:var(--gnb-blue);box-shadow:inset 0 0 0 1px rgba(17,90,198,.16)}
 .gnb .gnb-quote:hover,.gnb .gnb-quote[aria-current="page"]{background:#DDEBFF;color:#0B3F8C}
 
-/* 김반장 3.0 로그인 — 깊은 남색 바탕, 테두리를 따라 하늘빛 한 줄기가 천천히 돈다(conic-gradient 각도를 @property 로 굴림).
-   마우스를 올리면 빛이 테두리 전체로 번지고 안쪽에 윤이 한 번 지나가며 화살표가 앞으로 나간다.
-   @property 를 모르는 브라우저는 빛줄기가 멈춰 있을 뿐 모양은 같다 */
+/* 김반장 3.0 로그인 — 광택 · 큰 그림자 없이 단색 깊은 남색. 테두리 한 줄만 옅은 하늘빛이 천천히 흐른다
+   (conic-gradient 각도를 @property 로 6초에 한 바퀴). 마우스를 올리면 바탕이 한 단 밝아지고 화살표가 앞으로.
+   @property 를 모르는 브라우저는 흐름이 멈춰 있을 뿐 모양은 같다 */
 @property --gnb-a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.gnb .gnb-login{color:#fff;overflow:hidden;border:1px solid transparent;
+.gnb .gnb-login{color:#fff;border:1px solid transparent;
   background:
-    linear-gradient(180deg,#13457F 0%,#0B2E5E 100%) padding-box,
-    conic-gradient(from var(--gnb-a),rgba(146,193,225,.18) 0deg,rgba(146,193,225,.18) 250deg,#9FD0FF 300deg,#fff 320deg,#9FD0FF 340deg,rgba(146,193,225,.18) 360deg) border-box;
-  box-shadow:0 1px 2px rgba(11,46,94,.25),0 4px 14px -4px rgba(17,90,198,.45);
-  animation:gnb-orbit 4s linear infinite}
+    linear-gradient(#0C2A52,#0C2A52) padding-box,
+    conic-gradient(from var(--gnb-a),rgba(125,183,245,.14) 0deg,rgba(125,183,245,.14) 220deg,rgba(125,183,245,.85) 300deg,rgba(125,183,245,.14) 360deg) border-box;
+  box-shadow:0 1px 2px rgba(12,42,82,.18);
+  animation:gnb-orbit 6s linear infinite}
 @keyframes gnb-orbit{to{--gnb-a:360deg}}
-.gnb .gnb-login::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 140% at 50% -30%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)}
-.gnb .gnb-login::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;pointer-events:none;
-  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.28),rgba(255,255,255,0));transform:skewX(-18deg);opacity:0}
-.gnb .gnb-login:hover,.gnb .gnb-login:focus-visible{box-shadow:0 1px 2px rgba(11,46,94,.25),0 8px 22px -6px rgba(17,90,198,.6);
+.gnb .gnb-login:hover,.gnb .gnb-login:focus-visible{
   background:
-    linear-gradient(180deg,#165196 0%,#0D356B 100%) padding-box,
-    conic-gradient(from var(--gnb-a),#7FB8F0,#fff,#7FB8F0,#3E7CC8,#7FB8F0) border-box}
-.gnb .gnb-login:hover::after,.gnb .gnb-login:focus-visible::after{animation:gnb-sheen .9s ease-out}
-@keyframes gnb-sheen{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+    linear-gradient(#123B70,#123B70) padding-box,
+    conic-gradient(from var(--gnb-a),rgba(125,183,245,.3) 0deg,rgba(125,183,245,.3) 220deg,#9CCBFA 300deg,rgba(125,183,245,.3) 360deg) border-box}
 .gnb-btn-go{width:14px;height:14px;flex:none;transition:transform .25s}
 .gnb-login:hover .gnb-btn-go,.gnb-login:focus-visible .gnb-btn-go{transform:translateX(3px)}
 
@@ -103,7 +97,7 @@
 .gnb-burger{display:none}
 .gnb-mobile{display:none}
 @media (max-width:899px){.gnb .gnb-login{display:none}}
-@media (max-width:1100px){.gnb-btns{gap:6px;margin-left:10px}.gnb-btn{width:136px;font-size:14px}}
+@media (max-width:1100px){.gnb-btns{gap:6px;margin-left:10px}.gnb-btn{padding:0 14px;font-size:14px}}
 @media (max-width:859px){
   .gnb-nav,.gnb-panel{display:none!important}
   .gnb-logo img{display:none}   /* 라이브처럼 좁은 화면은 글자 로고만 */
@@ -152,5 +146,5 @@
   .gnb-m-hours td{padding:2px 0;font-variant-numeric:tabular-nums}
 }
 @media (prefers-reduced-motion:reduce){
-  .gnb .gnb-login,.gnb .gnb-login:hover::after,.gnb-card,.gnb-card:hover,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
+  .gnb .gnb-login,.gnb-card,.gnb-card:hover,.gnb-tile,.gnb-tile:hover,.gnb-panel.on{animation:none}
 }
