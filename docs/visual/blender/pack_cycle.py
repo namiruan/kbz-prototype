@@ -11,7 +11,7 @@
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
 #   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=<마지막 프레임: 66, 한 흐름 셋은 108> 로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
-#   안면인식 단말기 장: SHADOW=foot OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .7 · crew .86 · slip .9)
+#   안면인식 단말기 장: SHADOW=real OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .7 · crew .86 · slip .9)
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
 import numpy as np
@@ -88,6 +88,15 @@ def restyle_foot(im, m, core=.2, soft=.09):
     orgb = (rgb * O[..., None] + NAVY * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
     return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 if os.environ.get('SHADOW') == 'foot': restyle, measure = restyle_foot, measure_foot
+# SHADOW=real — Blender 조명이 그림 받이에 실제로 드리운 그림자를 그대로 쓴다(물체를 따라 움직이고 빛 아래 그대로 남는다).
+#   anim_obj.py 를 CATCHZ=auto 로 렌더해 받이를 가장 낮은 물체 바로 아래에 두고, 여기서는 옅게(SHADOW_K) 살짝 흐려 남색으로 물들인다
+def restyle_real(im, m=None, k=float(os.environ.get('SHADOW_K', '.45'))):
+    rgb, O, S = split(im)
+    sh = np.clip(gaussian_filter(S, O.shape[1] / 400) * k, 0, .4)
+    oa = O + sh * (1 - O)
+    orgb = (rgb * O[..., None] + NAVY * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
+    return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
+if os.environ.get('SHADOW') == 'real': restyle = restyle_real
 # OBJS="cyc_face:face,cyc_crew:crew" 처럼 주면 그 오브젝트만 묶는다(OUTDIR 로 내보낼 곳 — 안면인식 단말기 장은 images/face-attendance/flow)
 PAIRS = [tuple(x.split(':')) for x in os.environ['OBJS'].split(',')] if os.environ.get('OBJS') else [('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')]
 for obj, name in PAIRS:
