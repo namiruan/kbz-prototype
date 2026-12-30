@@ -602,10 +602,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .ft-row-label{font-size:14px;font-weight:700;color:rgba(255,255,255,.7)}
 .site-footer .ft-row-sub{display:block;margin-top:5px;font-size:12px;font-weight:400;color:rgba(255,255,255,.55)}
 /* 1순위: 문의 */
-.site-footer .ft-contact{display:flex;flex-wrap:wrap;gap:18px 40px}
-.site-footer .ft-contact .ct{display:flex;flex-direction:column;gap:3px}
-.site-footer .ft-contact .ct-label{font-size:12px;color:rgba(255,255,255,.55)}
-.site-footer .ft-contact .ct-num{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.2}
 /* 운영시간 (오전·오후 라벨 위 / 시간 아래, 나란히) */
 .site-footer .ct-hours{display:flex;flex-wrap:wrap;gap:16px 40px}
 .site-footer .ct-hours .hr-col{display:flex;flex-direction:column;gap:3px}
