@@ -295,6 +295,20 @@ sc.render.use_persistent_data = OBJ != 'clock';   # 시계: 흔들림이 끝난 
 sc.cycles.max_bounces = 4; sc.cycles.adaptive_threshold = .03
 sc.cycles.samples = SAMPLES
 os.makedirs(OUT, exist_ok=True)
+# CATCHZ=auto — 그림자 받이를 이 장면에서 가장 낮은 물체 바로 아래로 올린다(전 구간에서 잰 최저점).
+#   받이가 바닥(0)에 있으면 높이 뜬 물체일수록 그림자가 퍼지고 밀려, 장면마다 그림자 거리 · 진하기가 달라 보였다
+if os.environ.get('CATCHZ') == 'auto' and not os.environ.get('NOSHADOW'):
+    from mathutils import Vector as _V
+    skip = set(STAGE) | {sh}
+    lo = 1e9
+    for f in range(sc.frame_start, sc.frame_end + 1, 3):
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        for o in objs:
+            if o.type not in ('MESH', 'CURVE', 'FONT') or o in skip or not o.visible_get(): continue
+            oe = o.evaluated_get(dg)
+            for c in oe.bound_box: lo = min(lo, (oe.matrix_world @ _V(c)).z)
+    if lo < 1e8: sh.location.z = lo - .02
+    print('catcher z', sh.location.z)
 STILL = os.environ.get('STILL')
 if STILL:
     for f in STILL.split(','):
