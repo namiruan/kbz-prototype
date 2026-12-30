@@ -11,7 +11,7 @@
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
 #   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=<마지막 프레임: 66, 한 흐름 셋은 108> 로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
-#   안면인식 단말기 장: SHADOW=real OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .7 · crew .86 · slip .9)
+#   안면인식 단말기 장: SHADOW=foot OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .7 · crew .86 · slip .9)
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
 import numpy as np
@@ -67,16 +67,27 @@ def masked(im):
     if im.width not in MASKS: MASKS[im.width] = edge_mask(im.width)
     im.putalpha(ImageChops.multiply(im.getchannel('A'), MASKS[im.width])); return im
 HI = sys.argv[2] if len(sys.argv) > 2 else None
-# SHADOW=real — 그림 받이에 실제로 진 그림자를 살짝 흐리고(W/300) 남색으로 물들여 쓴다. 안면인식 단말기 장(한 흐름)은 이 쪽:
-#   만든 타원은 물체 너비 전체에 깔려 진짜 그림자처럼 보이지 않았다. 공중에 뜬 오브젝트(얼굴 인증)는 바닥에 닿는 그림자가 없다
+# SHADOW=foot — 안면인식 단말기 장(한 흐름). 빛은 모두 바로 위에서 온다고 보고, 물체 바닥(아래 12% 줄)의 폭만큼
+#   바로 아래에 옅은 그림자 두 겹(짙고 좁게 · 옅고 넓게)을 남색으로 깐다. 셋이 같은 규칙이라 빛 방향 · 진하기가 같다.
+#   (예전 타원은 물체 너비 전체에 깔려 얼룩 같았고, 실제 렌더 그림자는 물체 높이마다 밀리는 방향 · 진하기가 달랐다)
 NAVY = np.array((24, 56, 118), np.float32) / 255
-def restyle_real(im, m=None):
-    rgb, O, S = split(im)
-    sh = np.clip(gaussian_filter(S, O.shape[1] / 300) * .8, 0, .5)
+def measure_foot(im):
+    rgb, O, S = split(im); H, W = O.shape
+    ys, xs = np.nonzero(O > .5)
+    if not len(xs): return None
+    top, bot = ys.min(), ys.max(); band = ys >= bot - (bot - top) * .12; fx = xs[band]
+    return np.array([(fx.min() + fx.max()) / 2, bot + W * .012, fx.max() - fx.min()]) / W
+def restyle_foot(im, m, core=.2, soft=.09):
+    rgb, O, S = split(im); H, W = O.shape
+    sh = np.zeros_like(O)
+    if m is not None:
+        cx, cy, fw = m * W; yy, xx = np.mgrid[0:H, 0:W]
+        def ell(rx, ry): return np.exp(-(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2))
+        sh = gaussian_filter(ell(fw * .5, fw * .06) * core + ell(fw * .75, fw * .13) * soft, W / 200)
     oa = O + sh * (1 - O)
     orgb = (rgb * O[..., None] + NAVY * (sh * (1 - O))[..., None]) / np.maximum(oa, 1e-4)[..., None]
     return Image.fromarray((np.dstack([orgb, oa]) * 255).clip(0, 255).astype(np.uint8), 'RGBA')
-if os.environ.get('SHADOW') == 'real': restyle = restyle_real
+if os.environ.get('SHADOW') == 'foot': restyle, measure = restyle_foot, measure_foot
 # OBJS="cyc_face:face,cyc_crew:crew" 처럼 주면 그 오브젝트만 묶는다(OUTDIR 로 내보낼 곳 — 안면인식 단말기 장은 images/face-attendance/flow)
 PAIRS = [tuple(x.split(':')) for x in os.environ['OBJS'].split(',')] if os.environ.get('OBJS') else [('cyc_bars', 'bars'), ('cyc_env', 'env'), ('cyc_doc', 'doc')]
 for obj, name in PAIRS:
