@@ -474,10 +474,11 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
 /* 묻는 방법 셋. 받은 캡처는 흰 바탕에 연한 파랑 카드인데, 이 구역은 네이비라
    카드를 흰색 몇 퍼센트로 띄운다 — 바탕을 흰색으로 돌리면 바로 위 FAQ(흰색)와
    한 덩이로 흘러 마지막 자리가 서지 않는다 */
-/* 셋을 담던 너비에 둘을 그대로 두면 카드 하나가 590px 짜리 판때기가 된다 —
-   폭을 묶고 가운데로 세운다 */
-.es-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
-  max-width:720px;margin:38px auto 0;text-align:left}
+/* 셋 → 둘 → 하나로 줄어 온 자리다. 그때마다 폭을 묶지 않으면 카드 하나가
+   판때기처럼 퍼진다. 지금 폭은 가장 긴 줄('퇴직공제 전자카드 단말기 소개서
+   다운로드')이 두 줄로 꺾이지 않는 자리에서 정했다 */
+.es-help{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  max-width:420px;margin:38px auto 0;text-align:left}
 .es-help-card{display:flex;flex-direction:column;align-items:flex-start;
   padding:26px 24px 22px;border-radius:16px;
   background:var(--main-white);border:1px solid var(--main-gray);
