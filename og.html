@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유 미리보기 관리 · 김반장 프로토타입</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="images/favicon/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="images/favicon/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="assets/og-admin.css?v=1">
+</head>
+<body>
+<!-- 프로토타입 화면들의 공유 미리보기(OG) · 파비콘을 한곳에서 본다.
+     값을 여기 따로 적지 않는다 — 화면마다 그 HTML 을 불러와 <head> 를 그대로 읽는다(assets/og-admin.js).
+     화면 목록은 저장소의 *.html 을 GitHub 에서 읽고, 안 되면 og-admin.js 의 PAGES 를 쓴다 -->
+<header class="oa-head">
+  <div class="oa-wrap">
+    <p class="oa-eye">프로토타입 관리</p>
+    <h1 class="oa-h1"><b>공유 미리보기</b> 한눈에 보기</h1>
+    <p class="oa-lead">카카오톡 · 페이스북 · X 에 링크를 붙였을 때 보이는 제목 · 설명 · 그림과 파비콘을 화면마다 모아 봅니다.<br>값은 각 화면의 HTML 에서 바로 읽어 와서, 화면을 고치면 여기에도 곧바로 반영됩니다.</p>
+    <div class="oa-sum" id="oaSum" aria-live="polite"></div>
+    <div class="oa-tabs" role="tablist" id="oaTabs">
+      <button type="button" class="on" data-f="all" role="tab" aria-selected="true">전체</button>
+      <button type="button" data-f="ok" role="tab" aria-selected="false">설정됨</button>
+      <button type="button" data-f="warn" role="tab" aria-selected="false">점검 필요</button>
+      <button type="button" data-f="none" role="tab" aria-selected="false">설정 없음</button>
+    </div>
+  </div>
+</header>
+<main class="oa-wrap">
+  <ul class="oa-list" id="oaList"></ul>
+  <section class="oa-guide">
+    <h2>공유 설정을 바꿀 때</h2>
+    <ol>
+      <li>그림은 <b>2400×1260</b>(1.91:1) JPG 로, 주소는 <b>절대 주소</b>로 씁니다. 스크래퍼는 상대 주소를 못 읽어요.</li>
+      <li>그림을 바꾸면 <code>og:image</code> 의 <code>?v=</code> 를 올립니다. 카카오는 한 번 읽은 그림을 오래 붙들고 있어요.</li>
+      <li>이미 공유된 링크는 카드의 <b>카카오 캐시 비우기</b> · <b>페이스북 다시 읽기</b>로 새로 읽게 합니다.</li>
+      <li>라이브(www.kbz.co.kr)로 옮기면 <code>canonical</code> · <code>og:url</code> · <code>og:image</code> 의 도메인을 바꿉니다.</li>
+    </ol>
+  </section>
+</main>
+<script src="assets/og-admin.js?v=1" defer></script>
+</body>
+</html>
