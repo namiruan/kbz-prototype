@@ -62,9 +62,10 @@ def dot(x, z, r, fy, f, m):
     cyl(r, .008, (x, fy(x, z) - .002, z), m, bevel=.003, parent=f)                # 납작한 점(앞을 보는 얇은 원판)
 M['mark'] = mat('mark', '#1E3F86', .6, 0, .3)                                      # 점 · 수염 — 눈 · 입과 같은 짙은 파랑
 M['hat'] = mat('hat', '#2F6BDD', .24, 1, .05)                                    # 안전모 — 매끈한 래커 광택
-def hat(f):
+def hat(f, w=2 * HR):
     """안전모 — 머리보다 약간 큰 높은 돔 + 앞이 길게 나온 챙 + 앞뒤로 지나는 등줄 + 옆 갈비 둘"""
     h = empty('hat', (0, .02, .02), (math.radians(-12), 0, 0), f)
+    k = w / (2 * HR); h.scale = (k, k, .5 + .5 * k)                               # 얼굴 폭에 맞춘다
     cap('dome', HR + .045, .06, M['hat'], h, thick=.06).scale = (1, 1.02, 1.12)
     br = empty('brim', (0, -.08, .1), (0, 0, 0), h)                               # 챙 — 앞으로 길게(타원), 옆 · 뒤는 짧게
     cyl(HR + .1, .035, (0, 0, 0), M['hat'], rot=(0, 0, 0), bevel=.017, parent=br).scale = (1, 1.22, 1)
@@ -78,11 +79,11 @@ def hat(f):
 f0, fy0 = head('face0', 'round'); hat(f0)
 flat([(-.14, -.13), (0, -.2), (.14, -.13)], .03, fy0, f0, M['shell'])
 # ② 네모 — 곧은 입 + 볼에 점
-f1, fy1 = head('face1', 'square'); hat(f1)
+f1, fy1 = head('face1', 'square'); hat(f1, .86)
 flat([(-.11, -.17), (0, -.18), (.11, -.17)], .025, fy1, f1, M['shell'])
 dot(.25, -.08, .035, fy1, f1, M['mark'])
 # ③ 달걀형 — 벌린 입(반달) + 콧수염
-f2, fy2 = head('face2', 'oval'); hat(f2)
+f2, fy2 = head('face2', 'oval'); hat(f2, .7)
 mo = empty('mouth', (0, fy2(0, -.2) - .004, -.2), (math.pi / 2, 0, 0), f2)               # 반달 입 — 평평한 반원판
 bm = bmesh.new(); vs = [bm.verts.new((math.cos(t) * .085, -math.sin(t) * .065 - .0, 0)) for t in [i * math.pi / 16 for i in range(17)]]
 bm.faces.new(vs); me = bpy.data.meshes.new('mo'); bm.to_mesh(me); bm.free()
