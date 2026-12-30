@@ -301,12 +301,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-day.is-grp > .fd-dy:focus-visible{outline:2px solid var(--cobalt,#1F5FD6);outline-offset:6px;border-radius:8px}
 /* 데스크톱은 덩어리 없이 격자에 그대로 */
 .fd-pin{display:contents}
-/* 한 흐름 — 폰: 위에 애니메이션, 그 아래 지금 묶음의 글만 붙여 둔다. 둘 다 고정된 채 스크롤만큼(묶음마다 40vh) 다음 묶음으로 바뀐다
+.fd-steps{display:none}
+/* 한 흐름 — 폰: 위에 애니메이션, 그 아래 지금 묶음의 글만 붙여 둔다. 둘 다 고정된 채 한 번 넘길 때마다 다음 묶음으로 바뀐다
    묶음 셋은 한 칸에 겹쳐 두고 지금 것만 보인다. 어느 묶음인지는 face-attendance-day.js 가 이 칸의 스크롤 진행으로 정한다 */
 @media (max-width:860px){
   .fd-day-sec{--fd-st:min(64vw,30vh,280px)}
   .fd-day-sec .fd-wrap{display:block}
-  .fd-day-sec .fd-wrap::after{content:"";display:block;height:120vh}        /* 고정된 채 바뀌는 동안의 스크롤 길이 — 묶음마다 40vh */
+  .fd-steps{display:block}
+  .fd-steps i{display:block;height:60vh}                                         /* 묶음마다 60vh — 멈춤은 face-attendance-day.js 가 잡는다 */
   .fd-pin{display:block;position:sticky;top:64px}                                /* 제목 · 애니메이션 · 글을 한 덩어리로 고정 — 바뀌는 건 애니메이션과 글뿐 */
   .fd-day-sec .fd-dy-head{margin:0;padding-bottom:clamp(14px,4vw,22px)}
   .fd-dy-side{position:static;display:flex;justify-content:center}
