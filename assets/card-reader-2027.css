@@ -565,7 +565,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .call-foot p{margin:0}
-@media (max-width:860px){.call-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.call-grid{grid-template-columns:1fr}.call-n{justify-self:center}}   /* 한 칸으로 쌓이면 꽉 찬 버튼 아래에서 번호만 왼쪽에 붙어 보여 가운데로 */
 @media (prefers-reduced-motion:reduce){.evf-a,.evf-x{animation:none}}
 
 
@@ -576,7 +576,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:clamp(40px,5vw,56px) max(var(--pad),env(safe-area-inset-right)) 120px max(var(--pad),env(safe-area-inset-left))}   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
-.site-footer .ft-logo-pr{font-size:26px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* 글자 높이를 김반장 로고(24px)와 맞추고, 굵기는 대비되게 얇게 */
+.site-footer .ft-logo-pr{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* Pretendard Light 28px 의 글자 높이(약 24px)가 김반장 로고(24px)와 같다. 굵기는 대비되게 얇게 */
 .site-footer .ft-logo-sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.55)}
 .site-footer .ft-info{display:flex;flex-direction:column;gap:4px;margin:24px 0 28px}
 .site-footer .ft-info > div{display:flex;gap:14px}
