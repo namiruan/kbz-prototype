@@ -7,7 +7,7 @@
 <!-- 라이브(kbz.co.kr) 폰트: 본문/CTA=Wanted Sans, 타이틀=SUITE -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITEVariable.css">
-<link rel="stylesheet" href="assets/footer.css?v=2">
+<link rel="stylesheet" href="assets/footer.css?v=3">
 <style>
 /* =========================================================
    kbz.co.kr 라이브 CSS 토큰 그대로 이식 (common.css :root)
@@ -1021,10 +1021,12 @@ body[data-mode="b"] .only-a{display:none!important}
 /* 인터랙티브 도트 웨이브 (canvas · 사인파 물결 + 마우스 반응) */
 .p11-dots{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 /* P11 하단이 footer 배경으로 자연스럽게 이어지는 그라데이션 */
-.partition-11 .p11-fade{position:absolute;left:0;right:0;bottom:0;height:280px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,53,122,0) 0%,rgba(7,53,122,.55) 45%,rgba(7,53,122,.88) 78%,#07357A 100%)}
-/* ⚠ 끝 색은 공통 푸터가 시작하는 색(#07357A)이어야 한다. 전에는 #0A2540 이었는데
-      그건 옛 푸터의 색이라, 푸터를 공통으로 옮긴 뒤로 이음매에서 색이 튀었다.
-      이제 영상 → #07357A → #062C66 → #041C44 로 한 번에 내려간다 */
+.partition-11 .p11-fade{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,37,64,0) 0%,rgba(10,37,64,.28) 42%,rgba(10,37,64,.72) 76%,#0A2540 100%)}
+/* ⚠ 덮는 색은 반드시 어두운 남색이어야 한다. #07357A(푸터가 쓰는 로열블루)로
+      덮어 봤더니 작업자 옷과 벽까지 파랗게 물들어 사진에 색 필터를 씌운 꼴이 됐다.
+      사진은 어둠으로 잦아들어야 자연스럽다.
+      이어짐은 반대로 맞춘다 — 푸터가 이 색에서 시작하도록 아래 --ft-top 을 준다.
+      높이도 280 → 200px 로 줄여 영상이 보이는 자리를 되돌렸다 */
 body[data-mode="b"] .partition-11::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 130% at 50% 0%,rgba(56,126,255,.4),transparent 60%)}
 .partition-11 .inner{position:relative;z-index:2}
 .partition-11 h2{font-size:40px;letter-spacing:-.035em;margin-bottom:12px;text-shadow:0 1px 16px rgba(6,26,46,.55);word-break:keep-all}/* keep-all: 좁은 폭에서 "마감,"·"세요"가 단어 중간에 끊겨 한 글자만 다음 줄로 넘어가던 것 방지 */
@@ -2139,7 +2141,7 @@ body[data-mode="b"] .partition-11::before{content:"";position:absolute;inset:0;z
 </section>
 
 <!-- ===== footer : kbz.co.kr 회사정보 ===== -->
-<footer data-track-section="footer" class="site-footer" id="siteFooter" style="--ft-bottom:104px"></footer>
+<footer data-track-section="footer" class="site-footer" id="siteFooter" style="--ft-bottom:104px;--ft-top:#0A2540;--ft-mid:#071E38;--ft-end:#040F1E"></footer>
 
 <!-- ===== 견적신청 모달 ===== -->
 <dialog class="qm" id="quoteModal" aria-label="단말기 견적신청">
