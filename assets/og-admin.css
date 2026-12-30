@@ -1,0 +1,74 @@
+/* 공유 미리보기 관리(og.html) — 김반장 파랑 한 가족 · Pretendard */
+:root{--navy:#07357A;--royal:#2064B9;--cobalt:#004299;--sky:#5397CD;--ice:#E5F7FD;--ice-50:#F1FAFD;--line:#E3E8EF;--ink:#1B2333;--gray:#5B6170;--mute:#8A93A3;
+  --warn:#2064B9;--font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F8FB;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;letter-spacing:-.01em}
+.oa-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:#EEF2F7;border-radius:4px;padding:1px 5px}
+
+/* 머리 */
+.oa-head{background:#fff;border-bottom:1px solid var(--line);padding:48px 0 0}
+.oa-eye{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--royal)}
+.oa-h1{margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:300;line-height:1.25;letter-spacing:-.04em;color:var(--navy)}
+.oa-h1 b{font-weight:800}
+.oa-lead{margin:12px 0 0;color:var(--gray)}
+.oa-sum{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0}
+.oa-sum p{margin:0;display:flex;align-items:baseline;gap:6px;color:var(--gray);font-size:14px}
+.oa-sum b{font-size:30px;font-weight:800;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.oa-tabs{display:flex;gap:22px;margin-top:22px}
+.oa-tabs button{appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--mute);padding:10px 0 12px;border-bottom:2px solid transparent;cursor:pointer}
+.oa-tabs button.on{color:var(--navy);border-color:var(--navy)}
+.oa-tabs button:hover{color:var(--navy)}
+
+/* 화면 카드 */
+.oa-list{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.oa-card{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.oa-card[hidden]{display:none}
+.oa-top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.oa-fav{width:22px;height:22px;border-radius:5px;flex:none;object-fit:contain;background:#F1F3F6}
+.oa-file{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+.oa-file a{color:inherit;text-decoration:none}
+.oa-file a:hover{color:var(--royal)}
+.oa-ttl{flex:1 1 260px;margin:0;color:var(--gray);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oa-badge{flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--ice);color:var(--cobalt)}
+.oa-badge.is-warn{background:#E8F0FB;color:var(--royal)}
+.oa-badge.is-none{background:#EEF1F5;color:var(--mute)}
+
+/* 미리보기 — 카카오톡 공유 말풍선 모양 */
+.oa-prev{align-self:start}
+.oa-kk{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(7,53,122,.06)}
+.oa-kk-img{position:relative;aspect-ratio:1.91/1;background:#EEF2F7;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.oa-kk-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.oa-kk-body{padding:12px 14px 14px}
+.oa-kk-t{margin:0;font-size:15px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oa-kk-d{margin:4px 0 0;font-size:13px;color:var(--gray);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oa-kk-u{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.oa-tools{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px}
+.oa-tools a{color:var(--royal);font-weight:600;text-decoration:none}
+.oa-tools a:hover{text-decoration:underline}
+
+/* 값 · 점검 */
+.oa-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.oa-tbl th{width:116px;text-align:left;vertical-align:top;font-weight:700;color:var(--gray);padding:7px 10px 7px 0;white-space:nowrap}
+.oa-tbl td{padding:7px 0;border-top:1px solid #F0F2F6;word-break:break-all}
+.oa-tbl tr:first-child td{border-top:0}
+.oa-tbl .v-empty{color:var(--mute)}
+.oa-tbl small{color:var(--mute);margin-left:6px}
+.oa-chk{list-style:none;margin:14px 0 0;padding:12px 14px;background:var(--ice-50);border-radius:10px;display:grid;gap:4px;font-size:13.5px}
+.oa-chk li{display:flex;gap:8px}
+.oa-chk li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--royal);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.oa-chk li.is-bad::before{content:"!";background:#fff;color:var(--royal);border:1.5px solid var(--royal)}
+.oa-chk li.is-bad{color:var(--navy);font-weight:600}
+.oa-none{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+
+/* 안내 */
+.oa-guide{margin:40px 0 64px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.oa-guide h2{margin:0 0 10px;font-size:17px;color:var(--navy)}
+.oa-guide ol{margin:0;padding-left:20px;color:var(--gray)}
+.oa-guide li{margin:4px 0}
+.oa-guide b{color:var(--ink)}
+
+@media (max-width:860px){
+  .oa-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+  .oa-tbl th{width:92px}
+}
