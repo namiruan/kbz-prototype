@@ -295,3 +295,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 .fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:4px 0 4px 24px;border-left:1px solid #D9E6F4}
 @media (max-width:620px){ .fd-day.is-grp .fd-dy:last-child .fd-dy-c + .fd-dy-c{padding:0;border-left:0} }
+/* 한 흐름 — 묶음을 눌러서도 바꾼다 */
+.fd-day.is-grp > .fd-dy{cursor:pointer}
+.fd-day.is-grp > .fd-dy:not(.is-cur):hover .fd-dy-c h3{color:#7E8DA0}
+.fd-day.is-grp > .fd-dy:focus-visible{outline:2px solid var(--cobalt,#1F5FD6);outline-offset:6px;border-radius:8px}
