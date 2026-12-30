@@ -121,5 +121,8 @@ sp = cu.splines.new('POLY'); sp.points.add(2)
 for pt, (x, z) in zip(sp.points, ((-.105, .0), (-.03, -.075), (.115, .085))):
     pt.co = (x, 0, z, 1)
 ck = bpy.data.objects.new('check', cu); bpy.context.scene.collection.objects.link(ck)
-ck.location = (0, -.07, -.005); put(ck, M['ink'], b)
+ck.location = (0, -.055, -.005); ck.scale = (1, .28, 1)          # 앞뒤로 눌러 납작한 띠 — 둥근 관은 윗면만 빛나고 옆이 회색으로 진다
+mck = mat('ckw', '#FFFFFF', .95, 0, .5); bk = mck.node_tree.nodes['Principled BSDF']
+bk.inputs['Specular IOR Level'].default_value = 0; bk.inputs['Emission Color'].default_value = (1, 1, 1, 1); bk.inputs['Emission Strength'].default_value = .45   # 반사 없이 고르게 흰
+put(ck, mck, b)
 finish(sc, OUT, SAMPLES, target=(0, 0, 1.1))
