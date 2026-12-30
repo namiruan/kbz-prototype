@@ -569,7 +569,20 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .call-foot{margin-top:clamp(40px,5vw,64px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid rgba(255,255,255,.14);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 .call-foot p{margin:0}
-@media (max-width:860px){.call-grid{grid-template-columns:1fr}.call-n{justify-self:center}}   /* 한 칸으로 쌓이면 꽉 찬 버튼 아래에서 번호만 왼쪽에 붙어 보여 가운데로 */
+/* 860px 이하: .call-copy 를 풀어(display:contents) 문구 · 버튼 · 번호를 한 격자에 놓는다.
+   태블릿은 번호를 문구 오른쪽(버튼 위)에, 폰은 문구 아래 가운데에 — 버튼은 맨 아래 */
+@media (max-width:860px){
+  .call-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"eyebrow num" "title num" "cta cta";column-gap:24px;row-gap:0;align-items:center}
+  .call-copy{display:contents}
+  .call-copy .eyebrow{grid-area:eyebrow;align-self:end}
+  .call-copy .h2{grid-area:title;align-self:start}
+  .call .cta-row{grid-area:cta}
+  .call-n{grid-area:num;justify-self:end}
+}
+@media (max-width:640px){
+  .call-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"eyebrow" "title" "num" "cta"}
+  .call-n{justify-self:center;margin-top:clamp(24px,6vw,32px)}
+}
 @media (prefers-reduced-motion:reduce){.evf-a,.evf-x{animation:none}}
 
 
