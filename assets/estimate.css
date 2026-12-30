@@ -58,9 +58,10 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.24;letter-spacing:-.03em
 /* ⚠ 틴트는 rgb 성분도 함께 둔다. 접힌 체크리스트를 바닥으로 지우는 그라디언트가
       '같은 색의 투명'에서 출발해야 하기 때문이다 — transparent 로 적으면 엔진에
       따라 투명한 검정을 지나며 회색이 번진다 */
-/* 푸터(assets/footer.css)는 바로 위 '다른 도움' 구역이 밝은 하늘빛이라 바탕이 바뀌며 시작한다 —
-   남색 띠에서 이어 내려가는 단말기 장들과 달리 맨 윗선이 할 일이 없어 지운다 */
-body.estimate-page{--ft-rule:none}
+/* 맨 아래 소개서 띠와 푸터가 같은 남색에서 시작해 아래로 이어진다 — 단말기 장들과 같다.
+   --navy 하나를 두 곳이 같이 읽으므로 색을 바꿀 자리도 하나다(푸터는 --ft-top 기본값이
+   이 --navy 를 본다). 바탕이 이어지니 푸터가 시작되는 가는 선(--ft-rule)도 제 할 일이 생긴다 */
+body.estimate-page{--navy:#07357A}
 
 body.estimate-page{--frame-tint-rgb:237,243,252;--frame-tint:rgb(var(--frame-tint-rgb));
   --frame-border:rgba(14,59,99,.20)}
@@ -477,8 +478,10 @@ body.tabs-away .es-tabs{transform:translateY(-100%)}
    말이 되어 맞았는데, 카드 셋을 올리고 나니 어두운 판 위에 흰 상자 셋이 떠 있는
    꼴이라 이 페이지의 다른 구역들과 말투가 달랐다. 체크리스트 구역이 쓰는 연한
    파랑에 흰 카드 — 이 페이지가 이미 쓰는 짝이다 */
-.es-cta{position:relative;padding:92px 0;background:var(--frame-tint);text-align:center}
-.es-cta h2{font-size:36px;letter-spacing:-.035em;color:var(--main-black);word-break:keep-all}
+.es-cta{position:relative;padding:92px 0;background:var(--navy);text-align:center}
+.es-cta h2{font-size:36px;letter-spacing:-.035em;color:var(--main-white);word-break:keep-all}
+/* 남색 위에서는 카드 테두리가 보이지 않는다 — 흰 카드 자체가 이미 가른다 */
+.es-cta .es-help-card{border-color:transparent}
 /* 묻는 방법 셋. 받은 캡처는 흰 바탕에 연한 파랑 카드인데, 이 구역은 네이비라
    카드를 흰색 몇 퍼센트로 띄운다 — 바탕을 흰색으로 돌리면 바로 위 FAQ(흰색)와
    한 덩이로 흘러 마지막 자리가 서지 않는다 */
