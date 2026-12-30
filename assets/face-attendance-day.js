@@ -57,67 +57,15 @@
     li.addEventListener('click', pick);
     li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
   });
-  // 폰: 묶음마다 멈춘다 — 빠르게 튕겨도 한 번에 한 묶음씩. 셋째 묶음에서 한 번 더 넘기면(첫째에서 거꾸로 넘기면) 그대로 빠져나간다
-  if (steps && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var idx = -1, lastY = scrollY, busy = 0, busySnap = false, acc = 0, ty = null;
-    var pass = 0;                                      // 페이지 안 링크(#quote 등)로 이동하는 중에는 붙잡지 않고 지나간다
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (a && a.getAttribute('href').length > 1) { pass = Date.now() + 2500; idx = -1; }
-    }, true);
-    addEventListener('hashchange', function () { pass = Date.now() + 2500; idx = -1; });
-    if ('onscrollend' in window) addEventListener('scrollend', function () { if (pass) { pass = 0; lastY = scrollY; } });
-    function stops() {                                 // 묶음 k 구간 한가운데에 해당하는 스크롤 위치
-      var is = steps.querySelectorAll('i'), out = [];
-      var top = parseFloat(getComputedStyle(pin).top) || 0, pinH = pin.offsetHeight;
-      for (var k = 0; k < is.length; k++) {
-        var r = is[k].getBoundingClientRect();
-        out.push(Math.round(scrollY + r.top - (top + pinH) + r.height / 2));
-      }
-      return out;
-    }
-    function go(y, smooth, hold) { busy = Date.now() + (hold || (smooth ? 650 : 80)); scrollTo({ top: y, behavior: smooth ? 'smooth' : 'instant' }); }   // html 이 scroll-behavior:smooth 라 auto 는 부드럽게 간다 — instant 로
-    function step(dir, touch) {
-      if (Date.now() < busy) return;
-      busySnap = false;
-      var P = stops(), n = idx + dir;
-      if (n < 0 || n >= P.length) {                    // 빠져나간다 — 손가락이면 그대로 손가락을 따라가게 놓아 준다
-        idx = -1;
-        if (!touch) go(P[dir > 0 ? P.length - 1 : 0] + dir * Math.round(innerHeight * .35), true);
-        return;
-      }
-      idx = n; go(P[n], false, 420);                 // 화면은 고정돼 있어 바로 옮긴다 — 보이는 변화는 글 · 애니메이션 교차뿐
-    }
-    addEventListener('scroll', function () {
-      if (!phone.matches || Date.now() < pass) { idx = -1; lastY = scrollY; return; }
-      var y = scrollY, P = stops();
-      if (idx < 0) {                                   // 들어오는 순간 가장 가까운 끝 묶음에서 붙잡는다
-        var jump = Math.abs(y - lastY) > innerHeight * 1.5;   // 한 번에 멀리 건너뛴 경우(링크 · 맨 위로)는 붙잡지 않는다
-        if (jump) {}
-        else if (lastY < P[0] && y >= P[0]) { idx = 0; busySnap = true; moved = true; go(P[0], false, 700); }          // 붙잡은 뒤 같은 튕김의 나머지는 흘려보낸다
-        else if (lastY > P[P.length - 1] && y <= P[P.length - 1]) { idx = P.length - 1; busySnap = true; moved = true; go(P[idx], false, 700); }
-      } else if (Math.abs(y - P[idx]) > 2 && (Date.now() > busy || busySnap)) {
-        if (y < P[0] - innerHeight * .3 || y > P[P.length - 1] + innerHeight * .3) idx = -1;   // 스크롤바 등으로 멀리 나갔다
-        else scrollTo({ top: P[idx], behavior: 'instant' });
-      }
-      lastY = scrollY;
-    }, { passive: true });
-    addEventListener('wheel', function (e) {
-      if (idx < 0 || !phone.matches) return;
-      e.preventDefault(); acc += e.deltaY;
-      if (Math.abs(acc) > 40) { step(acc > 0 ? 1 : -1); acc = 0; }
-    }, { passive: false });
-    // 손가락이 조금만 움직여도(18px) 그 자리에서 바로 넘긴다 — 떼기를 기다리지 않는다. 한 번 쓸 때 한 묶음
-    var moved = false;
-    addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; moved = false; }, { passive: true });
-    addEventListener('touchmove', function (e) {
-      if (idx < 0 || !phone.matches || ty == null) return;
-      e.preventDefault();
-      var dy = ty - e.touches[0].clientY;
-      if (!moved && Math.abs(dy) > 18) { moved = true; busy = 0; step(dy > 0 ? 1 : -1, true); }
-    }, { passive: false });
-    addEventListener('touchend', function () { ty = null; }, { passive: true });
-  }
+  /* ⚠ 폰에서 묶음마다 스크롤을 붙잡던 장치를 걷었다(2026-12-30).
+        멈출 자리는 .fd-steps i 의 60vh 에서 잰다. iOS 는 주소창이 접히며 화면 높이가
+        바뀌는데(660 → 760), 그때 멈출 자리가 30 · 90 · 150px 씩 움직인다. 코드는 2px만
+        어긋나도 되돌리게 돼 있어서, 되돌림이 주소창을 다시 펴고 → 자리가 또 움직이고 →
+        다시 되돌리는 고리가 된다. 빠져나가는 조건(양 끝에서 30vh)은 그 되돌림 때문에
+        닿지 못한다. touchmove 를 preventDefault 하던 것도 같이 걷었다 — 붙잡힌 동안에는
+        손가락으로 아예 스크롤되지 않았다.
+        지금은 붙잡지 않는다. 고정(position:sticky)과 .fd-steps 의 길이는 그대로라
+        제목 · 오브젝트는 멈춰 있고 글만 바뀐다 — 보이는 것은 같고, 갇히지 않는다. */
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
