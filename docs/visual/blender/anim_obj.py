@@ -5,11 +5,13 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import kit, rig
 OBJ = os.environ['OBJ']; OUT, SAMPLES = kit.args('/tmp/anim/')
-FPS = 30; DUR = float(os.environ.get('DUR', '4.0' if OBJ == 'cyc_face' else '2.2')); N = round(DUR * FPS)   # 얼굴 인증은 셋을 천천히 — 얼굴마다 체크를 잠깐 머물게
+FPS = 30; DUR = float(os.environ.get('DUR', '3.6' if OBJ in ('cyc_face', 'cyc_crew', 'cyc_slip') else '2.2')); N = round(DUR * FPS)
+# 한 흐름 세 오브젝트(cyc_face · cyc_crew · cyc_slip)는 길이를 3.6초로 맞춘다. crew · slip 은 2.2초 기준으로 짠 시간을 늘이고(TS), face 는 3.6초 기준으로 짰다
+TS = DUR / 2.2 if OBJ in ('cyc_crew', 'cyc_slip') else 1.0
 TARGET = {'clock': (.1, 0, 1.05), 'tokens': (0, .2, .55), 'blocks': (0, 0, 1.15), 'shield': (0, 0, 1.25),
           'sign': (.1, 0, 1.2), 'pay': (.15, 0, 1.0),
           'cyc_bars': (0, 0, 1.05), 'cyc_env': (0, 0, .85), 'cyc_doc': (0, 0, .95), 'cyc_face': (0, 0, .95), 'cyc_crew': (0, 0, 1.25), 'cyc_slip': (0, 0, 1.15)}[OBJ]
-def s(t): return round(t * FPS)
+def s(t): return round(t * FPS * TS)
 def key(o, f, **kw):
     for k, v in kw.items(): setattr(o, k, v); o.keyframe_insert(k, frame=f)
 def ease_all(o, kind='EASE_IN_OUT'):
@@ -189,7 +191,7 @@ elif OBJ == 'cyc_doc':
 
 elif OBJ == 'cyc_face':
     # 얼굴 셋이 차례로 바뀌며 인증된다 — 얼굴이 뜨면 스캔 모서리가 조여 들고 체크 배지가 붙었다가, 다음 얼굴로 바뀔 때 빠진다
-    SLOTS = ((.06, 1.36), (1.36, 2.66), (2.66, None))                            # (나타남, 사라짐) — 얼굴마다 1.3초, 체크가 0.7초 머문다
+    SLOTS = ((.06, 1.2), (1.2, 2.34), (2.34, None))                              # (나타남, 사라짐) — 얼굴마다 1.1초, 체크가 반초 넘게 머문다
     for i, (t0, t1) in enumerate(SLOTS):
         o = objs['face%d' % i]; b0 = tuple(o.scale)
         key(o, 0, scale=(0, 0, 0)); key(o, s(t0), scale=(0, 0, 0)); key(o, s(t0 + .16), scale=tuple(v * 1.08 for v in b0)); key(o, s(t0 + .24), scale=b0)
@@ -230,9 +232,9 @@ elif OBJ == 'cyc_slip':
         x, y, z = o.location; r = o.rotation_euler.copy(); sc0 = tuple(o.scale)
         o.scale = (0, 0, 0); o.keyframe_insert('scale', frame=max(0, s(t) - 1)); o.scale = sc0; o.keyframe_insert('scale', frame=s(t))
         for dt, dz in ((0, h), (.2, 0), (.29, h * .16), (.38, 0), (.43, h * .045), (.48, 0)):
-            key(o, s(t + dt), location=(x, y, z + dz))
+            key(o, s(t) + round(dt * FPS), location=(x, y, z + dz))          # 튕김은 실제 속도 그대로(늘이지 않는다)
         for dt, rx, ry in ((0, 0, 0), (.2, 0, 0), (.25, 9, -6), (.33, -6, 4), (.4, 4, -2), (.46, -2, 1), (.54, 0, 0)):
-            key(o, s(t + dt), rotation_euler=(r.x + math.radians(rx), r.y + math.radians(ry), r.z))
+            key(o, s(t) + round(dt * FPS), rotation_euler=(r.x + math.radians(rx), r.y + math.radians(ry), r.z))
         fcs = [c for l in o.animation_data.action.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]
         for fc in fcs:
             for kp in fc.keyframe_points:
