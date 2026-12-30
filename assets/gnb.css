@@ -66,12 +66,13 @@
 .gnb-panel.on{display:block;animation:gnb-drop .22s ease-out}
 @keyframes gnb-drop{from{opacity:0;transform:translateY(-6px)}}
 /* 머리 막대와 같은 통(1280) 안에 세워 메뉴 글자와 세로줄이 맞는다 */
-.gnb-panel-in{display:flex;align-items:stretch;gap:4px;width:100%;max-width:1280px;margin:0 auto;padding:18px 10px}
-.gnb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;flex:1 1 auto;min-width:0}
+/* 판 안의 내용은 늘이지 않고 가운데로 모은다 — 넓은 화면에서 양 끝으로 벌어지지 않게 */
+.gnb-panel-in{display:flex;align-items:stretch;justify-content:center;gap:4px;width:100%;max-width:1280px;margin:0 auto;padding:18px 20px}
+.gnb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,246px));gap:2px 4px;flex:0 1 auto;min-width:0}
 
 /* 오른쪽 광고 자리 — 새 메뉴를 그림과 함께 크게. 네 줄과 세로줄 하나로 가른다 */
-.gnb-promo{position:relative;display:flex;align-items:flex-end;gap:10px;flex:0 0 384px;
-  margin-left:12px;padding:16px 0 16px 24px;border-left:1px solid var(--gnb-line);border-radius:12px;
+.gnb-promo{position:relative;display:flex;align-items:flex-end;gap:10px;flex:0 0 360px;
+  margin-left:14px;padding:16px 0 16px 22px;border-left:1px solid var(--gnb-line);border-radius:12px;
   background:linear-gradient(135deg,#F2F8FF 0%,#E6F0FC 100%);overflow:hidden;transition:background .16s}
 .gnb-promo:hover,.gnb-promo:focus-visible{background:linear-gradient(135deg,#EAF3FF 0%,#DBE9FA 100%)}
 .gnb-promo-t{display:block;flex:1 1 auto;min-width:0;padding-bottom:4px}
@@ -84,7 +85,7 @@
 .gnb-promo .gnb-new{width:37px;height:18px}
 /* ⚠ 광고 자리가 384px 을 가져가니, 1180 아래에서는 네 칸이 118px 까지 좁아져
       설명이 여섯 줄로 접힌다. 두 줄로 접고 광고 자리도 줄인다 */
-@media (max-width:1180px){.gnb-promo{flex:0 0 320px;padding-left:20px}.gnb-promo-i{height:134px}}
+@media (max-width:1180px){.gnb-promo{flex:0 0 300px;padding-left:18px}.gnb-promo-i{height:134px}}
 .gnb-card{display:block;padding:11px 10px;border-radius:10px;background:none;text-align:left;transition:background .16s}
 .gnb-card:hover,.gnb-card:focus-visible{background:#F2F8FF}
 /* ⚠ 아이콘을 제목 오른쪽 끝으로 밀지 않는다(전에는 space-between). 제목에서 멀어지면
@@ -110,7 +111,7 @@
 /* ⚠ 줄이 커졌다 작아지는 gnb-pulse 를 걷었다. 메뉴를 훑는 동안 줄마다 크기가
    바뀌어 눈이 따라다녀야 했다 — 바탕색만 옅게 든다 */
 /* 띠는 한 면을 채우되 글자는 1280 통 안에서 멈춘다 — 덧댄 요소 없이 안쪽 여백으로 */
-.gnb-panel-foot{display:flex;justify-content:flex-end;align-items:center;gap:4px;height:48px;
+.gnb-panel-foot{display:flex;justify-content:center;align-items:center;gap:4px;height:48px;
   padding:0 max(20px,calc((100% - 1280px) / 2 + 20px));
   border-top:1px solid var(--gnb-line);background:#FAFCFF}
 .gnb-panel-foot a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:8px;
