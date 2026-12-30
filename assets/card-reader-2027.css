@@ -570,7 +570,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 
 
 /* ── 사이트 푸터 — 메인 리뉴얼 시안(index.html)의 .site-footer 를 그대로 옮겼다. 글꼴만 이 장의 Pretendard 를 물려받는다 ── */
-.site-footer{background:#0A2540;color:rgba(255,255,255,.6);font-size:13px;line-height:1.75}
+.site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:13px;line-height:1.75}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
+.site-footer p{margin:0}   /* 메인 시안은 p 여백을 전체에서 지웠다. 이 장은 지우지 않아 주소 줄 위아래로 1em 씩 벌어졌었다 */
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:52px max(var(--pad),env(safe-area-inset-right)) 120px max(var(--pad),env(safe-area-inset-left))}   /* 가로 자리는 이 장의 .wrap 과 맞춘다 — 위 전화 상담 띠와 왼쪽 끝이 같게 */
 .site-footer .ft-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
 .site-footer .ft-links a{color:rgba(255,255,255,.7);font-weight:600;font-size:13px;text-decoration:none}
@@ -583,7 +584,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer .ft-family-btn .caret{font-size:10px;line-height:1;transition:transform .15s}
 .site-footer .ft-family.open .ft-family-btn{color:#fff}
 .site-footer .ft-family.open .ft-family-btn .caret{transform:rotate(180deg)}
-.site-footer .ft-family-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;min-width:196px;margin:0;padding:6px;list-style:none;background:#123350;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s}
+.site-footer .ft-family-menu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;min-width:196px;margin:0;padding:6px;list-style:none;background:#052A60;border:1px solid rgba(255,255,255,.16);border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s}
 .site-footer .ft-family.open .ft-family-menu{opacity:1;visibility:visible;transform:translateY(0)}
 .site-footer .ft-family-menu a{display:block;padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap}
 .site-footer .ft-family-menu a:hover{background:rgba(255,255,255,.08);color:#fff}
@@ -591,11 +592,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @media(max-width:640px){.site-footer .ft-family-menu{left:auto;right:0}}
 .site-footer .ft-label{color:rgba(255,255,255,.42);margin-right:6px}
 /* 상단: 문의 · 운영시간 · 지점 (라벨+내용 행, 구분선으로 섹션 분리) */
-.site-footer .ft-top{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:28px}
+.site-footer .ft-top{display:grid;grid-template-columns:auto 1fr;gap:56px;margin-bottom:28px}   /* 왼쪽 폭은 로고 길이만큼 */
 .site-footer .ft-logo{display:flex;flex-direction:column;gap:9px}
-.site-footer .ft-logo-mark{display:block}
+.site-footer .ft-logo-mark{display:flex;align-items:center;gap:8px}
+.site-footer .ft-logo-pr{font-size:25px;font-weight:800;line-height:1;letter-spacing:-.03em;color:rgba(255,255,255,.82)}   /* 김반장 로고 글자 높이(30px)에 맞춘 「프리미엄」 */
 .site-footer .ft-logo-mark svg{height:30px;width:auto;display:block;fill:rgba(255,255,255,.82)}
-.site-footer .ft-logo-sub{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.01em;line-height:1.5}
+.site-footer .ft-logo-sub{font-size:13px;color:rgba(255,255,255,.6);letter-spacing:.01em;line-height:1.5}
 @media(max-width:768px){.site-footer .ft-top{grid-template-columns:1fr;gap:24px}}
 .site-footer .ft-row{display:grid;grid-template-columns:104px 1fr;gap:20px 24px;padding:22px 0;border-top:1px solid transparent;border-image:linear-gradient(90deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 100%) 1}
 .site-footer .ft-row:first-child{border-top:0;padding-top:0}
