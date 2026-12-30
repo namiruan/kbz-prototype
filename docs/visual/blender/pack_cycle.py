@@ -11,7 +11,7 @@
 # 쓰는 법: python pack_cycle.py 프레임폴더 [정지그림폴더]
 #   프레임폴더: anim_obj.py 로 OBJ=cyc_bars · cyc_env · cyc_doc 를 RES=1024x1024 로 렌더한 곳
 #   정지그림폴더: 같은 설정에 RES=1280x1280 STILL=66 으로 렌더한 곳(없으면 정지 그림은 그대로 둔다)
-#   안면인식 단말기 장: OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .6 · crew .86 · slip .9)
+#   안면인식 단말기 장: OBJS=cyc_face:face,cyc_crew:crew,cyc_slip:slip OUTDIR=images/face-attendance/flow  (ZOOM: face .64 · crew .86 · slip .9)
 #   numpy · scipy · ffmpeg 필요
 import sys, os, subprocess, tempfile
 import numpy as np
