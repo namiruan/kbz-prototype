@@ -15,7 +15,7 @@
 
 /* 막대 */
 .gnb-bar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1280px;height:var(--gnb-h);margin:0 auto;padding:0 20px}
-.gnb-logo{display:inline-flex;align-items:center;gap:8px;color:var(--gnb-navy)}
+.gnb-logo{flex:none;display:inline-flex;align-items:center;gap:8px;color:var(--gnb-navy)}
 .gnb-logo img{width:32px;height:auto;display:block}
 .gnb-logo svg{height:21px;width:auto;display:block;fill:currentColor}
 .gnb-nav{display:flex;align-items:center;height:var(--gnb-h)}
@@ -24,6 +24,10 @@
 .gnb-1:hover,.gnb-1[aria-expanded="true"]{color:var(--gnb-blue)}
 .gnb-chev{width:16px;height:16px;flex:none;transition:transform .2s}
 .gnb-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
+/* 견적받기 — 라이브에 없는 1단 메뉴. 파란 글자로 구분 */
+.gnb-quote{color:var(--gnb-blue)}
+.gnb-1.gnb-quote:hover{color:#0B3F8C}
+@media (max-width:1100px){.gnb .gnb-1{padding:0 12px}}
 /* 지금 화면이 든 메뉴 — 라이브 .nav-item.selected 처럼 아래에서 번지는 옅은 하늘빛 */
 .gnb-1.is-current{color:var(--gnb-blue);background:radial-gradient(49.14% 96.61% at 51.11% 100%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
 
@@ -75,11 +79,11 @@
 .gnb-panel-foot a:hover{color:rgba(17,90,198,.7)}
 .gnb-go{width:6px;height:9px;flex:none}
 
-/* ☰ 와 모바일 패널 — 692px 미만 */
+/* ☰ 와 모바일 패널 — 860px 미만(라이브는 692px. 견적받기가 더해져 한 줄에 다 들지 않아 앞당김) */
 .gnb-burger{display:none}
 .gnb-mobile{display:none}
 @media (max-width:899px){.gnb-login{display:none}}
-@media (max-width:691px){
+@media (max-width:859px){
   .gnb-nav,.gnb-panel{display:none!important}
   .gnb-logo img{display:none}   /* 라이브처럼 좁은 화면은 글자 로고만 */
   .gnb-logo svg{height:24px}
@@ -99,10 +103,10 @@
   .gnb-m-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
   .gnb-m-sub{display:none;flex-wrap:wrap;gap:10px;padding:10px 15px 14px}
   .gnb-m-sub.on{display:flex}
-  .gnb-tile{position:relative;flex:1 1 calc(50% - 5px);min-width:130px;max-width:calc(50% - 5px);height:69px;padding:10px 15px;border:1px solid var(--gnb-line);border-radius:6px;background:#fff;
+  .gnb-tile{position:relative;flex:1 1 calc(50% - 5px);min-width:130px;max-width:calc(50% - 5px);min-height:69px;padding:10px 15px;border:1px solid var(--gnb-line);border-radius:6px;background:#fff;
     animation:gnb-unpulse .3s ease forwards}
   .gnb-tile:hover{border-color:rgba(27,159,226,.3);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%);animation:gnb-pulse .3s ease forwards}
-  .gnb-tile b{display:block;font-size:16px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+  .gnb-tile b{display:block;padding-right:28px;font-size:16px;font-weight:500;line-height:1.2;letter-spacing:-.01em}
   .gnb-tile img,.gnb-tile .gnb-new{position:absolute;right:15px;bottom:10px}
   .gnb-tile img{width:25px;height:25px;object-fit:contain}
   .gnb-tile[aria-current="page"]{border-color:rgba(27,159,226,.45);background:radial-gradient(66.24% 130.23% at 51.11% -20.35%,var(--gnb-sky) 0%,rgba(220,238,255,0) 100%)}
