@@ -58,6 +58,10 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.24;letter-spacing:-.03em
 /* ⚠ 틴트는 rgb 성분도 함께 둔다. 접힌 체크리스트를 바닥으로 지우는 그라디언트가
       '같은 색의 투명'에서 출발해야 하기 때문이다 — transparent 로 적으면 엔진에
       따라 투명한 검정을 지나며 회색이 번진다 */
+/* 푸터(assets/footer.css)는 바로 위 '다른 도움' 구역이 밝은 하늘빛이라 바탕이 바뀌며 시작한다 —
+   남색 띠에서 이어 내려가는 단말기 장들과 달리 맨 윗선이 할 일이 없어 지운다 */
+body.estimate-page{--ft-rule:none}
+
 body.estimate-page{--frame-tint-rgb:237,243,252;--frame-tint:rgb(var(--frame-tint-rgb));
   --frame-border:rgba(14,59,99,.20)}
 
