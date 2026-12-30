@@ -103,11 +103,13 @@ function init() {
   function show(i) {
     if (i === cur) return;
     if (stills) { showStill(i); cur = i; return; }
-    if (cur >= 0) shots[cur].on = false;            // 앞 단계는 움직임을 이어 가며 사라진다
+    if (cur >= 0 && shots[cur]) { shots[cur].on = false; shots[cur].wait = false; }   // 앞 단계는 움직임을 이어 가며 사라진다
     cur = i;
     const s = shots[i];
     s.on = true; s.o = 0; s.endAt = 0; s.has = false;
     const v = s.v;
+    if (!live && fixT == null) { s.wait = true; return; }   // 아직 화면 밖 — 보이는 순간 처음부터 튼다(미리 다 돌아 멈춘 채로 보이지 않게)
+    s.wait = false;
     if (fixT != null) { v.currentTime = fixT; v.addEventListener('seeked', () => { s.has = false; }, { once: true }); return loop(); }
     try { v.currentTime = 0; } catch (e) {}
     const p = v.play();
@@ -120,6 +122,7 @@ function init() {
   new IntersectionObserver((es) => {
     live = es[0].isIntersecting;
     if (live && cur < 0) show(onRow());
+    else if (live && cur >= 0 && shots[cur] && shots[cur].wait) { const k = cur; cur = -1; show(k); }
     if (live) loop();
   }).observe(host);
   host.classList.add('is-3d');
