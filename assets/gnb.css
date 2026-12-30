@@ -66,9 +66,24 @@
 .gnb-panel.on{display:block;animation:gnb-drop .22s ease-out}
 @keyframes gnb-drop{from{opacity:0;transform:translateY(-6px)}}
 /* 머리 막대와 같은 통(1280) 안에 세워 메뉴 글자와 세로줄이 맞는다 */
-.gnb-panel-in{display:flex;align-items:stretch;gap:4px;width:100%;max-width:1280px;margin:0 auto;padding:18px 8px}
-.gnb-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1 1 auto;min-width:0}
-.gnb-card{display:block;padding:12px;border-radius:10px;background:none;text-align:left;transition:background .16s}
+.gnb-panel-in{display:flex;align-items:stretch;gap:4px;width:100%;max-width:1280px;margin:0 auto;padding:18px 10px}
+.gnb-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;flex:1 1 auto;min-width:0}
+
+/* 오른쪽 광고 자리 — 새 메뉴를 그림과 함께 크게. 네 줄과 세로줄 하나로 가른다 */
+.gnb-promo{position:relative;display:flex;align-items:flex-end;gap:10px;flex:0 0 348px;
+  margin-left:12px;padding:16px 0 16px 20px;border-left:1px solid var(--gnb-line);border-radius:12px;
+  background:linear-gradient(135deg,#F2F8FF 0%,#E6F0FC 100%);overflow:hidden;transition:background .16s}
+.gnb-promo:hover,.gnb-promo:focus-visible{background:linear-gradient(135deg,#EAF3FF 0%,#DBE9FA 100%)}
+.gnb-promo-t{display:block;flex:1 1 auto;min-width:0;padding-bottom:4px}
+.gnb-promo-t b{display:block;margin:8px 0 6px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--gnb-navy)}
+.gnb-promo-d{display:block;font-size:13px;line-height:1.5;color:var(--gnb-mute)}
+.gnb-promo-go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--gnb-blue)}
+.gnb-promo-i{flex:none;width:auto;height:148px;margin-bottom:-16px;object-fit:contain;object-position:bottom}
+.gnb-promo .gnb-new{width:37px;height:18px}
+/* ⚠ 광고 자리가 384px 을 가져가니, 1180 아래에서는 네 칸이 118px 까지 좁아져
+      설명이 여섯 줄로 접힌다. 두 줄로 접고 광고 자리도 줄인다 */
+@media (max-width:1180px){.gnb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.gnb-promo{flex:0 0 320px;padding-left:20px}.gnb-promo-i{height:132px}}
+.gnb-card{display:block;padding:12px 10px;border-radius:10px;background:none;text-align:left;transition:background .16s}
 .gnb-card:hover,.gnb-card:focus-visible{background:#F2F8FF}
 /* ⚠ 아이콘을 제목 오른쪽 끝으로 밀지 않는다(전에는 space-between). 제목에서 멀어지면
       어느 줄의 그림인지 눈으로 다시 맞춰야 한다 — 붙여서 한 덩어리로 읽히게.
@@ -137,6 +152,9 @@
   .gnb-tile b{display:block;padding-right:28px;font-size:15px;font-weight:600;line-height:1.24;letter-spacing:-.01em}
   .gnb-tile img,.gnb-tile .gnb-new{position:absolute;right:15px;bottom:10px}
   .gnb-tile img{width:25px;height:25px;object-fit:contain}
+  /* ⚠ 아이콘과 NEW 가 같은 자리(right 15 · bottom 10)에 겹쳐 있었다 — 아이콘을 띠 위로 올린다 */
+  .gnb-tile:has(.gnb-new) img{bottom:38px}
+  .gnb-tile:has(.gnb-new){min-height:88px}
   .gnb-tile[aria-current="page"]{background:var(--gnb-sky)}
   .gnb-tile[aria-current="page"] b{color:var(--gnb-blue);font-weight:600}
   .gnb-m-cta a{display:flex;align-items:center;gap:6px;height:50px;padding:0 10px 0 20px;font-size:16px;font-weight:500;color:var(--gnb-blue)}
