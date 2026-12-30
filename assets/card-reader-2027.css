@@ -600,7 +600,22 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .gnb-sub a:hover{background:var(--ice)}
 .gnb-sub a:hover b,.gnb-sub a[aria-current="page"] b{color:var(--cobalt)}
 .gnb-sub a[aria-current="page"]{background:var(--ice)}
-.gnb-cta.btn{min-height:40px;height:40px;padding:0 18px;border-radius:9px;font-size:15px}
+/* 김반장 3.0 로그인 — 라이브 kbz.co.kr 의 버튼(.externalLoginBtn)과 같은 모양 · 움직임.
+   알약 안쪽에 남회색 그라데이션 면, 그 뒤에서 빛줄기가 3초에 한 바퀴 돌아 테두리를 따라 흐른다. 마우스를 올리면 면이 짙어진다 */
+.gnb-login{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:139px;height:40px;border-radius:999px;overflow:hidden;isolation:isolate;
+  background:rgba(51,84,122,.5);box-shadow:0 0 2px 0 #90A3BD;text-decoration:none}
+.gnb-login-spin{position:absolute;inset:0;container-type:inline-size}
+.gnb-login-spin i{position:absolute;top:50%;left:50%;width:100cqw;height:100cqw;transform:translate(-50%,-50%);
+  background-image:linear-gradient(transparent,transparent 30%,#fffa,transparent 50%,transparent);animation:gnb-spin 3s linear infinite}
+@keyframes gnb-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.gnb-login-face{position:absolute;inset:1.5px;border-radius:999px;
+  background:linear-gradient(120deg,#6A8BAD -37.64%,#607891 -9.48%,#748EAC 10.75%,#1E385C 31.41%,#4A739B 72.36%,#2B476F 107.72%,#6A8BAD 140.42%)}
+.gnb-login-face::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .4s ease-in-out;
+  background:linear-gradient(120deg,#44576b -37.64%,#5d6f83 -9.48%,#3b536b 10.75%,#1f334d 31.41%,#223242 72.36%,#2b4157 107.72%,#4d5d6e 140.42%)}
+.gnb-login:hover .gnb-login-face::after,.gnb-login:focus-visible .gnb-login-face::after{opacity:1}
+.gnb-login-t{position:relative;font-size:15px;font-weight:500;color:#fff;white-space:nowrap;letter-spacing:-.01em}
+.gnb-login:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.gnb-login-spin i{animation:none}}
 .gnb-toggle{display:none}
 @media (max-width:980px){
   :root{--gnb-h:56px}
@@ -624,7 +639,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
   .gnb-sub{position:static;min-width:0;padding:0 0 12px;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:none}
   .has-sub:hover > .gnb-sub,.has-sub:focus-within > .gnb-sub{transform:none}
   .gnb-sub a{padding:9px 12px}
-  .gnb-cta.btn{min-height:52px;height:52px;margin-top:20px;font-size:16px}
+  .gnb-login{width:100%;height:52px;margin-top:20px}
+  .gnb-login-t{font-size:16px}
   body.gnb-lock{overflow:hidden}
 }
 /* 고객지원 번호(푸터) */
