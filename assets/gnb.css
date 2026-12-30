@@ -72,7 +72,7 @@
 
 /* 오른쪽 광고 자리 — 새 메뉴를 그림과 함께 크게. 네 줄과 세로줄 하나로 가른다 */
 .gnb-promo{position:relative;display:flex;align-items:flex-end;gap:10px;flex:0 0 360px;
-  margin-left:14px;padding:16px 0 16px 22px;border-left:1px solid var(--gnb-line);border-radius:12px;
+  margin-left:14px;padding:16px 22px 16px 22px;border-left:1px solid var(--gnb-line);border-radius:12px;
   background:linear-gradient(135deg,#F2F8FF 0%,#E6F0FC 100%);overflow:hidden;transition:background .16s}
 .gnb-promo:hover,.gnb-promo:focus-visible{background:linear-gradient(135deg,#EAF3FF 0%,#DBE9FA 100%)}
 .gnb-promo-t{display:block;flex:1 1 auto;min-width:0;padding-bottom:4px}
@@ -85,7 +85,7 @@
 .gnb-promo .gnb-new{width:37px;height:18px}
 /* ⚠ 광고 자리가 384px 을 가져가니, 1180 아래에서는 네 칸이 118px 까지 좁아져
       설명이 여섯 줄로 접힌다. 두 줄로 접고 광고 자리도 줄인다 */
-@media (max-width:1180px){.gnb-promo{flex:0 0 300px;padding-left:18px}.gnb-promo-i{height:134px}}
+@media (max-width:1180px){.gnb-promo{flex:0 0 300px;padding-left:18px;padding-right:16px}.gnb-promo-i{height:134px}}
 .gnb-card{display:block;padding:11px 10px;border-radius:10px;background:none;text-align:left;transition:background .16s}
 .gnb-card:hover,.gnb-card:focus-visible{background:#F2F8FF}
 /* ⚠ 아이콘을 제목 오른쪽 끝으로 밀지 않는다(전에는 space-between). 제목에서 멀어지면
