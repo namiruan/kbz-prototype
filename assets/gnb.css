@@ -144,7 +144,10 @@
   .gnb-m-1{display:flex;align-items:center;gap:10px;width:100%;height:54px;padding:5px 15px;text-align:left;font-size:20px;font-weight:600;letter-spacing:-.02em}
   .gnb-m-1:hover,.gnb-m-1[aria-expanded="true"],.gnb-m-1.is-current{color:var(--gnb-blue)}
   .gnb-m-1 .gnb-chev{width:16px;height:16px}
-  .gnb .gnb-m-1.gnb-quote{width:auto;align-self:flex-start;height:44px;margin:6px 15px;padding:0 20px;border-radius:999px;background:#EAF3FF;color:var(--gnb-blue);font-size:17px;font-weight:700}
+  /* 견적받기 — 이 메뉴의 으뜸 단추다. 아래 「데모 신청하기」 줄처럼 폭을 가득 쓰되, 색을 채워 하나만 돋보이게 */
+  .gnb .gnb-m-1.gnb-quote{justify-content:center;width:auto;height:52px;margin:14px 15px 4px;padding:0 20px;
+    border-radius:12px;background:var(--gnb-blue);color:#fff;font-size:17px;font-weight:700}
+  .gnb .gnb-m-1.gnb-quote:hover,.gnb .gnb-m-1.gnb-quote:focus-visible{background:#0E4BA8;color:#fff}
   .gnb-m-sep{display:block;height:1px;margin:8px 15px;background:var(--gnb-line)}
   .gnb .gnb-m-1.gnb-aux{height:48px;font-size:17px;font-weight:500;color:#4E5968}
   .gnb-m-1[aria-expanded="true"] .gnb-chev{transform:rotate(180deg)}
@@ -155,11 +158,10 @@
     transition:background .16s}
   .gnb-tile:hover,.gnb-tile:focus-visible{background:#EAF3FF}
   .gnb-tile b{display:block;padding-right:28px;font-size:15px;font-weight:600;line-height:1.24;letter-spacing:-.01em}
-  .gnb-tile img,.gnb-tile .gnb-new{position:absolute;right:15px;bottom:10px}
-  .gnb-tile img{width:25px;height:25px;object-fit:contain}
-  /* ⚠ 아이콘과 NEW 가 같은 자리(right 15 · bottom 10)에 겹쳐 있었다 — 아이콘을 띠 위로 올린다 */
-  .gnb-tile:has(.gnb-new) img{bottom:38px}
-  .gnb-tile:has(.gnb-new){min-height:88px}
+  .gnb-tile img{position:absolute;right:15px;bottom:10px;width:25px;height:25px;object-fit:contain}
+  /* NEW 는 아이콘 곁이 아니라 타일 오른위 모서리에 — 둘이 한 자리를 다투지 않는다 */
+  .gnb-tile .gnb-new{position:absolute;right:12px;top:11px}
+  .gnb-tile:has(.gnb-new) b{padding-right:52px}
   .gnb-tile[aria-current="page"]{background:var(--gnb-sky)}
   .gnb-tile[aria-current="page"] b{color:var(--gnb-blue);font-weight:600}
   .gnb-m-cta a{display:flex;align-items:center;gap:6px;height:50px;padding:0 10px 0 20px;font-size:16px;font-weight:500;color:var(--gnb-blue)}
