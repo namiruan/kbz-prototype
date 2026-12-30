@@ -358,3 +358,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   background:linear-gradient(100deg,#fff 30%,#F3F8FD 50%,#fff 70%) 0 0/300% 100%;box-shadow:0 0 0 1px var(--ice-200);animation:fd-q-shine 1.4s linear infinite}
 @keyframes fd-q-shine{to{background-position:-150% 0}}
 @media (prefers-reduced-motion:reduce){ .fd-quote:not(.is-ready)::before{animation:none} .fd-quote-f{transition:none} }
+/* 폰 — 전화번호를 가운데로 */
+@media (max-width:860px){ .fd-call-n{justify-self:center} }
