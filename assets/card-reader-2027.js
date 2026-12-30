@@ -143,7 +143,7 @@
         t.tabIndex = on ? 0 : -1;
       });
     }
-    view(res.getAttribute('data-view') || 'W400');
+    view(res.getAttribute('data-view') || 'T900');
     Array.prototype.forEach.call(tabs, function (t, i) {
       t.addEventListener('click', function () { view(t.getAttribute('data-id')); });
       t.addEventListener('keydown', function (e) {    // 탭 목록은 좌우 화살표로 옮긴다
@@ -165,7 +165,7 @@
       res.classList.remove('is-pick'); void res.offsetWidth; res.classList.add('is-pick');
       clearTimeout(res._pk); res._pk = setTimeout(function () { res.classList.remove('is-pick'); }, 1000);
       // 제목도 결과로 바꾼다 — 둘이면 「휴대형 또는 이동형」
-      if (title) title.innerHTML = '현장 상황에 따라<br><b class="pk-rec">' + ids.map(function (k) { return '<span class="pk-dev">' + NAME[k] + '</span>'; }).join(' 또는 ') + ' 단말기를 추천합니다!</b>';
+      if (title) title.innerHTML = '해당 현장은<br><b class="pk-rec">' + ids.map(function (k) { return '<span class="pk-dev">' + NAME[k] + '</span>'; }).join(' 또는 ') + ' 단말기를 추천합니다!</b>';
       // 좁은 폭에서는 결과가 질문 아래에 있으니 거기까지 내려 보여 준다
       if (window.innerWidth <= 980) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
