@@ -299,12 +299,14 @@
     /* 소개서 — 표지와 주소를 한 곳에 둔다. 탭으로 거르지 않는다: 프로그램을 보러 온
        사람도 단말기 소개서를 받아 가고, 넷이 모여야 한 줄로 흘릴 거리가 된다.
        표지는 images/estimate/covers/ 에 있다(만드는 법은 그 옆 og-src/README.md 와 같은 결).
-       ⚠ 안면인식만 실제 PDF 가 저장소에 있다. 나머지 셋은 받을 파일이 아직 없어
-          제자리(#help)를 가리킨다 — '#' 로 두면 누를 때마다 꼭대기로 튄다.
-          파일이 오면 href 만 갈아 끼우면 된다 */
+       ⚠ 퇴직공제 전자카드만 받을 파일이 아직 없어 제자리(#help)를 가리킨다
+          ('#' 로 두면 누를 때마다 꼭대기로 튄다). 파일이 오면 href 만 갈아 끼우고
+          표지도 그 소개서 첫 장으로 바꾼다 */
     var DOCS = [
-      { nm:'김반장 3.0 소개서',             cover:'images/estimate/covers/cover-kbz30.jpg?v=1', href:'#help' },
-      { nm:'김반장 프리미엄 소개서',          cover:'images/estimate/covers/cover-prem.jpg?v=1',  href:'#help' },
+      { nm:'김반장 3.0 소개서',             cover:'images/estimate/covers/cover-kbz30.jpg?v=2',
+        href:'files/kbz30-brochure.pdf?v=1' },
+      { nm:'김반장 프리미엄 소개서',          cover:'images/estimate/covers/cover-prem.jpg?v=2',
+        href:'files/premium-brochure.pdf?v=1' },
       { nm:'퇴직공제 전자카드 단말기 소개서',  cover:'images/estimate/covers/cover-ecard.jpg?v=1', href:'#help' },
       { nm:'안면인식 출퇴근관리 소개서',       cover:'images/estimate/covers/cover-face.jpg?v=1',
         href:'files/face-attendance-brochure.pdf?v=261217b' }
