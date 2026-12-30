@@ -587,7 +587,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 .site-footer{background:linear-gradient(180deg,var(--navy) 0%,#062C66 45%,#041C44 100%);color:rgba(255,255,255,.6);font-size:14px;line-height:1.7}   /* 위 전화 상담 띠(.call)의 남색에서 이어 내려가며 어두워진다 */
 .site-footer p,.site-footer dl,.site-footer dd{margin:0}
 .site-footer .inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right)) 104px max(var(--pad),env(safe-area-inset-left))}
-.site-footer .ft-main{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:24px 48px;padding:clamp(36px,4.5vw,52px) 0 clamp(28px,3.5vw,40px);border-top:1px solid rgba(255,255,255,.14)}   /* 위 띠와 바탕이 이어지므로 가는 선 하나로 푸터가 시작됨을 알린다. 넓은 화면은 로고는 왼쪽 끝, 정보는 오른쪽 끝(아래 저작권 줄과 같은 끝선) */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
+.site-footer .ft-main{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,600px);gap:24px 48px;padding:clamp(36px,4.5vw,52px) 0 clamp(28px,3.5vw,40px);border-top:1px solid rgba(255,255,255,.14)}   /* 위 띠와 바탕이 이어지므로 가는 선 하나로 푸터가 시작됨을 알린다. 넓은 화면은 로고는 왼쪽 끝, 정보는 오른쪽 끝(아래 저작권 줄과 같은 끝선).
+   정보 칸은 폭을 정해 둔다(가장 긴 서울 주소 578px) — 내용 폭을 따르면 지점 탭을 바꿀 때마다 왼쪽 시작선이 움직인다 */   /* 가로 자리는 .wrap 과 같게. 아래 120px 은 떠 있는 커피 배지 몫 */
 .site-footer .ft-logo{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.9)}
 .site-footer .ft-logo svg{height:24px;width:auto;display:block;fill:currentColor}
 .site-footer .ft-logo-pr{font-size:28px;font-weight:300;line-height:1;letter-spacing:-.02em}   /* Pretendard Light 28px 의 글자 높이(약 24px)가 김반장 로고(24px)와 같다. 굵기는 대비되게 얇게 */
