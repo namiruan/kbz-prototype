@@ -630,4 +630,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible,input:focus-visibl
 @media(max-width:560px){
   .site-footer .ft-head{flex-direction:column;gap:18px}
   .site-footer .ft-family-menu{right:auto;left:0}
+  .site-footer .ft-legal{flex-direction:column}   /* 폰에서는 한 줄에 하나씩 — 접힌 줄이 구분선으로 시작하지 않게 */
+  .site-footer .ft-legal > span + span::before{display:none}
 }
