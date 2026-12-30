@@ -348,3 +348,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     width:calc((100% - 10px) * var(--n,0));transition:width .45s ease}
   .fd-prog i{z-index:1}
 }
+/* 견적 폼 — 실리기 전엔 흰 판 대신 옅은 자리 표시, 다 실리면 폼이 스며 나온다 */
+.fd-quote{position:relative}
+.fd-quote-f{opacity:0;transition:opacity .35s ease}
+.fd-quote.is-ready .fd-quote-f{opacity:1}
+.fd-quote:not(.is-ready)::before{content:"";position:absolute;inset:0;min-height:420px;border-radius:22px;pointer-events:none;
+  background:linear-gradient(100deg,#fff 30%,#F3F8FD 50%,#fff 70%) 0 0/300% 100%;box-shadow:0 0 0 1px var(--ice-200);animation:fd-q-shine 1.4s linear infinite}
+@keyframes fd-q-shine{to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){ .fd-quote:not(.is-ready)::before{animation:none} .fd-quote-f{transition:none} }
