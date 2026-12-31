@@ -247,7 +247,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-dy-art.is-two .fd-spr{width:54%;margin:0 -4%}
 .fd-dy-art.is-two .fd-spr:last-child{margin-top:14%}
 @keyframes fd-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@media (max-width:860px){
+@media (max-width:980px){   /* ⚠ 980 이어야 한다. .fd-fit 이 980 아래에서 한 칸으로 접히는데(185행) 이 블록만 860 이면,
+     861~980 에서 오브젝트가 sticky 인 채로 글 위에 겹친다 — 글칸과 같은 칸에 서기 때문이다 */
   .fd-dy-side{position:static}
   .fd-dy-stage{display:none}
 }
@@ -270,7 +271,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-sym .cyc-still.is-on{opacity:1}
 .fd-sym .cyc-still.is-off{opacity:0;transition:opacity .55s ease-in-out}
 .fd-dy-art{display:none}
-@media (max-width:860px){ .fd-dy-stage{display:none} }
+@media (max-width:980px){ .fd-dy-stage{display:none} }
 @media (prefers-reduced-motion:reduce){ .fd-sym .cyc-still,.fd-sym .cyc-still.is-off{transition:none} }
 /* 제목은 두 칸 위로 — 오브젝트가 첫 묶음과 같은 높이에서 시작해, 스크롤 전부터 보인다.
    오브젝트 칸은 화면 가운데쯤에 붙어 따라 내려온다 */
@@ -311,7 +312,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .fd-steps{display:none}
 /* 한 흐름 — 폰: 위에 애니메이션, 그 아래 지금 묶음의 글만 붙여 둔다. 둘 다 고정된 채 한 번 넘길 때마다 다음 묶음으로 바뀐다
    묶음 셋은 한 칸에 겹쳐 두고 지금 것만 보인다. 어느 묶음인지는 face-attendance-day.js 가 이 칸의 스크롤 진행으로 정한다 */
-@media (max-width:860px){
+@media (max-width:980px){
   .fd-day-sec{--fd-st:min(64vw,30vh,280px)}
   .fd-day-sec .fd-wrap{display:block}
   .fd-steps{display:block}
@@ -326,7 +327,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-day.is-grp > .fd-dy{grid-area:1/1;background:transparent;padding:0;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
   .fd-day.is-grp > .fd-dy.is-cur{opacity:1;transform:none;pointer-events:auto}
 }
-@media (max-width:860px) and (prefers-reduced-motion:reduce){ .fd-day.is-grp > .fd-dy{transition:none;transform:none} }
+@media (max-width:980px) and (prefers-reduced-motion:reduce){ .fd-day.is-grp > .fd-dy{transition:none;transform:none} }
 /* 이용요금 — 폰: 폼 윗부분만 보이고 「견적 작성하기」를 누르면 전체가 열린다 */
 .fd-quote-more{display:none}
 @media (max-width:860px){
@@ -341,7 +342,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 /* 한 흐름 — 폰 단계 표시: 데스크톱 시간선과 같은 옅은 선 · 점. 지난 단계는 선이 코발트로 이어진다 */
 .fd-prog{display:none}
-@media (max-width:860px){
+@media (max-width:980px){
   .fd-prog{display:flex;justify-content:space-between;position:relative;width:min(150px,44vw);margin:14px auto 0}
   .fd-prog::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#D9E6F4}
   .fd-prog i{position:relative;width:12px;height:12px;border-radius:50%;box-sizing:border-box;border:2px solid #C9DDF2;background:#fff;
@@ -350,7 +351,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fd-prog i.is-cur{border-color:var(--cobalt);background:var(--cobalt);box-shadow:0 0 0 5px rgba(0,66,153,.12)}
   .fd-day.is-grp{margin-top:16px}
 }
-@media (max-width:860px){
+@media (max-width:980px){
   .fd-prog::after{content:"";position:absolute;left:5px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--cobalt);
     width:calc((100% - 10px) * var(--n,0));transition:width .45s ease}
   .fd-prog i{z-index:1}
@@ -435,8 +436,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* 공통 머리 메뉴(assets/gnb.css, 위에 붙어 있는 70px) — 앵커 · 고정 요소가 그 아래에서 멈추게 */
 html{scroll-padding-top:var(--gnb-h,0px)}
-@media (min-width:861px){
+@media (min-width:981px){
   .fd-dy-side{top:calc(var(--gnb-h,0px) + (100vh - var(--gnb-h,0px)) / 2 - min(210px,(100vh - var(--gnb-h,0px) - 140px) / 2))}   /* 머리 아래 남은 높이의 가운데 */
   .fd-sym{width:min(100%,420px,calc(100vh - var(--gnb-h,0px) - 140px))}
 }
-@media (max-width:860px){ .fd-pin{top:calc(var(--gnb-h,0px) + 8px)} }
+@media (max-width:980px){ .fd-pin{top:calc(var(--gnb-h,0px) + 8px)} }
+
+@media (max-width:640px){
+  /* 좁은 폭에서는 200px 메뉴가 단추 자리에 따라 화면 밖으로 나간다 — 닫혀 있어도
+     visibility:hidden 은 자리를 차지해 가로 스크롤이 생겼다(390 에서 72px).
+     ⚠ 오른쪽 기준(right:-8px)으로 바꿔 봤더니 이번엔 단추가 왼쪽에 선 화면에서
+        왼쪽으로 잘렸다. 단추 자리에 기대지 말고, 줄 전체를 기준 삼아 왼끝에 맞춘다 */
+  .site-footer .ft-family{position:static}
+  .site-footer .ft-links{position:relative}
+  .site-footer .ft-family-menu{left:0;right:auto}
+}
