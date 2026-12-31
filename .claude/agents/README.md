@@ -8,8 +8,9 @@ Claude Code 가 이 레포를 열면 쓸 수 있는 서브에이전트. 세션�
 | kbz-motion-illustrator | 2D 모션 일러스트 (손·소품 클로즈업, 연기하는 애니메이션) | 장면 한 장 이미지 생성(Nano Banana Pro) → 벡터 변환 → Figma에서 부품 분리 → (손보기) → GSAP | Figma MCP. 이미지 생성은 `GEMINI_API_KEY` 가 있으면 자동, 없으면 Flow 로 만든 PNG 를 넣어 준다 |
 | kbz-visual-director | 사람·캐릭터가 나오는 고품질 일러스트와 반복 영상 | Nano Banana Pro · Veo | `GEMINI_API_KEY` + 이미지·영상 생성 스킬 |
 | kbz-3d-artist | 마우스로 돌리는 인터랙티브 3D 오브젝트 | Three.js 직접 모델링, 곡면 제품은 Meshy | (Meshy 쓸 때) `MESHY_API_KEY` + meshy 스킬 |
+| kbz-naver-gfa-ad | 네이버 성과광고(GFA) 이미지 배너 소재안 — 5개 규격 이미지 + 복붙용 소재 등록값(소재 이름 · UTM 랜딩 · 광고안내문구 · 행동 유도 문구) | Figma 템플릿 섹션 `성과광고 템플릿 · 이미지 배너 (전 규격)` 의 컴포넌트 | Figma MCP |
 
-세 에이전트 모두 계정 스킬 `kbz-brand` 를 먼저 읽는다.
+네 에이전트 모두 계정 스킬 `kbz-brand` 를 먼저 읽는다.
 
 3D 부품 그림을 코드로 조립해 움직이는 장면(card-reader 히어로 같은 것)은 에이전트를 따로 두지 않고
 [`docs/visual/iso-scene-guide.md`](../../docs/visual/iso-scene-guide.md) 를 기준으로 만든다. `kbz-visual-director` 도 그 경우 이 문서를 따른다.
