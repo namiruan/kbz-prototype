@@ -320,3 +320,18 @@ Gemini API 가 402(결제 필요)로 막혀 Figma `generate_image`(gemini-3.1-fl
 - 안내문 글자 · QR 은 사진 속 안내문 모서리(501,116 · 779,74 · 779,508 · 501,518)에 맞춰 원근 변형해 그림에 박았다. QR 은 이 페이지 주소를 담은 실제 코드(버전 4, 33칸). 인식 틀도 같은 각도로 그린 투명 그림 reg-qr-brk.webp 를 겹친다.
 - 안내문은 실제 현장 안내문을 참고해 단순하게 새로 그렸다: 현장명 · 실제 QR(29칸, 오류정정 H) · 가운데 받은 로고 그대로 · 「휴대폰 카메라로 찍어 주세요」 한 줄. 사진 속 종이 모서리(500,113 · 782,70 · 782,508 · 500,518)에 맞춰 원근 변형. 휴대폰 화면 속 QR 도 같은 그림.
 - (이후) 2구역은 「근로자의 하루」 타임라인으로 바뀌어 QR 장면 그림(reg-*.webp)은 지웠다.
+
+## 고침 — 비 오는 날은 방수 박스 안에 (2026-12-31, Figma 생성 1장)
+
+실외에 비를 맞는 자리에는 단말기를 회색 방수 박스(투명 문)에 넣어 단다. `shot-rain` · `m-shot-rain` 에
+박스를 합성했다. 글이 왼쪽에 앉으니 문은 오른쪽으로 열린다(생성 그림을 좌우로 뒤집음).
+
+- 박스는 Figma 이미지 생성(gpt-image-2.5-flare)으로 정면 · 초록 배경에 따로 뽑고, 초록을 알파로 빼서 붙였다.
+  투명 문은 색을 거의 빼 뒤 벽이 비친다. 박스 크기는 단말기 높이의 약 1.2배(배율 1.68).
+- 박스 안은 비를 안 맞으니 단말기는 맑은 날 그림(`shot-out`)의 같은 자리에서 떼어 흐린 날 톤으로 맞췄다 —
+  물방울은 박스 바깥 · 문에만. 화면 위 물방울(`drops.webp`)도 비 장면에서 끈다(face-attendance-hero.js).
+- 단말기 자리 · 크기는 그대로라 화면 속 시연 위치는 바뀌지 않는다.
+
+```
+Photorealistic product photo, perfectly straight-on front view (camera exactly perpendicular, no perspective tilt), of an outdoor weatherproof electrical enclosure box, OPEN. The box body is light grey-white polycarbonate with rounded corners, about 3:4 (width:height) proportions, on the right half of the image. Its clear transparent hinged front door is swung fully open flat to the LEFT side, attached by small hinges on the box's left edge, the door seen face-on as a clear plastic panel with a thin dark rubber gasket around its edge, same size as the box. Inside the open box: a flat light grey mounting back plate held by four small silver screws, and in its centre a vertical dark charcoal perforated vent plate (fine grid of small holes) roughly 45% of the box width and 70% of its height — this centre area is empty (no device). The inside of the box is completely dry. A short black cable exits the bottom of the box. It is a rainy day: water droplets bead only on the OUTSIDE surfaces — on the clear door and on the top rim and outer sides of the box, the outer plastic slightly wet with soft sheen. Soft overcast diffuse daylight, no hard shadows. The whole object (box and open door together) sits isolated on a perfectly flat, uniform, pure chroma green (#00FF00) background with no shadow on the background, no wall texture, no floor. No text, no logos, no labels, no people.
+```

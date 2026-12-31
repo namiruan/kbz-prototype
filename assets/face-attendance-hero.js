@@ -118,7 +118,7 @@
     /* 완전히 0 으로 두지 않는다 — 브라우저가 큰 사진의 디코딩을 버렸다가 처음 보일 때 다시 풀며 한 번 끊긴다 */
     out.style.opacity = Math.max(o, .002).toFixed(3); night.style.opacity = Math.max(nt, .002).toFixed(3); rain.style.opacity = Math.max(rn, .002).toFixed(3);
     faceOut.style.opacity = o.toFixed(3); faceNight.style.opacity = nt.toFixed(3); faceRain.style.opacity = rn.toFixed(3);
-    drops.style.opacity = (rn * .9).toFixed(3);
+    drops.style.opacity = 0;                                  // 비 오는 날은 방수 박스 안이라 화면에 물방울이 없다
 
     /* 스캔이 끝날 무렵 한 번 깜빡 — 살아 있는 얼굴 (장면 0) */
     blink.style.opacity = (k === 0 ? win(p, 1.3, 1.42, .05) : 0).toFixed(3);
