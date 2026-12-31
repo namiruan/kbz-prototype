@@ -8,7 +8,7 @@
   var items = [].slice.call(box.querySelectorAll(':scope > .fd-dy'));
   var sym = document.getElementById('fdSym');
   var dots = [].slice.call(document.querySelectorAll('#fdProg > i'));
-  var wrap = box.closest('.fd-wrap'), pin = box.closest('.fd-pin') || box, phone = matchMedia('(max-width: 860px)');
+  var wrap = box.closest('.fd-wrap'), pin = box.closest('.fd-pin') || box, phone = matchMedia('(max-width: 980px)')   /* CSS 의 .fd-fit 한 칸 접힘(980)과 같은 값이어야 한다 */;
   var steps = wrap.querySelector('.fd-steps');
   var cur = -1;
   function set(n) {

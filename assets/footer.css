@@ -81,3 +81,13 @@
   .site-footer .ft-bottom{grid-template-columns:minmax(0,1fr)}
   .site-footer .ft-legal{flex-direction:column}
 }
+
+@media (max-width:640px){
+  /* 좁은 폭에서는 200px 메뉴가 단추 자리에 따라 화면 밖으로 나간다 — 닫혀 있어도
+     visibility:hidden 은 자리를 차지해 가로 스크롤이 생겼다(390 에서 72px).
+     ⚠ 오른쪽 기준(right:-8px)으로 바꿔 봤더니 이번엔 단추가 왼쪽에 선 화면에서
+        왼쪽으로 잘렸다. 단추 자리에 기대지 말고, 줄 전체를 기준 삼아 왼끝에 맞춘다 */
+  .site-footer .ft-family{position:static}
+  .site-footer .ft-links{position:relative}
+  .site-footer .ft-family-menu{left:0;right:auto}
+}

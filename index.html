@@ -7,7 +7,7 @@
 <!-- 라이브(kbz.co.kr) 폰트: 본문/CTA=Wanted Sans, 타이틀=SUITE -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sunn-us/SUITE/fonts/variable/woff2/SUITEVariable.css">
-<link rel="stylesheet" href="assets/footer.css?v=3">
+<link rel="stylesheet" href="assets/footer.css?v=4">
 <style>
 /* =========================================================
    kbz.co.kr 라이브 CSS 토큰 그대로 이식 (common.css :root)
@@ -86,13 +86,14 @@ body[data-mode="b"] .only-a{display:none!important}
 .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:30px}
 
 /* ===== 공통 타이포 ===== */
-.eyebrow{font-size:14px;font-weight:700;color:var(--main-blue);margin-bottom:8px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--main-blue);margin-bottom:10px}
 .title-lg{font-family:var(--font-title);font-size:38px;color:var(--main-black);letter-spacing:-.035em}
 .title-md{font-family:var(--font-title);font-size:30px;color:var(--main-black);letter-spacing:-.03em}
 .lead{font-size:18px;color:var(--sub-d-gray);line-height:1.72;max-width:560px;font-weight:500}
 .center{text-align:center}
 .center .lead{margin:0 auto}
 .title-container{display:flex;flex-direction:column;align-items:center;gap:10px}
+.title-container .eyebrow{margin-bottom:0}   /* ⚠ gap 과 margin 이 더해져 18px 이 됐다 */
 .sec-no{position:absolute;top:26px;left:30px;font-size:11px;font-weight:800;color:var(--sub-d-gray);opacity:.5;letter-spacing:.1em}
 
 /* =========================================================

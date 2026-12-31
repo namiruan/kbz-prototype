@@ -135,7 +135,11 @@ body.quote-page.is-done .q-main .inner{max-width:500px}
 body.quote-page.is-done .q-done{text-align:center}
 body.quote-page.is-done .q-done .acts{justify-content:center}
 .q-main .inner{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px 64px;align-items:start}
-@media(max-width:1024px){.q-main .inner{grid-template-columns:minmax(0,1fr)}.q-main{padding:40px 0 72px}}
+@media(max-width:1024px){
+  /* 요약 칸(340px)이 아래로 내려가면 폼이 남은 폭을 다 먹어 입력칸이 늘어진다.
+     넓은 화면에서 폼 칸이 서던 폭(1060 - 60 패딩 - 340 - 64 틈 = 596)에 맞춰 묶는다 */
+  .q-main .inner{grid-template-columns:minmax(0,1fr);max-width:656px}
+  .q-main{padding:40px 0 72px}}
 
 /* ===== 섹션 (박스 없음 · 여백으로 구분) ===== */
 #quoteForm,.q-sum{min-width:0}
