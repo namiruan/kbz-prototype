@@ -43,7 +43,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.24;letter-spacing:-.03em
 .banner-btn.ghost:hover{background:rgba(var(--color-navy-rgb),.08);box-shadow:inset 0 0 0 1.5px var(--main-navy)}
 .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:30px}
 
-.eyebrow{font-size:14px;font-weight:700;color:var(--main-blue);margin-bottom:8px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--main-blue);margin-bottom:10px}   /* title-container 밖에 홀로 선 눈썹도 같은 10px */
 .title-lg{font-family:var(--font-title);font-size:38px;color:var(--main-black);letter-spacing:-.035em}
 .title-md{font-family:var(--font-title);font-size:30px;color:var(--main-black);letter-spacing:-.03em;
   word-break:keep-all}
@@ -53,6 +53,7 @@ h1,h2,h3,h4{font-family:var(--font-title);line-height:1.24;letter-spacing:-.03em
 .center{text-align:center}
 .center .lead{margin:0 auto}
 .title-container{display:flex;flex-direction:column;align-items:center;gap:10px}
+.title-container .eyebrow{margin-bottom:0}   /* ⚠ 이 상자는 flex gap(10px)으로 띄운다. 눈썹의 margin-bottom 은 gap 과 합쳐지지 않고 더해져 18px 이 됐다 — 눈썹이 제목에서 떨어져 보이던 까닭 */
 
 /* 서비스 블록이 쓰는 띠 색. index.html 의 partition-8 이 쓰던 것과 같은 값이다 */
 /* ⚠ 틴트는 rgb 성분도 함께 둔다. 접힌 체크리스트를 바닥으로 지우는 그라디언트가
