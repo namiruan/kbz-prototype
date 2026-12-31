@@ -304,9 +304,11 @@ if os.environ.get('CATCHZ') == 'auto' and not os.environ.get('NOSHADOW'):
     for f in range(sc.frame_start, sc.frame_end + 1, 3):
         sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
         for o in objs:
-            if o.type not in ('MESH', 'FONT') or o in skip or not o.visible_get(): continue   # 커브는 bound_box 가 엉뚱해서 뺀다
+            if o.type not in ('MESH', 'CURVE', 'FONT') or o in skip or not o.visible_get(): continue
             oe = o.evaluated_get(dg)
-            zs = [(oe.matrix_world @ _V(c)).z for c in oe.bound_box]
+            if o.type == 'MESH': zs = [(oe.matrix_world @ _V(c)).z for c in oe.bound_box]
+            else:                                                       # 커브 · 글자는 bound_box 가 엉뚱해서 실제 면으로 잰다
+                me = oe.to_mesh(); zs = [(oe.matrix_world @ v.co).z for v in me.vertices] or [0, 0]; oe.to_mesh_clear()
             if max(zs) - min(zs) < 1e-4: continue                       # 크기 0 으로 숨긴 물체(톡 튀어나오기 전)는 뺀다
             if min(zs) < lo: lo, low = min(zs), o.name
     if lo < 1e8: sh.location.z = lo - .02
